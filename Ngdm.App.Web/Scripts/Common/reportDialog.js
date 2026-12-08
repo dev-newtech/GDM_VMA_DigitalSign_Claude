@@ -940,7 +940,7 @@ function fnGetCrystalReportTableauRecapitulatifCommissionHT() {
     let nextDateDebutExercice = getJsonDate(new Date((new Date()).setDate((new Date()).getDate() + 1)));
     reportParams = [{ paramName: "dateDebutExercice", stiParam: "dateDebutExercice", paramValue: getJsonDate(nextDateDebutExercice) },
     { paramName: "displayDateDebutExercice", stiParam: "displayDateDebutExercice", paramValue: getJsonDate(dateDebutExercice) },
-    { paramName: "dateFinExercice", stiParam: "dateFinExercice", paramValue: getJsonDate(dateFinExercice) }];
+    { paramName: "dateFinExercice", stiParam: "dateFinExercice", paramValue: getJsonDate(dateDebutExercice) }];
 
     fnGetCrystalReport(reportFolder, reportName, "ED_REC_4", reportKendoTitle, reportParams, null, "editionWindowCrystal_4");
     reportName = "EditRecapFactureNonSoldeesParAgent";

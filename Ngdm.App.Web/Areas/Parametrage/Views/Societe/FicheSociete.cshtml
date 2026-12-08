@@ -1,0 +1,37 @@
+﻿@model Ngdm.App.ViewModels.VMSociete
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Extensions;
+
+<form id="frmFicheSociete">
+
+    @(Html.Kendo().PanelBar()
+    .Name("panelBarSociete")
+    .ExpandMode(PanelBarExpandMode.Multiple)
+    .Items(panelbar =>
+    {
+        panelbar.Add().Text("Détail de la société")
+            .Expanded(true)
+            .Content(@<div>
+                @Html.Partial("SubViews/FicheSociete_Details")
+            </div>);
+
+    panelbar.Add().Text("Données comptables").Content(@<div> @Html.Partial("SubViews/FicheSociete_compta")</div>);
+
+panelbar.Add().Text("Adresse")
+.Content(@<div> @Html.Partial("SubViews/FicheSociete_adresse")</div>);
+panelbar.Add().Text("Signalétique société")
+.Content(@<div> @Html.Partial("SubViews/FicheSociete_sign_soc")</div>);
+panelbar.Add().Text("Divers")
+.Content(@<div> @Html.Partial("SubViews/FicheSociete_divers")</div>);
+panelbar.Add().Text("Signalétique bancaire")
+.Content(@<div>@Html.Partial("SubViews/FicheSociete_sign_banc") </div>);
+    })
+    )
+
+    <!-- Footer -->
+   
+    @(Html.NeoMvcControls().NGDMCtrlSupp(m => m.SOCI_SUPP_BOOL, m => m.SOCI_SUPP_EFFE, m => m.SOCI_OPER_CODE, m => m.SOCI_DATE_CREA, m => m.SOCI_DATE_MODI))
+    @*<div class="row col-md-offset-10">
+      
+    </div>*@
+</form>

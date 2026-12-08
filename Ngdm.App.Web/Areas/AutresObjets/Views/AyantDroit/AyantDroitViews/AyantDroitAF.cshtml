@@ -1,0 +1,77 @@
+﻿@model Ngdm.App.ViewModels.VMAyant_droit
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using System.Linq.Expressions;
+<div id="divADAdrFisc">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            @*Partie droite*@
+            <div class="col-md-6">
+                @Html.NeoMvcControls().NeoFieldBoxHidden("AYAN_DROIT_ADRE_FISC.ADRE_ID", m => m.AYAN_DROIT_ADRE_FISC.ADRE_ID, col_md: 4)
+
+                @(Html.NeoMvcControls().NeoFieldBox("Titre", m => m.AYAN_DROIT_ADRE_FISC.ADRE_TITR, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%",copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_TITR"))
+
+                @(Html.NeoMvcControls().NeoCombo("Société", RefDataUI.GetSelectList(EnumListQuery.ENTREPRISES), m => m.AYAN_DROIT_ADRE_FISC.ADRE_SOCI, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%",copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_SOCI"))
+                @(Html.NeoMvcControls().NeoFieldBox("Correspondant", m => m.AYAN_DROIT_ADRE_FISC.ADRE_CORR, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_CORR"))
+                <div class="col-md-12">
+                    @(Html.NeoMvcControls().NeoFieldBox("Tél 1", m => m.AYAN_DROIT_ADRE_FISC.ADRE_TEL, col_md: 6, label_col_md: 4, box_col_md: 7, width: 100, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_TEL"))
+                    @(Html.NeoMvcControls().NeoFieldBox("Tél 2", m => m.AYAN_DROIT_ADRE_FISC.ADRE_TEL_POST, col_md: 5, label_col_md: 4, box_col_md: 8, width: 100, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_TEL_POST"))
+                </div>
+                <div class="col-md-12">
+                    @(Html.NeoMvcControls().NeoFieldBox("Fax", m => m.AYAN_DROIT_ADRE_FISC.ADRE_FAX, col_md: 6, label_col_md: 4, box_col_md: 7, width: 100, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_FAX"))
+                    @(Html.NeoMvcControls().NeoFieldBox("Port.", m => m.AYAN_DROIT_ADRE_FISC.ADRE_TEL_PORT, col_md: 5, label_col_md: 4, box_col_md: 8, width: 100, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_TEL_PORT"))
+                </div>
+                @(Html.NeoMvcControls().NeoFieldBox("e-mail", m => m.AYAN_DROIT_ADRE_FISC.ADRE_MAIL, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_MAIL"))
+
+                    @* copyFrom *@
+                    @(Html.NeoMvcControls().NeoFieldBox("Digicode", m => m.AYAN_DROIT_ADRE_FISC.ADRE_DIGI_CODE, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_DIGI_CODE"))
+
+                    @*  <div class="col-md-offset-3 col-md-2">*@
+                    @*   @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Copier, col_md: 12, subview: "adre_fisc", width: 80, unity: "%"))
+            </div>*@
+
+                </div>
+        @*Partie gauche *@
+            <div class="col-md-5">                                                                                                                                                  
+                @(Html.NeoMvcControls().NeoFieldBox("Adresse", m => m.AYAN_DROIT_ADRE_FISC.ADRE_ADR1, col_md: 12, label_col_md: 3, box_col_md: 7, width: 131, unity: "%",copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_ADR1"))
+                @(Html.NeoMvcControls().NeoFieldBox(" ", m => m.AYAN_DROIT_ADRE_FISC.ADRE_ADR2, col_md: 12, label_col_md: 3, box_col_md: 7, width: 131, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_ADR2"))
+                @(Html.NeoMvcControls().NeoFieldBox(" ", m => m.AYAN_DROIT_ADRE_FISC.ADRE_ADR3, col_md: 12, label_col_md: 3, box_col_md: 7, width: 131, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.ADRE_ADR3"))
+                @(Html.NeoMvcControls().NeoMultiBox("CP, Ville", new List<Expression<Func<VMAyant_droit, string>>>() { m => m.AYAN_DROIT_ADRE_FISC.ADRE_CP, m => m.AYAN_DROIT_ADRE_FISC.ADRE_VILL }, new List<int>() { 25, 60 }, new List<bool>() { false, false }, col_md: 12, label_col_md: 3, box_col_md: 7, unity: "%",copyFrom: new List<string>() { "AYAN_DROIT_ADRE_CORR.ADRE_CP", "AYAN_DROIT_ADRE_CORR.ADRE_VILL" }))
+                @(Html.NeoMvcControls().NeoCombo("Pays", RefDataUI.GetSelectList<VMPays>(), m => m.AYAN_DROIT_ADRE_FISC.PAYS_CODE, col_md: 12, label_col_md: 3, box_col_md: 7, width: 131, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.PAYS_CODE"))
+
+                @(Html.NeoMvcControls().NeoEditor("Commentaire", m => m.AYAN_DROIT_ADRE_FISC.ADRE_COMM, col_md: 12, label_col_md: 3, box_col_md: 7, width: 131, unity: "%", height: 70))
+                <div class="col-md-offset-5">
+                    @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Copier, col_md: 12, subview: "adre_fisc", width: 100, unity: "%"))
+
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+
+    <hr />
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="col-md-2">
+                @(Html.NeoMvcControls().NeoCheckBox("Confidentialité", m => m.AYAN_DROIT_ADRE_FISC.ADRE_CONF_BOOL, col_md: 12, label_col_md: 5, box_col_md: 4, onClickEvent: false))
+                @(Html.NeoMvcControls().NeoComboEdit("Clé 1", RefDataUI.GetSelectList(EnumListQuery.MOTS_CLES), m => m.AYAN_DROIT_ADRE_FISC.Cle1, col_md: 12, label_col_md: 2, box_col_md: 6, width: 100, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.Cle1"))
+            </div>
+            <div class="col-md-3">
+                @(Html.NeoMvcControls().NeoFieldBox("Opérateur", m => m.AYAN_DROIT_ADRE_FISC.ADRE_OPER_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                @(Html.NeoMvcControls().NeoComboEdit("Clé 2", RefDataUI.GetSelectList(EnumListQuery.MOTS_CLES), m => m.AYAN_DROIT_ADRE_FISC.Cle2, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.Cle2"))
+            </div>
+            <div class="col-md-3">
+                @(Html.NeoMvcControls().NeoFieldBox("Crée le", m => m.AYAN_DROIT_ADRE_FISC.ADRE_CREA, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                @(Html.NeoMvcControls().NeoComboEdit("Clé 3", RefDataUI.GetSelectList(EnumListQuery.MOTS_CLES), m => m.AYAN_DROIT_ADRE_FISC.Cle3, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.Cle3"))
+            </div>
+            <div class="col-md-2">
+                @(Html.NeoMvcControls().NeoFieldBox("Modifié le", m => m.AYAN_DROIT_ADRE_FISC.ADRE_MODI, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                @(Html.NeoMvcControls().NeoComboEdit("Clé 4", RefDataUI.GetSelectList(EnumListQuery.MOTS_CLES), m => m.AYAN_DROIT_ADRE_FISC.Cle4, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", copyFrom: "AYAN_DROIT_ADRE_CORR.Cle4"))
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+﻿@model Ngdm.App.ViewModels.VMOeuvre
+@using Ngdm.App.Enums.Constants;
+
+<div id="divOuvreDonneeTab">
+    @if (Model.OEUV_TYPE == CST_Oeuvres.STI_CODE_DIV)
+    {
+        @Html.Partial("OeuvreViews/OeuvreDonneeViews/OeuvreDonnee_div")
+    }
+    else if (Model.OEUV_TYPE == CST_Oeuvres.STI_CODE_FICIN)
+    {
+        @Html.Partial("OeuvreViews/OeuvreDonneeViews/OeuvreDonnee_ficin")
+    }
+    else if (Model.OEUV_TYPE == CST_Oeuvres.STI_CODE_FITV)
+    {
+        @Html.Partial("OeuvreViews/OeuvreDonneeViews/OeuvreDonnee_fitv")
+    }
+    else if (Model.OEUV_TYPE == CST_Oeuvres.STI_CODE_LIVRE)
+    {
+        @Html.Partial("OeuvreViews/OeuvreDonneeViews/OeuvreDonnee_livre")
+    }
+    else if (Model.OEUV_TYPE == CST_Oeuvres.STI_CODE_THEA)
+    {
+        @Html.Partial("OeuvreViews/OeuvreDonneeViews/OeuvreDonnee_thea")
+    }
+</div>

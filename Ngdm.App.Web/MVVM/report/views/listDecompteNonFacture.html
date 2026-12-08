@@ -1,0 +1,35 @@
+﻿<div class="k-content" id="panelReportLisDecompteNonFact">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label">Type de Clause:</label>
+                </div>
+                <div class="col-md-3">
+                    <select data-role="dropdownlist" data-option-label="Toutes"
+                            data-value-field="TYCT_CODE" data-text-field="TYCT_LIBE"
+                            data-bind="source: TypeClauseListDataSource, value: selectedTypeClause"></select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-3">
+                    <label class="control-label">Catégorie d'oeuvre:</label>
+                </div>
+                <div class="col-md-3">
+                    <select data-role="dropdownlist" data-option-label="Tous"
+                            data-value-field="CATE_OEUV_CODE" data-text-field="CATE_OEUV_LIBE"
+                            data-bind="source: categorieOeuvreDataSource, value: selectedCategorieOeuvre"></select>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button k-default" tabindex="0" style="width:30%" onclick="bindReportDecompteNonFactureViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+</div>
+

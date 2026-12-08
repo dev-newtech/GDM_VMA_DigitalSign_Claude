@@ -1,0 +1,66 @@
+﻿
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMBordereau
+<div class="container-fluid" id="BordereauList">
+    <div class="col-md-12">
+        @{
+            Html.RenderAction("SearchCriteria", "RemiseDeCheques", new { listMode = ViewBag.ListMode });
+        }
+        @(Html.NeoMvcControls().NeoGrid<VMBordereau, decimal>(sortWith: a => a.BORD_ID,
+        readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+        idName: "BORD_ID",
+        gridHeight: 300,
+        listMode: ((EnumListMode)ViewBag.ListMode),
+        gridSortable: true,
+        gridFiltrable: true,
+        pageSize: 7,
+        actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+            .Columns(columns =>
+            {
+                // "<Numéro|<Banque|^Place|^Sélection|>Montant|>Nb chq|^Comptab."
+
+                columns.Bound(p => p.BORD_ID).Title("Numéro").Width(50)
+                    .ClientTemplate(NeoGridUtils.ClientTemplate_ID("BORD_ID"))
+                    .Filterable(filter =>
+                    {
+                        filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                        .Messages(messages => messages.Info("Numéro :").Filter("Appliquer").Clear("Annuler"));
+                    });
+
+                columns.Bound(p => p.BORD_BANQ).Title("Banque").Width(110).Filterable(false);
+                //columns.Bound(p => p.BORD_PLAC).Title("Place").Width(90).Filterable(false);
+
+                columns.Bound(p => p.BORD_DATE).Title("Sélection").Width(70).Filterable(false)
+                    .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("BORD_DATE"));
+                columns.Bound(p => p.BORD_MONT).Title("Montant").Width(90).Filterable(false)
+                    .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("BORD_MONT"));
+                columns.Bound(p => p.BORD_NB_CHQ).Title("Nb chq").Width(90).Filterable(false)
+                    .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("BORD_NB_CHQ"));
+                columns.Bound(p => p.BORD_COMP_RDC).Title("Comptab").Width(120).Filterable(false)
+                    .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("BORD_COMP_RDC"));
+
+
+            })
+        .Events(e => e.Change("SelectRemiseDeCheques"))
+        )
+
+    </div>
+
+</div>
+
+<div class="col-md-12 collapse" id="BorderauDetail">
+    @{
+        Html.RenderPartial("Borderau");
+    }
+</div>
+<div class="col-md-12 collapse" id="BorderauDetailList">
+    @{
+        Html.RenderAction("List", "BordereauDetail", new { listMode = EnumListMode.ListBordereauDetail });
+    }
+</div>

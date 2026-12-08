@@ -1,0 +1,143 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportJournalDesAutresMouvementsDeFondsComptabilisables">
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Sélections</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Exercice</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input data-role="datepicker" data-bind="value: paramExerciceDebut" data-format="MM/yyyy" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramExerciceFin" data-format="MM/yyyy" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Période</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input data-role="datepicker" data-bind="value: paramDateDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramDateFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <input type="radio" name="paramTransfert" id="T_NT" class="k-radio" value="T_NT" data-bind="checked: paramTransfert" />
+                        <label class="k-radio-label" for="T_NT">Mvts de Fonds Transférés et non Transférés en Comptabilité</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <input type="radio" name="paramTransfert" id="T" class="k-radio" value="T" data-bind="checked: paramTransfert" />
+                        <label class="k-radio-label" for="T">Mvts de Fonds Transférés en Comptabilité</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <input type="radio" name="paramTransfert" id="NT" class="k-radio" value="NT" data-bind="checked: paramTransfert" />
+                        <label class="k-radio-label" for="NT">Mvts de Fonds non Transférés en Comptabilité</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-offset-3">Type Mvt Fonds</label>
+
+                        <select name="TypeMvtsFonds" data-value-primitive="true"
+                                data-role="dropdownlist"
+                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                data-bind="source: typeMvtsFondsDataSource,
+                                            value:  paramTypeMvtsFonds"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Tri</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <input type="radio" name="Tri" id="TYPE_DATE" class="k-radio" value="TYPE_DATE" data-bind="checked: paramTri" />
+                        <label class="k-radio-label" for="TYPE_DATE">1 - Type, Date</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <input type="radio" name="Tri" id="DATE" class="k-radio" value="DATE" data-bind="checked: paramTri" />
+                        <label class="k-radio-label" for="DATE">2 - Date</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Option</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-8 checkbox-inline">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="paramTotalisationsSeulement" name="paramTotalisationsSeulement"
+                                   data-bind="checked: paramTotalisationsSeulement"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="paramTotalisationsSeulement">Totalisations seulement</label>
+                            <input name="paramTotalisationsSeulement" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:25%" onclick="bindReportJournalDesAutresMouvementsDeFondsComptabilisablesViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReportCrystal}" class="k-button k-primary" tabindex="1" style="width:25%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:25%">Annuler</button>
+    </div>
+</div>

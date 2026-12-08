@@ -1,0 +1,53 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportListOeuvresSansAffaire">
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Sélection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Période</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input data-role="datepicker" data-bind="value: paramDateDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramDateFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Société (Affaire)</label>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label"></label>
+                        <select name="Societe" data-value-primitive="true"
+                                data-role="dropdownlist"
+                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                data-bind="source: societeDataSource, value:  paramSociete"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:25%" onclick="bindReportListOeuvresSansAffaireViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReportCrystal}" class="k-button k-primary" tabindex="1" style="width:25%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:25%">Annuler</button>
+    </div>
+</div>

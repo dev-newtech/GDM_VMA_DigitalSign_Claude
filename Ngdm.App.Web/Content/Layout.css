@@ -1,0 +1,340 @@
+﻿
+
+/* ----->>> TYPOGRAPHY <<<---------------------------------------------------------------------- */
+body
+{
+    font: normal 12px/1.57142857 Arial,"Helvetica Neue",Helvetica,sans-serif;
+}
+
+/* ----->>> RESET <<<--------------------------------------------------------------------------- */
+
+html, body
+{
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+a
+{
+    cursor: pointer;
+    text-decoration: none;
+    border-width: 0;
+    border-style: solid;
+}
+
+a:hover,
+a:active
+{
+    outline: none;
+}
+
+/* ============================================================================================= */
+/* =====>>> GLOBAL LAYOUT <<<=================================================================== */
+/* ============================================================================================= */
+
+
+.logoImgPrivate {
+    margin-top: 0px;
+    padding: 0 !important;
+    vertical-align: top;
+    width: 100px;
+    height: 40px;
+}
+
+
+
+
+/* ----->>> STRUCTURE <<<----------------------------------------------------------------------- */
+#page {
+    position: relative;
+    z-index: 2;
+    overflow: visible;
+    min-height: 100%;
+    margin-bottom: -40px;
+    background-color: #fafafa;
+}
+
+
+    #page::after {
+        content: "";
+        display: block;
+        height: 40px;
+    }
+
+
+
+
+/* --- Theme Areas ----------------------------------------------------------------------------- */
+#preheader,
+#header,
+#primary-bar,
+#secondary-bar,
+#precontent,
+#content,
+#prefooter,
+#footer {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+    #footer > .background > .pattern {
+        border-color: #1976bd;
+        border-color: rgba(255,255,255,0.1);
+    }
+
+
+
+    #preheader table.simple tbody tr:nth-child(even) td {
+        background-color: rgba(25,118,189, 0.33);
+    }
+
+#preheader-inner,
+#primary-bar-inner,
+#secondary-bar-inner,
+#precontent-inner,
+#content-inner,
+#prefooter-inner,
+#footer-inner {
+    width: 95%;
+    /*padding: 0 3.48837209%;*/
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.background {
+    width: 100%;
+    height: 100%;
+    /*position: absolute;*/
+    left: 0;
+    top: 0;
+    z-index: 1;
+}
+
+
+/*#preheader 				{ z-index:900; }*/
+#header {
+    z-index: 800;
+    position: fixed;
+    top: 0;
+}
+
+#primary-bar-inner {
+    z-index: 20;
+}
+
+#secondary-bar-inner {
+    z-index: 10;
+}
+
+
+#content {
+    z-index: 600;
+    height: 100%;
+    margin-top: 104px;  /* car somme de navigationBar + MenuBar (noire)  +  ¨PrimaryBat (Acces aux modules)*/
+    margin-bottom: 40px;
+}
+
+
+    #content:after {
+        height: 0;
+        content: "";
+        display: block;
+    }
+
+#footer {
+    color: #ffffff;
+    z-index: 2;
+    width: 100%;
+    height: 30px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+}
+
+/* Add clearfix rules */
+#header-inner:after,
+#primary-bar-inner:after,
+#secondary-bar-inner:after,
+#precontent-inner:after,
+#content-inner:after,
+#prefooter-inner:after,
+#footer-inner:after {
+    content: "";
+    visibility: hidden;
+    display: block;
+    clear: both;
+}
+
+html#ie7 #header-inner,
+html#ie7 #primary-bar-inner,
+html#ie7 #secondary-bar-inner,
+html#ie7 #precontent-inner,
+html#ie7 #content-inner,
+html#ie7 #prefooter-inner,
+html#ie7 #footer-inner {
+    zoom: 1;
+}
+
+/* ----->>> BODY SECTION <<<-------------------------------------------------------------------- */
+.space {
+    display: block;
+}
+
+.simple-menu {
+    margin: 0;
+    overflow: hidden;
+    list-style: none;
+    color: white;
+}
+
+    .simple-menu li {
+        float: left;
+        ;
+        color: white;
+    }
+
+        .simple-menu li + li {
+            margin-left: 10px;
+            color: white;
+        }
+
+    .simple-menu a {
+        font-size: 12px;
+        color: white;
+    }
+
+#secondary-bar .simple-menu li a {
+    line-height: 30px;
+}
+
+#secondary-nav {
+    float: left;
+}
+
+
+/* --- Primary navigation ---------------------------------------------------------------------- */
+#primary-nav {
+    display: block;
+    margin-top: 0;
+    margin-right: 60px;
+}
+
+#secondary-bar a, #primary-bar a {
+    color: #FFFFFF;
+}
+
+
+#primary-bar > .background > div.flare {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+}
+
+
+
+
+
+/* --- Search Form ----------------------------------------------------------------------------- */
+#searchform {
+    position: relative;
+}
+
+#secondary-bar .searchform {
+    margin-left: 10px;
+    float: right;
+    position: relative;
+    top: 5px;
+}
+
+
+
+/* ----->>> FOOTER SECTION <<<------------------------------------------------------------------ */
+#footer-inner
+{
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+#footer-text,
+#footer-nav,
+#footer-back-to-top
+{
+    margin: 0;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+#footer-text, #footer-nav
+{
+    /*max-width: 47.5%;*/
+}
+
+/* text-nav layout (default) */
+#footer-text
+{
+    float: left;
+}
+
+#footer-nav
+{
+    float: right;
+    display: inline;
+}
+
+#footer-back-to-top
+{
+    margin: 0 0 0 20px;
+    float: left;
+}
+
+
+/* nav-text layout */
+#footer.layout-nav-text #footer-text
+{
+    float: right;
+    text-align: right;
+}
+
+#footer.layout-nav-text #footer-nav
+{
+    float: left;
+    display: inline;
+}
+
+#footer.layout-nav-text .footer-menu
+{
+    float: right;
+}
+
+#footer.layout-nav-text #footer-back-to-top
+{
+    margin: 0 20px 0 0;
+    float: right;
+}
+
+
+#footer > .background > .pattern
+{
+    border-width: 1px 0 0 0;
+}
+
+
+
+#footer > .background > div.flare
+{
+    width: 1360px;
+    height: 100%;
+    margin-left: -680px;
+    overflow: hidden;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    /*z-index: 2;*/
+}
+

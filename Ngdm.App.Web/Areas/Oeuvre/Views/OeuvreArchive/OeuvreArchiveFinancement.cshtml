@@ -1,0 +1,73 @@
+﻿@model Ngdm.App.ViewModels.VMOeuvre
+@using Ngdm.App.Enums.Constants;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Extensions.Utils;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Enums.Navigation;
+
+
+@(Html.NeoMvcControls().NeoGrid<VMDocument_Archive_Financement, string>
+            (sortWith: a => a.TYDF_CODE, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+            idName: "DOAR_ID",
+            gridHeight: 305, pageSize: 8,
+            listMode: ((EnumListMode)ViewBag.ListMode),
+            gridSortable: true,
+             gridFiltrable: true,
+            actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+            .Columns(columns =>
+            {
+                columns.Bound(p => p.DOAR_ID).Groupable(false).Hidden()
+                .ClientTemplate(NeoGridUtils.ClientTemplate_ID("DOAR_ID")); ;
+                columns.Bound(p => p.SOCI_CODE).Title("Soc.").Filterable(false).Width(50);
+                columns.Bound(p => p.TYDF_CODE).Title("Type de document").Width(80);
+                columns.Bound(p => p.TYCF_CODE).Title("Type de contrat").Width(90);
+                columns.Bound(p => p.DOAR_DESC).Title("Description").Width(200);
+                columns.Bound(p => p.DOAR_DATE_DOCU).Title("Date doc.").Width(100)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("DOAR_DATE_DOCU"));
+                columns.Bound(p => p.DOAR_DATE_CLASS).Title("Date class.").Width(100)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("DOAR_DATE_CLASS"));
+                columns.Bound(p => p.DOAR_NUME_STAT).Title("Numérisé").Width(80)
+                 .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("DOAR_NUME_STAT"));
+                columns.Bound(p => p.DOAR_DATE_NUME).Title("Date Numérisation.").Width(100)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("DOAR_DATE_NUME"));
+            }).AutoBind(true)
+.Events(e => e.Change("SelectDocumentArchiveFinance"))
+)
+
+<div class="collapse" id="DocumentArchiveFinanceDetail">
+    @{
+        Html.RenderPartial("OeuvreArchiveDetail");
+    }
+</div>
+
+@*@(Html.NeoMvcControls().NeoGridPopup<VMDocument_Archive_Financement>(sortWith: o => o.DOAR_DESC,
+        readDataJsFunction: "GetCurrentOeuvre",
+        pageSize: 20, gridHeight: 350, popupWidth: 700, popupHeigth: 400, popupTitle: "Numéristation",
+        gridSortable: false, gridFiltrable: false)
+        .Columns(columns =>
+        {
+            // ID
+            columns.Bound(p => p.DOAR_ID).Groupable(false).Hidden();
+            columns.Bound(p => p.SOCI_CODE).Title("Soc.").Width(40);
+            columns.Bound(p => p.TYDF_CODE).Title("Type de document").Width(60);
+            columns.Bound(p => p.TYCF_CODE).Title("Type de contrat").Width(80);
+            columns.Bound(p => p.DOAR_DESC).Title("Description").Width(200);
+            columns.Bound(p => p.DOAR_DATE_DOCU).Title("Date doc.").Format("{0:dd/MM/yyyy}").Width(120).HtmlAttributes(new { @class = "text-center" });
+            columns.Bound(p => p.DOAR_DATE_CLASS).Title("Date class.").Format("{0:dd/MM/yyyy}").Width(120).HtmlAttributes(new { @class = "text-center" });
+            columns.Bound(p => p.DOAR_NUME_STAT).Title("Numérisé").Width(50);
+            columns.Bound(p => p.DOAR_DATE_NUME).Title("Date Numérisation.").Format("{0:dd/MM/yyyy}").Width(120).HtmlAttributes(new { @class = "text-center" });
+            columns.Command(command => command.Edit().Text(" ")).Width(40).Title("Modifier").HtmlAttributes(new { @class = "text-center" });
+            columns.Command(command => command.Destroy().Text(" ")).Width(40).Title("Supp.").HtmlAttributes(new { @class = "text-center" });
+        })
+        .DataSource(dataSource => dataSource.Ajax().Model(
+                model =>
+                {
+                    // Valeurs à attribuer en cas de création
+                    model.Field(p => p.OEUV_ID).DefaultValue(Model.OEUV_ID);
+                    model.Field(p => p.DOSS_TYPE).DefaultValue(CST_Archives.STI_ARCHIVE_FINANCEMENT_CODE);
+                    model.Field(p => p.DOAR_NUME_STAT).DefaultValue(CST_Common.STI_NON);
+                    model.Field(p => p.DOAR_DATE_CLASS).DefaultValue(DateTime.Now);
+                }))
+    )*@
+

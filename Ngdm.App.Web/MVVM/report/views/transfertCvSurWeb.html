@@ -1,0 +1,39 @@
+﻿<div class="k-content" id="panelReportTransfertCvSurWeb">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <input type="radio" name="TypeTransfert" id="TypeTransfert_SUR_SITE_INTERNET" class="k-radio" value="0" data-bind="checked: paramTypeTransfert" disabled/>
+                    <label class="k-radio-label" for="TypeTransfert_SUR_SITE_INTERNET">Transfert des CV rafraichis sur site Internet</label>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <input type="radio" name="TypeTransfert" id="TypeTransfert_TRANSFERT_DES_CV_TALENT" class="k-radio" value="1" data-bind="checked: paramTypeTransfert" disabled />
+                    <label class="k-radio-label" for="TypeTransfert_TRANSFERT_DES_CV_TALENT">Relancer le dernier transfert des CV talent</label>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <input type="radio" name="TypeTransfert" id="TypeTransfert_LISTE_DES_CV_A_TRANSFERER" class="k-radio" value="2" data-bind="checked: paramTypeTransfert" />
+                    <label class="k-radio-label" for="TypeTransfert_LISTE_DES_CV_A_TRANSFERER">Liste des CV à tranférer</label>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label">Agent</label>
+                    <select data-role="dropdownlist"
+                            style="width:60%"
+                            data-value-primitive="true"
+                            data-value-field="ItemCode" data-text-field="ItemLabel"
+                            data-bind="source: agentDataSource, value: paramAgentCode"></select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="events:{click: cmdValider}" class="k-button k-primary" tabindex="1" style="width:30%">Lancer / Liste</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Fermer</button>
+    </div>
+</div>
+

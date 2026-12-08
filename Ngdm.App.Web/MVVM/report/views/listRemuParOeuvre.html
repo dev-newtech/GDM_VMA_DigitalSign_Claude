@@ -1,0 +1,75 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportRemuParOeuvre">
+    <div class="form-horizontal">
+
+
+        <div class="form-group">
+            <div class="col-md-3">
+                <label class="control-label">Oeuvre :</label>
+            </div>
+            <div class="col-md-5">
+                <!-- The bound field should be maintained as a complex object when data-value-primitive is set to false.-->
+                <input data-role="autocomplete"
+                       data-placeholder="Saisir le titre de l'oeuvre"
+                       data-value-primitive="false"
+                       data-text-field="ItemLabel"
+                       data-bind="value: selectedOeuvre,
+                              source: oeuvreDataSource" style="width:100%" />
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-3">
+                <label class="control-label">Type de clause :</label>
+            </div>
+            <div class="col-md-5">
+                <select data-role="dropdownlist" data-option-label="Toutes" style="width:100%;"
+                        data-value-field="TYCT_CODE" data-text-field="TYCT_LIBE"
+                        data-bind="source: TypeClauseDataSource, value: selectedTypeClause"></select>
+            </div>
+
+        </div>
+        <div class="form-group">
+            <div class="col-md-3">
+                <label class="control-label">Sous Types de compteur:</label>
+            </div>
+
+            <div class="col-md-5">
+                <select data-role="multiselect" data-option-label="Toutes" multiple="multiple"
+                        style="width:100%;" data-value-field="STCO_CODE" data-text-field="STCO_LIBE"
+                        data-bind="source: sousTypeClauseDataSource, value: selectedListSousTypes"></select>
+            </div>
+
+        </div>
+        <div class="form-group">
+            <div class="col-md-3">
+                <label class="control-label">Etat Compteurs :</label>
+            </div>
+            <div class="col-md-5">
+                <select data-role="dropdownlist" data-option-label="Tous" style="width:100%;"
+                        data-value-field="ItemCode" data-text-field="ItemLabel"
+                        data-bind="source: etatCompteurDataSource, value: selectedEtatCompteur"></select>
+            </div>
+
+        </div>
+        <div class="form-group">
+            <div class="col-md-3">
+                <label class="control-label">Tri :</label>
+            </div>
+            <div class="col-md-5">
+                <select data-role="dropdownlist" data-option-label="" style="width:100%;"
+                        data-value-field="ItemCode" data-text-field="ItemLabel"
+                        data-bind="source: triOptions, value: selectedTriOption"></select>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:30%">Importer en Excel</button>
+        <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="0" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="1" style="width:30%">Annuler</button>
+    </div>
+</div>
+

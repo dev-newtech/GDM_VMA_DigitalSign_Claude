@@ -1,0 +1,109 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMAffectation
+
+@{
+    // AFA  / SST   01/08/17
+    // Pas de bandeau de recherche en mode popup liste des enca d'une échéance
+    int gridHeight = 520;
+    //http://nbconseil-helpdesk.com/cockpit/tickets/edit/546
+    bool gridPaging = false;
+    switch ((EnumListMode)ViewBag.ListMode)
+    {
+        case EnumListMode.ListEncaCommEcheance:
+            gridPaging = false;
+            gridHeight = 390;
+            break;
+        default:
+            Html.RenderAction("SearchCriteria", "EncaComm", new { listMode = ViewBag.ListMode });
+            break;
+    }
+}
+
+@(Html.NeoMvcControls().NeoGrid<VMAffectation, DateTime?>(sortWith: a => a.MVTF_DATE_OPER, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    listMode: ((EnumListMode)ViewBag.ListMode),
+    gridPageable: gridPaging,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions, 
+    pageSize: ((NavigationContext)ViewBag.NavCtx).GridPageSize,
+    gridHeight: gridHeight)
+                                      .Columns(columns =>
+                                      {
+                                          columns.Bound(p => p.AFFA_ID).Title("ID Affetation").Hidden();
+
+                                          columns.Bound(p => p.MVTF_DATE_OPER).Title("Date Enc.").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MVTF_DATE_OPER"));
+
+                                          columns.Bound(p => p.AFFA_LIBE).Title("Lib. affaire").Width(180);
+
+                                          columns.Bound(p => p.ECHE_LIBE).Title("Lib. éché.").Width(180);
+
+                                          columns.Bound(p => p.ENCA_HT).Title("Montant HT").Width(80)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("ENCA_HT"))
+                                          .ClientGroupFooterTemplate("<div class=\"neoTextBlue text-right\">#= kendo.toString(data.ENCA_HT.sum, 'C') #</div>")
+                                          .ClientFooterTemplate("<div class=\"neoTextRedSummary text-right\">#= kendo.toString(data.ENCA_HT.sum, 'C') #</div>");
+
+                                          columns.Bound(p => p.ENCA_TVA).Title("Montant TVA").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("ENCA_TVA"))
+                                          .ClientGroupFooterTemplate("<div class=\"neoTextBlue text-right\">#= kendo.toString(data.ENCA_TVA.sum, 'C') #</div>")
+                                          .ClientFooterTemplate("<div class=\"neoTextRedSummary text-right\">#= kendo.toString(data.ENCA_TVA.sum, 'C') #</div>");
+
+                                          columns.Bound(p => p.ENCA_TTC).Title("Montant TTC").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("ENCA_TTC"))
+                                          .ClientGroupFooterTemplate("<div class=\"neoTextBlue text-right\">#= kendo.toString(data.ENCA_TTC.sum, 'C') #</div>")
+                                          .ClientFooterTemplate("<div class=\"neoTextRedSummary text-right\">#= kendo.toString(data.ENCA_TTC.sum, 'C') #</div>");
+
+
+                                          columns.Bound(p => p.CONT_NOM).Title("Contractant").Width(220);
+
+                                          columns.Bound(p => p.OEUV_ID).Title("Oeuvre").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("OEUV_ID"));
+
+                                          columns.Bound(p => p.TYMO_CODE).Title("Type").Width(60).HtmlAttributes(new { @class = "text-center" });
+
+                                          columns.Bound(p => p.MVTF_NUME_OPER).Title("Numéro Mvt.").Width(120)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("MVTF_NUME_OPER"));
+
+                                          columns.Bound(p => p.ENCA_SENS).Title("S").Width(30)
+                                          .HtmlAttributes(new { @class = "text-center" });
+
+                                          columns.Bound(p => p.ECHE_FACO_DATE_EXIG).Title("Exig.").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("ECHE_FACO_DATE_EXIG"));
+
+                                          columns.Bound(p => p.AFFA_ID).Title("Affaire").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("AFFA_ID"));
+
+                                          columns.Bound(p => p.ECHE_RANG).Title("Rang").Width(60)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("ECHE_RANG"));
+
+                                          columns.Bound(p => p.FACT_NUME).Title("N° Fact").Width(120)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("FACT_NUME"));
+
+                                          columns.Bound(p => p.ENCA_COMP).Title("Compte").Width(60)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("ENCA_COMP"));
+
+                                          columns.Bound(p => p.TYPE_REMU_CODE).Title("Rému.").Width(60)
+                                          .HtmlAttributes(new { @class = "text-center" });
+
+                                      })
+                                        .DataSource(dataSource => dataSource
+                                            .Ajax()
+                                            .Aggregates(aggregates =>
+                                            {
+                                                aggregates.Add(p => p.ENCA_HT).Sum();
+                                                aggregates.Add(p => p.ENCA_TVA).Sum();
+                                                aggregates.Add(p => p.ENCA_TTC).Sum();
+                                            })
+                .Group(groups =>
+                {
+                    if (((NavigationContext)ViewBag.NavCtx).GridGroupingEnabled == true)
+                    {
+                        groups.Add<string>(((NavigationContext)ViewBag.NavCtx).GridGroupingFieldName);
+                    }
+                })
+                )
+)

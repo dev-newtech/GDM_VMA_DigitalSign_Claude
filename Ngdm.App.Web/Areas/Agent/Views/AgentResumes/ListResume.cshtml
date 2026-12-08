@@ -1,0 +1,50 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMContrat
+
+<div class="container-fluid">
+    <div id="contratList">
+        @*"<Nom Talent|<Prénom Talent|^Act.|^ID Aff.|<Libellé Affaire|^Caté. Oeuv|<Contractant"
+        *@
+        @(Html.NeoMvcControls().NeoGrid<VMContrat, string>(sortWith: a => a.TALE_PSEU_NOM, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+   idName: "AFFA_ID", gridHeight: 600, gridPageable: true, serverOperations:false,
+    gridSortable: true, gridFiltrable: true,
+      listMode: ((EnumListMode)ViewBag.ListMode),
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+                      .Columns(columns =>
+                      {
+                          columns.Bound(p => p.TALE_PSEU_NOM.ToUpper()).Sortable(true).Title("Nom Talent").Width(100)
+                         .Filterable(filter =>
+                         {
+                             filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                             .Messages(messages => messages.Info("Nom Talent :").Filter("Appliquer").Clear("Annuler"));
+                         });
+                          columns.Bound(p => p.TALE_PSEU_PREN).Title("Prénom Talent").Width(50).Filterable(false);
+
+                          columns.Bound(p => p.ACTI_CODE).Title("Act").Width(100).Filterable(false);
+
+                          columns.Bound(p => p.AFFA_ID).Title("ID Aff").Width(100)
+                                           .ClientTemplate(NeoGridUtils.ClientTemplate_FK("AFFA_ID"))
+                           .Filterable(filter =>
+                           {
+                               filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                               .Messages(messages => messages.Info("ID Aff :").Filter("Appliquer").Clear("Annuler"));
+                           });
+
+                          columns.Bound(p => p.AFFA_LIBE).Title("Libellé Affaire").Width(120).Filterable(false);
+
+                          columns.Bound(p => p.CATE_OEUV_CODE).Title("Caté. Oeuv").Width(80).Filterable(false);
+
+                          columns.Bound(p => p.CONT_NOM).Title("Contractant").Width(80).Filterable(false);
+
+                      }).Events(e => e.Change("SelectContrat"))
+
+        )
+
+    </div>
+</div>

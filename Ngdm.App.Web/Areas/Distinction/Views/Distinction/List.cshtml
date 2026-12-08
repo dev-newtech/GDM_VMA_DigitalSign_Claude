@@ -1,0 +1,47 @@
+﻿@model Ngdm.App.ViewModels.VMDistinction
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Extensions.Utils;
+
+<div class="col-md-12">
+    <h3 id="listTitle"></h3>
+    @(Html.NeoMvcControls().NeoGridPopup<VMDistinction>(sortWith: null,
+    pageSize: ((NavigationContext)ViewBag.NavCtx).GridPageSize, gridHeight: 620, popupWidth: 900, popupHeigth: 260, popupTitle: "Distinctions du talent",
+    gridSortable: false, gridFiltrable: false, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+    .Columns(columns =>
+    {
+        // ID
+        columns.Bound(p => p.DIST_ID).Groupable(false).Hidden();
+        columns.Bound(p => p.DIST_ANNE).Title("Année").Width(60)
+        .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("DIST_ANNE"));
+
+        columns.Bound(p => p.DIST_LIBE).Title("Désignation").Width(300);
+        columns.Bound(p => p.CategorieOeuvre).Title("Catégorie").Width(60).Hidden(ViewBag.ListMode == EnumListMode.ListDistinctionOeuvre);
+        columns.Bound(p => p.TitreOeuvre).Title("Titre Oeuvre").Width(250).Hidden(ViewBag.ListMode == EnumListMode.ListDistinctionOeuvre);
+        columns.Bound(p => p.DIST_RANG).Groupable(false).Title("Rang").Hidden();
+        columns.Command(command => command.Edit().Text(" ")).Width(40).Title("Modifier").HtmlAttributes(new { @class = "text-center" });
+        columns.Command(command => command.Destroy().Text(" ")).Width(40).Title("Supp.").HtmlAttributes(new { @class = "text-center" });
+    })
+    .DataSource(dataSource => dataSource.Ajax().Model(
+            model =>
+            {
+                switch ((EnumListMode)(ViewBag.ListMode))
+                {
+                    case EnumListMode.ListDistinctionOeuvre:
+                        model.Field(p => p.OEUV_ID).DefaultValue(ViewBag.CurrentItemId);
+                        break;
+                    case EnumListMode.ListDistinctionTalent:
+                        model.Field(p => p.TALE_ID).DefaultValue(ViewBag.CurrentItemId);
+                        break;
+                }
+                
+                model.Field(p => p.DIST_OPER_CODE).DefaultValue(ViewBag.CurrentUserLogin);
+                model.Field(p => p.DIST_DATE_CREA).DefaultValue(DateTime.Now);
+                model.Field(p => p.DIST_DATE_MODI).DefaultValue(DateTime.Now);
+            }))
+    )
+</div>

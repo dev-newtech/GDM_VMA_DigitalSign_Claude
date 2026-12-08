@@ -1,0 +1,272 @@
+﻿@model Ngdm.App.ViewModels.VMOeuvre
+@using Ngdm.App.Extensions.Utils;
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@{
+    // Écran Œuvres : nombre de lignes par page selon la hauteur de l'écran, sans défilement vertical
+    // (pageSizeSelonEcran, gridMethods.js). Seulement dans le mode principal de la liste : les sous-listes
+    // d'autres écrans et les fenêtres de sélection gardent leur affichage.
+    bool pageSizeSelonEcranActif = (EnumListMode)ViewBag.ListMode == EnumListMode.ListOeuvre;
+
+    // Nouveau design (écran principal uniquement). Les gabarits appellent des fonctions JavaScript définies avant la
+    // grille, pour ne mettre aucune condition dans le gabarit Kendo. Ailleurs, chaque colonne garde son affichage.
+    bool design = pageSizeSelonEcranActif;
+    Func<string, string> tplTexte = champ => "#: oeTexte(data." + champ + ") #";
+    Func<string, string> tplCode = champ => "#= oeCode(data." + champ + ") #";
+}
+@if (pageSizeSelonEcranActif)
+{
+    <style>
+        #oeuvreList .k-grid,
+        #oeuvreList .k-grid-content { height: auto !important; }
+
+        /* Nouveau design de la liste des œuvres (écran principal uniquement), même habillage que les talents et les mandats.
+           Toutes les colonnes, tous les filtres et tous les boutons de GDM sont conservés. Les œuvres pilotes restent en
+           rouge (classe neoGridRowRed de GDM), y compris quand la ligne est sélectionnée. */
+        .oe-design .k-grid { border: 1px solid #e3e8ee; border-radius: 8px; overflow: hidden; background: #fff; }
+
+        /* Barre d'outils : titre, nombre d'œuvres, boutons GDM */
+        .oe-design .k-grid-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e3e8ee; }
+        .oe-design .oe-titre { font-size: 20px; font-weight: 700; color: #1b2430; }
+        .oe-design .oe-compte { color: #5f6b7a; }
+        .oe-design .k-grid-toolbar > .pull-right { float: none; margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+        .oe-design .k-grid-toolbar .k-button { border: 1px solid #e3e8ee; background: #fff; color: #1b2430; border-radius: 6px; padding: 5px 12px; box-shadow: none; }
+        .oe-design .k-grid-toolbar .k-button:hover { background: #f2f6fb; }
+        .oe-design .k-grid-toolbar .k-button[btn-action-id="Ajouter"] { background: #2f6db0; border-color: #2f6db0; color: #fff; }
+        .oe-design .k-grid-toolbar .k-button[btn-action-id="Ajouter"]:hover { background: #285e98; }
+        .oe-design .k-grid-toolbar .k-button[btn-action-id="SupprimerDefinitif"] { color: #b42318; border-color: #f3c4bf; }
+
+        /* Recherche rapide et filtres actifs */
+        .oe-design .oe-barre { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: #f8fafc; border-bottom: 1px solid #e3e8ee; }
+        .oe-design .oe-recherche { flex: 1 1 280px; display: flex; align-items: center; gap: 8px; margin: 0; background: #fff; border: 1px solid #e3e8ee; border-radius: 6px; padding: 0 10px; font-weight: normal; color: #5f6b7a; }
+        .oe-design .oe-recherche input { flex: 1; min-width: 0; border: 0; padding: 7px 0; background: transparent; color: #1b2430; outline: none; }
+        .oe-design .oe-recherche:focus-within { border-color: #2f6db0; box-shadow: 0 0 0 2px rgba(47, 109, 176, .15); }
+        .oe-design .oe-filtres { display: flex; gap: 6px; flex-wrap: wrap; }
+        .oe-design .oe-filtre { display: inline-flex; align-items: center; gap: 4px; background: #e8f0fa; color: #1c4a80; border: 1px solid #2f6db0; border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 13px; }
+        .oe-design .oe-filtre button { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0 6px; font-size: 13px; }
+
+        /* En-têtes de colonnes */
+        .oe-design .k-grid-header th.k-header { background: #fff; color: #5f6b7a; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; border-color: #e3e8ee; }
+        .oe-design .k-grid-header th.k-header .k-link { color: inherit; }
+        .oe-design .k-grid-header .k-grid-filter { border-radius: 4px; }
+        .oe-design .k-grid-header .k-grid-filter.k-state-active { background: #2f6db0; }
+        .oe-design .k-grid-header .k-grid-filter.k-state-active .k-icon { filter: brightness(0) invert(1); }
+
+        /* Lignes : survol, sélection (sans toucher à la couleur du texte, pour garder le rouge des pilotes), colonne ID figée */
+        .oe-design .k-grid-content td { padding: 8px 12px; border-color: #e3e8ee; color: #1b2430; background: #fff; }
+        .oe-design .k-grid-content tr.k-alt td { background: #fff; }
+        .oe-design .k-grid-content tr:hover td { background: #f2f6fb; }
+        .oe-design .k-grid-content tr.k-state-selected { background: #e8f0fa !important; color: #1b2430; }
+        .oe-design .k-grid-content tr.k-state-selected td { background: #e8f0fa !important; color: #1b2430 !important; }
+        .oe-design .k-grid-header th:first-child,
+        .oe-design .k-grid-content td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 #e3e8ee; }
+        .oe-design .k-grid-content tr.k-state-selected td:first-child { box-shadow: inset 3px 0 0 #2f6db0, 1px 0 0 #e3e8ee; }
+
+        /* Contenu des cellules */
+        .oe-design td .pull-right { float: none !important; }
+        .oe-design .k-grid-content tr.k-state-selected .oe-code { background: #cfe0f5; }
+        .oe-design .oe-code { display: inline-block; min-width: 30px; background: #e8f0fa; color: #1c4a80; border-radius: 4px; font-size: 11px; font-weight: 700; padding: 4px 6px; text-align: center; }
+        .oe-design td .label-purple { background: #fdecea !important; color: #b42318 !important; border-radius: 999px; }
+        .oe-design td .label-danger { background: #eef0f3 !important; color: #6b7280 !important; border-radius: 999px; }
+
+        /* Pagination */
+        .oe-design .k-pager-wrap { background: #fff; border-top: 1px solid #e3e8ee; padding: 8px 12px; color: #5f6b7a; }
+        .oe-design .k-pager-numbers .k-state-selected { background: #2f6db0; border-color: #2f6db0; color: #fff; border-radius: 6px; }
+        .oe-design .k-pager-numbers .k-link { border-radius: 6px; }
+    </style>
+}
+<script>
+    // Affichage des cellules de la liste des œuvres (gabarits de colonnes). Le texte est toujours encodé.
+    function oeTexte(v) { return v === null || v === undefined ? "" : v; }
+    function oeCode(v) { return v ? "<span class=\"oe-code\">" + kendo.htmlEncode(v) + "</span>" : ""; }
+</script>
+<div class="col-md-12 @(design ? "oe-design" : "")" id="oeuvreList">
+    @{
+        Html.RenderAction("SearchCriteria", "Oeuvre", new { listMode = ViewBag.ListMode });
+    }
+
+    @(Html.NeoMvcControls().NeoGrid<VMOeuvre, string>(sortWith: a => a.OEUV_TITR, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions,
+    pageSize: 15
+    ,gridHeight:467
+    , listMode: ((EnumListMode)ViewBag.ListMode)
+    , gridSortable: true, gridFiltrable: true)
+                      .Columns(columns =>
+                      {
+                          columns.Bound(p => p.OEUV_ID).Sortable(true).Title("ID").Width(design ? 120 : 100)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("OEUV_ID"))
+                        .Filterable(filter =>
+                        {
+                            filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                            .Messages(messages => messages.Info("ID Oeuvre :").Filter("Appliquer").Clear("Annuler"));
+                        });
+
+                          columns.Bound(p => p.CATE_OEUV_CODE).Title("Cat.").Width(design ? 70 : 50).Filterable(false)
+                          .ClientTemplate(design ? tplCode("CATE_OEUV_CODE") : tplTexte("CATE_OEUV_CODE"));
+
+                          columns.Bound(p => p.OEUV_TYPE).Title("Type").Width(design ? 70 : 50).Filterable(false)
+                          .ClientTemplate(design ? tplCode("OEUV_TYPE") : tplTexte("OEUV_TYPE"));
+
+                          columns.Bound(p => p.OEUV_TITR).Title("Titre").Width(320)
+                         .Filterable(filter =>
+                         {
+                             filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")
+                                                                                    .IsEqualTo("Egal")
+                                                                                    .StartsWith("Commencer par")))
+                             .Messages(messages => messages.Info("Titre :").Filter("Appliquer").Clear("Annuler"));
+                         });
+
+                          columns.Bound(p => p.OEUV_DATE_SORT).Title("Sortie").Width(100)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("OEUV_DATE_SORT"))
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear()))
+                              .Extra(true).Messages(messages => messages.Info("Date de sortie (intervalle) :").Filter("Chercher").Clear("Annuler"));
+
+                          });
+
+                          columns.Bound(p => p.OEUV_PROD_INIT_NOM).Title("Prod. / Edit. Init.").Width(150)
+                            .Filterable(filter =>
+                         {
+                             filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                             .Messages(messages => messages.Info("Prod. / Edit. Init.").Filter("Appliquer").Clear("Annuler"));
+                         });
+
+                          columns.Bound(p => p.OEUV_PROD_DROI_NOM).Title("Prod. / Edit. Cour.").Width(150)
+                           .Filterable(filter =>
+                         {
+                             filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                             .Messages(messages => messages.Info("Prod. / Edit. Cour.").Filter("Appliquer").Clear("Annuler"));
+                         });
+
+                          columns.Bound(p => p.OEUV_DATE_CREA).Title("Création").Width(100).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("OEUV_DATE_CREA"));
+
+                          columns.Bound(p => p.OEUV_DATE_MODI).Title("Modif.").Width(100).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("OEUV_DATE_MODI"));
+
+                          columns.Bound(p => p.OEUV_OPER_CODE).Title("Opér.").Width(50).HtmlAttributes(new { @class = "text-center" }).Filterable(false);
+
+                          columns.Bound(p => p.OEUV_AUTE).Title("Auteur").Width(150)
+                          .Filterable(filter =>
+                         {
+                             filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                             .Messages(messages => messages.Info("Auteur").Filter("Appliquer").Clear("Annuler"));
+                         });
+
+                          columns.Bound(p => p.OEUV_REAL).Title("Réalisateur").Width(150)
+                            .Filterable(filter =>
+                         {
+                             filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                             .Messages(messages => messages.Info("Réalisateur").Filter("Appliquer").Clear("Annuler"));
+                         });
+
+                          columns.Bound(p => p.CHAI_CODE).Title("Ch. TV").Width(80)
+                          .Filterable(filter =>
+                        {
+                            filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                            .Messages(messages => messages.Info("Ch. TV :").Filter("Appliquer").Clear("Annuler"));
+                        });
+
+                          columns.Bound(p => p.DIST_CODE).Title("Distri.").Width(100).Filterable(false);
+
+                          columns.Bound(p => p.OEUV_PILO).Title("Pilote.").Width(100).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("OEUV_PILO"));
+                      }).Excel(excel => excel
+                 .FileName("Liste_Oeuvre.xlsx")
+                 .Filterable(true)
+                 .AllPages(true)
+                 // Ce proxy url ne sera jamais appelé sur Chrome, car : 
+                 // Used in browsers that don't support saving files
+                 // from JavaScript. Mais il faut le garder
+                 .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
+                    )
+    )
+    </div>
+<div class="col-md-12" id="txtNoData" style="background-color:red;color: white;text-align:center; font-weight:bold;display:none">
+    Oeuvre non trouvé
+</div>
+    <script type="text/javascript">
+        var categorieOeuvreList= @Html.Raw(Json.Encode(RefDataUI.GetList<VMCategorie_Oeuvre>()));
+    </script>
+
+@if (pageSizeSelonEcranActif)
+{
+    <script>
+        $(function () {
+            // Recherche rapide, filtres actifs et nombre d'œuvres au-dessus de la grille (nouveau design).
+            // S'appuie sur les filtres Kendo existants : un filtre posé ici apparaît aussi dans le menu de la colonne.
+            var grille = $("#oeuvreList .k-grid").data("kendoGrid");
+            if (grille) {
+                var barreOutils = grille.wrapper.find(".k-grid-toolbar");
+                barreOutils.prepend('<span class="oe-titre">Œuvres</span><span class="oe-compte" id="oeCompte"></span>');
+                barreOutils.after(
+                    '<div class="oe-barre">' +
+                    '<label class="oe-recherche" for="oeRecherche"><span class="fa fa-search" aria-hidden="true"></span>' +
+                    '<input type="search" id="oeRecherche" placeholder="Recherche rapide : titre ou ID…" autocomplete="off" aria-label="Recherche rapide d\'œuvres"></label>' +
+                    '<div class="oe-filtres" id="oeFiltres" aria-live="polite"></div>' +
+                    '</div>');
+
+                var OPERATEURS = { contains: "contient", startswith: "commence par", eq: "=", neq: "différent de" };
+                var champRecherche = null;   // OEUV_TITR (texte) ou OEUV_ID (nombre)
+                var minuterie = null;
+
+                function filtresPlats(f, liste) {
+                    if (!f) { return liste; }
+                    if (f.filters) { for (var i = 0; i < f.filters.length; i++) { filtresPlats(f.filters[i], liste); } }
+                    else if (f.field) { liste.push(f); }
+                    return liste;
+                }
+                function appliquer(filtres) {
+                    grille.dataSource.filter(filtres.length ? { logic: "and", filters: filtres } : []);
+                }
+                function sansChamp(champ) {
+                    return filtresPlats(grille.dataSource.filter(), []).filter(function (f) { return f.field !== champ; });
+                }
+                function titreColonne(champ) {
+                    var col = grille.columns.filter(function (c) { return c.field === champ; })[0];
+                    return col && col.title ? col.title : champ;
+                }
+
+                $("#oeRecherche").on("input", function () {
+                    var texte = $.trim(this.value);
+                    clearTimeout(minuterie);
+                    minuterie = setTimeout(function () {
+                        var filtres = champRecherche ? sansChamp(champRecherche) : filtresPlats(grille.dataSource.filter(), []);
+                        champRecherche = null;
+                        if (texte) {
+                            // Un nombre cherche dans l'ID (comme le filtre de la colonne ID), sinon dans le titre (sans accents côté serveur)
+                            champRecherche = /^\d+$/.test(texte) ? "OEUV_ID" : "OEUV_TITR";
+                            filtres = filtres.filter(function (f) { return f.field !== champRecherche; });
+                            filtres.push({ field: champRecherche, operator: champRecherche === "OEUV_ID" ? "startswith" : "contains", value: texte });
+                        }
+                        appliquer(filtres);
+                    }, 400);
+                });
+
+                function rendreFiltres() {
+                    var zone = $("#oeFiltres").empty();
+                    $.each(filtresPlats(grille.dataSource.filter(), []), function (i, f) {
+                        var puce = $('<span class="oe-filtre"></span>').text(titreColonne(f.field) + " " + (OPERATEURS[f.operator] || f.operator) + " « " + f.value + " »");
+                        var retirer = $('<button type="button">✕</button>').attr("aria-label", "Retirer le filtre " + titreColonne(f.field));
+                        retirer.on("click", function () {
+                            if (f.field === champRecherche) { champRecherche = null; $("#oeRecherche").val(""); }
+                            appliquer(sansChamp(f.field));
+                        });
+                        zone.append(puce.append(retirer));
+                    });
+                    var total = grille.dataSource.total();
+                    $("#oeCompte").text(total + " œuvre" + (total > 1 ? "s" : ""));
+                }
+                grille.bind("dataBound", rendreFiltres);
+                rendreFiltres();
+            }
+
+            pageSizeSelonEcran("oeuvreList");
+        });
+    </script>
+}

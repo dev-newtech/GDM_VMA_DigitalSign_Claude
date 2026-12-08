@@ -1,0 +1,83 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportListMandatsASurveiller">
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Selection</h5>
+        </div>
+        <div class="panel-body">
+             <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Type demandat</label>
+                    </div>
+                    <div class="form-group">
+                        <!--data-option-label="Tout"data-option-label="Tout"-->
+                        <div class="col-md-5" style="padding-left:10px">
+                            <select name="TYMA_CODE" data-value-primitive="true" id="TYMA_LIBE"
+                                    style="width:100%"
+                                    data-role="dropdownlist" 
+                                    data-value-field="TYMA_CODE" data-text-field="TYMA_LIBE"
+                                    data-bind="source: typeMandatDataSource, value: paramTypeMandat"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Agent</label>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-5" style="padding-left:10px">
+                            <select data-role="dropdownlist" 
+                                     style="width:100%"
+                                    data-option-label="Tous" data-value-primitive="true"
+                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                    data-bind="source: agentInterneDataSource, value: paramAgentInterne"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="control-label">Période Du</label>
+                            <input data-role="datepicker" 
+                                   data-bind="value: paramDateDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramDateFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-6 checkbox-inline">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="paramAvecTaciteReconduction" name="paramAvecTaciteReconduction"
+                                   data-bind="checked: paramAvecTaciteReconduction"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="paramAvecTaciteReconduction">Seulement mandats avec tacite reconduction</label>
+                            <input name="paramAvecTaciteReconduction" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:25%" onclick="bindReportListMandatsASurveillerViewModel();">Défaut</button>
+        <button data-bind="events:{click: displayReport}" class="k-button k-primary" tabindex="1" style="width:25%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:25%">Annuler</button>
+    </div>
+</div>

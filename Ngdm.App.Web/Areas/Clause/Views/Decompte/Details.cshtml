@@ -1,0 +1,39 @@
+﻿@using Kendo.Mvc.UI;
+@using Ngdm.App.Enums.Core;
+<div id="DecompteTabstrip">
+    @(Html.Kendo().TabStrip()
+                  .Name("DecompteDetailsTabstrip")
+                  .Events(events => events.Select("onSelectDecompteTabStrip"))
+                  .Animation(animation =>
+                      animation.Open(effect =>
+                          effect.Fade(FadeDirection.In)))
+                  .Items(tabstrip =>
+                  {
+                  tabstrip.Add().Text("Décompte")
+                                .Selected(true)
+                                .HtmlAttributes(new { style = "width:49%" })
+                                .Content(@<text>
+                                    <div id="divAffaireID">
+                                        @Html.Partial("List")
+                                    </div>
+                                </text>);
+
+
+                 tabstrip.Add().Text("Archives").Enabled(false)
+                     .HtmlAttributes(new { style = "width:49%" })
+                     .Content(@<text>
+                             <div>
+                                 @Html.Partial("DecompteArchive")
+                             </div>
+                     </text>);
+
+                  })
+
+    )
+</div>
+<div class="collapse" id="archiveDecompte">
+    @{
+        Html.RenderAction("List", "DocumentArchiveDec",
+            new { Area = "GestionArchives", listMode = EnumListMode.ListDocumentDecompte });
+    }
+</div>

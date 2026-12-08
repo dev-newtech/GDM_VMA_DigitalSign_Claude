@@ -1,0 +1,23 @@
+﻿@model Ngdm.App.ViewModels.VMTalent
+@using Kendo.Mvc.UI;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+<div class="col-md-12">
+    <h3 id="listHistoriqueTransferTitle"></h3>
+
+    @(Html.NeoMvcControls().NeoGridPopup<VMHistorique_Transfere>(sortWith: o => o.TALE_PSEU_NOM, dataSource: Model.TALE_HIST_TRAN, readDataJsFunction: "GetTalentName",
+    pageSize: 10, gridHeight: 350, popupWidth: 400, popupHeigth: 300, popupTitle: "Historique transfert",
+    gridAutoBind:false, gridSortable: false, gridFiltrable: false)
+    .Columns(columns =>
+    {
+        // ID
+        columns.Bound(p => p.HIST_TRAN_ID).Groupable(false).Hidden();
+        columns.Bound(p => p.HIST_TRAN_DATE).Title("Date transfert").Format("{0:dd/MM/yyyy}").Width(100);
+        columns.Bound(p => p.AGENT_SOCI_ORIG).Title("Code Agent").Width(60);
+        columns.Bound(p => p.SOCI_CODE).Title("Société d'origine").Width(100);
+        columns.Bound(p => p.AGENT_SOCI_RECE).Title("Code Agent").Width(60);
+        columns.Bound(p => p.SOCI_CODE_RECE).Title("Société réceptrice").Width(100);
+        columns.Command(command => command.Edit().Text(" ")).Width(40).Title("Modifier").HtmlAttributes(new { @class = "text-center" });
+        columns.Command(command => command.Destroy().Text(" ")).Width(40).Title("Supp.").HtmlAttributes(new { @class = "text-center" });
+    }))
+</div>

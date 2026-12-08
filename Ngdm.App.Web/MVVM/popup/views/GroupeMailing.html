@@ -1,0 +1,107 @@
+﻿<div id="panelGroupeMailing">
+    <div class="alert alert-info" role="alert">
+        <div class="form-horizontal">
+            <div class="form-group">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <div data-role="listview" id="listViewOperateur"
+                             data-selectable="single"
+                             data-template="template-Operateur-Mailing"
+                             data-bind="source: OperateurDatasource,events:{change:OnSelectOperateur}"
+                             style="height: 450px; overflow: auto">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <button data-bind="click: AddGroup" class="k-button k-primary" tabindex="0">Ajouter Groupe</button><br /><br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
+                        <center>
+                            <a href="#" class="k-button k-button-icon k-tool"
+                               aria-label="Transfer To" role="button"
+                               data-bind="click: TransferToGroup">
+                                <span class="k-icon k-i-arrow-60-right"></span>
+                            </a>
+                        </center>
+                        <br />
+                        <center>
+                            <a href="#" class="k-button k-button-icon k-tool"
+                               aria-label="Transfer From" role="button"
+                               data-bind="click: DeleteFromGroup">
+                                <span class="k-icon k-i-arrow-60-left">
+                                </span>
+                            </a>
+                        </center>
+
+                    </div>
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="form-horizontal">
+                                <div class="form-group">
+                                    <select data-value-primitive="false" name="GROUP_ID" id="ListGroupeMail"
+                                            style="width:100%" data-role="dropdownlist"
+                                            data-value-field="GROUP_ID" data-text-field="GROUP_NOM"
+                                            data-option-label="Selectionnez un groupe"
+                                            data-bind="source: ListGroupeMailDataSource, value: selectedGroupe,events:{change:OnSelectGroupe}"></select>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="form-horizontal">
+                                <div class="form-group">
+                                    <div id="zoneNomGroupe" class="form-group" style="display:none">
+                                        <div class="form-group">
+                                            <label class="text-right col-md-3">Nom groupe: </label>
+                                            <div class="col-md-6">
+                                                <input name="New_Group_Name" class="k-textbox"
+                                                       data-bind="value:New_Group_Name"
+                                                       style="width:100%" />
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-horizontal">
+                                <div class="form-group">
+                                    <div data-role="listview" id="listViewGroupeOperateur"
+                                         data-selectable="single"
+                                         data-template="template-Operateur-Mailing"
+                                         data-autobind="false"
+                                         data-bind="source: ListOperateurGroupDatasource,events:{change:OnSelectGroupeOperateur}"
+                                         style="height: 350px; overflow: auto">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="form-horizontal">
+                                    <div class="form-group">
+                                        <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+                                            <button data-bind="click: close" class="k-button k-default" style="width:100px">Annuler</button>
+                                            <button data-bind="click: save, visible:isSaveVisible" class="k-button k-primary" style="width:100px">Valider</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-tmpl" id="template-Operateur-Mailing">
+    <div class="k-widget">
+        <span style="font-weight: bold">#:OPER_NOM # #: OPER_PREN #</span>
+    </div>
+</script>
+
+<style>
+    #listViewOperateur .k-widget {
+        height: 22px;
+    }
+</style>

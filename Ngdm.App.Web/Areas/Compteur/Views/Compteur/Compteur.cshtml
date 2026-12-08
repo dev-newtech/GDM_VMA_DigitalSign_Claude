@@ -1,0 +1,354 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="compteurDetailView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4>Saisie de Compteur</h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <!-- Numéro de compteur -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-7">Numéro de compteur :</label>
+                        <div class="col-md-4">
+                            <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: CPTR_ID" autocomplete="off"/>
+                        </div>
+                    </div>
+                </div>
+                <!-- Type de compteur -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-4 neoRequiredFieldLabel">Type :</label>
+                        <div class="col-md-7">
+                            <!-- SST 29/06/2017
+                                TRES IMPORTANT l'attribut name inutle pour le MVVM et le binding
+                                MAIS ESSENTIEL POUR LE kendo Validation
+                                Si on ne renseigne pas l'attribut name de l'input HTML
+                                this.validator().validate() renvoie bien false si le champs obligatoire n'est pas saisi
+                                mais this.validator().errors() reste vide ([])) -->
+                            <select name="TYCT_CODE" data-value-primitive="true" required data-required-msg="Le type du compteur est obligatoire"
+                                    style="width:100%" data-role="dropdownlist" data-option-label="..."
+                                    data-value-field="TYCT_CODE" data-text-field="TYCT_LIBE"
+                                    data-bind="source: typeCompteurDataSource, value:  TYCT_CODE,
+                                    enabled: Compteur_Not_RES_NO_Clause,
+                                    events: { select:typeCompteurSelected}"></select>
+                        </div>
+                    </div>
+                </div>
+                <!-- Sous-type de compteur -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-4 neoRequiredFieldLabel">Sous-type :</label>
+                        <div class="col-md-7">
+                            <select name="STCO_CODE" data-value-primitive="true" required data-required-msg="Le sous-type du compteur est obligatoire"
+                                    style="width:100%" data-role="dropdownlist" data-option-label="..."
+                                    data-value-field="STCO_CODE" data-text-field="STCO_LIBE"
+                                    data-bind="source: listSousTypeCompteurDataSource, value: STCO_CODE, enabled: Compteur_Not_RES_NO_Clause"></select>
+                        </div>
+                    </div>
+                </div>
+                <!-- Statut de compteur -->
+                <div class="col-md-3 radio-inline">
+                    <!--  sst 27/06/2017 trés important le "radio-inline"
+                    il résoud le problème de centrage vertical entre label et input radio -->
+                    <div class="form-group">
+                        <label class="text-right col-md-2">Actif :</label>
+                        <div class="col-md-3">
+                            <input class="k-radio" type="radio" value="O" name="radioCPTR_ACTI" id="radioCPTR_ACTI_O"
+                                   data-bind="checked: CPTR_ACTI, enabled: isEditable" autocomplete="off"/>
+                            <label class="k-radio-label" for="radioCPTR_ACTI_O"></label>
+                        </div>
+
+                        <label class="text-right col-md-2">Inactif :</label>
+                        <div class="col-md-3">
+                            <input class="k-radio" type="radio" value="N" name="radioCPTR_ACTI" id="radioCPTR_ACTI_N"
+                                   data-bind="checked: CPTR_ACTI, enabled: isEditable" autocomplete="off"/>
+                            <label class="k-radio-label" for="radioCPTR_ACTI_N"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <!-- Catégorie d'oeuvre -->
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-7 neoRequiredFieldLabel">Catégorie d'oeuvre :</label>
+                            <div class="col-md-4">
+                                <select name="CATE_OEUV_CODE"  
+                                        data-value-primitive="true" required data-required-msg="La catégorie d'oeuvre est obligatoire"
+                                        data-role="dropdownlist" data-option-label="..."
+                                        data-value-field="CATE_OEUV_CODE" data-text-field="CATE_OEUV_LIBE"
+                                        data-bind="source: categorieOeuvreDataSource, value: CATE_OEUV_CODE
+                                        , enabled: Compteur_Not_RES_NO_Clause" style="width:200%"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <!-- Oeuvre selector -->
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-7">Oeuvre :</label>
+                            <div class="col-md-4">
+                                <input class="k-textbox" data-bind="value:OEUV_ID"
+                                       disabled style="width:120%" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        <div class="form-group">
+                            <div class="col-md-10  text-center">
+                                <button data-bind="events:{click:selectOeuvre}, enabled: Compteur_Not_RES_NO_Clause" style="width: 50px" type="button"
+                                        data-role="button" class="k-button" role="button" aria-disabled="false"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <input name="CPTR_TITR"
+                                   class="k-textbox neoRequiredFieldLabel" data-bind="value:CPTR_TITR,
+                                   enabled: isOeuvreTitreEnabled"
+                                   required data-required-msg="Le titre de l'oeuvre est obligatoire"
+                                   maxlength="200" style="width:100%" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-3">
+                    <!-- Désignation -->
+                    <div class="form-group">
+                        <label class="control-label col-md-7">Désignation :</label>
+                        <div class="col-md-4">
+                            <input class="k-textbox" data-bind="value:CPTR_DESI, enabled: Compteur_Not_RES"
+                                   style="width:725%" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <!-- Date début d'effet -->
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-7"
+                                   data-bind="css: { neoRequiredFieldLabel : Compteur_Not_RES}">Date début d'effet :</label>
+                            <div class="col-md-4">
+                                <input name="CPTR_DATE_SORT" data-role="datepicker"
+                                       data-bind="value: CPTR_DATE_SORT, enabled: Compteur_Not_RES"
+                                       style="width:120%;"
+                                       required data-required-msg="La date début d'effet du compteur est obligatoire" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Appel du coût du film -->
+                    <div class="col-md-4 checkbox-inline">
+                        <!--  sst 27/06/2017 trés important le "checkbox-inline"
+                        il résoud le problème de centrage vertical entre label et input checkbox -->
+                        <div class="form-group">
+                            <label class="text-right col-md-7">Appel du coût du film :</label>
+                            <div class="col-md-4">
+                                <input class="k-checkbox" id="chkCPTR_APPE_COUT_BOOL"
+                                       data-bind="checked: CPTR_APPE_COUT_BOOL, enabled: enabledSiCompteResultat"
+                                       type="checkbox">
+                                <label class="k-checkbox-label" for="chkCPTR_APPE_COUT_BOOL"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal" id="compteurDetailSubViewAppel">
+                <!-- Appel des comptes -->
+                <div class="col-md-3 checkbox-inline">
+                    <div class="form-group">
+                        <label class="text-right col-md-7">Appel des comptes :</label>
+                        <div class="col-md-4">
+                            <input class="k-checkbox" id="CPTR_APPE_COMP_BOOL"
+                                   data-bind="checked: CPTR_APPE_COMP_BOOL, enabled: enabledSiCompteResultat"
+                                   type="checkbox" autocomplete="off">
+                            <label class="k-checkbox-label" for="CPTR_APPE_COMP_BOOL"></label>
+                        </div>
+                    </div>
+                </div>
+                <!-- Date -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <!-- Date premier appel obligatoire si appel des comptes coché -->
+                        <label class="control-label col-md-3"
+                               data-bind="css: { neoRequiredFieldLabel : CPTR_APPE_COMP_BOOL}">Date :</label>
+                        <div class="col-md-6">
+                            <input name="CPTR_APPE_DATE" data-role="datepicker"
+                                   data-bind="value: CPTR_APPE_DATE, enabled: enabledSiCompteResultat,
+                                   events : { change: CalculDateProchainAppel}"
+                                   style="width:100%;" autocomplete="off"/>
+                        </div>
+                    </div>
+                </div>
+                <!-- Périodicité -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <!-- Périodicité obligatoire si appel des comptes coché -->
+                        <label class="control-label col-md-4"
+                               data-bind="css: { neoRequiredFieldLabel : CPTR_APPE_COMP_BOOL}">Périodicité :</label>
+                        <div class="col-md-7">
+                            <select data-value-primitive="true"  name="PERI_CODE"
+                                    data-role="dropdownlist" data-option-label="..."
+                                    data-value-field="PERI_CODE" data-text-field="PERI_LIBE"
+                                    data-bind="source: periodiciteDataSource, value: PERI_CODE,
+                                    enabled: enabledSiCompteResultat, events : { change: CalculDateProchainAppel}"></select>
+                        </div>
+                    </div>
+                </div>
+                <!-- Prochain appel -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">Prochain appel le :</label>
+                        <div class="col-md-5">
+                            <input data-role="datepicker" data-bind="value: DATE_APPEL_PROCHAINE, enabled: isEditable" style="width:100%;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h5 class="panel-title">Dernière situation cumulée</h5>
+                        </div>
+                        <div class="panel-body">
+                            <div class="col-md-12">
+                                <!-- Date dernier compte -->
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-7">Date dernier compte :</label>
+                                        <div class="col-md-4">
+                                            <input data-role="datepicker" data-bind="value: CPTR_DATE_DERN_CMPT" style="width:100%;" disabled autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Passages hertziens (PH) -->
+                                <div class="col-md-3 col-md-offset-1">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-7">Passages hertziens (PH) :</label>
+                                        <div class="col-md-4">
+                                            <input data-role="numerictextbox"
+                                                   data-format="n0"
+                                                   data-bind="value: CPTR_CUMU_HERT"
+                                                   style="width:100%;" disabled autocomplete="off">
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Droit de cession (PH) -->
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-7" data-bind="text: labelDroitCessionPH"></label>
+                                        <div class="col-md-4">
+                                            <input data-role="numerictextbox"
+                                                   data-format="n2"
+                                                   data-bind="value: valueDroitCessionPH, visible : isVisibleDroitCessionPH"
+                                                   style="width:100%;" disabled autocomplete="off">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <!-- Entrées -->
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-7">Entrées(PH) :</label>
+                                        <div class="col-md-4">
+                                            <input data-role="numerictextbox"
+                                                   data-format="n0"
+                                                   data-bind="value: CPTR_CUMU_ENTR"
+                                                   style="width:100%;" disabled autocomplete="off">
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Passages non hertziens (PNH) -->
+                                <div class="col-md-3 col-md-offset-1">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-7">Passages non hertziens (PNH) :</label>
+                                        <div class="col-md-4">
+                                            <input data-role="numerictextbox"
+                                                   data-format="n0"
+                                                   data-bind="value: CPTR_CUMU_NHER"
+                                                   style="width:100%;" disabled autocomplete="off">
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Droit de cession (PNH) -->
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-7" data-bind="text: labelDroitCessionPNH"></label>
+                                        <div class="col-md-4">
+                                            <input data-role="numerictextbox"
+                                                   data-format="n2"
+                                                   data-bind="value: valueDroitCessionPNH, visible : isVisibleDroitCessionPNH"
+                                                   style="width:100%;" disabled autocomplete="off">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <!-- Champs techniques -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-7">Opérateur :</label>
+                        <div class="col-md-4">
+                            <input class="k-textbox" data-bind="value: CPTR_OPER_CODE"
+                                   style="width:100%" disabled autocomplete="off"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">Date création :</label>
+                        <div class="col-md-7">
+                            <input data-role="datepicker" data-bind="value: CPTR_DATE_CREA" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">Date modification :</label>
+                        <div class="col-md-7">
+                            <input data-role="datepicker" data-bind="value: CPTR_DATE_MODI" disabled />
+                        </div>
+                    </div>
+                </div>
+                <!---Div de warning de rattachement aux clauses  -->
+                <div class="col-md-3" data-bind="visible:dispayClausesWarning">
+                    <div class="alert alert-danger alert-dismissable">
+                        <span data-bind="text:hasClausesWarning" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

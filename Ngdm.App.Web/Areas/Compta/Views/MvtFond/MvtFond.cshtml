@@ -1,0 +1,1091 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="MvtFondView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4 data-bind="text:formTitle"></h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="enabled: btnPrevAndNextSelect" onclick="fnSelectPrecedMVTFond()">
+                        <i class="fa fa-arrow-left">&nbsp;&nbsp;</i> Précedent
+                    </button>
+                    @*http://nbconseil-helpdesk.com/cockpit/tickets/edit/340*@
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="enabled: btnPrevAndNextSelect" onclick="fnModifierMvtFond()">
+                        <i class="fa fa-pencil">&nbsp;&nbsp;</i> Modifier
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="enabled: btnPrevAndNextSelect"onclick="fnSelectNextMVTFond()">
+                        <i class="fa fa-arrow-right">&nbsp;&nbsp;</i> Suivant
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="col-md-12" id="panelBodyHeader">
+                <div class="form-horizontal">
+                    @*<div class="col-md-12">*@
+                    <div class="col-md-2">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-6">Type</label>
+                            <div class="col-md-5">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: TYMO_CODE" autocomplete="off"/>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <!-- Numéro -->
+                    <div class="col-md-3">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-4">Numéro</label>
+                            <div class="col-md-8">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: MVTF_NUME_OPER" autocomplete="off"/>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-4">
+
+                        <div class="form-group">
+                            <label class="control-label col-md-5 neoBlue">Date comptable</label>
+                            <div class="col-md-6">
+                                <input name="MVTF_DATE_OPER" data-role="datepicker"
+                                       required data-msg-required="La date comptable est obligatoire"
+                                       data-bind="value: MVTF_DATE_OPER,enabled:isEditable"
+                                       data-parse-formats="['dd/MM/yyyy','ddMMyyyy']"
+                                       style="width:80%;" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Non remettable</label>
+                            <div class="control-label col-md-2">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="nonRemett" name="nonRemett"
+                                       data-bind="checked: MVTF_REMI_CHQ_BOOL,enabled: chkRemiseChqEnabled"
+                                       type="checkbox" value="true">
+                                <label class="k-checkbox-label" for="nonRemett"></label>
+                                <input name="nonRemett" type="hidden" value="false">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+                        <div class="col-md-1">
+                            <div class="form-group">
+
+                                <label class="control-label pull-right col-md-6 neoBlue">Libellé</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" name="MVTF_LIBE_OPE1" style="width:100%"
+                                   class="k-textbox" data-bind="value: MVTF_LIBE_OPE1,enabled: isLibe1Enabled" data-value-update="keyup"
+                                   required data-required-msg="Le Libellé est obligatoire" 
+                                    maxlength="30" autocomplete="off"/>
+                        </div>
+
+                        <div class="col-md-5">
+                            <input type="text" name="MVTF_LIBE_OPE2" style="width:100%" class="k-textbox"
+                                   data-bind="value: MVTF_LIBE_OPE2,enabled: isLibe2Enabled" 
+                                    maxlength="30" autocomplete="off"/>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label class="control-label col-md-6">Nature</label>
+                                <div class="col-md-6">
+                                    <select name="MVTF_NATU" data-role="dropdownlist"
+                                            data-value-primitive="true"
+                                            required data-required-msg="Le Combo Nature est obligatoire"
+                                            data-value-field="ItemCode" data-text-field="ItemLabel"
+                                            data-bind="source: natureListDataSource,events:{change:naturechanged}, value: MVTF_NATU,enabled: isNatureEnabled" style="width:100%"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+
+                            <div class="form-group">
+                                <label class="control-label col-md-6 neoBlue">Montant</label>
+                                <div class="col-md-5">
+                                    <input name="MVTF_MONT" 
+                                           data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-min="0"
+                                           data-max="999999999999"
+                                           required data-required-msg="Le montant est obligatoire"
+                                           data-bind="value: MVTF_MONT,enabled: isMontantEnabled"
+                                           style="width:100%;" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 col-md-offset-3">
+                            <div class="form-group">
+                                <label class="control-label col-md-5">Logo</label>
+                                <div class="control-label col-md-2">
+                                    <input class="k-checkbox"
+                                           data-val="true"
+                                           id="AVECLOGO" name="AVECLOGO"
+                                           data-bind="checked: AVECLOGO,enabled:isLogoEnabled"
+                                           type="checkbox" value="true">
+                                    <label class="k-checkbox-label" for="AVECLOGO"></label>
+                                    <input name="AVECLOGO" type="hidden" value="false">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*chéque non endossable CNE *@
+            <div class="form-horizontal" data-bind="visible:isTypeCNE" id="panelFields_CNE">
+                <div class="col-md-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h6 class="panel-title neoBlue">Chéque non endossable</h6>
+                        </div>
+                        <div class="panel-body">
+                            <div class="col-md-12">
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Numéro</label>
+                                        <div class="col-md-6">
+                                            <input name="MVTF_NUME_CHQ"
+                                                   type="text" class="k-textbox"
+                                                   required data-required-msg="Le numéro est obligatoire"
+                                                   data-bind="value: MVTF_NUME_CHQ,enabled: isEditable"
+                                                   style="width:100%;"
+                                                   maxlength="10" autocomplete="off"/>
+                                            
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Banque du tiré</label>
+                                        <div class="col-md-6">
+                                            <input name="MVTF_NOM_BANQ" class="k-textbox" data-bind="value: MVTF_NOM_BANQ,enabled: isEditable"
+                                                   required data-required-msg="Le banque du tiré est obligatoire"
+                                                   style="width:100%" 
+                                                   maxlength="30"autocomplete="off"/>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Date</label>
+                                        <div class="col-md-5">
+                                            <input name="MVTF_DATE_CHQ" data-role="datepicker"
+                                                   required data-msg-required="La date chèque est obligatoire"
+                                                   data-parse-formats="['dd/MM/yyyy','ddMMyyyy']"
+                                                   data-bind="value: MVTF_DATE_CHQ,enabled: isEditable"
+                                                   style="width:100%;" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Localisation</label>
+                                        <div class="col-md-5">
+                                            <input name="MVTF_VILL_BANQ" class="k-textbox" data-bind="value: MVTF_VILL_BANQ,enabled: isEditable"
+                                                   required data-required-msg="La Localisation est obligatoire"
+                                                   style="width:100%"
+                                                   maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 neoBlue">Référence du tiré</label>
+                                        <div class="col-md-8">
+                                            <input name="MVTF_REFE_TIRE" class="k-textbox" data-bind="value: MVTF_REFE_TIRE,enabled: isEditable"
+                                                   required data-required-msg="La Référence du tiré CNE est obligatoire"
+                                                   style="width:110%"
+                                                         maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            @*Chèques endossable à l'ordre des sociétés avec mise en attente CHA*@
+
+            <div class="form-horizontal" data-bind="visible:isTypeCHA" id="panelFields_CHA">
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Sens</label>
+                            <div class="col-md-5">
+                                <input class="k-textbox" data-bind="value: MVTF_SENS_fn,enabled: isEditable"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-6 neoBlue">Comptable d'affectation</label>
+                            <div class="col-md-5">
+                                <select name="COMP_CODE" data-role="dropdownlist" data-option-label="..."
+                                        required data-required-msg="Le comptable d'affectation cha est obligatoire"
+                                        data-value-primitive="true"
+                                        data-value-field="COMP_CODE" data-text-field="COMP_LIBE"
+                                        data-bind="source: comptableAffectaListDataSource, value: COMP_CODE,enabled: isEditable"></select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label col-md-7 neoBlue">Compte générale</label>
+                            <div class="col-md-5">
+                                <select name="COUT_GENE" data-role="dropdownlist"
+                                        data-value-primitive="true"
+                                        required data-required-msg="Le compte générale est obligatoire"
+                                        data-value-field="COUT_GENE" data-text-field="COUT_GENE"
+                                        data-bind="source: compteGeneListDataSource, value: COUT_GENE,events:{change:compteGeneChanged},enabled: isEditable"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-md-offset-1">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input name="COUT_LIBECHA" id="COUT_LIBECHA" class="k-textbox" disabled data-bind="value: COUT_LIBE"
+                                       style="width:110%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input  name="COUT_BANC_NOMCHA" id="COUT_BANC_NOMCHA" class="k-textbox" disabled data-bind="value: COUT_BANC_NOM"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                 
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input name="COUT_BANC_RIBCHA" id="COUT_BANC_RIBCHA" class="k-textbox" disabled data-bind="value: COUT_BANC_RIB"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h6 class="panel-title neoBlue">Chèque</h6>
+                        </div>
+                        <div class="panel-body">
+                            <div class="col-md-12">
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Numéro</label>
+                                        <div class="col-md-6">
+                                            <input name="MVTF_NUME_CHQ"
+                                                   type="text" class="k-textbox"
+                                                   required data-required-msg="Le numéro est obligatoire"
+                                                   data-bind="value: MVTF_NUME_CHQ,enabled: isEditable"
+                                                   style="width:100%;"
+                                                   maxlength="10" autocomplete="off"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Banque du tiré</label>
+                                        <div class="col-md-6">
+                                            <input name="MVTF_NOM_BANQ" class="k-textbox"
+                                                   required data-required-msg="Le banque du tiré est obligatoire"
+                                                   data-bind="value: MVTF_NOM_BANQ,enabled: isEditable"
+                                                   style="width:100%" 
+                                                    maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Date</label>
+                                        <div class="col-md-5">
+                                            <input name="MVTF_DATE_CHQ" data-role="datepicker"
+                                                   required data-msg-required="La date chèque est obligatoire"
+                                                   data-parse-formats="['dd/MM/yyyy','ddMMyyyy']"
+                                                   data-bind="value: MVTF_DATE_CHQ,enabled: isEditable"
+                                                   style="width:100%;" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Localisation</label>
+                                        <div class="col-md-5">
+                                            <input class="k-textbox" name="MVTF_VILL_BANQ"
+                                                   required data-required-msg="La localisation est obligatoire"
+                                                   data-bind="value: MVTF_VILL_BANQ,enabled: isEditable"
+                                                   style="width:100%" 
+                                                    maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+                                        <div class="col-md-3">
+                                            <label class="pull-right">Sur place</label>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <input type="radio" id="SurPlace" class="k-radio" value="S" data-bind="checked: MVTF_PLAC_BANQ,enabled: isEditable" />
+                                            <label class="k-radio-label" for="SurPlace"></label>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <label>Hors place</label>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <input type="radio" id="HorsPlace" class="k-radio" value="H" data-bind="checked: MVTF_PLAC_BANQ,enabled: isEditable" />
+                                            <label class="k-radio-label" for="HorsPlace"></label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 neoBlue">Référence du tiré</label>
+                                        <div class="col-md-8">
+                                            <input name="MVTF_REFE_TIRE" class="k-textbox"
+                                                   required data-required-msg="La référence du tiré est obligatoire"
+                                                   data-bind="value: MVTF_REFE_TIRE,enabled: isEditable"
+                                                   style="width:110%"
+                                                   maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            @*Saisie CHV: Chèques endossable à l'ordre des sociétés sans mise en attente CHV*@
+
+            <div class="form-horizontal" data-bind="visible:isTypeCHV" id="panelFields_CHV">
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label col-md-5 neoBlue">Compte générale</label>
+                            <div class="col-md-5">
+                                <select name="COUT_GENE" data-role="dropdownlist" data-option-label="..."
+                                        required data-required-msg="Le compte générale est obligatoire"
+                                        data-value-primitive="true"
+                                        data-value-field="COUT_GENE" data-text-field="COUT_GENE"
+                                        data-bind="source: compteGeneListDataSource, value: COUT_GENE,events:{change:compteGeneChanged},enabled: isEditable"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-md-offset-1">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input name="COUT_LIBECHV" id="COUT_LIBECHV"  class="k-textbox" disabled data-bind="value: COUT_LIBE"
+                                       style="width:110%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input   name="COUT_BANC_NOMCHV" id="COUT_BANC_NOMCHV"  class="k-textbox" disabled data-bind="value: COUT_BANC_NOM"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input name="COUT_BANC_RIBCHV" id="COUT_BANC_RIBCHV"  class="k-textbox" disabled data-bind="value: COUT_BANC_RIB"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h6 class="panel-title neoBlue">Chéque</h6>
+                        </div>
+                        <div class="panel-body">
+                            <div class="col-md-12">
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Numéro</label>
+                                        <div class="col-md-6">
+                                            <input name="MVTF_NUME_CHQ"
+                                                   type="text" class="k-textbox"
+                                                   required data-required-msg="Le numéro est obligatoire"
+                                                   data-bind="value: MVTF_NUME_CHQ,enabled: isEditable"
+                                                   style="width:100%;" 
+                                                   maxlength="10" autocomplete="off"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Banque du tiré</label>
+                                        <div class="col-md-6">
+                                            <input name="MVTF_NOM_BANQ"
+                                                   required data-required-msg="Le Banque du tiré est obligatoire"
+                                                   class="k-textbox" data-bind="value: MVTF_NOM_BANQ,enabled: isEditable"
+                                                   style="width:100%"
+                                                    maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Date</label>
+                                        <div class="col-md-5">
+                                            <input name="MVTF_DATE_CHQ"
+                                                   data-role="datepicker"
+                                                   required data-msg-required="La date chèque est obligatoire"
+                                                   data-parse-formats="['dd/MM/yyyy','ddMMyyyy']"
+                                                   data-bind="value: MVTF_DATE_CHQ,enabled: isEditable"
+                                                   style="width:100%;" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Localisation</label>
+                                        <div class="col-md-5">
+                                            <input name="MVTF_VILL_BANQ"
+                                                   class="k-textbox"
+                                                   required data-required-msg="La localisation est obligatoire"
+                                                   data-bind="value: MVTF_VILL_BANQ,enabled: isEditable"
+                                                   style="width:100%"
+                                                    maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    @*//MCA :02/04/2018: ticket 306*@ 
+                                    @*<div class="form-group">
+                                        <div class="col-md-3">
+                                            <label class="pull-right">Sur place</label>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <input type="radio" id="SurPlace" class="k-radio" value="S" data-bind="checked: MVTF_PLAC_BANQ,enabled: isEditable" />
+                                            <label class="k-radio-label" for="SurPlace"></label>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <label>Hors place</label>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <input type="radio" id="HorsPlace" class="k-radio" value="H" data-bind="checked: MVTF_PLAC_BANQ,enabled: isEditable" />
+                                            <label class="k-radio-label" for="HorsPlace"></label>
+                                        </div>
+                                    </div>*@
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 neoBlue">Référence du tiré</label>
+                                        <div class="col-md-8">
+                                            <input name="MVTF_REFE_TIRE"
+                                                   class="k-textbox"
+                                                   required data-required-msg="La référence du tiré est obligatoire"
+                                                   data-bind="value: refe_tire,enabled: isEditable"
+                                                   style="width:110%" 
+                                                   maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            @*EDT*@
+
+            <div class="form-horizontal" data-bind="visible:isTypeEDT" id="panelFields_EDT">
+
+            </div>
+            @*Saisie ODD : Opérations diverses d'encaissements*@
+
+            <div class="form-horizontal" data-bind="visible:isTypeODD" id="panelFields_ODD">
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label col-md-7">Sens</label>
+                            <div class="col-md-5">
+                                <input class="k-textbox" data-bind="value: MVTF_SENS_fn,enabled: isEditable"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-6 neoBlue">Compte générale</label>
+                            <div class="col-md-5">
+                                <select name="COUT_GENE" data-role="dropdownlist" data-option-label="..."
+                                         required data-required-msg="Le compte générale est obligatoire"
+                                        data-value-primitive="true"
+                                        data-value-field="COUT_GENE" data-text-field="COUT_GENE"
+                                        data-bind="source: compteGeneListDataSource, value: COUT_GENE,events:{change:compteGeneChanged},enabled: isEditable"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input name="COUT_LIBEODD" id="COUT_LIBEODD" class="k-textbox" disabled data-bind="value: COUT_LIBE"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--la valeur de MVTF_AUXI est renseinger dans navigateToView codés dans viewmodelMvtfond-->
+                <div class="col-md-12">
+                    <div class="col-md-7" data-bind="visible:isCompteCCA">
+                        <div class="form-group">
+                            <label class="control-label col-md-2 neoBlue">Auxiliaire </label>
+                            <div class="col-md-2" id="SelectorContainerId">
+                                <input class="k-textbox input-disabled"
+                                       disabled
+                                       data-bind="value: MVTF_AUXI"
+                                       style="width:100%" autocomplete="off">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="events:{click:selectAuxiliaire},enabled: isEditable"
+                                        style="width: 37px"
+                                        type="button"
+                                        data-role="button" class="k-button" role="button"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="k-textbox input-disabled"
+                                       disabled data-bind="value:MVTF_AUXI_NOM"
+                                       style="width:120%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-7" data-bind="visible:isCompteCCO">
+                        <div class="form-group">
+                            <label class="control-label col-md-2 neoBlue">Auxiliare </label>
+                            <div class="col-md-2" id="SelectorContainerId">
+                                <input class="k-textbox input-disabled"
+                                       disabled
+                                       data-bind="value: MVTF_AUXI"
+                                       style="width:100%" autocomplete="off">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="events:{click:selectAuxiliaire},enabled: isEditable"
+                                        style="width: 37px"
+                                        type="button"
+                                        data-role="button" class="k-button" role="button"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="k-textbox input-disabled"
+                                       disabled data-bind="value:MVTF_AUXI_NOM"
+                                       style="width:120%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-7" data-bind="visible:isCompteCTA">
+                        <div class="form-group">
+                            <label class="control-label col-md-2 neoBlue">Auxiliare </label>
+                            <div class="col-md-2" id="SelectorContainerId">
+                                <input class="k-textbox input-disabled"
+                                       disabled
+                                       data-bind="value: MVTF_AUXI"
+                                       style="width:100%" autocomplete="off">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="events:{click:selectAuxiliaire},enabled:isEditable"
+                                        style="width: 37px"
+                                        type="button"
+                                        data-role="button" class="k-button" role="button"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="k-textbox input-disabled"
+                                       disabled data-bind="value:MVTF_AUXI_NOM"
+                                       style="width:120%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-7" data-bind="visible:isCpteother">
+                        <div class="form-group">
+                            <label class="control-label col-md-2">Auxiliare </label>
+                            <div class="col-md-2" id="SelectorContainerId">
+                                <input class="k-textbox input-disabled"
+                                       data-bind="value: DisabledProp_ID" disabled
+                                       style="width:100%" autocomplete="off">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="events:{click:selectAuxiliaire}"
+                                        disabled
+                                        style="width: 37px"
+                                        type="button"
+                                        data-role="button" class="k-button" role="button"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="k-textbox input-disabled"
+                                       disabled data-bind="value:DisabledProp_NOM"
+                                       style="width:120%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    @******************@
+                    @************************@
+                </div>
+            </div>
+
+            @* ODA *@
+            <div class="form-horizontal" data-bind="visible:isTypeODA" id="panelFields_ODA">
+
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Sens</label>
+                            <div class="col-md-5">
+                                <input class="k-textbox" data-bind="value: MVTF_SENS_fn" disabled
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-6 neoBlue">Comptable d'affectation</label>
+                            <div class="col-md-5">
+                                <select name="COMP_CODE" data-role="dropdownlist" data-option-label="..."
+                                        required data-required-msg="Le comptable d'affectation  est obligatoire"
+                                        data-value-primitive="true"
+                                        data-value-field="COMP_CODE" data-text-field="COMP_LIBE"
+                                        data-bind="source: comptableAffectaListDataSource, value: COMP_CODE"disabled></select>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-5 neoBlue">Numéro du mouvement CHA </label>
+                            <div class="col-md-4" id="SelectorContainerId">
+                                <input class="k-textbox input-disabled"
+                                       data-bind="value:MVTF_CHA" id="MVTF_CHA"
+                                       style="width:100%" autocomplete="off">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="events:{click:selectMvtCHA},enabled: isEditable" style="width: 37px" type="button"
+                                        data-role="button" class="k-button" role="button"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label col-md-5 neoBlue">Compte générale</label>
+                            <div class="col-md-5">
+                                <select name="COUT_GENE" required data-required-msg="Le Compte générale est obligatoire"
+                                        data-role="dropdownlist" 
+                                        data-value-primitive="true"
+                                        data-value-field="COUT_GENE" data-text-field="COUT_GENE"
+                                        data-bind="source: compteGeneListDataSource, value: COUT_GENE,events:{change:compteGeneChanged},enabled: isEditable"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-md-offset-2">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input name="COUT_LIBEODA" id="COUT_LIBEODA" class="k-textbox" disabled data-bind="value: COUT_LIBE"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <input class="k-textbox" disabled data-bind="value: COUT_BANC_NOM"
+                                       style="width:100%" />
+                            </div>
+                        </div>
+                    </div>*@
+                </div>
+
+            </div>
+            @*Saisie REV :  Reversement*@
+            <div class="form-horizontal" data-bind="visible:isTypeREV" id="panelFields_REV">
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label col-md-7">Sens</label>
+                            <div class="col-md-5">
+                                <input class="k-textbox" data-bind="value: MVTF_SENS_fn,enabled: isEditable"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="control-label col-md-7 neoBlue">Compte générale</label>
+                            <div class="col-md-5">
+                                <select name="COUT_GENE" data-role="dropdownlist" 
+                                        required data-required-msg="Le compte générale est obligatoire"
+                                        data-value-primitive="true"
+                                        data-value-field="COUT_GENE" data-text-field="COUT_GENE"
+                                        data-bind="source: compteGeneListDataSource, value: COUT_GENE,events:{change:compteGeneChanged},enabled: isEditable"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-8">
+                                <input   name="COUT_BANC_NOMREV" id="COUT_BANC_NOMREV"  class="k-textbox" disabled data-bind="value: COUT_BANC_NOM"
+                                       style="width:130%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-3 col-md-offset-4">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input name="COUT_LIBEREV" id="COUT_LIBEREV" class="k-textbox" disabled data-bind="value: COUT_LIBE"
+                                       style="width:110%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input name="COUT_BANC_RIBREV" id="COUT_BANC_RIBREV"  class="k-textbox" disabled data-bind="value: COUT_BANC_RIB"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*Saisie VDC: Virement direct du contractant*@
+            <div class="form-horizontal" data-bind="visible:isTypeVDC" id="panelFields_VDC">
+                <div class="col-md-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h6 class="panel-title">Virement notifié</h6>
+                        </div>
+                        <div class="panel-body">
+                            <div class="col-md-12">
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Numéro</label>
+                                        <div class="col-md-6">
+                                            <input name="MVTF_NUME_CHQ"
+                                                   type="text" class="k-textbox"
+                                                   required data-required-msg="Le numéro est obligatoire"
+                                                   data-bind="value: MVTF_NUME_CHQ,enabled: isEditable"
+                                                   style="width:100%;" 
+                                                   maxlength="10" autocomplete="off" />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Banque du tiré</label>
+                                        <div class="col-md-6">
+                                            <input name="MVTF_NOM_BANQ" class="k-textbox"
+                                                   required data-required-msg="Le nom de banque du tiré est obligatoire"
+                                                   data-bind="value: MVTF_NOM_BANQ,enabled: isEditable"
+                                                   style="width:100%" 
+                                                    maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Date</label>
+                                        <div class="col-md-5">
+                                            <input name="MVTF_DATE_CHQ" data-role="datepicker"
+                                                   required data-msg-required="La date chèque est obligatoire"
+                                                   data-parse-formats="['dd/MM/yyyy','ddMMyyyy']"
+                                                   data-bind="value: MVTF_DATE_CHQ,enabled: isEditable"
+                                                   style="width:100%;" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Localisation</label>
+                                        <div class="col-md-5">
+                                            <input name="MVTF_VILL_BANQ" class="k-textbox"
+                                                   required data-required-msg="La localisation est obligatoire"
+                                                   data-bind="value: MVTF_VILL_BANQ,enabled: isEditable"
+                                                   style="width:100%"
+                                                    maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 neoBlue">Référence du tiré</label>
+                                        <div class="col-md-8">
+                                            <input name="MVTF_REFE_TIRE" class="k-textbox"
+                                                   required data-required-msg="Le référence du tiré est obligatoire"
+                                                   data-bind="value: MVTF_REFE_TIRE,enabled: isEditable"
+                                                   style="width:110%" 
+                                                   maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            @*Saisie VIR: Virements*@
+
+            <div class="form-horizontal" data-bind="visible:isTypeVIR" id="panelFields_VIR">
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label col-md-7 neoBlue">Compte générale</label>
+                            <div class="col-md-5">
+                                <select name="COUT_GENE" required data-required-msg="Le compte générale est obligatoire"
+                                        data-role="dropdownlist" 
+                                        data-option-label="..."
+                                        data-value-primitive="true"
+                                        data-value-field="COUT_GENE" data-text-field="COUT_GENE"
+                                        data-bind="source: compteGeneListDataSource, value: COUT_GENE,events:{change:compteGeneChanged},enabled: isEditable"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-md-offset-1">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input name="COUT_LIBEVIR" id="COUT_LIBEVIR" class="k-textbox" disabled data-bind="value: COUT_LIBE"
+                                       style="width:110%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input   name="COUT_BANC_NOMVIR" id="COUT_BANC_NOMVIR"  class="k-textbox" disabled data-bind="value: COUT_BANC_NOM"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-10">
+                                <input name="COUT_BANC_RIBVIR" id="COUT_BANC_RIBVIR"  class="k-textbox" disabled data-bind="value: COUT_BANC_RIB"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h6 class="panel-title">Virement</h6>
+                        </div>
+                        <div class="panel-body">
+                            <div class="col-md-12">
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Numéro</label>
+                                        <div class="col-md-6">
+                                            <input name="MVTF_NUME_CHQ"
+                                                    type="text" class="k-textbox"
+                                                   required data-required-msg="Le numéro est obligatoire"
+                                                   data-bind="value: MVTF_NUME_CHQ,enabled: isEditable" 
+                                                   style="width:70%;"
+                                                   maxlength="10" autocomplete="off"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Localisation</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox"
+                                                   name="MVTF_VILL_BANQ"
+                                                   required data-required-msg="La localisation est obligatoire"
+                                                   data-bind="value: MVTF_VILL_BANQ,enabled: isEditable"
+                                                   style="width:70%"
+                                                    maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Banque du tiré</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox"
+                                                   name="MVTF_NOM_BANQ"
+                                                   required data-required-msg="La banque du tiré est obligatoire"
+                                                   data-bind="value: MVTF_NOM_BANQ,enabled: isEditable"
+                                                   style="width:100%" 
+                                                    maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5 neoBlue">Référence du tiré</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox"
+                                                   name="MVTF_REFE_TIRE"
+                                                   required data-required-msg="La référence du tiré est obligatoire"
+                                                   data-bind="value: refe_tire,enabled: isEditable"
+                                                   style="width:100%" 
+                                                   maxlength="30" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal" data-bind="visible:MVTF_IMPORTED" >
+                <div class="col-md-12">
+                    <div class="col-md-1">
+                        <div class="form-group">
+                            <label class="control-label pull-right" for="Texte">Libellé banque</label>
+                        </div>
+                    </div>
+                    <div class="col-md-11">
+                        <div class="form-group">
+                            <textarea name="Texte" rows="3" class="k-textbox"
+                                      data-bind="value: MVTF_LIBELLE_IMPORT,enabled:isEditable"
+                                      maxlength="1000" style="width:100%" autocomplete="off"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*footer*@
+            <div class="form-horizontal">
+                <div class="col-md-12" id="panelBodyFooter">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Mono affectation</label>
+                            <div class="pull-left col-md-2">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="monoAff" name="monoAff"
+                                       data-bind="checked: Mono_Affectation,enabled: isMonoAffEnabled,events:{change:isMono_AffectationChecked}"
+                                       type="checkbox" value="true">
+                                <label class="k-checkbox-label" for="monoAff"></label>
+                                <input name="monoAff" type="hidden" value="false">
+                            </div>
+                            <div class="col-md-5">
+                                <select data-role="dropdownlist" data-option-label="..."
+                                        data-value-primitive="true"
+                                        data-value-field="ItemCode" data-text-field="ItemLabel"
+                                        data-bind="source: affectationListDataSource, value: TypeAffectationMono ,enabled: iscomboAffectaEnabled"></select>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-4">Numéro de facture </label>
+                            <div class="col-md-4" id="SelectorContainerId">
+                                <input class="k-textbox"
+                                       data-bind="value:FACT_NUME,enabled: numFactEnabled" id="FACT_NUME"
+                                       style="width:100%" autocomplete="off">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="events:{click:selectEcheanceFacture},enabled: numFactEnabled" style="width: 37px" type="button"
+                                        data-role="button" class="k-button" role="button"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                        </div>
+                        <!-- facture comm -->
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <!-- Champs techniques -->
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Opérateur</label>
+                            <div class="col-md-5">
+                                <input class="k-textbox" data-bind="value: MVTF_OPER_CODE"
+                                       style="width:100%" disabled autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label col-md-6">Date de création</label>
+                            <div class="col-md-4">
+                                <input data-role="datepicker" data-bind="value: MVTF_DATE_CREA" style="width:70%" disabled />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-6">Date de modification</label>
+                            <div class="col-md-6">
+                                <input data-role="datepicker" data-bind="value: MVTF_DATE_MODI" style="width:100%" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

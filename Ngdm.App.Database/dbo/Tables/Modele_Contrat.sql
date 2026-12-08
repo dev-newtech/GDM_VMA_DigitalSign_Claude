@@ -1,0 +1,16 @@
+﻿CREATE TABLE [dbo].[Modele_Contrat] (
+    [MOCO_ID]        NUMERIC (18)  IDENTITY (1, 1) NOT NULL,
+    [METI_CODE]      VARCHAR (3)   NULL,
+    [SEAC_CODE]      VARCHAR (3)   NULL,
+    [MOCO_NOM]       VARCHAR (100) NULL,
+    [MOCO_ORIG]      VARCHAR (200) NULL,
+    [MOCO_MAND]      CHAR (1)      NULL,
+    [MOCO_SUPP]      VARCHAR (1)   NULL,
+    [MOCO_DATE_CREA] DATETIME      NULL,
+    [MOCO_DATE_MODI] DATETIME      NULL,
+    [MOCO_OPER_CODE] VARCHAR (3)   NULL,
+    [MOCO_TS]        ROWVERSION    NULL,
+    CONSTRAINT [PK_Modele_Contrat] PRIMARY KEY NONCLUSTERED ([MOCO_ID] ASC) WITH (FILLFACTOR = 90),
+    CONSTRAINT [FK_Modele_Contrat_Secteur_Activite] FOREIGN KEY ([SEAC_CODE]) REFERENCES [dbo].[Secteur_Activite] ([SEAC_CODE])
+);
+

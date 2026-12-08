@@ -1,0 +1,234 @@
+﻿<div class="k-content" id="clauseCumulDetail">
+    <div class="panel">
+
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <!-- Numéro -->
+                    <div class="col-md-2">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-4">Numéro</label>
+                            <div class="col-md-4">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: NumCompteur" />
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-6">Type</label>
+                            <div class="col-md-4">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: TypeCompteur" />
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-5">Sous-Type</label>
+                            <div class="col-md-6">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: SousTypeCompteur" />
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-11">
+                        <div class="form-group">
+                            <label class="control-label col-md-1">Désignation</label>
+                            <div class="col-md-10">
+                                <input class="k-textbox" disabled data-bind="value: Designation"
+                                       style="width:97%" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h6 class="panel-title">Cumuls tels qu'ils étaient au moment du dernier décompte</h6>
+        </div>
+        <div class="panel-body">
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-6">Date dernier décompte</label>
+                            <div class="col-md-4">
+                                <input data-role="datepicker" data-bind="value: DecompteDate" disabled />
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-5">Entrées</label>
+                            <div class="col-md-4">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: DecompteEntrees" />
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-5">Résultat</label>
+                            <div class="col-md-4">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: DecompteResultat" />
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-6">Rémunération brute talent cumulée</label>
+                            <div class="col-md-4">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: ClauseRemunerationCumulee" />
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-5">HT commission cumulé</label>
+                            <div class="col-md-4">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: ClauseCommissionCumulee" />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h6 class="panel-title">Derniers cumuls du compteur de référence ce jour</h6>
+        </div>
+        <div class="panel-body">
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-6">Date dernier compte</label>
+                            <div class="col-md-4">
+                                <input data-role="datepicker" data-bind="value: CompteurDate" disabled />
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-6">Entrées</label>
+                            <div class="col-md-4">
+                                <input type="text" style="width:125%" class="k-textbox" disabled data-bind="value: CompteurEntrees" />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4 col-md-offset-4">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-5">Passage hertziens</label>
+                            <div class="col-md-4">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: CompteurHertz" />
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="control-label col-md-6">Montant cession </label>
+                        <div class="col-md-4">
+                            <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: CompteurMontantHertz" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4 col-md-offset-4">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-5">Passage non hertziens</label>
+                            <div class="col-md-4">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: CompteurNonHertz" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="control-label col-md-6">Montant cession </label>
+                        <div class="col-md-4">
+                            <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: CompteurMontantNonHertz" />
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4 col-md-offset-4">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-5">Résultat</label>
+                            <div class="col-md-4">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: CompteurResultat" />
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-10">
+            <h4 class="badge-danger text-center" style="color:white" data-bind="visible:reacDecompte">
+                Attention : vous devez réactualiser les décomptes !
+            </h4>
+        </div>
+        <div class="col-md-1" role="toolbar">
+            <button data-bind="click: fermer" class="btn btn-default" tabindex="0" style="">Fermer</button>
+        </div>
+    </div>
+</div>
+

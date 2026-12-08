@@ -1,0 +1,444 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B3B89722-CE1D-42A5-A2F2-0E961F36EE90}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Ngdm.App.ViewModels</RootNamespace>
+    <AssemblyName>Ngdm.App.ViewModels</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Recette|AnyCPU'">
+    <OutputPath>bin\Recette\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Prod|AnyCPU'">
+    <OutputPath>bin\Prod\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Recette|x64'">
+    <OutputPath>bin\x64\Recette\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Prod|x64'">
+    <OutputPath>bin\x64\Prod\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Base\ISearchCritere.cs" />
+    <Compile Include="Base\ISqlClause.cs" />
+    <Compile Include="Base\NeoMvcAttributes.cs" />
+    <Compile Include="Base\ViewModelBase.cs" />
+    <Compile Include="ChronoFact\VMCFCriteriaData.cs" />
+    <Compile Include="ChronoFact\VMCFCriteriaStat.cs" />
+    <Compile Include="ChronoFact\VMCFResultData.cs" />
+    <Compile Include="ChronoFact\VMCFResultStat.cs" />
+    <Compile Include="Core\VMPickerItem.cs" />
+    <Compile Include="Core\VMMAJIDPlurimedia.cs" />
+    <Compile Include="Core\VMAffaireNumero.cs" />
+    <Compile Include="Core\VMBanqueRib.cs" />
+    <Compile Include="Core\VMBatchEcritureCompta.cs" />
+    <Compile Include="Core\VMBoiteArchive.cs" />
+    <Compile Include="Core\VMCalculRemuTalent.cs" />
+    <Compile Include="Core\VMCartonArchive.cs" />
+    <Compile Include="Core\VMClauseCumul.cs" />
+    <Compile Include="Core\VMContext.cs" />
+    <Compile Include="Core\VMCopyEcheance.cs" />
+    <Compile Include="Core\VMItemDeleted.cs" />
+    <Compile Include="Core\VMChargeSocialeTaux.cs" />
+    <Compile Include="Core\VMLettreDeCompteur.cs" />
+    <Compile Include="Core\VMMajPlurimedia.cs" />
+    <Compile Include="Core\VMMvtFondAux.cs" />
+    <Compile Include="Core\VMNoteDroitAuteur.cs" />
+    <Compile Include="Core\VMTypeRemuTva.cs" />
+    <Compile Include="Core\VMPlafondTVA.cs" />
+    <Compile Include="Core\VMRangTable.cs" />
+    <Compile Include="Core\VMMenu.cs" />
+    <Compile Include="Core\VMDataOnSaveRule.cs" />
+    <Compile Include="Core\VMModelStateError.cs" />
+    <Compile Include="Core\VMNumeroSS.cs" />
+    <Compile Include="Core\VMOeuvreDependante.cs" />
+    <Compile Include="Core\VMPwdReset.cs" />
+    <Compile Include="Core\VMSelectItem.cs" />
+    <Compile Include="Extend\VMReference_CV_Tri_Chapitre.cs" />
+    <Compile Include="Extend\VMSortieCineAccueil.cs" />
+    <Compile Include="Extend\VMReference_CV_Tri_Secteur_Chapitre.cs" />
+    <Compile Include="Extend\VMReference_CV_Tri_Secteur.cs" />
+    <Compile Include="Extend\VMTalentDocument.cs" />
+    <Compile Include="SyncCV\CheckTransfertCVWeb.cs" />
+    <Compile Include="SyncCV\VMApiAgentActif.cs" />
+    <Compile Include="SyncCV\VMApiTalentActif.cs" />
+    <Compile Include="VMReference_CV_Tri_Secteur_Chapitre.cs" />
+    <Compile Include="VMTalent_CV_Synchro.cs" />
+    <Compile Include="VMTalentDocument.cs" />
+    <Compile Include="VMReference_CV_Tri_CategOeuv.cs" />
+    <Compile Include="VMReference_CV_Tri_Chapitre.cs" />
+    <Compile Include="SyncCV\GrilleTvOeuvre.cs" />
+    <Compile Include="SyncCV\VMSyncCVTalent.cs" />
+    <Compile Include="Core\VMUserProfile.cs" />
+    <Compile Include="Extend\VMMvvmItem.cs" />
+    <Compile Include="Extend\VMBordereau.cs" />
+    <Compile Include="Extend\VMDETAIL_GROUP_MAILING.cs" />
+    <Compile Include="Extend\VMDetail_modele.cs" />
+    <Compile Include="Extend\VMDocument_Archive.cs" />
+    <Compile Include="Extend\VMDocument_Archive_Decompte.cs" />
+    <Compile Include="Extend\VMDocument_Archive_Mandat.cs" />
+    <Compile Include="Extend\VMModele_Contrat.cs" />
+    <Compile Include="Extend\VMModele_recap_revenu.cs" />
+    <Compile Include="Extend\VMRubriques_Modele.cs" />
+    <Compile Include="Extend\VMTalent_Archive.cs" />
+    <Compile Include="Extend\VMBoite.cs" />
+    <Compile Include="Extend\VMRubrique.cs" />
+    <Compile Include="Extend\VMMvt_fond.cs" />
+    <Compile Include="Extend\VMContrat.cs" />
+    <Compile Include="Extend\VMAyant_droit.cs" />
+    <Compile Include="Extend\VMClause.cs" />
+    <Compile Include="Extend\VMComptage.cs" />
+    <Compile Include="Extend\VMCompteur.cs" />
+    <Compile Include="Extend\VMDiffusionTv.cs" />
+    <Compile Include="Extend\VMDecompte.cs" />
+    <Compile Include="Extend\VMDetail_Planning.cs" />
+    <Compile Include="Extend\VMDistinction.cs" />
+    <Compile Include="Extend\VMAffectation.cs" />
+    <Compile Include="Extend\VMDocument_Archive_Financement.cs" />
+    <Compile Include="Extend\VMEcheance.cs" />
+    <Compile Include="Extend\VMFacture_Remuneration.cs" />
+    <Compile Include="Extend\VMFacture_Commission.cs" />
+    <Compile Include="Extend\VMHerite.cs" />
+    <Compile Include="Extend\VMHistorique_Contractant_Affaire.cs" />
+    <Compile Include="Extend\VMHistorique_Producteur.cs" />
+    <Compile Include="Extend\VMMandat.cs" />
+    <Compile Include="Extend\VMOeuvre.cs" />
+    <Compile Include="Extend\VMPlanning.cs" />
+    <Compile Include="Extend\VMReference_CV.cs" />
+    <Compile Include="Extend\VMSpecialite_Talent.cs" />
+    <Compile Include="Extend\VMTVA_Talent.cs" />
+    <Compile Include="Extend\VMTVA_AD_Compteur.cs" />
+    <Compile Include="Extend\VMCompte_utilisable.cs" />
+    <Compile Include="Fusion\VMChampFusion.cs" />
+    <Compile Include="Navigation\VMDataItemSelector.cs" />
+    <Compile Include="Queries\QR_Idx_Adresse.cs" />
+    <Compile Include="Extend\VMAdresse.cs" />
+    <Compile Include="Extend\VMAffaire.cs" />
+    <Compile Include="Extend\VMAgent.cs" />
+    <Compile Include="Extend\VMContractant.cs" />
+    <Compile Include="Extend\VMDossier_Archive.cs" />
+    <Compile Include="Extend\VMHistorique_Transfere.cs" />
+    <Compile Include="Extend\VMOperateur.cs" />
+    <Compile Include="Extend\VMRepertoire.cs" />
+    <Compile Include="Extend\VMSituation_Familiale.cs" />
+    <Compile Include="Extend\VMSociete.cs" />
+    <Compile Include="Extend\VMTalent.cs" />
+    <Compile Include="Extend\VMTVA_Talent_Compteur.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Queries\QR_Liste_Annuaire.cs" />
+    <Compile Include="Queries\QR_List_Talents.cs" />
+    <Compile Include="Reports\ReportConfig.cs" />
+    <Compile Include="Reports\VMCalculEditionStatistique.cs" />
+    <Compile Include="Reports\VMOeuvreInfo.cs" />
+    <Compile Include="Reports\VMReportStatistiqueAgent.cs" />
+    <Compile Include="Reports\VMSQL_EDITION_STATISTIQUE_AGENT.cs" />
+    <Compile Include="SearchSql\VMSearchSqlAffaire.cs" />
+    <Compile Include="SearchSql\VMSearchSqlAffectation.cs" />
+    <Compile Include="SearchSql\VMSearchSqlAyDroit.cs" />
+    <Compile Include="SearchSql\VMSearchSqlAgent.cs" />
+    <Compile Include="SearchSql\VMSearchSqlEcheance.cs" />
+    <Compile Include="SearchSql\VMSearchSqlContractant.cs" />
+    <Compile Include="SearchSql\VMSearchSqlTalent.cs" />
+    <Compile Include="Search\VMSearchCritere.cs" />
+    <Compile Include="SearchSql\VMSearchSqlOeuvre.cs" />
+    <Compile Include="SyncCV\VMApiAffaire.cs" />
+    <Compile Include="SyncCV\VMApiPOI.cs" />
+    <Compile Include="SyncCV\VMApiTalent.cs" />
+    <Compile Include="SyncCV\VMSyncCVApiExchange.cs" />
+    <Compile Include="VMActivite.cs" />
+    <Compile Include="VMActivite_Talent.cs" />
+    <Compile Include="VMAdresse.cs" />
+    <Compile Include="VMAffaire.cs" />
+    <Compile Include="VMAffectation.cs" />
+    <Compile Include="VMAgent.cs" />
+    <Compile Include="VMArmoire.cs" />
+    <Compile Include="VMArmoire_Mandat.cs" />
+    <Compile Include="VMAssistante.cs" />
+    <Compile Include="VMAyant_droit.cs" />
+    <Compile Include="VMBoite.cs" />
+    <Compile Include="VMBoite_Mandat.cs" />
+    <Compile Include="VMBordereau.cs" />
+    <Compile Include="VMCarton.cs" />
+    <Compile Include="VMCarton_Mandat.cs" />
+    <Compile Include="VMCategorie_Oeuvre.cs" />
+    <Compile Include="VMCategorie_Professionnelle.cs" />
+    <Compile Include="VMChaine.cs" />
+    <Compile Include="VMChapitre.cs" />
+    <Compile Include="VMCHARGES_SOCIALES.cs" />
+    <Compile Include="VMCheveux.cs" />
+    <Compile Include="VMCivilite.cs" />
+    <Compile Include="VMClasse.cs" />
+    <Compile Include="VMClasseur.cs" />
+    <Compile Include="VMClause.cs" />
+    <Compile Include="VMClause_Materiel.cs" />
+    <Compile Include="VMComptage.cs" />
+    <Compile Include="VMCompteur.cs" />
+    <Compile Include="VMCompte_utilisable.cs" />
+    <Compile Include="VMContact_compta.cs" />
+    <Compile Include="VMContact_juridique.cs" />
+    <Compile Include="VMContact_presse.cs" />
+    <Compile Include="VMContractant.cs" />
+    <Compile Include="VMContrat.cs" />
+    <Compile Include="VMCourses.cs" />
+    <Compile Include="VMCoursier.cs" />
+    <Compile Include="VMCumul_affaire_paye.cs" />
+    <Compile Include="VMCumul_affaire_payeur.cs" />
+    <Compile Include="VMCumul_affaire_stat.cs" />
+    <Compile Include="VMDecompte.cs" />
+    <Compile Include="VMDETAIL_GROUP_MAILING.cs" />
+    <Compile Include="VMDetail_modele.cs" />
+    <Compile Include="VMDetail_Planning.cs" />
+    <Compile Include="VMDistinction.cs" />
+    <Compile Include="VMDistributeur.cs" />
+    <Compile Include="VMDocument_Archive.cs" />
+    <Compile Include="VMDocument_Archive_Acte_Notorite.cs" />
+    <Compile Include="VMDocument_Archive_Decompte.cs" />
+    <Compile Include="VMDocument_Archive_Financement.cs" />
+    <Compile Include="VMDocument_Archive_Mandat.cs" />
+    <Compile Include="VMDossier_Archive.cs" />
+    <Compile Include="VMDossier_Archive_Financement.cs" />
+    <Compile Include="VMDossier_Archive_Oeuvre.cs" />
+    <Compile Include="VMEcheance.cs" />
+    <Compile Include="VMEcriture.cs" />
+    <Compile Include="VMEntreprise.cs" />
+    <Compile Include="VMException.cs" />
+    <Compile Include="VMFacture_Commission.cs" />
+    <Compile Include="VMFacture_Remuneration.cs" />
+    <Compile Include="VMGroupe_Mailing.cs" />
+    <Compile Include="VMHerite.cs" />
+    <Compile Include="VMHistorique_Agent_Affaire.cs" />
+    <Compile Include="VMHistorique_Bordereau.cs" />
+    <Compile Include="VMHistorique_Contractant_Affaire.cs" />
+    <Compile Include="VMHistorique_Producteur.cs" />
+    <Compile Include="VMHistorique_Titre.cs" />
+    <Compile Include="VMHistorique_Transfere.cs" />
+    <Compile Include="VMHisto_Lettre_Relance.cs" />
+    <Compile Include="VMIdent_Affaire.cs" />
+    <Compile Include="VMIdent_AyantDroit.cs" />
+    <Compile Include="VMIdent_Bordereau.cs" />
+    <Compile Include="VMIdent_Contractant.cs" />
+    <Compile Include="VMIdent_Facture.cs" />
+    <Compile Include="VMIdent_Mvtf.cs" />
+    <Compile Include="VMIdent_Oeuvre.cs" />
+    <Compile Include="VMIdent_Talent.cs" />
+    <Compile Include="VMIdent_Talent_Archive.cs" />
+    <Compile Include="VMIdx_Oeuvre.cs" />
+    <Compile Include="VMIncident.cs" />
+    <Compile Include="VMJournal.cs" />
+    <Compile Include="VMLangue.cs" />
+    <Compile Include="VMLocalisation_fiscale.cs" />
+    <Compile Include="VMMandat.cs" />
+    <Compile Include="VMMetier.cs" />
+    <Compile Include="VMModele.cs" />
+    <Compile Include="VMModele_Contrat.cs" />
+    <Compile Include="VMModele_recap_revenu.cs" />
+    <Compile Include="VMMonnaie.cs" />
+    <Compile Include="VMMutex_Compta.cs" />
+    <Compile Include="VMMutex_Ecriture.cs" />
+    <Compile Include="VMMutex_Ecriture_001.cs" />
+    <Compile Include="VMMutex_Ecriture_002.cs" />
+    <Compile Include="VMMutex_Ecriture_003.cs" />
+    <Compile Include="VMMutex_Fact.cs" />
+    <Compile Include="VMMvt_fond.cs" />
+    <Compile Include="VMNationalite.cs" />
+    <Compile Include="VMNature_Planning.cs" />
+    <Compile Include="VMOeuvre.cs" />
+    <Compile Include="VMOperateur.cs" />
+    <Compile Include="VMparametres_systeme.cs" />
+    <Compile Include="VMParle.cs" />
+    <Compile Include="VMPays.cs" />
+    <Compile Include="VMPeriodicite_Appel.cs" />
+    <Compile Include="VMPlanning.cs" />
+    <Compile Include="VMPratique.cs" />
+    <Compile Include="VMQualite_Payeur.cs" />
+    <Compile Include="VMRang_Dossier.cs" />
+    <Compile Include="VMRang_echeance.cs" />
+    <Compile Include="VMRang_Facture_Commission.cs" />
+    <Compile Include="VMRang_Facture_talent.cs" />
+    <Compile Include="VMReference_CV.cs" />
+    <Compile Include="VMReference_CV_Tri_Secteur.cs" />
+    <Compile Include="VMRemuneration_Metier.cs" />
+    <Compile Include="VMRepertoire.cs" />
+    <Compile Include="VMRepresentant_Societe.cs" />
+    <Compile Include="VMRubrique.cs" />
+    <Compile Include="VMRubriques_Modele.cs" />
+    <Compile Include="VMScenario.cs" />
+    <Compile Include="VMSecteur_Activite.cs" />
+    <Compile Include="VMSituation_Familiale.cs" />
+    <Compile Include="VMSociete.cs" />
+    <Compile Include="VMSolde_compte_courant.cs" />
+    <Compile Include="VMSous_Type_Compteur.cs" />
+    <Compile Include="VMSpecialite.cs" />
+    <Compile Include="VMSpecialite_Talent.cs" />
+    <Compile Include="VMSport.cs" />
+    <Compile Include="VMStatut_Clause.cs" />
+    <Compile Include="VMStatut_Contrat.cs" />
+    <Compile Include="VMStatut_Talent.cs" />
+    <Compile Include="VMTalent.cs" />
+    <Compile Include="VMTalent_Archive.cs" />
+    <Compile Include="VMTexte_Categorie.cs" />
+    <Compile Include="VMTexte_Lettre.cs" />
+    <Compile Include="VMTVA.cs" />
+    <Compile Include="VMTVA_AD_Compteur.cs" />
+    <Compile Include="VMTVA_defaut.cs" />
+    <Compile Include="VMTVA_Talent.cs" />
+    <Compile Include="VMTVA_Talent_Compteur.cs" />
+    <Compile Include="VMType_adresse.cs" />
+    <Compile Include="VMType_Compte.cs" />
+    <Compile Include="VMType_Compteur.cs" />
+    <Compile Include="VMType_Contrat.cs" />
+    <Compile Include="VMType_Contrat_Financement_Oeuvre.cs" />
+    <Compile Include="VMType_Date_Reference.cs" />
+    <Compile Include="VMType_Document_Decompte.cs" />
+    <Compile Include="VMType_Document_Financement_Oeuvre.cs" />
+    <Compile Include="VMType_Document_Mandat.cs" />
+    <Compile Include="VMType_Dossier.cs" />
+    <Compile Include="VMType_journal.cs" />
+    <Compile Include="VMType_Mandat.cs" />
+    <Compile Include="VMType_Mvt.cs" />
+    <Compile Include="VMType_Mvt_fond.cs" />
+    <Compile Include="VMType_Planning.cs" />
+    <Compile Include="VMType_remuneration.cs" />
+    <Compile Include="VMType_Talent_Document.cs" />
+    <Compile Include="VMYeux.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ngdm.App.Entities\Ngdm.App.Entities.csproj">
+      <Project>{6651EC7B-CF9B-4E95-B822-AC0A01303676}</Project>
+      <Name>Ngdm.App.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Ngdm.App.Enums\Ngdm.App.Enums.csproj">
+      <Project>{B244F1F2-AC57-4852-9A7E-2EAB427B6F5E}</Project>
+      <Name>Ngdm.App.Enums</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Ngdm.App.Extensions\Ngdm.App.Extensions.csproj">
+      <Project>{48768cd4-dd34-46d2-ad83-def342a741df}</Project>
+      <Name>Ngdm.App.Extensions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Ngdm.App.Tools\Ngdm.App.Tools.csproj">
+      <Project>{DA9B59B7-6BFF-4B33-8F0E-BAE318AE8097}</Project>
+      <Name>Ngdm.App.Tools</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

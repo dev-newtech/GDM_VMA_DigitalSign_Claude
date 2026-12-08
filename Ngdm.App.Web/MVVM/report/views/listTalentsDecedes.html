@@ -1,0 +1,66 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportListTalentsDecedes">
+    <div class="panel panel-default panel-primary">
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <input type="radio" name="paramTypeSelection" id="0" class="k-radio" value="0" data-bind="checked: paramTypeSelection" />
+                            <label class="k-radio-label" for="0">Tous</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <input type="radio" name="paramTypeSelection" id="2" class="k-radio" value="2" data-bind="checked: paramTypeSelection" />
+                            <label class="k-radio-label" for="2">Talent avec mandat successoral</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <input type="radio" name="paramTypeSelection" id="1" class="k-radio" value="1" data-bind="checked: paramTypeSelection" />
+                            <label class="k-radio-label" for="1">Talent sans ayant droit</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <input type="radio" name="paramTypeSelection" id="3" class="k-radio" value="3" data-bind="checked: paramTypeSelection" />
+                            <label class="k-radio-label" for="3">Talent avec ayant(s) droit(s)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="panel panel-default panel-primary">
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group checkbox-inline" style="padding-left: 20px;">
+                        <div class="form-group">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="paramSautDePage" name="paramSautDePage"
+                                   data-bind="checked: paramSautDePage"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="paramSautDePage">Saut de page par talent</label>
+                            <input name="paramSautDePage" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:30%" onclick="bindReportListTalentsDecedesViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReportCrystal}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+</div>

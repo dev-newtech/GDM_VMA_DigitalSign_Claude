@@ -1,0 +1,74 @@
+﻿@model Ngdm.App.ViewModels.VMOeuvre
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoFieldBox("ID", m => m.OEUV_ID, col_md: 12, label_col_md: 4, box_col_md: 5, width: 120, unity: "%", readOnly: true))
+            @(Html.NeoMvcControls().NeoCombo("Catégorie", RefDataUI.GetSelectList<VMCategorie_Oeuvre>(), m => m.CATE_OEUV_CODE, col_md: 12, label_col_md: 4, box_col_md: 5, width: 120, unity: "%", readOnly: false))
+            @(Html.NeoMvcControls().NeoEditor("Titre", m => m.OEUV_TITR, col_md: 12, label_col_md: 4, box_col_md: 5, width: 120,
+            unity: "%", height: 50, dataBindAttr: "enabled:IsNewOeuvre"))
+            @{
+                Html.RenderAction("DataItemSelection", "Navigation", new
+                {
+                    Area = "",
+                    listMode = EnumListMode.Selector_ContractantInitialOeuvre,
+                    popupTitle = "Editeur initial: Sélection",
+                    popupWidth = "1150px",
+                    popupHeight = "600px",
+                    selectionDisabled = !Model.IsNewOeuvre, // Contr. initial modifiable uniquement à la création d'une nouvelle oeuvre
+                    layout = EnumDataItemPickerLayout.TowRows,
+                    overrideLabelWithText = "Edit. initial"
+                });
+            }
+            @(Html.NeoMvcControls().NeoRefDataMultiBox("Edit. cour", propertyNames: new List<string>() { "OEUV_PROD_DROI", "OEUV_PROD_DROI_NOM" },
+            widths: new List<int>() { 25, 60 }, allReadOnly: new List<bool>() { true, true }, col_md: 12, label_col_md: 4, box_col_md: 7,
+            isRequired: false, unity: "%"))
+
+            @(Html.NeoMvcControls().NeoEditor("Sous-Titre", m => m.OEUV_SOUS_TITR, col_md: 12, label_col_md: 4, box_col_md: 5, width: 120, unity: "%", height: 50))
+            @(Html.NeoMvcControls().NeoFieldBox("Dépot légal", m => m.OEUV_DEPO_LEGA, col_md: 12, label_col_md: 4, box_col_md: 3, width: 100, unity: "%"))
+        </div>
+        @* ---------------------------------------------------- *@
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoFieldBox("Auteur", m => m.OEUV_AUTE, col_md: 12, label_col_md: 4, box_col_md: 5, width: 120, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("CoAuteur", m => m.OEUV_COAU, col_md: 12, label_col_md: 4, box_col_md: 5, width: 120, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Collection", m => m.OEUV_COLL, col_md: 12, label_col_md: 4, box_col_md: 5, width: 120, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("ISBN", m => m.OEUV_ISBN, col_md: 12, label_col_md: 4, box_col_md: 5, width: 120, unity: "%"))
+
+            @(Html.NeoMvcControls().NeoFieldBox("Date sortie", m => m.OEUV_DATE_SORT, col_md: 12, label_col_md: 4, box_col_md: 3, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Code Plurimédia", m => m.Plurimedia_Id, col_md: 12, label_col_md: 4, box_col_md: 5, width: 120, unity: "%"))
+            <div class="col-md-4">
+                <button data-bind="enabled:isEditable, events:{click:updateIDPlurimediaFromOeuvre}"
+                        style="width: 40px" type="button" data-role="button" class="k-button"
+                        role="button" aria-disabled="false" tabindex="0">
+                    ...
+                </button>
+            </div>
+              @(Html.NeoMvcControls().NeoEditor("Commentaire", m => m.OEUV_COMM, col_md: 12, label_col_md: 4, box_col_md: 5, width: 323, unity: "%"))
+        </div>
+        @* ---------------------------------------------------- *@
+        <div class="col-md-4">
+            @{
+                Html.RenderAction("DataItemSelection", "Navigation", new
+                {
+                    Area = "",
+                    listMode = EnumListMode.Selector_OeuvreRegroupement,
+                    popupTitle = "Oeuvre : Sélection",
+                    popupWidth = "1150px",
+                    popupHeight = "600px",
+                    selectionDisabled = false,
+                    layout = EnumDataItemPickerLayout.TowRows
+                });
+            }
+            @(Html.NeoMvcControls().NeoCheckBox("Oeuvre pilote", m => m.OEUV_PILO_BOOL, col_md: 12, label_col_md: 4, box_col_md: 5))
+            @(Html.NeoMvcControls().NeoNumericText("Année déb. WEB", m => m.OEUV_ANNE, col_md: 12, label_col_md: 4, box_col_md: 5, width: 60, unity: "%", numericFormat: "####", numericNDecimal: 0, numericMinValue: 1900, numericMaxValue: 2099))
+            @(Html.NeoMvcControls().NeoEditor("Complément CV", m => m.OEUV_INFO_COMPL, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%", height: 60))
+        </div>
+    </div>
+    <div class="form-horizontal">
+        @Html.NeoMvcControls().NGDMCtrlSupp(m => m.OEUV_SUPP_BOOL, m => m.OEUV_SUPP_DATE, m => m.OEUV_OPER_CODE, m => m.OEUV_DATE_CREA, m => m.OEUV_DATE_MODI)
+    </div>
+</div>

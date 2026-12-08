@@ -1,0 +1,88 @@
+﻿@model Ngdm.App.ViewModels.VMReference_CV
+@using Ngdm.App.Extensions.Utils;
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+<div id="TalenCvParametrage">
+    <div id="ListTalentCVChapitre" class="container-fluid">
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                @(Html.NeoMvcControls().NeoGrid<VMReference_CV_Tri_Chapitre, decimal>(
+        subView: "Parametrage_chapitre",
+        idName: "Id",
+        gridFiltrable: false, gridSortable: false, gridPageable: false, gridHeight: 310,
+        readDataJsFunction: "fnGetTalentCVID",
+        actions: new NeoButtonActions[] { NeoButtonActions.MoveTop, NeoButtonActions.Monter, NeoButtonActions.Descendre, NeoButtonActions.MoveBottom })
+        .Columns(columns =>
+        {
+            columns.Bound(c => c.Id).Hidden(true)
+            .ClientTemplate(NeoGridUtils.ClientTemplate_ID("Id"));
+            columns.Bound(p => p.CHAP_CODE).Title("Code").Width(50)
+             .ClientTemplate(NeoGridUtils.ClientTemplate_ID("CHAP_CODE")); ;
+            columns.Bound(p => p.CHAP_LIBE).Title("Libellé").Width(200);
+            columns.Bound(p => p.SORT).Title("Rang").Width(50)
+            .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("SORT"));
+
+        })
+        .AutoBind(true)
+        .Events(e => e.Change("fnSelectChapitreCV"))
+                )
+            </div>
+        </div>
+    </div>
+    <br /><br />
+    <div id="ListTalentCVSecteurActivite" class="container-fluid">
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                @(Html.NeoMvcControls().NeoGrid<VMReference_CV_Tri_Secteur, decimal>(
+         idName: "id",
+            subView: "Parametrage_SecteurActiv",
+            readDataJsFunction: "JsParamsListRead_TalentCV_SecteurActiv",
+            gridFiltrable: false, gridSortable: false, gridPageable: false, gridHeight: 360,
+        actions: new NeoButtonActions[] { NeoButtonActions.MoveTop, NeoButtonActions.Monter, NeoButtonActions.Descendre, NeoButtonActions.MoveBottom })
+            .Columns(columns =>
+            {
+                columns.Bound(c => c.Id).Hidden(true)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_ID("Id"));
+                columns.Bound(p => p.SEAC_CODE).Title("Code").Width(50)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_ID("SEAC_CODE"));
+                columns.Bound(p => p.SEAC_LIBE).Title("Libellé").Width(200);
+                columns.Bound(p => p.SORT).Title("Rang").Width(50)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("SORT"));
+
+            })
+          .AutoBind(false)
+                )
+            </div>
+        </div>
+
+        @* YTR: EN cas d'ajout de grid pour le tri par categorie d'oeuvre*@
+        @*<div class="form-horizontal">
+                <div id="ListTalentCVCateOeuvre" class="col-md-12">
+                    @(Html.NeoMvcControls().NeoGrid<VMCategorie_Oeuvre, decimal>(
+                 idName: "CATE_OEUV_ID",
+                    subView: "Parametrage_Cateoeuvre",
+                    readDataJsFunction: "fnGridCatOeuvParams",
+                    gridFiltrable: false, gridSortable: false, gridPageable: false, gridHeight: 350,
+                actions: new NeoButtonActions[] { NeoButtonActions.Monter, NeoButtonActions.Descendre })
+                    .Columns(columns =>
+                    {
+                        columns.Bound(p => p.CATE_OEUV_CODE).Title("Code").Width(30)
+                        .ClientTemplate(NeoGridUtils.ClientTemplate_ID("CATE_OEUV_CODE"));
+                        columns.Bound(p => p.CATE_OEUV_LIBE).Title("Libellé").Width(70);
+
+                    })
+                  .AutoBind(false)
+                    )
+                </div>
+            </div>*@
+    </div>
+</div>
+<style>
+    #TalenCvParametrage .fa {
+        color: blue;
+    }
+</style>

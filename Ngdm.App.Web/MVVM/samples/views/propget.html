@@ -1,0 +1,30 @@
+﻿<div class="k-content" id="panelSamplePropGet">
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <p>
+                bind array cell:
+                <input type="text" data-bind="value:Ids[0]" />
+                <input type="text" data-bind="value:Ids[1]" />
+                <input type="text" data-bind="value:Ids[2]" />
+
+            </p>
+            <p>
+                Full Name <b>Tracked</b>: 
+                <span data-bind="text: fullNameTracked"></span>
+            </p>
+            <p>First Name: <input data-bind="value: firstName" data-value-update="keyup"></p>
+            <p>Last Name: <input data-bind="value: lastName"></p>
+            <p>
+                Full Name <b>NON Tracked</b>:
+                <span data-bind="text: fullNameNonTracked"></span>
+            </p>
+
+            <h5>17/08/2017 - Résolution problm fire du change sur input disabled </h5>
+            <p>input disabled change : <input disabled data-bind="value: prenom, events:{change:changePrenomDisabled}"></p>
+            <p>input change : <input data-bind="value: prenom, events:{change:changePrenom}"  ></p>
+
+            <p><select data-role="dropDownList" data-bind="source: listDev, value:currentDev, events:{change:changeDev}" /></p>
+
+        </div>
+    </div>
+</div>

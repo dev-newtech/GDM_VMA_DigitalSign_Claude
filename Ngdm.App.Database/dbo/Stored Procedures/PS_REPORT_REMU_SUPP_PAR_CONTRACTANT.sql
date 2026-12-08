@@ -1,0 +1,105 @@
+﻿
+CREATE PROCEDURE PS_REPORT_REMU_SUPP_PAR_CONTRACTANT
+	-- Add the parameters for the stored procedure here
+	@SociCode varchar(3)='001',
+	@ContractantId varchar(50),
+	@TypeClause varchar(50)='',
+	@ListSousType varchar(50)='',
+	@CodeCompteur char ='',
+	@Tri varchar(50)='OUVRE_TITRE'
+AS
+BEGIN
+
+--DECLARE @TcODE TABLE
+--(
+--	SousTypeCodeList varchar(50)
+--)
+--INSERT INTO @TcODE SELECT @ListSousType
+
+
+SELECT 
+ affaire.AFFA_ID, 
+ Clause.CLAU_ID as ID, 
+ Clause.TYCT_CODE as Type, 
+ Clause.STCO_CODE as SousType,
+ CAST(Clause.CLAU_TEXT as varchar(8000)) AS COMMENT, 
+ 'CUMULS' =  CASE WHEN Clause.TYCT_CODE='ENT' 
+ THEN Compteur.CPTR_CUMU_ENTR  
+ WHEN Clause.TYCT_CODE='PAS' 
+ THEN Compteur.CPTR_CUMU_HERT  
+ ELSE Compteur.CPTR_CUMU_BENE  
+ END, 
+ Clause.CPTR_ID, 
+ CLAU_DESI, 
+ affaire.tale_id, 
+ affaire.Oeuv_ID, 
+ OEUVRE.OEUV_TITR, 
+ ACTIVITE.ACTI_LIBE, 
+ CONTRACTANT.CONT_ID, 
+ TALENT.TALE_PSEU_NOM + ' ' + TALENT.TALE_PSEU_PREN AS TALE_NOMPRENOM,
+ CATEGORIE_OEUVRE.CATE_OEUV_LIBE,  
+ (CLAU_DECO_REMU_TALE + CLAU_DECO_REMU_APPE) AS TotalRemuneration, 
+ (CLAU_DECO_COMM_APPE + CLAU_DECO_COMM_MONT) AS TotalCom,
+ CPTR_DATE_DERN_CMPT, 
+ OEUV_DATE_SORT  
+From Clause  
+LEFT JOIN Compteur ON Clause.CPTR_ID = Compteur.CPTR_ID  
+INNER JOIN affaire ON Clause.AFFA_ID = affaire.AFFA_ID  
+INNER JOIN oeuvre ON affaire.Oeuv_ID = oeuvre.Oeuv_ID  
+INNER JOIN activite ON affaire.Acti_Code = activite.Acti_Code  
+INNER JOIN TALENT ON TALENT.TALE_ID = AFFAIRE.TALE_ID  
+INNER JOIN CONTRACTANT ON CONTRACTANT.CONT_ID = OEUVRE.OEUV_PROD_DROI  
+INNER JOIN CATEGORIE_OEUVRE ON OEUVRE.CATE_OEUV_CODE  = CATEGORIE_OEUVRE.CATE_OEUV_CODE  
+WHERE CONTRACTANT.CONT_ID = @ContractantId
+AND Clause.SOCI_CODE = @SociCode
+AND (Lower(@TypeClause)='' OR Lower(Clause.TYCT_CODE)=Lower(@TypeClause))
+
+AND ((LEN (@ListSousType) >0 
+	AND (CHARINDEX('PRO', UPPER(@ListSousType)) > 0 
+		AND AFFAIRE.AFFA_PROL = 'O') 
+	OR  (CHARINDEX('PRO', UPPER(@ListSousType)) = 0) 
+		AND COMPTEUR.STCO_CODE in (SELECT ColumnValue FROM dbo.[FN_SERIAL_VALUES](@ListSousType)))
+OR LEN (@ListSousType)=0)
+
+AND (Lower(@CodeCompteur)='' OR Lower(Compteur.CPTR_ACTI) =Lower(@CodeCompteur))
+GROUP BY 
+CONTRACTANT.CONT_ID, 
+affaire.Oeuv_ID, 
+affaire.AFFA_ID,  
+Clause.CLAU_ID, 
+affaire.tale_id, 
+Clause.TYCT_CODE, 
+Clause.STCO_CODE, 
+CAST(Clause.CLAU_TEXT as varchar(8000)),
+compteur.CPTR_CUMU_ENTR , 
+compteur.CPTR_CUMU_HERT, 
+compteur.CPTR_CUMU_BENE,
+Clause.CPTR_ID, CLAU_DESI, 
+OEUVRE.OEUV_TITR, 
+ACTIVITE.ACTI_LIBE, 
+TALENT.TALE_PSEU_NOM + ' ' + TALENT.TALE_PSEU_PREN,  
+Categorie_oeuvre.CATE_OEUV_LIBE, 
+(CLAU_DECO_REMU_TALE + CLAU_DECO_REMU_APPE), 
+(CLAU_DECO_COMM_APPE + CLAU_DECO_COMM_MONT),
+CPTR_DATE_DERN_CMPT, 
+OEUV_DATE_SORT
+
+ORDER BY 
+
+    (CASE @tri
+    WHEN 'OUVRE_TITRE' THEN Oeuvre.OEUV_TITR 
+    WHEN 'DATE_SORTIE' THEN LEFT(CONVERT(VARCHAR, OEUV_DATE_SORT, 120), 10)
+    END)
+	,      
+	
+	(CASE @tri
+    WHEN 'OUVRE_TITRE' THEN LEFT(CONVERT(VARCHAR, OEUV_DATE_SORT, 120), 10)
+    WHEN 'DATE_SORTIE' THEN  Oeuvre.OEUV_TITR  
+    END),      
+	
+	(CASE @tri
+    WHEN 'OUVRE_TITRE' THEN TALENT.TALE_PSEU_NOM + ' ' + TALENT.TALE_PSEU_PREN
+    WHEN 'DATE_SORTIE' THEN TALENT.TALE_PSEU_NOM + ' ' + TALENT.TALE_PSEU_PREN
+    END);
+	
+END

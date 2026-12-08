@@ -1,0 +1,21 @@
+﻿@model Ngdm.App.ViewModels.VMAffaire
+
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using System.Linq.Expressions;
+@{
+    ViewBag.Title = "AffaireE";
+}
+
+<h4>Affaire Etat</h4>
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-8">
+            @(Html.NeoMvcControls().NeoEditor("", m => m.AFFA_ETAT, col_md: 8, label_col_md: 4, box_col_md: 7, width: 200, unity: "%", height: 200,readOnly: true))
+        </div>
+    </div>
+
+</div>

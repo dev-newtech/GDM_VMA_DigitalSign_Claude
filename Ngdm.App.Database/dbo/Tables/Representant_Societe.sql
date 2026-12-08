@@ -1,0 +1,7 @@
+﻿CREATE TABLE [dbo].[Representant_Societe] (
+    [AGEN_CODE]    NVARCHAR (3)   NULL,
+    [AGEN_LIBE]    NVARCHAR (100) NULL,
+    [REPR_SOCI_ID] INT            IDENTITY (1, 1) NOT NULL,
+    CONSTRAINT [PK_ReprSoci] PRIMARY KEY CLUSTERED ([REPR_SOCI_ID] ASC) WITH (FILLFACTOR = 90)
+);
+

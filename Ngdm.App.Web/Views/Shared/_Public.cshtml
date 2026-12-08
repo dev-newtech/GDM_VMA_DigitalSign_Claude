@@ -1,0 +1,145 @@
+﻿@using Ngdm.App.Core.Shared;
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GDM</title>
+    <link href="@Url.Content("~/Content/bootstrap.css")" rel="stylesheet" type="text/css" />
+
+    @* Content-box fixes as per http://docs.telerik.com/kendo-ui/third-party/using-kendo-with-twitter-bootstrap article  *@
+    <link href="@Url.Content("~/Content/box-sizing-fixes.css")" rel="stylesheet" type="text/css" />
+
+    @Scripts.Render("~/bundles/modernizr")
+
+    <!-- Kendo Common bootstrap Theme dependency -->
+    <link href="@Url.Content("~/Content/kendo/2017.1.118/kendo.common-bootstrap.min.css")" rel="stylesheet" type="text/css" />
+
+    <!-- Kendo Theme Independant -->
+    <link href="@Url.Content("~/Content/kendo/2017.1.118/kendo.mobile.all.min.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/kendo/2017.1.118/kendo.dataviz.min.css")" rel="stylesheet" type="text/css" />
+
+    <!-- Kendo Custom Theme dependency -->
+    <link href="@Url.Content("~/Content/kendo/2017.1.118/kendo.bootstrap.min.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/kendo/2017.1.118/kendo.dataviz.bootstrap.min.css")" rel="stylesheet" type="text/css" />
+
+    <!-- Kendo Override CSS -->
+    <link href="@Url.Content("~/Content/Kendo-override.css")" rel="stylesheet" type="text/css" />
+
+
+    <link href="@Url.Content("~/Content/Login.css")" rel="stylesheet" type="text/css" />
+
+
+    <!-- CloudAdmin Slider CSS -->
+    <link href="@Url.Content("~/Content/CloudAdmin.css")" rel="stylesheet" />
+
+    <!-- General Custom Theme dependency -->
+    <link href="@Url.Content("~/Content/themes/" + UIContext.UserThemeAppUI + ".css")" rel="stylesheet" type="text/css" />
+
+
+    <link href="@Url.Content("~/Content/Site.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/Layout.css")" rel="stylesheet" type="text/css" />
+
+    <script src="@Url.Content("~/Scripts/kendo/2017.1.118/jquery.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/kendo/2017.1.118/jszip.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/kendo/2017.1.118/kendo.all.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/kendo/2017.1.118/kendo.aspnetmvc.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/kendo.modernizr.custom.js")"></script>
+
+    <!-- Notification Noty -->
+    @Scripts.Render("~/Scripts/jquery.noty.packaged.min.js")
+
+
+    @{
+        Html.RenderPartial("_AjaxUrls");
+    }
+</head>
+
+<body>
+    <div id="page">
+        <div id="page-inner">
+
+            <!-- Entete de page -->
+            <header id="header" role="banner">
+                <div id="header-inner">
+                    <div id="secondary-bar">
+                        <div id="secondary-bar-inner">
+
+                            <nav id="secondary-nav">
+                                <ul id="secondary-nav-menu" class="simple-menu meta">
+                                    <li class="menu-item"><a title="GDM App" href="@Url.Content("~/Home")" target="_blank">GDM <span>&nbsp;Version @ViewContext.Controller.GetType().Assembly.GetName().Version</span></a></li>
+                                </ul>
+                            </nav>
+                            <div class="searchform">
+                                <nav id="loginPartial">
+                                    <ul id="secondary-header-nav-menu" class="simple-menu meta">
+                                        @{
+                                            Html.RenderPartial("MenuRight");
+                                        }
+                                    </ul>
+                                </nav>
+                            </div>
+
+
+                        </div>
+                        <!-- #secondary-bar-inner -->
+                    </div>
+                    <!-- #secondary-bar -->
+
+
+
+
+                </div>
+                <!-- #primary-bar -->
+                <!-- #header-inner -->
+                <div class="background">
+                    <div></div>
+                </div>
+            </header>
+
+            <!-- Corps -->
+            <div id="content" class="">
+                <div class="AjaxLoad"></div>
+                <div id="content-inner">
+                    @RenderBody()
+                </div>
+                <!-- #content-inner -->
+                <div class="background">
+                    <div></div>
+                </div>
+            </div>
+            
+
+        </div>
+    </div>
+    <!-- Pied de page-->
+    <footer id="footer" role="contentinfo" class="layout-nav-text">
+        <div id="footer-inner">
+            <p id="footer-text">
+                Copyright © 2017 | <a href="https://www.dev-newtech.com" target="_blank" rel="noopener">DevNewTech</a> - Tous droits réservés.
+            </p>
+            <nav id="footer-nav">
+            </nav>
+        </div>
+        <!-- #footer-inner -->
+        <div class="background">
+            <div class="shadow"></div>
+            <div class="pattern"></div>
+            <div class="flare">
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </footer>
+    <!-- Common Bootstrap JS -->
+    @Scripts.Render("~/Scripts/bootstrap.js")
+
+    <!-- Script common App -->
+    <script src="@Url.Content("~/Scripts/Common/common.js")"></script>
+
+    <!-- Script validation kendo générale -->
+    <script src="@Url.Content("~/Scripts/Common/validation.js")"></script>
+
+    @RenderSection("scripts", required: false)
+
+</body>
+
+</html>

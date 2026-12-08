@@ -1,0 +1,344 @@
+﻿<div class="panel panel-primary" id="factureCommissionView">
+    <div class="panel-heading">
+        <div class="collapse navbar-collapse">
+            <div class="nav navbar-nav">
+                <h4>Facture commission</h4>
+            </div>
+            <div class="nav navbar-btn pull-right">
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                    <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                    <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: editComment }, enabled: isCommentEnabled">
+                    <i class="fa fa-pencil">&nbsp;&nbsp;</i> Comment.
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: edit }, visible: isAdminEditable">
+                    <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Modifier
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <!-- 1ere colonne -->
+            <div class="col-md-3">
+                <!-- Rang -->
+                <div class="form-group">
+                    <label class="control-label col-md-4">Rang</label>
+                    <div class="col-md-5">
+                        <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: FACO_RANG" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4">Type</label>
+                    <div class="col-md-5">
+                        <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: FACO_STAT" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4">Numéro</label>
+                    <div class="col-md-5">
+                        <input type="text" style="width:100%" class="k-textbox" data-bind="value: FACO_NUME,enabled:isNumeroFACOEnabled" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4">Date de facture</label>
+                    <div class="col-md-5">
+                        <input data-role="datepicker" data-bind="value: FACO_DATE_EDIT,enabled:isDateFactEnabled" style="width:100%" />
+                    </div>
+                </div>
+                <!-- ....   -->
+                <div class="form-group">
+                    <label class="control-label col-md-4">Montant HT</label>
+                    <div class="col-md-5">
+                        <input data-role="numerictextbox"
+                               data-format="n2" 
+                               data-bind="value: FACO_MONT_HT,enabled : isTvaEditable"
+                               style="width:100%;" autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4">Loca.Fisc.Contract</label>
+                    <div class="col-md-5">
+                        <input type="text" style="width:100%" class="k-textbox"  data-bind="value: LOCA_FISC_CODE,enabled : isTvaEditable" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4">Taux TVA</label>
+                    <div class="col-md-5">
+                        <input data-role="numerictextbox"
+                               data-format="n2" 
+                               data-bind="value: FACO_TVA_TAUX,enabled : isTvaEditable"
+                               style="width:100%;" autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4">Code TVA</label>
+                    <div class="col-md-5">
+                        <select id="drpDownTVA_CODE"
+                                data-role="dropdownlist" data-option-label="..."
+                                data-value-primitive="true"
+                                data-value-field="TVA_CODE" data-text-field="TVA_CODE"
+                                data-bind="source: TVADataSource, value: TVA_CODE ,events:{change:codeTVAchanged},enabled : isTvaEditable"
+                                style="width:100%"></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4">Montant TVA</label>
+                    <div class="col-md-5">
+                        <input data-role="numerictextbox"
+                               data-format="n2" 
+                               data-bind="value: FACO_MONT_TVA,enabled : isTvaEditable"
+                               style="width:100%;" autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4">Montant TTC</label>
+                    <div class="col-md-5">
+                        <input data-role="numerictextbox"
+                               data-format="n2" 
+                               data-bind="value: FACO_MONT_TTC,enabled : isTvaEditable"
+                               style="width:100%;" autocomplete="off">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4">Date d'exigibilie</label>
+                    <div class="col-md-5">
+                        <input data-role="datepicker" data-bind="value: FACO_DATE_EXIG,enabled:isExigiEnabled" style="width:100%" />
+                    </div>
+                </div>
+            </div>
+            <!-- 2eme colonne -->
+            <div class="col-md-8">
+                <div class="form-group">
+                    <label class="control-label col-md-1">Commentaire</label>
+                    <div class="col-md-10">
+                        <textarea name="Texte" rows="4" class="k-textbox"
+                                  data-bind="value: FACO_COMM,enabled:isEditable"
+                                  maxlength="200" style="width:100%" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-1">Référence</label>
+                    <div class="col-md-10">
+                        <input class="k-textbox" disabled
+                               data-bind="value: FACO_REFE"
+                               style="width:100%">
+                    </div>
+                </div>
+                <div class="form-horizontal">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Mode réglement</label>
+                            <div class="col-md-4">
+                                <input class="k-textbox"
+                                       data-bind="value:FACO_MODE_REGL,enabled:isEditable"
+                                       style="width:100%" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Tiers Payeur</label>
+                            <div class="col-md-4" id="SelectorContainerId">
+                                <input class="k-textbox input-disabled"
+                                       disabled
+                                       data-bind="value: FACO_TIER_PAYR"
+                                       style="width:100%" autocomplete="off">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="events:{click:selectTiersPayeur},enabled:isSelectTiersPayeurEnabled"
+                                        style="width: 37px"
+                                        type="button"
+                                        data-role="button" class="k-button" role="button"
+                                        tabindex="0" autocomplete="off">
+                                    ...
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-3 col-md-offset-5">
+                                <input type="text" class="k-textbox input-disabled"
+                                       disabled data-bind="value:PAYEUR_FULL_NAME"
+                                       style="width:175%" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Comptable</label>
+                            <div class="col-md-4">
+                                <select data-role="dropdownlist" data-option-label="..."
+                                        data-value-primitive="true"
+                                        data-value-field="COMP_CODE" data-text-field="COMP_LIBE"
+                                        data-bind="source: ComptableDataSource, value: COMP_CODE,enabled:isEditable"
+                                        style="width:100%"></select>
+                            </div>
+
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Comptabilisé</label>
+                            <div class="col-md-4">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="comptabilise" name="comptabilise"
+                                       data-bind="checked: FACO_COMP_BOOL ,enabled:isEditable"
+                                       type="checkbox" value="true">
+                                <label class="k-checkbox-label" for="comptabilise"></label>
+                                <input name="comptabilise" type="hidden" value="false">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Date de comptabilisation</label>
+                            <div class="col-md-4">
+                                <input data-role="datepicker" data-bind="value: FACO_DATE_COMP" disabled style="width:100%" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Compte de vente</label>
+                            <div class="col-md-4">
+                                <input data-role="numerictextbox"
+                                       data-format="#" disabled
+                                       data-bind="value: FACO_COMP_VENT"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Compte de TVA Coll</label>
+                            <div class="col-md-4">
+                                <input data-role="numerictextbox"
+                                       data-format="#" disabled
+                                       data-bind="value: FACO_COMP_TVA_COLL"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Compte de TVA à payer</label>
+                            <div class="col-md-4">
+                                <input data-role="numerictextbox"
+                                       data-format="#" disabled
+                                       data-bind="value: FACO_COMP_TVA_PAYE"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Journal</label>
+                            <div class="col-md-4">
+                                <input class="k-textbox"
+                                       data-bind="value:FACO_JNAL" disabled
+                                       style="width:100%" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">N° Piéce</label>
+                            <div class="col-md-4">
+                                <input data-role="numerictextbox"
+                                       data-format="#" disabled
+                                       data-bind="value: FACO_NUME_PIEC"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Monnaie</label>
+                            <div class="col-md-4">
+                                <input type="text" class="k-textbox"
+                                       name="Monnaie"
+                                       data-bind="value: Monnaie" disabled
+                                       style="width:100%" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Date de rappel</label>
+                            <div class="col-md-4">
+                                <input data-role="datepicker" disabled data-bind="value: FACO_DATE_RAPP" style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Nombre de rappel</label>
+                            <div class="col-md-4">
+                                <input data-role="numerictextbox"
+                                       data-format="#" disabled
+                                       data-bind="value: FACO_NOMB_RAPP"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Logo</label>
+                            <div class="col-md-4">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="AVECLOGO" name="AVECLOGO"
+                                       data-bind="checked: AVECLOGO"
+                                       type="checkbox" value="true">
+                                <label class="k-checkbox-label" for="AVECLOGO"></label>
+                                <input name="AVECLOGO" type="hidden" value="false">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Adresse fiscale</label>
+                            <div class="col-md-4">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="ADRE_FISC" name="ADRE_FISC"
+                                       data-bind="checked: ADRE_FISC"
+                                       type="checkbox" value="true">
+                                <label class="k-checkbox-label" for="ADRE_FISC"></label>
+                                <input name="ADRE_FISC" type="hidden" value="false">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Mail</label>
+                            <div class="col-md-4">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="REPORT_SENDMAIL" name="REPORT_SENDMAIL"
+                                       data-bind="checked: REPORT_SENDMAIL"
+                                       type="checkbox" value="true">
+                                <label class="k-checkbox-label" for="REPORT_SENDMAIL"></label>
+                                <input name="REPORT_SENDMAIL" type="hidden" value="false">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Opérateur</label>
+                        <div class="col-md-4">
+                            <input class="k-textbox" data-bind="value: FACO_OPER_CODE"
+                                   style="width:100%" disabled autocomplete="off"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Date création </label>
+                        <div class="col-md-4">
+                            <input data-role="datepicker" data-bind="value: FACO_DATE_CREA" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Date modification </label>
+                        <div class="col-md-4">
+                            <input data-role="datepicker" data-bind="value: FACO_DATE_MODI" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

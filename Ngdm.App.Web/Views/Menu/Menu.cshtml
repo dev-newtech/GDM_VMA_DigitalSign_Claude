@@ -1,0 +1,17 @@
+﻿
+@using Ngdm.App.ViewModels.Core;
+@using Ngdm.App.Core.Navigation;
+@model IEnumerable<VMMenu>
+<ul class="bs-nav bs-navbar-nav">
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "Talents", "fa-id-card")</li>
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "Mandats", "fa-newspaper-o")</li>
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "Oeuvres", "fa-film")</li>
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "Affaires", "fa-window-restore")</li>
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "Contractants", "fa-university")</li>
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "Agents", "fa-user-circle")</li>
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "Echéances", "fa-hourglass-start")</li>
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "Clauses", "fa-file-text")</li>
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "Compteurs", "fa-calculator")</li>
+</ul>
+
+

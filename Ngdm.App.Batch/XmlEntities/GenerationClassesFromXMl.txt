@@ -1,0 +1,40 @@
+﻿Utiliser cet outil en ligne
+
+http://xmltocsharp.azurewebsites.net/
+     
+
+	 
+ANCIENNE Façon
+
+
+Lien : 
+https://stackoverflow.com/questions/4203540/generate-c-sharp-class-from-xml
+
+
+1ère étape : 
+
+D:\Google Drive\Projets\NGDM\Ngdm.App\Ngdm.App\Ngdm.App.Batch>xsd "D:\S
+hared\Ngdm\Traitement Chaine TV\20170713\TF1.XML" /out:"D:\Google Drive\Projets\
+NGDM\Ngdm.App\Ngdm.App\Ngdm.App.Batch\XmlEntities"
+Microsoft (R) Xml Schemas/DataTypes support utility
+[Microsoft (R) .NET Framework, Version 4.6.1055.0]
+Copyright (C) Microsoft Corporation. All rights reserved.
+Écriture du fichier 'D:\Google Drive\Projets\NGDM\Ngdm.App\Ngdm.App\Ngdm.App.Bat
+ch\XmlEntities\TF1.xsd'.
+
+2ème étape : 
+
+D:\Google Drive\Projets\NGDM\Ngdm.App\Ngdm.App\Ngdm.App.Batch>xsd /classes "D:\G
+oogle Drive\Projets\NGDM\Ngdm.App\Ngdm.App\Ngdm.App.Batch\XmlEntities\TF1.xsd"
+/out:"D:\Google Drive\Projets\NGDM\Ngdm.App\Ngdm.App\Ngdm.App.Batch\XmlEntities"
+
+Microsoft (R) Xml Schemas/DataTypes support utility
+[Microsoft (R) .NET Framework, Version 4.6.1055.0]
+Copyright (C) Microsoft Corporation. All rights reserved.
+Écriture du fichier 'D:\Google Drive\Projets\NGDM\Ngdm.App\Ngdm.App\Ngdm.App.Bat
+ch\XmlEntities\TF1.cs'.
+
+
+
+
+

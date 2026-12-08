@@ -1,0 +1,13 @@
+﻿CREATE TABLE [dbo].[Texte_Lettre] (
+    [TELE_ID]        NUMERIC (18) IDENTITY (1, 1) NOT NULL,
+    [TELE_INTI]      VARCHAR (50) NULL,
+    [TELE_TEXT]      TEXT         NULL,
+    [TELE_OPER_CODE] VARCHAR (50) NULL,
+    [TELE_DATE_CREA] DATETIME     NULL,
+    [TELE_DATE_MODI] DATETIME     NULL,
+    [TELE_TS]        ROWVERSION   NULL,
+    CONSTRAINT [PK_Texte_Lettre] PRIMARY KEY CLUSTERED ([TELE_ID] ASC)
+);
+
+
+

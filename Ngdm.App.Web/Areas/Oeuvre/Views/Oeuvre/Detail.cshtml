@@ -1,0 +1,101 @@
+﻿@model Ngdm.App.ViewModels.VMOeuvre
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Tools;
+<script type="text/javascript">
+    // Fabrication Objet MVVM client (JS) : Important -> Le module Oeuvre est compatbile MVVM
+    var oeuvreRawDataItem = @Html.Raw(Json.Encode(Model));
+</script>
+<!-- Barre nav bootstrap Ecran Détail -->
+<div class="collapse navbar-collapse">
+    <div class="nav navbar-nav">
+        <h4>@ViewBag.Title</h4>
+    </div>
+    <div class="nav navbar-btn pull-right">
+
+        <!-- Bouton Enregistrer -->
+        @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Enregistrer, drawParent: false,
+                    dataBindAttr: "events:{click:beforeSave}")
+
+        <!-- Bouton Annuler -->
+        @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Annuler, drawParent: false,
+                    dataBindAttr: "events:{click:close}")
+
+        <!-- Bouton Fermer -->
+        @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Fermer, drawParent: false,
+                    dataBindAttr: "events:{click:close}, invisible:isEditable, enabled:true")
+    </div>
+</div>
+<div class="row">
+    @Html.NeoMvcControls().NeoFieldBoxHidden("Type d'oeuvre", m => m.OEUV_TYPE, col_md: 3)
+</div>
+<div class="row">
+    @*<form id="frmOeuvreFiche">   PLUS BESOIN DE FORM car post lors du save du viewModel Json *@
+    @(Html.Kendo().TabStrip()
+    .Name("oeuvreTabStrip")
+    //.Events(events => events.Select("talentTabStrip_OnSelect"))
+    .Animation(animation =>
+    animation.Open(effect =>
+    effect.Fade(FadeDirection.In))).Items(tabstrip =>
+    {
+    // Onglet "Données principales"
+    tabstrip.Add().Text("Données").Selected(true).Content(
+        @<text>
+            <div id="divOeuvreDonnee">
+                @Html.Partial("OeuvreViews/OeuvreDonnee")
+            </div>
+        </text>);
+
+        // Onglet "Historique titre"
+        tabstrip.Add().Text("Historique titre").Enabled(!Model.IsNewOeuvre).Content(
+            @<text>
+                <div id="divOeuvreHT">
+                    @{
+                        if (Model.IsNewOeuvre == false)
+                        {
+                            @Html.Partial("OeuvreViews/OeuvreHistTitre")
+                        }
+                    }
+                </div>
+            </text>);
+
+        // Onglet "Historique Editeur / Historique Producteur"
+        tabstrip.Add().Text(string.Format("Historique {0}", Model.LabelProducteur)).Enabled(!Model.IsNewOeuvre && Model.OEUV_TYPE != "DIV").Content(
+            @<text>
+                <div id="divOeuvreHP">
+                    @{
+                        if (Model.IsNewOeuvre == false)
+                        {
+                            @Html.Partial("OeuvreViews/OeuvreHistProd")
+                        }
+                    }
+                </div>
+            </text>);
+
+        // Onglet "Oeuvre dépendantes"
+        tabstrip.Add().Text("Oeuvre dépendantes").Enabled(!Model.IsNewOeuvre).Content(
+            @<text>
+                <div id="divOeuvreOD">
+                    @{
+                        if (Model.IsNewOeuvre == false)
+                        {
+                            @Html.Partial("OeuvreViews/OeuvresDepDependantes")
+                        }
+                    }
+                </div>
+            </text>);
+
+        // Onglet "Financement"
+        if (Model.IsNewOeuvre == false)
+        {
+            tabstrip.Add().Text("Financement").Content(
+                    Html.Action("OeuvreArchiveFinancement", "OeuvreArchive", new { idOeuvre = Model.OEUV_ID, listMode = EnumListMode.ListOeuvreDocArchiveFinancement }).ToString()
+                    );
+        }
+    })
+    )
+    @*</form>*@
+</div>

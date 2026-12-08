@@ -1,0 +1,28 @@
+﻿
+@using Ngdm.App.ViewModels.Navigation;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions;
+@model VMDataItemSelector
+@{
+
+    <div class="col-md-12">
+        <div class="form-group">
+            <div class="col-md-3" style="padding-right:0px;">
+                <label class="control-label">@ViewBag.LabelText.ToString()</label>
+            </div>
+            <div class="col-md-8">
+
+                <input data-role="autocomplete"
+                       data-placeholder=""
+                       data-value-primitive="false"
+                       data-text-field="ItemLabel"
+                       data-bind="value:@ViewBag.selectedItem.ToString(),
+                              source: @ViewBag.paramDataSource" style="width:100%" />
+            </div>
+        </div>
+    </div>
+}
+
+
+
+

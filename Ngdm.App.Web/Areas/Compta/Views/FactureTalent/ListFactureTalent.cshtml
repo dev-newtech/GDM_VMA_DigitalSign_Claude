@@ -1,0 +1,141 @@
+﻿@model Ngdm.App.ViewModels.VMFacture_Remuneration
+@using Ngdm.App.Extensions.Utils;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+
+<div class="k-content">
+
+    <div class="container-fluid">
+        <div class="form-horizontal" id="factureTalentList">
+
+            @(Html.NeoMvcControls().NeoGrid<VMFacture_Remuneration, decimal?>(sortWith: a => a.FARE_RANG,
+    readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction
+    , actions: ((NavigationContext)ViewBag.NavCtx).BtnActions
+    , gridHeight: 220
+    , gridSortable: true
+    , gridPageable: false
+    , serverOperations: false
+    //Const C_FLEX_FORMAT = "<ID|<Type|^Rang|Mont (HT ou Brut)
+    //|>CSG Déductible|>CSG non Déductible|>RDS non Déductible|>Retenue à la source
+    //|<Code TVA |<Taux TVA|^Mont TVA|<Mont TTC|^Mode réglement|<Date d'exigibilité
+    //|<Numéro|<Monnaie|<Tiers Payeur|<Tiers Payé|<Comptable|<Commentaire|<Référence
+    //|<Date édition|<Date Créa.|<Date Modif.|<Opérateur"
+    /*
+          strSQLSelect.AppendLine(" SELECT FARE_ID, FARE_RANG, FARE_STAT, FARE_MONT_BRUT_HT, FARE_CSG_DEDU, ");
+                strSQLSelect.AppendLine(" FARE_CSG_NON_DEDU, FARE_RDS_NON_DEDU, FARE_RETE_SOUR, ");
+                strSQLSelect.AppendLine(" TTVA_CODE,FARE_TVA_TAUX, FARE_MONT_TVA, FARE_MONT_TTC, FARE_MODE_REGL, FARE_DATE_EXIG, FARE_NUME, ");
+                strSQLSelect.AppendLine(" FARE_MONN_CODE, FARE_TIER_PAYR, FARE_TIER_PAYE, COMP_CODE, FARE_COMM, ");
+                strSQLSelect.AppendLine(" FARE_REFE, FARE_DATE_EDIT, FARE_DATE_MODI, FARE_DATE_CREA, FARE_OPER_CODE, ");
+                strSQLSelect.AppendLine(" FARE_DATE_RAPP, FARE_NOMB_RAPP, ECHE_ID, SOCI_CODE, ");
+                strSQLSelect.AppendLine(" FARE_ASSU_TVA, ANNEE_COMPTA, ");
+    */
+
+    )
+
+                      // appelant
+                      .Columns(columns =>
+                      {
+
+                          columns.Bound(c => c.FARE_ID).Title("ID").Width(40)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("FARE_ID")).Hidden(true);
+
+                          columns.Bound(c => c.FARE_NUME).Title("Num. Fact.").Width(90)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("FARE_NUME"));
+
+                          columns.Bound(c => c.FARE_DATE_EDIT).Title("Date Fact.").Width(80)
+                            .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("FARE_DATE_EDIT"));
+
+                          // TYPE ??
+                          //columns.Bound(c => c.CMPT_DATE).Title("Date").Width(50);
+
+                          columns.Bound(c => c.FARE_RANG).Title("Rang").Width(50)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("FARE_RANG"));
+
+                          columns.Bound(c => c.FARE_STAT).Title("Type").Width(50);
+
+                          columns.Bound(c => c.FARE_MONT_BRUT_HT).Title("Mont (HT ou Brut)").Width(120)
+                            .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("FARE_MONT_BRUT_HT"));
+
+                          columns.Bound(c => c.FARE_CSG_DEDU).Title("CSG Déductible").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("FARE_CSG_DEDU"));
+
+                          columns.Bound(c => c.FARE_CSG_NON_DEDU).Title("CSG non Déductible").Width(120)
+                            .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("FARE_CSG_NON_DEDU"));
+
+                          columns.Bound(c => c.FARE_RDS_NON_DEDU).Title("RDS non Déductible").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("FARE_RDS_NON_DEDU"));
+
+                          columns.Bound(c => c.FARE_RETE_SOUR).Title("Retenue à la source").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("FARE_RETE_SOUR"));
+
+                          columns.Bound(c => c.TTVA_CODE).Title("Code TVA").Width(50);
+
+                          columns.Bound(c => c.FARE_TVA_TAUX).Title("Taux TVA").Width(50)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRCT("FARE_TVA_TAUX"));
+
+                          columns.Bound(c => c.FARE_MONT_TVA).Title("Mont TVA").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("FARE_MONT_TVA"));
+
+                          columns.Bound(c => c.FARE_MONT_TTC).Title("Mont TTC").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("FARE_MONT_TTC"));
+
+                          columns.Bound(c => c.FARE_MODE_REGL).Title("Mode réglement").Width(80);
+
+                          columns.Bound(c => c.FARE_DATE_EXIG).Title("Date d'exigibilité").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("FARE_DATE_EXIG"));
+
+                          columns.Bound(c => c.FARE_NUME).Title("Numéro").Width(80)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("FARE_NUME"));
+
+                          columns.Bound(c => c.FARE_MONN_CODE).Title("Monnaie").Width(100);
+
+                          columns.Bound(c => c.FARE_TIER_PAYR).Title("Tiers Payeur").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("FARE_TIER_PAYR"));
+
+                          columns.Bound(c => c.FARE_TIER_PAYE).Title("Tiers Payé").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("FARE_TIER_PAYE"));
+
+                          columns.Bound(c => c.COMP_CODE).Title("Comptable").Width(80)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("COMP_CODE"));
+
+                          columns.Bound(c => c.FARE_COMM).Title("Commentaire").Width(240);
+                          columns.Bound(c => c.FARE_REFE).Title("Référence").Width(100)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("FARE_REFE"));
+
+
+                          //|<Date édition|<Date Créa.|<Date Modif.|<Opérateur"
+
+                          columns.Bound(c => c.FARE_DATE_CREA).Title("Date Créa").Width(120)
+                            .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("FARE_DATE_CREA"));
+
+                          columns.Bound(c => c.FARE_DATE_MODI).Title("Date Modif").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("FARE_DATE_MODI"));
+
+                          columns.Bound(c => c.FARE_OPER_CODE).Title("Opérateur").Width(80);
+
+
+
+                      })
+                      .Events(e => e.Change("SelectFactureTalent"))
+                      .DataSource(dataSource => dataSource
+                                            .Ajax()
+                                            .Aggregates(aggregates =>
+                                            {
+                                                aggregates.Add(p => p.FARE_ID).Max();
+                                            }))
+            )
+
+
+        </div>
+        <div class="form-horizontal collapse" id="factureTalentDetail">
+            @{
+                Html.RenderPartial("FactureTalent");
+            }
+        </div>
+
+
+    </div>
+
+</div>

@@ -1,0 +1,67 @@
+﻿@model Ngdm.App.ViewModels.VMClause
+@using Ngdm.App.Extensions.Utils;
+
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+<div class="container-fluid">
+    <div class="container-fluid" id="decompteListContainer">
+        @(Html.NeoMvcControls().NeoGrid<VMDecompte, string>
+    (
+    readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction
+    , actions: ((NavigationContext)ViewBag.NavCtx).BtnActions
+    , gridPageable: false
+    , gridHeight: 320
+    , gridSortable: true
+    , serverOperations: false // peu de donnée donc intéressant côté perf (pas de soucis pour limite Json)
+    , gridFiltrable: false
+    ).HtmlAttributes(new { @style = "margin-bottom:10px" })
+    .Columns(columns =>
+    {
+        @*"<Numéro|^Date|>Entrées|>Montants base|>Rému.|>Comm.|>Supp.|>Ech."
+        *@
+     //MCA 13/02/2018:    bug: en cas de modif selectionner l'item modifié 
+        columns.Bound(c => c.DECO_ID).Title("id").Width(60)
+        .ClientTemplate(NeoGridUtils.ClientTemplate_ID("DECO_ID")).Hidden();
+        columns.Bound(c => c.DECO_RANG).Title("Numéro").Width(60);
+        //.ClientTemplate(NeoGridUtils.ClientTemplate_ID("DECO_RANG"));
+
+        columns.Bound(c => c.DECO_DATE).Title("Date").Width(100)
+        .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("DECO_DATE"));
+
+        columns.Bound(c => c.DECO_NOMB).Title("Entrées").Width(100)
+        .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("DECO_NOMB"));
+
+        columns.Bound(c => c.DECO_BASE).Title("Montants base").Width(150)
+        .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("DECO_BASE"));
+
+        columns.Bound(c => c.DECO_REMU_TALE).Title("Rémunération").Width(150)
+        .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("DECO_REMU_TALE"));
+
+        columns.Bound(c => c.DECO_COMM_MONT).Title("commission").Width(150)
+        .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("DECO_COMM_MONT"));
+
+        columns.Bound(c => c.DECO_SUPP).Title("Supprimé (oui/non)").Width(150)
+        .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("DECO_SUPP"));
+            
+    }).Events(e => e.Change("SelectDecompte"))
+
+        )
+
+    </div>
+    <div class="collapse" id="decompteDetail">
+        @{
+            Html.RenderPartial("Decompte");
+        }
+    </div>
+    @*<div class="collapse" id="archiveDecompte">
+            @{
+                Html.RenderAction("List", "DocumentArchiveDec",
+                    new { Area = "GestionArchives", listMode = EnumListMode.ListDocumentDecompte});
+            }
+        </div>*@
+
+</div>

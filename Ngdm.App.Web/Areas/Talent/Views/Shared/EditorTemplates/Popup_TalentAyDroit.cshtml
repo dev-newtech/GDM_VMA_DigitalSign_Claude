@@ -1,0 +1,58 @@
+﻿@using Ngdm.RefData.ViewModels.Core
+@using Ngdm.App.Enums.Core;
+@using Ngdm.RefData.ViewModels;
+@using Ngdm.App.ViewModels;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Core.RefData;
+@model VMHerite
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-6">
+            <div class="col-md-10">
+
+                <div class="form-group">
+                    <label class="control-label col-md-2">ID Ayant Droit</label>
+                    <div class="col-md-2" id="SelectorContainerId">
+                        <input name="AYAN_ID" class="k-textbox input-disabled"
+                               data-bind="enabled: isEditable,value:AYAN_ID" id="AYAN_ID"
+                               readonly="readonly" style="width:120%" />
+                    </div>
+                    <div class="col-md-2">
+                        <button onclick="selectAyantDroitFromHerite()" style="width: 37px"
+                                class="k-button" 
+                                tabindex="0">
+                            ...
+                        </button>
+                    </div>
+                    <button onclick="showAyantDroit(DataGridPopupEditingItems.GridTalentAyDroit.AYAN_ID)" class="k-button k-primary" tabindex="1" style="width:80px">Visualiser</button>
+                </div>
+
+                @*@{
+                    Html.RenderAction("DataItemSelection", "Navigation", new
+                    {
+                        Area = "",
+                        listMode = EnumListMode.Selector_AyantDroitTalent,
+                        popupTitle = "Ayant droit : Sélection",
+                        popupWidth = "1150px",
+                        popupHeight = "600px",
+                        selectionDisabled = false,
+                        layout = EnumDataItemPickerLayout.OnlyId
+                    });
+                }
+                <button onclick="showAyantDroit(DataGridPopupEditingItems.GridTalentAyDroit.AYAN_ID)" class="k-button k-primary" tabindex="1" style="width:80px">Visualiser</button>*@
+
+            </div>
+            @Html.NeoMvcControls().NeoFieldBox("Nom", m => m.Ayant_droit.AYAN_NOM, col_md: 10, label_col_md: 2, box_col_md: 6, width: 100, unity: "%", readOnly: true)
+            @Html.NeoMvcControls().NeoFieldBox("Prénom", m => m.Ayant_droit.AYAN_PREN, col_md: 10, label_col_md: 2, box_col_md: 6, width: 100, unity: "%", readOnly: true)
+        </div>
+        <div class="col-md-5">
+            @Html.NeoMvcControls().NeoFieldBox("Civilité", m => m.Ayant_droit.CIVI_CODE, col_md: 10, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true)
+            @Html.NeoMvcControls().NeoNumericText("Pourcentage", m => m.HERI_POUR, col_md: 10, label_col_md: 4, box_col_md: 3
+           , width: 100, unity: "%", numericNDecimal: 2, numericMinValue: 0, numericMaxValue: 100, labelAfter: "%")
+        </div>
+    </div>
+</div>
+@(Html.NeoMvcControls().NGDMCtrlSupp(footerCheckExp: m => m.HERI_SUPP_BOOL, footerOperateurExp: m => m.HERI_OPER_CODE,
+    footerSuppDateExp: m => m.HERI_SUPP_EFFE, footerCreaDateExp: m => m.HERI_DATE_CREA, footerModiDateExp: m => m.HERI_DATE_MODI))

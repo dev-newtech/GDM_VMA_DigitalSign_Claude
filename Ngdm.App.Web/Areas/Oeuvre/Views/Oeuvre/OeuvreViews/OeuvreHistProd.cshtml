@@ -1,0 +1,66 @@
+﻿@model Ngdm.App.ViewModels.VMOeuvre
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Kendo.Mvc.UI;
+
+<div id="divOuvreHistoProducteurTab" class="container">
+    <div class="row">
+        <div class="col-md-10">
+            @(Html.NeoMvcControls().NeoRefDataMultiBox(string.Format("{0} courant", Model.LabelProducteur), propertyNames: new List<string>() { "OEUV_PROD_DROI", "OEUV_PROD_DROI_NOM" },
+            widths: new List<int>() { 25, 60 }, allReadOnly: new List<bool>() { true, true }, col_md: 12, label_col_md: 2, box_col_md: 8
+            , isRequired: false, unity: "%"))
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-md-10">
+            @{
+                Html.RenderAction("DataItemSelection", "Navigation", new
+                {
+                    Area = "",
+                    listMode = EnumListMode.Selector_ContractantCourantOeuvre,
+                    popupTitle = string.Format("{0} courant: Sélection", Model.LabelProducteurNouveau),
+                    popupWidth = "1150px",
+                    popupHeight = "600px",
+                    selectionDisabled = false,
+                    layout = EnumDataItemPickerLayout.DefaultLong,
+                    overrideLabelWithText = Model.LabelProducteurNouveau
+                });
+
+            }
+        </div>
+    </div>
+
+    <!-- Barre nav bootstrap Ecran Détail -->
+    <div class="collapse navbar-collapse">
+        <div class="nav navbar-btn  pull-right">
+
+
+            <!-- Bouton Modifier contractant courant -->
+            @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.ModifierContractant, col_md: 5, subview: "OeuvHistProd", drawParent: false)
+            <!-- Bouton Munter contractant courant -->
+            @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.MuterContractant, col_md: 5, subview: "OeuvHistProd", drawParent: false))
+        </div>
+    </div>
+
+    <div class="row">
+
+        @(Html.NeoMvcControls().NeoSubGridReadOnly<VMHistorique_Producteur>(readDataJsFunction: "GetCurrentOeuvre", gridAutoBind: true)
+        .Columns(columns =>
+        {
+            columns.Bound(p => p.HIST_PROD_ID).Visible(false);
+            columns.Bound(p => p.OEUV_ID).Visible(false);
+            columns.Bound(p => p.CONT_ID).Title("Code").Width(80);
+            columns.Bound(p => p.CONT_NOM).Title(string.Format("Ancien nom {0}", Model.LabelProducteur.ToLower())).Width(280);
+            columns.Bound(p => p.HIST_PROD_DATE_CREA).Format("{0:dd/MM/yyyy}").Title("Date mutation").Width(120).HtmlAttributes(new { @class = "text-center" });
+            columns.Bound(p => p.HIST_PROD_OPER_CODE).Title("Opérateur").Width(80).HtmlAttributes(new { @class = "text-center" });
+
+        })
+        )
+
+    </div>
+</div>

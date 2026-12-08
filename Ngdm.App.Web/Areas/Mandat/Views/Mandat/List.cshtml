@@ -1,0 +1,291 @@
+﻿@model Ngdm.App.ViewModels.VMMandat
+@using Ngdm.App.Extensions.Utils;
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@{
+    // Écran Mandats : nombre de lignes par page selon la hauteur de l'écran, sans défilement vertical
+    // (pageSizeSelonEcran, gridMethods.js). Seulement dans le mode principal de la liste : les sous-listes
+    // d'autres écrans et les fenêtres de sélection gardent leur affichage.
+    bool pageSizeSelonEcranActif = (EnumListMode)ViewBag.ListMode == EnumListMode.ListMandat;
+
+    // Nouveau design (écran principal uniquement) : gabarits d'affichage de certaines colonnes.
+    // Ailleurs, chaque colonne garde son affichage d'origine.
+    bool design = pageSizeSelonEcranActif;
+    // Les gabarits appellent des fonctions JavaScript (définies plus bas, avant la grille) : aucune condition ni
+    // apostrophe imbriquée dans le gabarit Kendo, qui sinon peut échouer à la compilation (« Invalid template »).
+    Func<string, string> tplTexte = champ => "#: mlTexte(data." + champ + ") #";
+    Func<string, string> tplCode = champ => "#= mlCode(data." + champ + ") #";
+    Func<string, string> tplMois = champ => "#: mlMois(data." + champ + ") #";
+    string tplType = "#= mlType(data.TYMA_CODE) #";
+    string tplResil = "#= mlResil(data.MAND_DATE_RESI) #";
+    string tplFin = "#= mlFin(data.MAND_DATE_FIN) #";
+}
+@if (pageSizeSelonEcranActif)
+{
+    <style>
+        #mandatList .k-grid,
+        #mandatList .k-grid-content { height: auto !important; }
+
+        /* Nouveau design de la liste des mandats (écran principal uniquement), même habillage que la liste des talents.
+           Toutes les colonnes, tous les filtres et tous les boutons de GDM sont conservés. */
+        .ml-design .k-grid { border: 1px solid #e3e8ee; border-radius: 8px; overflow: hidden; background: #fff; }
+
+        /* Barre d'outils : titre, nombre de mandats, boutons GDM */
+        .ml-design .k-grid-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e3e8ee; }
+        .ml-design .ml-titre { font-size: 20px; font-weight: 700; color: #1b2430; }
+        .ml-design .ml-compte { color: #5f6b7a; }
+        .ml-design .k-grid-toolbar > .pull-right { float: none; margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+        .ml-design .k-grid-toolbar .k-button { border: 1px solid #e3e8ee; background: #fff; color: #1b2430; border-radius: 6px; padding: 5px 12px; box-shadow: none; }
+        .ml-design .k-grid-toolbar .k-button:hover { background: #f2f6fb; }
+        .ml-design .k-grid-toolbar .k-button[btn-action-id="Visualiser"] { background: #2f6db0; border-color: #2f6db0; color: #fff; }
+        .ml-design .k-grid-toolbar .k-button[btn-action-id="Visualiser"]:hover { background: #285e98; }
+
+        /* Recherche rapide et filtres actifs */
+        .ml-design .ml-barre { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: #f8fafc; border-bottom: 1px solid #e3e8ee; }
+        .ml-design .ml-recherche { flex: 1 1 280px; display: flex; align-items: center; gap: 8px; margin: 0; background: #fff; border: 1px solid #e3e8ee; border-radius: 6px; padding: 0 10px; font-weight: normal; color: #5f6b7a; }
+        .ml-design .ml-recherche input { flex: 1; min-width: 0; border: 0; padding: 7px 0; background: transparent; color: #1b2430; outline: none; }
+        .ml-design .ml-recherche:focus-within { border-color: #2f6db0; box-shadow: 0 0 0 2px rgba(47, 109, 176, .15); }
+        .ml-design .ml-filtres { display: flex; gap: 6px; flex-wrap: wrap; }
+        .ml-design .ml-filtre { display: inline-flex; align-items: center; gap: 4px; background: #e8f0fa; color: #1c4a80; border: 1px solid #2f6db0; border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 13px; }
+        .ml-design .ml-filtre button { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0 6px; font-size: 13px; }
+
+        /* En-têtes de colonnes */
+        .ml-design .k-grid-header th.k-header { background: #fff; color: #5f6b7a; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; border-color: #e3e8ee; }
+        .ml-design .k-grid-header th.k-header .k-link { color: inherit; }
+        .ml-design .k-grid-header .k-grid-filter { border-radius: 4px; }
+        .ml-design .k-grid-header .k-grid-filter.k-state-active { background: #2f6db0; }
+        .ml-design .k-grid-header .k-grid-filter.k-state-active .k-icon { filter: brightness(0) invert(1); }
+
+        /* Lignes : survol, sélection, colonne ID Tal. figée pendant le défilement horizontal */
+        .ml-design .k-grid-content td { padding: 8px 12px; border-color: #e3e8ee; color: #1b2430; background: #fff; }
+        .ml-design .k-grid-content tr.k-alt td { background: #fff; }
+        .ml-design .k-grid-content tr:hover td { background: #f2f6fb; }
+        .ml-design .k-grid-content tr.k-state-selected,
+        .ml-design .k-grid-content tr.k-state-selected td { background: #e8f0fa !important; color: #1b2430 !important; }
+        .ml-design .k-grid-header th:first-child,
+        .ml-design .k-grid-content td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 #e3e8ee; }
+        .ml-design .k-grid-content tr.k-state-selected td:first-child { box-shadow: inset 3px 0 0 #2f6db0, 1px 0 0 #e3e8ee; }
+
+        /* Contenu des cellules */
+        .ml-design td .pull-right { float: none !important; }
+        .ml-design .ml-code { display: inline-block; min-width: 30px; background: #e8f0fa; color: #1c4a80; border-radius: 4px; font-size: 11px; font-weight: 700; padding: 4px 6px; text-align: center; }
+        .ml-design .ml-code:empty { display: none; }
+        .ml-design .ml-type { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #e8f0fa; color: #1c4a80; font-size: 12px; font-weight: 600; }
+        .ml-design .ml-type:empty { display: none; }
+        .ml-design .ml-type-AAV { background: #fdf1dc; color: #9a5b00; }
+        .ml-design td .label-purple { background: #e3f4ea !important; color: #1e7b4f !important; border-radius: 999px; }
+        .ml-design td .label-danger { background: #eef0f3 !important; color: #6b7280 !important; border-radius: 999px; }
+        .ml-design .ml-fin-passee { color: #b42318; font-weight: 600; }
+        .ml-design .ml-resil { color: #9a5b00; font-weight: 600; }
+        .ml-design .ml-etat { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+        .ml-design .ml-etat-termine { background: #fdecea; color: #b42318; }
+        .ml-design .ml-etat-resilie { background: #fdf1dc; color: #9a5b00; }
+
+        /* Pagination */
+        .ml-design .k-pager-wrap { background: #fff; border-top: 1px solid #e3e8ee; padding: 8px 12px; color: #5f6b7a; }
+        .ml-design .k-pager-numbers .k-state-selected { background: #2f6db0; border-color: #2f6db0; color: #fff; border-radius: 6px; }
+        .ml-design .k-pager-numbers .k-link { border-radius: 6px; }
+    </style>
+}
+<script>
+    // Affichage des cellules de la liste des mandats (gabarits de colonnes). Le texte est toujours encodé.
+    function mlTexte(v) { return v === null || v === undefined ? "" : v; }
+    function mlCode(v) { return v ? "<span class=\"ml-code\">" + kendo.htmlEncode(v) + "</span>" : ""; }
+    function mlMois(v) { return v ? v + " mois" : ""; }
+    function mlType(v) {
+        if (!v) { return ""; }
+        var code = kendo.htmlEncode(v);
+        return "<span class=\"ml-type ml-type-" + code + "\">" + code + "</span>";
+    }
+    function mlDate(d) { return kendo.toString(d, "dd/MM/yyyy"); }
+    function mlResil(d) {
+        return d ? "<span class=\"ml-resil\">" + mlDate(d) + "</span> <span class=\"ml-etat ml-etat-resilie\">Résilié</span>" : "";
+    }
+    function mlFin(d) {
+        if (!d) { return ""; }
+        var aujourdhui = new Date(); aujourdhui.setHours(0, 0, 0, 0);
+        return d < aujourdhui
+            ? "<span class=\"ml-fin-passee\">" + mlDate(d) + "</span> <span class=\"ml-etat ml-etat-termine\">Terminé</span>"
+            : mlDate(d);
+    }
+</script>
+<div class="col-md-12 @(design ? "ml-design" : "")" id="mandatList">
+    @(Html.NeoMvcControls().NeoGrid<VMMandat, decimal>(sortWith: a => a.MAND_ID
+, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions,
+    pageSize: ((NavigationContext)ViewBag.NavCtx).GridPageSize
+    , listMode: ((EnumListMode)ViewBag.ListMode)
+    , gridSortable: true, gridFiltrable: true)
+                      .Columns(columns =>
+                      {
+                          /*
+
+= "<ID Tal.|<Nom|<Prénom|^Agt|^Métier|^Typ.|^Effect.|" & _
+                                "^Début|^Dur.init.|^Rec.|^Dur.rec.|^Préav.|^Résil.|^Fin|" & _
+                                "<Cpte|<ID Mand.|^Créa.Tal.|^Mand.Mod.|^Opé."
+                                Voir avec Marwa dans qelles colonnes on utilise NeoGridUtils.ClientTemplate_XX
+
+                        */
+
+                          columns.Bound(p => p.TALE_ID).Sortable(true).Title("ID Tal.").Width(80)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("TALE_ID"));
+
+                          columns.Bound(p => p.TALE_PSEU_NOM).Sortable(true).Title("Nom").Width(100)
+                           .Filterable(filter =>
+                           {
+                               filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                               .Messages(messages => messages.Info("Nom Talent :").Filter("Appliquer").Clear("Annuler"));
+                           });
+                          columns.Bound(p => p.TALE_PSEU_PREN).Title("Prénom").Width(100).Filterable(false);
+                          columns.Bound(p => p.Agent).Title("Agt").Width(80)
+                          .ClientTemplate(design ? tplCode("Agent") : tplTexte("Agent"))
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                              .Messages(messages => messages.Info("Code Agent :").Filter("Appliquer").Clear("Annuler"));
+                          });
+                          columns.Bound(p => p.METI_CODE).Title("Métier").Width(80)
+                           .ClientTemplate(design ? tplCode("METI_CODE") : tplTexte("METI_CODE"))
+                           .Filterable(filter =>
+                           {
+                               filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                               .Messages(messages => messages.Info("Métier :").Filter("Appliquer").Clear("Annuler"));
+                           }); 
+                          columns.Bound(p => p.TYMA_CODE).Title("Typ.").Width(80)
+                           .ClientTemplate(design ? tplType : tplTexte("TYMA_CODE"))
+                           .Filterable(filter =>
+                              {
+                                  filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                                  .Messages(messages => messages.Info("Type:").Filter("Appliquer").Clear("Annuler"));
+                              });
+                          columns.Bound(p => p.TALE_REPR).Title("Effect.").Width(60).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("TALE_REPR"));
+                          columns.Bound(p => p.MAND_DATE_DEBU).Title("Début").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MAND_DATE_DEBU"));
+                          columns.Bound(p => p.MAND_DURE_INIT).Title("Dur.init").Width(60).Filterable(false)
+                          .ClientTemplate(design ? tplMois("MAND_DURE_INIT") : tplTexte("MAND_DURE_INIT"));
+
+                          columns.Bound(p => p.MAND_TACI_RECO).Title("Rec.").Width(50).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("MAND_TACI_RECO"));
+                          columns.Bound(p => p.MAND_DURE_TACI).Title("Dur.rec").Width(60).Filterable(false)
+                          .ClientTemplate(design ? tplMois("MAND_DURE_TACI") : tplTexte("MAND_DURE_TACI"));
+                          columns.Bound(p => p.MAND_PREA_1).Title("Préav.").Width(60).Filterable(false)
+                          .ClientTemplate(design ? tplMois("MAND_PREA_1") : tplTexte("MAND_PREA_1"));
+                          columns.Bound(p => p.MAND_DATE_RESI).Title("Résil.").Width(80).Filterable(false)
+                          .ClientTemplate(design ? tplResil : NeoGridUtils.ClientTemplate_DATE("MAND_DATE_RESI"));
+                          columns.Bound(p => p.MAND_DATE_FIN).Title("Fin").Width(80).Filterable(false)
+                          .ClientTemplate(design ? tplFin : NeoGridUtils.ClientTemplate_DATE("MAND_DATE_FIN")).Filterable(false);
+                          columns.Bound(p => p.MAND_COMP_SOCI).Title("Cpte").Width(70).Filterable(false);
+                          columns.Bound(p => p.MAND_ID).Title("ID Mand.").Width(70).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("MAND_ID")).Filterable(false);
+                          columns.Bound(p => p.TALE_DATE_CREA).Title("Créa. Tal.").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("TALE_DATE_CREA")).Filterable(false);
+                          columns.Bound(p => p.MAND_DATE_MODI).Title("Mand. Mod").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MAND_DATE_MODI")).Filterable(false);
+                          columns.Bound(p => p.MAND_OPER_CODE).Title("Opé.").Width(60).Filterable(false);
+                      }).Excel(excel => excel
+                    .FileName("Liste_MvtFonds.xlsx")
+                    .Filterable(true)
+                    .AllPages(true)
+                    // Ce proxy url ne sera jamais appelé sur Chrome, car :
+                    // Used in browsers that don't support saving files
+                    // from JavaScript. Mais il faut le garder
+                    .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
+                    )
+    )
+</div>
+<div class="col-md-12 collapse" id="mandatDetail">
+    @{
+        Html.RenderPartial("Mandat");
+    }
+</div>
+
+@if (pageSizeSelonEcranActif)
+{
+    <script>
+        $(function () {
+            // Recherche rapide, filtres actifs et nombre de mandats au-dessus de la grille (nouveau design).
+            // S'appuie sur les filtres Kendo existants : un filtre de nom posé ici apparaît aussi dans le menu de la colonne.
+            var grille = $("#mandatList .k-grid").data("kendoGrid");
+            if (grille) {
+                var barreOutils = grille.wrapper.find(".k-grid-toolbar");
+                barreOutils.prepend('<span class="ml-titre">Mandats</span><span class="ml-compte" id="mlCompte"></span>');
+                barreOutils.after(
+                    '<div class="ml-barre">' +
+                    '<label class="ml-recherche" for="mlRecherche"><span class="fa fa-search" aria-hidden="true"></span>' +
+                    '<input type="search" id="mlRecherche" placeholder="Recherche rapide : nom du talent, ID talent ou ID mandat…" autocomplete="off" aria-label="Recherche rapide de mandats"></label>' +
+                    '<div class="ml-filtres" id="mlFiltres" aria-live="polite"></div>' +
+                    '</div>');
+
+                var OPERATEURS = { contains: "contient", startswith: "commence par", eq: "=", neq: "différent de" };
+                var minuterie = null;
+
+                // Filtres de la grille au premier niveau : un filtre simple, un groupe de colonne (et) ou le groupe
+                // « ou » de la recherche rapide par numéro (ID talent ou ID mandat).
+                function filtresHaut() {
+                    var f = grille.dataSource.filter();
+                    if (!f) { return []; }
+                    return f.filters ? f.filters.slice() : [f];
+                }
+                function estRechercheNumero(f) { return f.logic === "or"; }
+                function filtresPlats(f, liste) {
+                    if (f.filters) { for (var i = 0; i < f.filters.length; i++) { filtresPlats(f.filters[i], liste); } }
+                    else if (f.field) { liste.push(f); }
+                    return liste;
+                }
+                function contientChamp(f, champ) {
+                    return filtresPlats(f, []).some(function (x) { return x.field === champ; });
+                }
+                function appliquer(filtres) {
+                    grille.dataSource.filter(filtres.length ? { logic: "and", filters: filtres } : []);
+                }
+                function titreColonne(champ) {
+                    var col = grille.columns.filter(function (c) { return c.field === champ; })[0];
+                    return col && col.title ? col.title : champ;
+                }
+
+                $("#mlRecherche").on("input", function () {
+                    var texte = $.trim(this.value);
+                    clearTimeout(minuterie);
+                    minuterie = setTimeout(function () {
+                        // On retire l'ancienne recherche rapide (groupe numéro ou filtre de nom), puis on pose la nouvelle
+                        var filtres = filtresHaut().filter(function (f) { return !estRechercheNumero(f) && !contientChamp(f, "TALE_PSEU_NOM"); });
+                        if (/^\d+$/.test(texte)) {
+                            var n = parseInt(texte, 10);
+                            filtres.push({ logic: "or", filters: [{ field: "TALE_ID", operator: "eq", value: n }, { field: "MAND_ID", operator: "eq", value: n }] });
+                        } else if (texte) {
+                            filtres.push({ field: "TALE_PSEU_NOM", operator: "contains", value: texte });
+                        }
+                        appliquer(filtres);
+                    }, 400);
+                });
+
+                function rendreFiltres() {
+                    var zone = $("#mlFiltres").empty();
+                    $.each(filtresHaut(), function (i, haut) {
+                        var libelles = estRechercheNumero(haut)
+                            ? ["ID talent ou ID mandat = " + haut.filters[0].value]
+                            : filtresPlats(haut, []).map(function (f) { return titreColonne(f.field) + " " + (OPERATEURS[f.operator] || f.operator) + " « " + f.value + " »"; });
+                        var puce = $('<span class="ml-filtre"></span>').text(libelles.join(", "));
+                        var retirer = $('<button type="button">✕</button>').attr("aria-label", "Retirer le filtre " + libelles.join(", "));
+                        retirer.on("click", function () {
+                            if (estRechercheNumero(haut) || contientChamp(haut, "TALE_PSEU_NOM")) { $("#mlRecherche").val(""); }
+                            appliquer(filtresHaut().filter(function (f, j) { return j !== i; }));
+                        });
+                        zone.append(puce.append(retirer));
+                    });
+                    var total = grille.dataSource.total();
+                    $("#mlCompte").text(total + " mandat" + (total > 1 ? "s" : ""));
+                }
+                grille.bind("dataBound", rendreFiltres);
+                rendreFiltres();
+            }
+
+            pageSizeSelonEcran("mandatList");
+        });
+    </script>
+}

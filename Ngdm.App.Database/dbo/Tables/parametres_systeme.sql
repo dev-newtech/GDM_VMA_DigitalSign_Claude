@@ -1,0 +1,6 @@
+﻿CREATE TABLE [dbo].[parametres_systeme] (
+    [PASY_NOM_DONN] VARCHAR (50)  NOT NULL,
+    [PASY_DONN]     VARCHAR (200) NULL,
+    CONSTRAINT [PK_parametres_systeme] PRIMARY KEY NONCLUSTERED ([PASY_NOM_DONN] ASC) WITH (FILLFACTOR = 90)
+);
+

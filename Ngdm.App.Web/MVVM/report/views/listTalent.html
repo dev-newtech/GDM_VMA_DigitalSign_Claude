@@ -1,0 +1,362 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportListTalent">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Sélection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label">Nom</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" id="nom" name="nom" class="k-textbox" data-bind="value: paramNomTalent" placeholder="Nom" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label">Prenom</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" id="prenom" name="prenom" class="k-textbox" data-bind="value: paramPrenomTalent" placeholder="Prenom" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label">Sexe</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="ItemCode" data-text-field="ItemLabel"
+                                        data-bind="source: sexeDataSource, value: selectedSexe" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label">Statut talent</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="STAT_TALE_CODE" data-text-field="STAT_TALE_LIBE"
+                                        data-bind="source: statutTalentDataSource, value: selectedStatuTalent" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label">Agent</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="ItemCode" data-text-field="ItemLabel"
+                                        data-bind="source: agentDataSource, value: selectedAgent"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label">Assistant(e)</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="ASSI_CODE" data-text-field="ASSI_LIBE"
+                                        data-bind="source: assistantDataSource, value: selectedAssistant"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label">Presse</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="PRES_CODE" data-text-field="PRES_LIBE"
+                                        data-bind="source: presseDataSource, value: selectedPresse"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label">Comptable</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="COMP_CODE" data-text-field="COMP_LIBE"
+                                        data-bind="source: comptableDataSource, value: selectedComptable"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label">Spécialité</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="SPEC_CODE" data-text-field="SPEC_LIBE"
+                                        data-bind="source: specialiteDataSource, value: selectedSpecialite" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label">Inclu /exclus</label>
+                            </div>
+                            <div class="col-md-4">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="ItemCode" data-text-field="ItemLabel"
+                                        data-bind="source: inclusExclusDataSource, value: selectedInclusExclus"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="col-md-3" style="padding-left:0px;padding-right:0px; width:20%;">
+                                <label class="control-label">Date de naissance</label>
+                            </div>
+
+                            <div class="col-md-1">
+                                <label class="control-label text-right">Du</label>
+                            </div>
+                            <div class="col-md-3" style="padding-left:0px;">
+                                <input data-role="datepicker" data-bind="value: paramDateDebut" />
+                            </div>
+                            <div class="col-md-1">
+                                <label class="control-label">Au</label>
+                            </div>
+                            <div class="col-md-3" style="padding-left:0px;padding-right:0px;">
+                                <input data-role="datepicker" data-bind="value: paramDateFin" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Tri</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <!--
+                            <div class="col-md-4">
+                                <label class="control-label">Par talent</label>
+                            </div>
+                            -->
+                            <div class="col-md-6">
+                                <label class="control-label">Par talent</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="paramTri" id="TALENT" class="k-radio" value="TALENT" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="TALENT"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <!--
+                            <div class="col-md-4">
+                                <label class="control-label">Par agent</label>
+                            </div>
+                            -->
+                            <div class="col-md-6">
+                                <label class="control-label">Par agent</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="paramTri" id="AGENT" class="k-radio" value="AGENT" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="AGENT"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <!--
+                            <div class="col-md-7">
+                                <label class="control-label">Par date de naissance</label>
+                            </div>
+                            -->
+                            <div class="col-md-7">
+                                <label class="control-label">Par date de naissance</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="paramTri" id="DATE_NAIS" class="k-radio" value="DATE_NAIS" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="DATE_NAIS"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Format</h5>
+        </div>
+        <div class="panel-body" style="padding-bottom:0px;">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-6">
+                                    <label class="control-label">Liste</label>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="formatEdition" id="LISTE" class="k-radio" value="LISTE" data-bind="checked: formatEdition , events: { change: formatEditionChanged}" />
+                                    <label class="k-radio-label" for="LISTE"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="col-md-6">
+                                    <label class="control-label">Liste simplifiée (extérieur)</label>
+                                </div>
+                                <div class="col-md-1">
+                                    <input class="k-checkbox"
+                                           data-val="true"
+                                           id="listeSimplifie" name="listeSimplifie"
+                                           data-bind="checked: listeSimplifie, enabled:isEditionList"
+                                           type="checkbox">
+                                    <label class="k-checkbox-label" for="listeSimplifie"></label>
+                                    <input name="listeSimplifie" type="hidden">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-6">
+                                    <label class="control-label">Fiche individuelle</label>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="formatEdition" id="FICHE_INDIVIDUELLE" class="k-radio" value="FICHE_INDIVIDUELLE" data-bind="checked: formatEdition, events: { change: formatEditionChanged}" />
+                                    <label class="k-radio-label" for="FICHE_INDIVIDUELLE"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="col-md-8" />
+                                <div class="col-md-1">
+                                    <label class="control-label">Oui</label>
+                                </div>
+                                
+                                <div class="col-md-1">
+                                    <label class="control-label">Non</label>
+                                </div>
+                            </div>
+                        </div>
+                      </div>
+                        <div class="col-md-4" />
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label>Inclure N° de téléphone</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="paramInclureNumTel" id="paramInclureNumTel_OUI" class="k-radio" value="true" data-bind="disabled:isEditionList, checked: paramInclureNumTel" />
+                                    <label class="k-radio-label" for="paramInclureNumTel_OUI"></label>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="paramInclureNumTel" id="paramInclureNumTel_NON" class="k-radio" value="false" data-bind="disabled:isEditionList, checked: paramInclureNumTel" />
+                                    <label class="k-radio-label" for="paramInclureNumTel_NON"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4" />
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label>Inclure N° de portable</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="paramInclureNumPortable" id="paramInclureNumPortablel_OUI" class="k-radio" value="true" data-bind="disabled:isEditionList, checked: paramInclureNumPortable" />
+                                    <label class="k-radio-label" for="paramInclureNumPortablel_OUI"></label>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="paramInclureNumPortable" id="paramInclureNumPortablel_NON" class="k-radio" value="false" data-bind="disabled:isEditionList, checked: paramInclureNumPortable" />
+                                    <label class="k-radio-label" for="paramInclureNumPortablel_NON"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4" />
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label>Inclure nom réel</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="paramInclureNomReel" id="paramInclureNomReel_OUI" class="k-radio" value="true" data-bind="disabled:isEditionList, checked: paramInclureNomReel" />
+                                    <label class="k-radio-label" for="paramInclureNomReel_OUI"></label>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="paramInclureNomReel" id="paramInclureNomReel_NON" class="k-radio" value="false" data-bind="disabled:isEditionList, checked: paramInclureNomReel" />
+                                    <label class="k-radio-label" for="paramInclureNomReel_NON"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4" />
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label>Inclure donnée RIB</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="paramInclureDonneeRIB" id="paramInclureDonneeRIB_OUI" class="k-radio" value="true" data-bind="disabled:isEditionList, checked: paramInclureDonneeRIB" />
+                                    <label class="k-radio-label" for="paramInclureDonneeRIB_OUI"></label>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="paramInclureDonneeRIB" id="paramInclureDonneeRIB_NON" class="k-radio" value="false" data-bind="disabled:isEditionList, checked: paramInclureDonneeRIB" />
+                                    <label class="k-radio-label" for="paramInclureDonneeRIB_NON"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+
+        <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+            <button type="button" class="k-button" tabindex="0" style="width:30%" onclick="bindReportListTalentViewModel();">Défaut</button>
+            <button data-bind="events:{click: displayCrystallReport}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+            <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+        </div>
+    </div>
+</div>

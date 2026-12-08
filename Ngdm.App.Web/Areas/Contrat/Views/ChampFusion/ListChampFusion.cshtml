@@ -1,0 +1,29 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels.Fusion;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+<div class="container-fluid">
+    <div class="col-md-12">
+
+        @(Html.NeoMvcControls().NeoGrid<VMChampFusion, string>(sortWith: a => a.FieldName,
+        readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    gridHeight: 500,
+     idName: "FieldName",
+    listMode: ((EnumListMode)ViewBag.ListMode),
+    gridSortable: true,
+    gridFiltrable: true,
+    gridPageable: false,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+                      .Columns(columns =>
+                      {
+
+                          columns.Bound(p => p.FieldName).Title("Entête").Width(80);
+                          columns.Bound(p => p.FieldValue).Title("Données").Width(80);
+                      })
+        )
+
+    </div>
+</div>

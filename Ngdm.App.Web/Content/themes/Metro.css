@@ -1,0 +1,305 @@
+﻿/*
+
+Themes : 
+
+Bootstrap
+HightContrast
+Flat
+
+http://www.colorpicker.com
+
+:Couleur fond boutons menu haut
+{:CL_TOP_MENU_BG}
+DEFAULT : #135a90
+METRO	: #006100
+
+:Couleur de fond générale du thème 
+{:CL_MAIN_BG}
+DEFAULT : #135a90
+METRO	: #003300
+
+ :Couleur de fond title  / menu du thème 
+{:CL_MAIN_BG_TITLE}
+DEFAULT : #1976BD
+METRO	: #136B0D
+
+ Couleur dégradé du header 
+{:CL_HEADER_FLARE}
+DEFAULT : 10,153,230
+METRO	: 102,204,0
+
+ :Couleur dégradé du footer 
+{:CL_FOOTER_FLARE}
+DEFAULT : #000A99
+METRO	: #009942
+
+:Couleur fond de la sideBar
+{:CL_SIDEBAR_BG}
+DEFAULT : #153d6b
+METRO	: #003300;
+
+:Couleur bordure  +  selected  + search input
+{:CL_SIDEBAR_BRD_TAB_ACTIVE}
+DEFAULT : 9,122,183
+METRO	: 24,84,29
+
+:Couleur ligne de la fin de sidebar
+{:CL_SIDEBAR_BRD_BOTTOM}
+DEFAULT : #22262E
+METRO	: #252E25
+*/
+
+
+/* ########################   check box  ########################     */
+
+label.css-label-check
+{
+    background-image: url(/Content/images/check-metro.png);
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.bs .bs-navbar-nav > li > a,
+.bs .bs-navbar-nav > .bs-active > a:focus {
+	background: none repeat-x scroll 0 -257px #006100;
+}
+
+
+/* ########################   MAIN.CSS HEADER et FOOTER Styles  ########################     */
+
+div.enteteTitle, div.bodyTitle, div.actionTitle
+{
+    background-color: #136B0D;
+    background-image: -webkit-gradient(linear,0% 0%,100% 0%,from(rgba( 102,204,0,0)),color-stop(50%,rgba( 102,204,0,1)),to(rgba( 102,204,0,0)));
+    background-image: -webkit-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -moz-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -ms-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -o-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -webkit-radial-gradient(top center,ellipse farthest-side,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: -moz-radial-gradient(top center,ellipse farthest-side,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: -ms-radial-gradient(top center,ellipse farthest-side,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: -o-radial-gradient(top center,ellipse farthest-side,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: radial-gradient(top center,ellipse farthest-side,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    color: white;
+}
+
+#preheader > .background
+{
+    background-color: #003300;
+}
+#precontent
+{
+    z-index: 700;
+    margin-top:80px;
+    margin-bottom:40px;
+	background-color: #003300;
+}
+#prefooter
+{
+    z-index: 10;
+	background-color: #003300;
+}
+#precontent > .background
+{
+    background-color: #003300;
+}
+
+#header-inner
+{
+    background-color: #003300;
+    background-image: -webkit-gradient(linear,0% 0%,0% 100%,from(rgba( 102,204,0,1)),to(rgba( 102,204,0,0)));
+    background-image: -webkit-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -moz-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -ms-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -o-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -webkit-radial-gradient(top center,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: -moz-radial-gradient(top center,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: -ms-radial-gradient(top center,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: -o-radial-gradient(top center,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: radial-gradient(top center,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-position: 0 30px;
+}
+
+#primary-bar > .background > div.flare
+{
+    /*
+    background-image: -webkit-gradient(linear,0% 0%,0% 100%,from(rgba( 102,204,0,1)),to(rgba( 102,204,0,0)));
+    background-image: -webkit-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -moz-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -ms-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -o-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+    background-image: -webkit-radial-gradient(top center,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: -moz-radial-gradient(top center,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: -ms-radial-gradient(top center,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: -o-radial-gradient(top center,rgba( 102,204,0,1),rgba( 102,204,0,0));
+    background-image: radial-gradient(top center,rgba( 102,204,0,1),rgba( 102,204,0,0));*/
+}
+
+
+#header > .background,
+
+#prefooter > .background
+{
+    overflow: hidden;
+    background-color:  #003300;
+}
+
+#footer
+{
+    background-color: #003300;
+}
+
+    #footer > .background > div.flare > div
+    {
+        width: 50%;
+        height: 100%;
+        float: left;
+    }
+
+        #footer > .background > div.flare > div:first-child
+        {
+            filter: progid:DXImageTransform.Microsoft.gradient(GradientType=1, startColorstr=#009942, endColorstr=#009942);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient (GradientType=1, startColorstr=#009942, endColorstr=#009942)";
+        }
+
+        #footer > .background > div.flare > div + div
+        {
+            filter: progid:DXImageTransform.Microsoft.gradient(GradientType=1, startColorstr=#009942, endColorstr=#009942);
+            -ms-filter: "progid:DXImageTransform.Microsoft.gradient (GradientType=1, startColorstr=#009942, endColorstr=#009942)";
+        }
+
+    #footer > .background > div.flare
+    {
+        background-image: -webkit-gradient(linear,0% 0%,100% 0%,from(rgba( 102,204,0,0)),color-stop(50%,rgba( 102,204,0,1)),to(rgba( 102,204,0,0)));
+        background-image: -webkit-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+        background-image: -moz-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+        background-image: -ms-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+        background-image: -o-linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+        background-image: linear-gradient(left,rgba( 102,204,0,0) 0%,rgba( 102,204,0,1) 50%,rgba( 102,204,0,0) 100%);
+        background-color: #003300;
+    }
+
+    #footer > .background
+    {
+        background-color: #003300;
+    }
+
+/* #################################  KENDOxxx.CSS Override bordure des input de saisie ############################### */
+
+.k-textbox:focus, .k-autocomplete:focus, .k-dropdown-wrap:focus, .k-picker-wrap:focus, .k-numeric-wrap:focus
+{
+    border: 1.2px solid rgba( 102,204,0,1) !important;
+}
+
+.k-state-focused, .k-input:focus
+{
+    border: 1px solid rgba( 102,204,0,1)!important;
+}
+
+
+/* ################################# CloudAdmin.CSS : Override SideBar ############################### */
+
+/* Start Sidebar */
+#sidebar
+{
+    background: none repeat scroll 0 0 #003300;
+    border-bottom: 1px solid #252E25;
+}
+
+.sidebar-menu > ul > li > ul.sub > li.active > a,
+.sidebar-menu > ul > li > ul.sub > li > a:hover,
+.sidebar-menu > ul > li > ul.sub > li.current
+{
+    background: #003300 !important;
+}
+
+.sidebar-menu > ul > li > ul.sub > li > a:hover
+{
+    background: #003300 !important;
+}
+
+.sidebar-menu > ul > li.has-sub .sub
+{
+    background: none repeat scroll 0 0 #003300;
+    border-top: 1px solid #252E25;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1) inset;
+    position: relative;
+}
+
+.sidebar-menu > ul > li.has-sub.open > a,
+.sidebar-menu > ul > li.ui-tabs-active > a,
+.sidebar-menu > ul > li.ui-tabs-active > a
+{
+    background: rgba(24,84,29,1);
+}
+
+.sidebar-menu > ul
+{
+    border-bottom: 1px solid rgba(24,84,29,1) !important;
+    border-top: 1px solid rgba(24,84,29,1) !important;
+    list-style: outside none none;
+    margin: 15px 0 0;
+    padding: 0;
+}
+
+    .sidebar-menu > ul > li > a
+    {
+        border-bottom: 1px solid rgba(24,84,29,1) !important;
+        border-top: 1px solid #252E25 !important;
+        color: #ffffff !important;
+        text-shadow: 0 1px 0 #000000;
+    }
+
+    .sidebar-menu > ul > li.has-sub.open
+    {
+        position: relative;
+        border-bottom: 1px solid rgba(24,84,29,1) !important;
+    }
+
+        .sidebar-menu > ul > li.has-sub.open > a,
+        .sidebar-menu > ul > li > a:hover,
+        .sidebar-menu > ul > li:hover > a
+        .sidebar-menu > ul > li.has-sub.open > ul > li > a
+        {
+            background: rgba(24,84,29,1);
+        }
+        .sidebar-menu > ul > li.has-sub.open > ul > li > a:hover
+        {
+            background: rgba(24,84,29,0.5) !important;
+        }
+
+    .sidebar-menu > ul > li > a.open
+    {
+        background: rgba(24,84,29,1);
+    }
+
+.sidebar-menu #search-bar .search
+{
+    background: none repeat scroll 0 0 rgba(24,84,29,1);
+    border: 0 none;
+    border-radius: 4px;
+    color: #FFFFFF;
+    margin: 0 auto 10px;
+    padding-bottom: 8px;
+    padding-left: 10px;
+    padding-right: 30px !important;
+    padding-top: 8px;
+    width: 90%;
+}
+
+.mini-menu#sidebar .sidebar-menu > ul > li > a > .menu-text
+{
+    background-color: rgba(24,84,29,1);
+}
+
+.mini-menu#sidebar .sidebar-menu > ul > li > ul.sub
+{
+    background-color: #003300 !important;
+}

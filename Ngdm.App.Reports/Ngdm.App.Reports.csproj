@@ -1,0 +1,1269 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{91D2C8CD-7351-4E70-8D55-DB88EF398699}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Ngdm.App.Reports</RootNamespace>
+    <AssemblyName>Ngdm.App.Reports</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Recette|AnyCPU'">
+    <OutputPath>bin\Recette\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Prod|AnyCPU'">
+    <OutputPath>bin\Prod\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Recette|x64'">
+    <OutputPath>bin\x64\Recette\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Prod|x64'">
+    <OutputPath>bin\x64\Prod\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Formation\cv.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>cv.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReportCompta\AvisEnvoiCNE.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AvisEnvoiCNE.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiCNE001.cs">
+      <DependentUpon>AvisEnvoiCNE001.rpt</DependentUpon>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiCNE002.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AvisEnvoiCNE002.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiCNE004.cs">
+      <DependentUpon>AvisEnvoiCNE004.rpt</DependentUpon>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiEDT.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AvisEnvoiEDT.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiEDT001.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AvisEnvoiEDT001.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiEDT002.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AvisEnvoiEDT002.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiEDT004.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AvisEnvoiEDT004.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiREV.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AvisEnvoiREV.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiVDC.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AvisEnvoiVDC.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiVDC001.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AvisEnvoiVDC001.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiVDC002.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AvisEnvoiVDC002.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\AvisEnvoiVDC004.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AvisEnvoiVDC004.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\BordereauRemiseChequeCompteTalent.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BordereauRemiseChequeCompteTalent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditAideDeclarationTVACommissions.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditAideDeclarationTVACommissions.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditAideDeclarationTVATalent.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditAideDeclarationTVATalent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditCumulImpayesContractant.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditCumulImpayesContractant.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay1.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay1ParAgent.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay1ParAgent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay1ParCompt.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay1ParCompt.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay1ParTypeEche.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay1ParTypeEche.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay2.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay2.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay2ParAgent.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay2ParAgent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay2ParCompt.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay2ParCompt.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay2ParTypeEche.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay2ParTypeEche.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay3.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay3.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay3ParAgent.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay3ParAgent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay3ParCompt.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay3ParCompt.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFactImpay3ParTypeEche.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFactImpay3ParTypeEche.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFacture1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFacture1.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFacture2.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFacture2.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFacture3.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFacture3.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheFacture4.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheFacture4.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheNonFactTri1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheNonFactTri1.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheNonFactTri2.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheNonFactTri2.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheNonFactTri3.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheNonFactTri3.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEcheNonFactTri4.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEcheNonFactTri4.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEtiquette.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEtiquette.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditEtiquetteMandat.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditEtiquetteMandat.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditionAnomalieBatchFacturation.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionAnomalieBatchFacturation.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditionRib.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionRib.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditionTalentTVA.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionTalentTVA.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditJournalAutresMvtsFondsComptabilisables.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditJournalAutresMvtsFondsComptabilisables.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditJournalAutresMvtsFondsComptabilisablesTriParDate.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditJournalAutresMvtsFondsComptabilisablesTriParDate.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditJournalFacturesAvoirsCommissions.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditJournalFacturesAvoirsCommissions.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditJournalFacturesAvoirsTalents.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditJournalFacturesAvoirsTalents.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditJournalMvtsFondsBancairesComptabilisables.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditJournalMvtsFondsBancairesComptabilisables.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditJournalMvtsFondsNonComptabilisables.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditJournalMvtsFondsNonComptabilisables.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditJournalProvision.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditJournalProvision.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditListeCHAattenteVentilation.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditListeCHAattenteVentilation.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditListeDetailVentilationsMvtsFondsCompta.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditListeDetailVentilationsMvtsFondsCompta.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditListeDetailVentilationsMvtsFondsCompta2.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditListeDetailVentilationsMvtsFondsCompta2.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditListeDossier.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditListeDossier.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\EditListeEcriture.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditListeEcriture.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\Facture.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Facture.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\Facture001.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Facture001.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\Facture002.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Facture002.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\Facture004.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Facture004.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\FactureTalent.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FactureTalent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\FicheNoteDroitAuteur.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FicheNoteDroitAuteur.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\LettreRelanceContractant.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LettreRelanceContractant.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\LettreRelanceContractant001.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LettreRelanceContractant001.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\LettreRelanceContractant002.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LettreRelanceContractant002.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\LettreRelanceContractant004.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LettreRelanceContractant004.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\RecapitulationRevenu.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RecapitulationRevenu.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportCompta\ReleveOpeComptCourant.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ReleveOpeComptCourant.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditFicheTalents 001.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditFicheTalents 001.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditFicheTalents 002.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditFicheTalents 002.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditFicheTalents 004.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditFicheTalents 004.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionAffaireNonValide.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionAffaireNonValide.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionCVTrans.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionCVTrans.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionDeclarationMensuelle.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionDeclarationMensuelle.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionListeComptes.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionListeComptes.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionListeContrats.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionListeContrats.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionListeRemunerationsSupplementairesParTalent.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionListeRemunerationsSupplementairesParTalent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionListeTalentDCD.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionListeTalentDCD.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionListeTalentsSansAffaire.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionListeTalentsSansAffaire.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionLog.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionLog.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionRecapitulationParCategoriesProfessionnelles.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionRecapitulationParCategoriesProfessionnelles.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionStatistiqueChiffre.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionStatistiqueChiffre.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionStatistiquePortefeuille.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionStatistiquePortefeuille.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionStatistiqueRecapitulation.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionStatistiqueRecapitulation.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionStatistiqueRecapitulationSynthese.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionStatistiqueRecapitulationSynthese.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionStatistiqueRecapitulationSyntheseMois.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionStatistiqueRecapitulationSyntheseMois.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditionStatistiqueRecapitulationTalent.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditionStatistiqueRecapitulationTalent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditListeMandatsEnAttenteARelancer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditListeMandatsEnAttenteARelancer.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditListeMandatsRenouveler.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditListeMandatsRenouveler.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditListeOeuvresModifiees.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditListeOeuvresModifiees.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditListeOeuvresSansAffaires.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditListeOeuvresSansAffaires.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditListeTalents.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditListeTalents.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditRemiseCheque.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditRemiseCheque.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditSuiviEcheNonFactAndFactImp.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditSuiviEcheNonFactAndFactImp.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\EditTalent.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditTalent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\FicheAffaireEcheanceCommissionsGrpRemu.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FicheAffaireEcheanceCommissionsGrpRemu.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\FicheAffaireEcheanceCommissionsGrpTypeEche.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FicheAffaireEcheanceCommissionsGrpTypeEche.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\FicheAffaireEcheanceTalentTriRemu.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FicheAffaireEcheanceTalentTriRemu.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\FicheAffaireEcheanceTalentTriTypeEche.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FicheAffaireEcheanceTalentTriTypeEche.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\FicheAffaireEncaissementsCommissionsTriEche.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FicheAffaireEncaissementsCommissionsTriEche.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\FicheAffaireEncaissementsCommissionsTriRemu.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FicheAffaireEncaissementsCommissionsTriRemu.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\FicheAffaireEncaissementsTalentTriEche.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FicheAffaireEncaissementsTalentTriEche.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\FicheAffaireEncaissementsTalentTriRemu.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FicheAffaireEncaissementsTalentTriRemu.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\FicheAffaireResume.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FicheAffaireResume.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\ListeDesTalentsAvecCvNonDemande.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ListeDesTalentsAvecCvNonDemande.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\ListePlanning.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ListePlanning.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportGeneral\ResumeTalent.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ResumeTalent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportStat\EditRecapCommission.cs">
+      <DependentUpon>EditRecapCommission.rpt</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportStat\EditRecapFactureNonSoldees.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditRecapFactureNonSoldees.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ReportStat\EditRecapFactureNonSoldeesParAgent.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>EditRecapFactureNonSoldeesParAgent.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <None Include="ReportGeneral\FicheFactureTalent.trdp" />
+    <None Include="ReportGeneral\ClauseMateriel.trdp" />
+    <None Include="ReportGeneral\FicheNoteDroitAuteur.trdp" />
+    <None Include="ReportGeneral\LettreDuCompteur.trdp" />
+    <None Include="ReportGeneral\CumulImpayesParContractant.trdp" />
+    <None Include="ReportGeneral\ListeAnniversaire.trdp" />
+    <None Include="ReportGeneral\ListAffairesValideesNonTerminees.trdp" />
+    <None Include="ReportGeneral\ListFicheComptableEncaissementTalentTriTypeEcheance.trdp" />
+    <None Include="ReportGeneral\ListFicheComptableEcheanceTalentTriTypeEcheance.trdp" />
+    <None Include="ReportGeneral\ListFicheComptableEcheanceTalentTriNotTypeEcheance.trdp" />
+    <None Include="ReportGeneral\ListFicheComptableEncaissementTalentTriNotTypeEcheance.trdp" />
+    <None Include="ReportGeneral\ListFicheComptableEncaissementCommissionTriNotTypeEcheance.trdp" />
+    <None Include="ReportGeneral\ListFicheComptableEncaissementCommissionTriTypeEcheance.trdp" />
+    <None Include="ReportGeneral\ListFicheComptableEcheanceCommissionTriTypeEcheance.trdp" />
+    <None Include="ReportGeneral\ListFicheComptableEcheanceCommissionTriNotTypeEcheance.trdp" />
+    <None Include="ReportGeneral\ListAffairePrctSansClausesPrct.trdp" />
+    <None Include="ReportGeneral\ListRemuSuppParOeuvre.trdp" />
+    <None Include="ReportGeneral\ListRemuSuppParTalent.trdp" />
+    <None Include="ReportGeneral\ListCompteurSansCompteRecentResultatProlongation.trdp" />
+    <None Include="ReportGeneral\ListCompteurSansCompteRecentResultat.trdp" />
+    <None Include="ReportGeneral\ListCompteurSansCompteRecentTousOuPassage.trdp" />
+    <None Include="ReportGeneral\ListCompteurSansCompteRecentEntree.trdp" />
+    <None Include="ReportGeneral\ListAyantDroitDetail.trdp" />
+    <None Include="ReportGeneral\ListAyantDroitNonSupp.trdp" />
+    <None Include="ReportGeneral\ListCadencier.trdp" />
+    <None Include="ReportGeneral\ListCadencierTriMajParContractant.trdp" />
+    <None Include="ReportGeneral\ListCadencierTriMajParTalent.trdp" />
+    <None Include="ReportGeneral\ListClauseSansDecompte.trdp" />
+    <None Include="ReportGeneral\ListDecompteAMAJ.trdp" />
+    <None Include="ReportGeneral\ListDecompteNonFact.trdp" />
+    <None Include="ReportGeneral\ListRemuParContractant.trdp" />
+    <None Include="ReportGeneral\FicheResumeTalent.trdp" />
+    <None Include="ReportGeneral\ListTalentNonSimplifie.trdp" />
+    <None Include="ReportGeneral\ListTalentFicheIndividuelle.trdp" />
+    <None Include="ReportGeneral\ListTalentSimplifie.trdp" />
+    <None Include="ReportGeneral\ListContractants.trdp" />
+    <None Include="ReportGeneral\ListMandatAvec.trdp" />
+    <None Include="ReportGeneral\ListMandatSans.trdp" />
+    <None Include="ReportGeneral\ListOeuvre.trdp" />
+    <None Include="ReportGeneral\ListAffaireTriMajComptable.trdp" />
+    <None Include="ReportGeneral\ListAgent.trdp">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="ReportGeneral\ListAffaireTriMajAgent.trdp" />
+    <None Include="ReportGeneral\ListAffaire.trdp" />
+    <None Include="ReportGeneral\ListTalentsParAgent.trdp" />
+    <None Include="ReportGeneral\ListTalentsParSpec.trdp" />
+    <None Include="ReportGeneral\ListTalentsTrans.trdp" />
+    <None Include="ReportRefData\RefData11Column.trdp" />
+    <None Include="ReportRefData\RefData2Column.trdp" />
+    <None Include="ReportRefData\RefData4Column.trdp" />
+    <None Include="ReportRefData\RefData5Column.trdp" />
+    <None Include="ReportRefData\RefData7Column.trdp" />
+    <None Include="ReportRefData\RefData6Column.trdp" />
+    <None Include="ReportRefData\RefData8Column.trdp" />
+    <None Include="ReportResume\ResumeAgent.trdp" />
+    <None Include="ReportResume\ResumeTalentAgent.trdp" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Formation\cv.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>cv.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiCNE.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiCNE.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiCNE001.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiCNE001.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiCNE002.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiCNE002.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiCNE004.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiCNE004.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiEDT.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiEDT.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiEDT001.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiEDT001.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiEDT002.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiEDT002.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiEDT004.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiEDT004.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiREV.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiREV.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiVDC.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiVDC.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiVDC001.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiVDC001.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiVDC002.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiVDC002.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\AvisEnvoiVDC004.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AvisEnvoiVDC004.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\BordereauRemiseChequeCompteTalent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>BordereauRemiseChequeCompteTalent.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditAideDeclarationTVACommissions.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditAideDeclarationTVACommissions.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditAideDeclarationTVATalent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditAideDeclarationTVATalent.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditCumulImpayesContractant.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditCumulImpayesContractant.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay1.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay1.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay1ParAgent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay1ParAgent.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay1ParCompt.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay1ParCompt.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay1ParTypeEche.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay1ParTypeEche.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay2.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay2.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay2ParAgent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay2ParAgent.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay2ParCompt.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay2ParCompt.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay2ParTypeEche.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay2ParTypeEche.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay3.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay3.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay3ParAgent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay3ParAgent.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay3ParCompt.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay3ParCompt.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFactImpay3ParTypeEche.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFactImpay3ParTypeEche.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFacture1.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFacture1.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFacture2.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFacture2.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFacture3.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFacture3.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheFacture4.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheFacture4.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheNonFactTri1.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheNonFactTri1.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheNonFactTri2.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheNonFactTri2.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheNonFactTri3.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheNonFactTri3.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEcheNonFactTri4.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEcheNonFactTri4.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEtiquette.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEtiquette.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditEtiquetteMandat.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditEtiquetteMandat.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditionAnomalieBatchFacturation.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionAnomalieBatchFacturation.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditionRib.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionRib.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditionTalentTVA.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionTalentTVA.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditJournalAutresMvtsFondsComptabilisables.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditJournalAutresMvtsFondsComptabilisables.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditJournalAutresMvtsFondsComptabilisablesTriParDate.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditJournalAutresMvtsFondsComptabilisablesTriParDate.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditJournalFacturesAvoirsCommissions.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditJournalFacturesAvoirsCommissions.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditJournalFacturesAvoirsTalents.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditJournalFacturesAvoirsTalents.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditJournalMvtsFondsBancairesComptabilisables.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditJournalMvtsFondsBancairesComptabilisables.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditJournalMvtsFondsNonComptabilisables.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditJournalMvtsFondsNonComptabilisables.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditJournalProvision.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditJournalProvision.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditListeCHAattenteVentilation.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditListeCHAattenteVentilation.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditListeDetailVentilationsMvtsFondsCompta.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditListeDetailVentilationsMvtsFondsCompta.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditListeDetailVentilationsMvtsFondsCompta2.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditListeDetailVentilationsMvtsFondsCompta2.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditListeDossier.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditListeDossier.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\EditListeEcriture.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditListeEcriture.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\Facture.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>Facture.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\Facture001.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>Facture001.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\Facture002.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>Facture002.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\Facture004.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>Facture004.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\FactureTalent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FactureTalent.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\FicheNoteDroitAuteur.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FicheNoteDroitAuteur.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\LettreRelanceContractant.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LettreRelanceContractant.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\LettreRelanceContractant001.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LettreRelanceContractant001.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\LettreRelanceContractant002.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LettreRelanceContractant002.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\LettreRelanceContractant004.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LettreRelanceContractant004.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\RecapitulationRevenu.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>RecapitulationRevenu.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportCompta\ReleveOpeComptCourant.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>ReleveOpeComptCourant.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditFicheTalents 001.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditFicheTalents 001.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditFicheTalents 002.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditFicheTalents 002.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditFicheTalents 004.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditFicheTalents 004.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionAffaireNonValide.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionAffaireNonValide.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionCVTrans.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionCVTrans.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionDeclarationMensuelle.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionDeclarationMensuelle.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionListeComptes.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionListeComptes.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionListeContrats.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionListeContrats.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionListeRemunerationsSupplementairesParTalent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionListeRemunerationsSupplementairesParTalent.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionListeTalentDCD.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionListeTalentDCD.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionListeTalentsSansAffaire.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionListeTalentsSansAffaire.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionLog.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionLog.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionRecapitulationParCategoriesProfessionnelles.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionRecapitulationParCategoriesProfessionnelles.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionStatistiqueChiffre.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionStatistiqueChiffre.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionStatistiquePortefeuille.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionStatistiquePortefeuille.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionStatistiqueRecapitulation.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionStatistiqueRecapitulation.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionStatistiqueRecapitulationSynthese.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionStatistiqueRecapitulationSynthese.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionStatistiqueRecapitulationSyntheseMois.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionStatistiqueRecapitulationSyntheseMois.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditionStatistiqueRecapitulationTalent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditionStatistiqueRecapitulationTalent.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditListeMandatsEnAttenteARelancer.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditListeMandatsEnAttenteARelancer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditListeMandatsRenouveler.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditListeMandatsRenouveler.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditListeOeuvresModifiees.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditListeOeuvresModifiees.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditListeOeuvresSansAffaires.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditListeOeuvresSansAffaires.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditListeTalents.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditListeTalents.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditRemiseCheque.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditRemiseCheque.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditSuiviEcheNonFactAndFactImp.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditSuiviEcheNonFactAndFactImp.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\EditTalent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditTalent.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\FicheAffaireEcheanceCommissionsGrpRemu.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FicheAffaireEcheanceCommissionsGrpRemu.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\FicheAffaireEcheanceCommissionsGrpTypeEche.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FicheAffaireEcheanceCommissionsGrpTypeEche.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\FicheAffaireEcheanceTalentTriRemu.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FicheAffaireEcheanceTalentTriRemu.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\FicheAffaireEcheanceTalentTriTypeEche.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FicheAffaireEcheanceTalentTriTypeEche.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\FicheAffaireEncaissementsCommissionsTriEche.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FicheAffaireEncaissementsCommissionsTriEche.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\FicheAffaireEncaissementsCommissionsTriRemu.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FicheAffaireEncaissementsCommissionsTriRemu.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\FicheAffaireEncaissementsTalentTriEche.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FicheAffaireEncaissementsTalentTriEche.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\FicheAffaireEncaissementsTalentTriRemu.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FicheAffaireEncaissementsTalentTriRemu.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\FicheAffaireResume.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>FicheAffaireResume.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\ListeDesTalentsAvecCvNonDemande.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>ListeDesTalentsAvecCvNonDemande.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\ListePlanning.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>ListePlanning.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportGeneral\ResumeTalent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>ResumeTalent.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportStat\EditRecapCommission.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditRecapCommission.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportStat\EditRecapFactureNonSoldees.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditRecapFactureNonSoldees.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportStat\EditRecapFactureNonSoldeesParAgent.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>EditRecapFactureNonSoldeesParAgent.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

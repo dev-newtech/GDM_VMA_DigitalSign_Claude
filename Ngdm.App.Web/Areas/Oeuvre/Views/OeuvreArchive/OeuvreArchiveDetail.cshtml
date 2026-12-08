@@ -1,0 +1,150 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="DocumentArchiveFinanceView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4 data-bind="text:formTitleDoc"></h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="control-label col-md-4 neoBlue">Choisissez le Classeur</label>
+                            <div class="col-md-5">
+                                <select name="DOAR_CLASS_ID" data-role="dropdownlist"
+                                        data-value-primitive="true"
+                                        required data-required-msg="Le nom Classeur est obligatoire"
+                                        data-value-field="CLASS_ID" data-text-field="CLASS_CODE"
+                                        data-bind="source: typeClasseurListDataSource, value: DOAR_CLASS_ID, enabled:isEditable"
+                                        style="width:90%"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-4 neoBlue">Date du classement</label>
+                            <div class="col-md-5">
+                                <input name="DOAR_DATE_CLASS" data-role="datepicker"
+                                       required data-required-msg="La date de classement est obligatoire"
+                                       data-bind="value: DOAR_DATE_CLASS, enabled:isEditable"
+                                       style="width:90%;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-4 neoBlue">Date du Document</label>
+                            <div class="col-md-5">
+                                <input name="DOAR_DATE_DOCU" data-role="datepicker"
+                                       required data-required-msg="La date du document est obligatoire"
+                                       data-bind="value: DOAR_DATE_DOCU, enabled:isEditable"
+                                       style="width:90%;" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="control-label col-md-4 neoBlue">Type de document</label>
+                            <div class="col-md-5 neoBlue">
+                                <select name="TYDF_CODE" data-role="dropdownlist"
+                                        data-value-primitive="true"
+                                        required data-required-msg="Le type financement est obligatoire"
+                                        data-value-field="TYDF_CODE" data-text-field="TYDF_LIBE"
+                                        data-bind="source: typeDocumentFinListDataSource, value: TYDF_CODE,
+                                                   enabled:isTypeDocEnabled,events: { change: onTypeDocChanged }"
+                                        style="width:100%"></select>
+                            </div>
+                        </div>
+                        <div class="form-group" data-bind="visible:isTypeCop">
+                            <label class="control-label col-md-4">Type de contrat</label>
+                            <div class="col-md-5">
+                                <select name="TYCF_CODE" data-role="dropdownlist"
+                                        data-value-primitive="true"
+                                        @*required validationMessage="Le nom contrat est obligatoire"*@
+                                        data-value-field="TYCF_CODE" data-text-field="TYCF_LIBE"
+                                        data-bind="source: typeContratFinListDataSource, value: TYCF_CODE, enabled:isEditable"
+                                        style="width:100%"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input class="k-checkbox col-md-4"
+                                   id="docElec" name="docElec"
+                                   data-bind="checked: Is_Doc_Fin_Electronique" disabled
+                                   type="checkbox">
+                            <label class="k-checkbox-label col-md-5" for="docElec">Document éléctronique</label>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-5" data-bind="visible:isNomFichElecFinVisible">
+                                <input name="DOAR_NOM_FICHIER_ELECRONIQUE" type="text" style="width:100%" class="k-textbox"
+                                       data-bind="value: DOAR_NOM_FICHIER_ELECRONIQUE" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-1">Description</label>
+                        <div class="col-md-9">
+                            <textarea name="Texte" rows="2" class="k-textbox"
+                                      data-bind="value: DOAR_DESC, enabled: isEditable"
+                                      maxlength="500" style="width:100%"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-1">Commentaire</label>
+                        <div class="col-md-9">
+                            <textarea name="Texte" rows="5" class="k-textbox"
+                                      data-bind="value: DOAR_COMM, enabled: isEditable"
+                                      maxlength="500" style="width:100%"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <!-- Champs techniques -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Opérateur</label>
+                        <div class="col-md-4">
+                            <input class="k-textbox" data-bind="value: DOAR_OPER_CODE"
+                                   style="width:100%" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">Date création</label>
+                        <div class="col-md-4">
+                            <input data-role="datepicker" data-bind="value: DOAR_DATE_CREA" style="width: 100%;" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date modification</label>
+                        <div class="col-md-6">
+                            <input data-role="datepicker" data-bind="value: DOAR_DATE_MODI" style="width: 100%;" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

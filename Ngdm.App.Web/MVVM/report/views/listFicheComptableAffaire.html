@@ -1,0 +1,268 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportListFicheComptableAffaire">
+    <div class="container-fluid">
+        <div class="panel panel-default" style="margin-bottom:5px;" data-bind="visible:isCallFromCompta">
+            <div class="panel-heading">
+                <h5 class="panel-title">Statut</h5>
+            </div>
+            <div class="panel-body" style="padding-top:5px;padding-bottom:5px;">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label">Commission</label>
+                            <input type="radio" name="paramNomEdition" id="COMMISSION" class="k-radio" value="COMMISSION" data-bind="checked: paramNomEdition" />
+                            <label class="k-radio-label" for="COMMISSION"></label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label">Talent</label>
+                            <input type="radio" name="paramNomEdition" id="TALENT" class="k-radio" value="TALENT" data-bind="checked: paramNomEdition" />
+                            <label class="k-radio-label" for="TALENT"></label>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label">Toutes</label>
+                            <input type="radio" name="paramNomEdition" id="TOUTES" class="k-radio" value="TOUTES" data-bind="checked: paramNomEdition" />
+                            <label class="k-radio-label" for="TOUTES"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default" style="margin-bottom:5px;" data-bind="visible:isCallFromCompta">
+            <div class="panel-heading">
+                <h5 class="panel-title">Filtres</h5>
+            </div>
+            <div class="panel-body" style="padding-top:5px;padding-bottom:5px;">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <input type="radio" name="paramTypeFiltre" id="AFFAIRE" class="k-radio" value="AFFAIRE" data-bind="checked: paramTypeFiltre" />
+                            <label class="k-radio-label" for="AFFAIRE"></label>
+                            <label class="control-label"
+                                   data-bind="css: { neoRequiredFieldLabel : isFiltreAffaire}">Affaire:</label>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="col-md-6">
+                                <input class="k-textbox input-disabled" data-bind="value:idAffaireDebut" id="affaIdDebut" name="AFFA_ID"
+                                       readonly="readonly" style="width:100%">
+                            </div>
+                            <button data-bind="enabled:isFiltreAffaireEnabled, events:{click:selectAffaireDebut}" style="width: 40px" type="button"
+                                    data-role="button" class="k-button" role="button" aria-disabled="false"
+                                    tabindex="0">
+                                ...
+                            </button>
+                            <label class="control-label"
+                                   data-bind="css: { neoRequiredFieldLabel : isFiltreAffaire}">à</label>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="col-md-6">
+                                <input class="k-textbox input-disabled" data-bind="value:idAffaireFin" id="affaIdFin" name="TALE_ID"
+                                       readonly="readonly" style="width:100%">
+                            </div>
+                            <button data-bind="enabled:isFiltreAffaireEnabled, events:{click:selectAffaireFin}" style="width: 40px" type="button"
+                                    data-role="button" class="k-button" role="button" aria-disabled="false"
+                                    tabindex="0">
+                                ...
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <input type="radio" name="paramTypeFiltre" id="AUTRE" class="k-radio" value="AUTRE" data-bind="checked: paramTypeFiltre" />
+                            <label class="k-radio-label" for="AUTRE"></label>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="col-md-1" style="width:10%">
+                                <label class="control-label">Talent</label>
+                            </div>
+                            <div class="col-md-2" id="SelectorTalentContainerId">
+                                <input class="k-textbox input-disabled" data-bind="value:TALE_ID" id="TALE_ID" name="TALE_ID"
+                                       readonly="readonly" style="width:100%">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="enabled:isFiltreAutreEnabled, events:{click:selectTalent}" style="width: 40px" type="button"
+                                        data-role="button" class="k-button" role="button" aria-disabled="false"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                            <div class="col-md-6" id="SelectorTalentContainerText">
+                                <input class="k-textbox input-disabled" data-bind="value:TALE_NOM"
+                                       readonly="readonly" style="width:100%">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+
+                        <div class="form-group">
+                            <div class="col-md-1" style="width:10%">
+                                <label class="control-label"
+                                       data-bind="css: { neoRequiredFieldLabel : isContractantRequired}">Contractant</label>
+                            </div>
+                            <div class="col-md-2" id="SelectorContractantContainerId">
+                                <input class="k-textbox input-disabled" data-bind="value:CONT_ID" id="CONT_ID" name="CONT_ID"
+                                       readonly="readonly" style="width:100%">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="enabled:isFiltreAutreEnabled, events:{click:selectContractant}" style="width: 40px" type="button"
+                                        data-role="button" class="k-button" role="button" aria-disabled="false"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                            <div class="col-md-6" id="SelectorContractantContainerText">
+                                <input class="k-textbox input-disabled" data-bind="value:CONT_NOM"
+                                       readonly="readonly" style="width:100%">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="col-md-1" style="width:10%">
+                                <label class="control-label"
+                                       data-bind="css: { neoRequiredFieldLabel : isOeuvreRequired}">Oeuvre</label>
+                            </div>
+                            <div class="col-md-2" id="SelectorContainerId">
+                                <input class="k-textbox input-disabled" data-bind="value:OEUV_ID" id="OEUV_ID" name="OEUV_ID"
+                                       readonly="readonly" style="width:100%">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="enabled:isFiltreAutreEnabled, events:{click:selectOeuvre}" style="width: 40px" type="button"
+                                        data-role="button" class="k-button" role="button" aria-disabled="false"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                            <div class="col-md-6" id="SelectorContainerText">
+                                <input class="k-textbox input-disabled" data-bind="value:OEUV_TITR"
+                                       readonly="readonly" style="width:100%">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default" style="margin-bottom:5px;">
+            <div class="panel-heading">
+                <h5 class="panel-title">Période</h5>
+            </div>
+            <div class="panel-body" style="padding-top:7px;padding-bottom:7px;">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <label class="control-label">
+                                Date d'échéance et d'encaissement
+                            </label>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <div class="col-md-4">
+
+                                    <label class="control-label col-md-2">Du</label>
+                                    <div class="col-md-3">
+                                        <input data-role="datepicker" data-bind="value: paramDateDebutEcheance" style="width:110px" />
+                                    </div>
+                                    </div>
+                                <div class="col-md-4">
+                                    <label class="control-label col-md-2">Au </label>
+                                    <div class="col-md-3">
+                                        <input data-role="datepicker" data-bind="value: paramDateFinEcheance" style="width:110px" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default" style="margin-bottom:5px;">
+            <div class="panel-heading">
+                <h5 class="panel-title">Tri</h5>
+            </div>
+            <div class="panel-body" style="padding-top:5px;padding-bottom:5px;">
+                <div class="form-horizontal">
+                    <div class="col-md-6">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-7">Par rang</label>
+
+                            <div class="col-md-1 control-label">
+                                <input type="radio" name="triCriteria" id="RANG" class="k-radio" value="RANG" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="RANG"></label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+
+                            <label class="control-label col-md-7">Par statut d'échéance</label>
+
+                            <div class="col-md-1 control-label">
+                                <input type="radio" name="triCriteria" id="STAT_ECHEANCE" class="k-radio" value="STAT_ECHEANCE" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="STAT_ECHEANCE"></label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+
+                            <label class="control-label col-md-7">Par date d'exigibilité</label>
+
+                            <div class="col-md-1 control-label">
+                                <input type="radio" name="triCriteria" id="EXIG" class="k-radio" value="EXIG" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="EXIG"></label>
+                            </div>
+                          
+                        </div>
+                        <div class="form-group">
+
+                            <label class="control-label col-md-7">Par type de rémunération</label>
+
+                            <div class="col-md-1 control-label">
+                                <input type="radio" name="triCriteria" id="REMU" class="k-radio" value="REMU" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="REMU"></label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+
+                            <label class="control-label col-md-7">Par type d'échéance</label>
+
+                            <div class="col-md-1 control-label">
+                                <input type="radio" name="triCriteria" id="TYPE_EHEANCE" class="k-radio" value="TYPE_EHEANCE" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="TYPE_EHEANCE"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group"  data-bind="visible:isCallFromCompta">
+
+                            <label class="control-label col-md-7">Ascendant</label>
+
+                            <div class="col-md-1 control-label">
+                                    <input type="radio" name="sensTri" id="ASC" class="k-radio" value="ASC" data-bind="checked: paramTriDirection" />
+                                    <label class="k-radio-label" for="ASC"></label>
+                               
+                            </div>
+                        </div>
+                        <div class="form-group" data-bind="visible:isCallFromCompta">
+
+                            <label class="control-label col-md-7">Descendant</label>
+
+                            <div class="col-md-1 control-label">
+                                <input type="radio" name="sensTri" id="DESC" class="k-radio" value="DESC" data-bind="checked: paramTriDirection" />
+                                <label class="k-radio-label" for="DESC"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+            <button data-bind="visible:isCallFromComptatype" type="button" class="k-button" tabindex="0" style="width:30%" onclick="bindReportListFicheComptableAffaireViewModel();">Défaut</button>
+            <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+            <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,19 @@
+﻿CREATE PROCEDURE PS_REPORT_REFDATA_3COL
+@TableName varchar(50),
+@SociCode varchar(3),
+@UserCode varchar(3)=''
+
+AS
+BEGIN
+
+IF lower(@TableName) = lower('Type_adresse')
+BEGIN
+	SELECT TYPE_ADRE_CODE AS REFDATA_ID, 
+	TYPE_ADRE_LIBE AS REFDATA_LIBELLE,
+	TYPE_ADRE_SYST AS REFDATA_DATA_1
+	FROM Type_adresse
+
+	ORDER BY 2
+END
+
+END

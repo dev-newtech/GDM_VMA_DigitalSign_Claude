@@ -1,0 +1,58 @@
+﻿@using Ngdm.App.Enums.Core;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.ViewModels.Search;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.Enums.Business;
+
+@model VMSearchCritere
+
+
+<!-- Barre nav bootstrap Ecran Liste Affaire-->
+<div class="container-fluid" id="divSearchCritereAffaire">
+    <div class="form-horizontal">
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoCombo(
+                labelText: "Affaires"
+                , bindTo: RefDataUI.GetSelectList(EnumListType.AffaireEtat)
+                , expression: o => o.CritereFiltre
+                , dataBindAttr: "events:{change:refreshData}"
+                , ctrlName: "CritereFiltre_Affaire_" + Model.ListMode.ToString()
+                , col_md: 12, label_col_md: 3, box_col_md: 6, width: 120))
+        </div>
+        <div class="col-md-4">
+            @Html.NeoMvcControls().NeoFieldBox("Du ", s => s.CritereDateStart
+            , ctrlName: "CritereDateStart_Affaire_" + Model.ListMode.ToString(), col_md: 5, label_col_md: 2,
+            box_col_md: 5, width: 100)
+
+            @Html.NeoMvcControls().NeoFieldBox("Au ", s => s.CritereDateEnd,
+             ctrlName: "CritereDateEnd_Affaire_" + Model.ListMode.ToString(), col_md: 5, label_col_md: 2,
+             box_col_md: 5, width: 100)
+
+        </div>
+        <div class="col-md-1">
+            <div class="form-group">
+                <div class="text-right">
+                    @Html.NeoMvcControls().NeoButton(col_md: 12, btnAction: NeoButtonActions.Ok,
+                   width: 80, unity: "%", subview: Model.ListMode.ToString(), drawParent: false,
+                     dataBindAttr: "events:{click:refreshData}")
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 col-md-offset-1">
+            <div class="form-group">
+                <div class="text-right">
+                    @Html.NeoMvcControls().NeoButton(col_md: 12, btnAction: NeoButtonActions.Filtrer,
+                   width: 80, unity: "%", subview: Model.ListMode.ToString(), drawParent: false,
+                     dataBindAttr: "events:{click:filtrerAffaire}")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    // Fabrication Objet MVVM client search  (JS)
+    let dataItem = @Html.Raw(Json.Encode(Model));
+    // Binding MVVM
+    viewModelContextSearch.bindViewModel_SearchCritereAffaire('@Model.ListMode',dataItem);
+</script>

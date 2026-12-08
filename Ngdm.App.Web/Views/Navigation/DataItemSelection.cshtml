@@ -1,0 +1,135 @@
+﻿@using Ngdm.App.ViewModels.Navigation;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions;
+@model VMDataItemSelector
+@{
+
+    switch (Model.Layout)
+    {
+        // 1 row avec DataMember, btn et DataText
+        case EnumDataItemPickerLayout.Default:
+            <div class="col-md-12">
+                <div class="col-md-3" id="SelectorContainerId">
+                    <div class="form-group">
+                        @if (!string.IsNullOrEmpty(ViewBag.LabelText))
+                        {
+                            <label class="col-md-2 control-label">@ViewBag.LabelText.ToString()</label>
+                        }
+                        else if (!string.IsNullOrEmpty(Model.LabelText))
+                        {
+                            <label class="col-md-2 control-label">@Model.LabelText</label>
+                        }
+                        <div class="col-md-5">
+                            @Html.NeoMvcControls().NeoItemPickerTextBox(Model.Bindings.DataMember, Model.TargetListMode)
+                        </div>
+                        <div class="col-md-1">
+                            @Html.NeoMvcControls().NeoButtonItemPicker(targetListMode: Model.TargetListMode, jsHandler: Model.SelectorBtnJSHandler, readOnly: Model.SelectionDisabled)
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8" id="SelectorContainerText">
+                    <div class="form-group">
+                        @Html.NeoMvcControls().NeoItemPickerTextBox(Model.Bindings.DataText, Model.TargetListMode)
+                    </div>
+                </div>
+            </div>
+            break;
+
+        // 1 row avec DataMember, btn et DataText avec libelle Long
+        case EnumDataItemPickerLayout.DefaultLong:
+            <div class="form-horizontal" id="SelectorContainerId">
+                <div class="col-md-2">
+                    <div class="form-group">
+                        @if (!string.IsNullOrEmpty(ViewBag.LabelText))
+                    {
+                        <label class="col-md-8 control-label">@ViewBag.LabelText.ToString()</label>
+                        }
+                        else if (!string.IsNullOrEmpty(Model.LabelText))
+                        {
+                        <label class="col-md-8 control-label">@Model.LabelText</label>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    @Html.NeoMvcControls().NeoItemPickerTextBox(Model.Bindings.DataMember, Model.TargetListMode)
+                </div>
+                <div class="col-md-1" style="margin-left:25px;">
+                    @Html.NeoMvcControls().NeoButtonItemPicker(targetListMode: Model.TargetListMode, jsHandler: Model.SelectorBtnJSHandler, readOnly: Model.SelectionDisabled)
+                </div>
+                <div class="col-md-4" id="SelectorContainerText">
+                    <div class="form-group">
+                        @Html.NeoMvcControls().NeoItemPickerTextBox(Model.Bindings.DataText, Model.TargetListMode)
+                    </div>
+                </div>
+            </div>
+            break;
+
+        // 1 row avec uniquement DataMember, btn
+        case EnumDataItemPickerLayout.OnlyId:
+            <div class="col-md-12">
+                <div class="form-horizontal">
+                    <div class="col-md-12" id="SelectorContainerId">
+                        <div class="form-group">
+                            @if (!string.IsNullOrEmpty(ViewBag.LabelText))
+                            {
+                                <label class="col-md-4 control-label">@ViewBag.LabelText.ToString()</label>
+                            }
+                            else if (!string.IsNullOrEmpty(Model.LabelText))
+                            {
+                                <label class="col-md-4 control-label">@Model.LabelText</label>
+                            }
+                            <div class="col-md-5">
+                                @Html.NeoMvcControls().NeoItemPickerTextBox(Model.Bindings.DataMember, Model.TargetListMode)
+                            </div>
+                            <div class="col-md-1">
+                                @Html.NeoMvcControls().NeoButtonItemPicker(targetListMode: Model.TargetListMode, jsHandler: Model.SelectorBtnJSHandler, readOnly: Model.SelectionDisabled)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            break;
+
+        // 1 row avec uniquement DataMember, btn et 1 row en-dessous avec DataText
+        case EnumDataItemPickerLayout.TowRows:
+            <div class="col-md-12">
+                <div class="form-horizontal">
+                    <div class="col-md-12" id="SelectorContainerId">
+                        <div class="form-group">
+                            @if (!string.IsNullOrEmpty(ViewBag.LabelText))
+                            {
+                                <label class="col-md-4 control-label">@ViewBag.LabelText.ToString()</label>
+                            }
+                            else if (!string.IsNullOrEmpty(Model.LabelText))
+                            {
+                                <label class="col-md-4 control-label">@Model.LabelText</label>
+                            }
+                            <div class="col-md-3">
+                                @Html.NeoMvcControls().NeoItemPickerTextBox(Model.Bindings.DataMember, 
+                               Model.TargetListMode, Model.OnChangeHandler, Model.SelectionDisabled)
+                            </div>
+                            <div class="col-md-1">
+                                @Html.NeoMvcControls().NeoButtonItemPicker(targetListMode: Model.TargetListMode, jsHandler: Model.SelectorBtnJSHandler, readOnly: Model.SelectionDisabled)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-horizontal">
+                    <div class="col-md-12" id="SelectorContainerText">
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                @Html.NeoMvcControls().NeoItemPickerTextBox(Model.Bindings.DataText, Model.TargetListMode)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            break;
+
+    }
+
+}
+
+
+
+

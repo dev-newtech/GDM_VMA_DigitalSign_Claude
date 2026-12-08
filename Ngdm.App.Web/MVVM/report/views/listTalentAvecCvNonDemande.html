@@ -1,0 +1,60 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportTalentAvecCvNonDemande">
+    <div class="form-horizontal">
+        <!--Métier talent-->
+        <div class="col-md-12">
+            <div class="col-md-4">
+                <label class="control-label">Métier talent</label>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <select name="NombreAns" data-value-primitive="true" data-option-label="Tout"
+                            data-role="dropdownlist" style="width:100%"
+                            data-value-field="METI_CODE" data-text-field="METI_LIBE"
+                            data-bind="source: metierDataSource, value: paramMetier"></select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Statut Talent-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-4">
+                <label class="control-label">Statut Talent</label>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <select name="Sport" data-value-primitive="true" data-option-label="Tout"
+                            data-role="dropdownlist" style="width:100%;"
+                            data-value-field="STAT_TALE_CODE" data-text-field="STAT_TALE_LIBE"
+                            data-bind="source: statutTalentListDataSource, value: paramStatutTalent"></select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Agent-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-4">
+                <label class="control-label">Agent</label>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <select name="Agent" data-value-primitive="true" data-option-label="Tout"
+                            data-role="dropdownlist" style="width:100%;"
+                            data-value-field="ItemCode" data-text-field="ItemLabel"
+                            data-bind="source: agentListDataSource, value: paramAgent"></select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="events:{click: processReportCrystal}" class="k-button k-primary" tabindex="1" style="width:40%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:40%">Annuler</button>
+    </div>
+</div>

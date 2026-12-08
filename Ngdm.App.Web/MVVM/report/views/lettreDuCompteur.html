@@ -1,0 +1,269 @@
+﻿<!-- Des exemples plus détaillés sont dans
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportLettreDuCompteur">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Sélection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-2 ">
+                            <label class="control-label neoRequiredFieldLabel ">Référence de l'oeuvre</label>
+                        </div>
+                        <div class="" id="SelectorContainerId">
+
+                            <div class="col-md-2">
+                                <input class="k-textbox input-disabled" data-bind="value:OEUV_ID" id="OEUV_ID" name="OEUV_ID"
+                                       readonly="readonly" style="width:100%">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="events:{click:selectOeuvre}" style="width: 40px" type="button"
+                                        data-role="button" class="k-button" role="button" aria-disabled="false"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                            <div class="col-md-6" id="SelectorContainerText">
+                                <input class="k-textbox input-disabled" disabled data-bind="value:OEUV_TITR"
+                                       style="width:96%">
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2 ">
+                            <label class="control-label">Nom / Raison sociale</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text"
+                                   id="NomRaisonSociale"
+                                   name="NomRaisonSociale"
+                                   class="k-textbox"
+                                   data-bind="value: paramNomRaisonSociale"
+                                   placeholder="Nom / Raison sociale" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2 ">
+                            <label class="control-label">Adresse</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text"
+                                   id="AdresseLigne1"
+                                   name="AdresseLigne1"
+                                   class="k-textbox"
+                                   data-bind="value: paramAdresseLigne1"
+                                   placeholder="Adresse" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2 " />
+                        <div class="col-md-9">
+                            <input type="text"
+                                   id="AdresseLigne2"
+                                   name="AdresseLigne2"
+                                   class="k-textbox"
+                                   data-bind="value: paramAdresseLigne2"
+                                   placeholder="Adresse" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2 " />
+                        <div class="col-md-9">
+                            <input type="text"
+                                   id="AdresseLigne3"
+                                   name="AdresseLigne3"
+                                   class="k-textbox"
+                                   data-bind="value: paramAdresseLigne3"
+                                   placeholder="Adresse" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2 ">
+                            <label class="control-label">Code postal</label>
+                        </div>
+                        <div class="col-md-2">
+                            <input data-role="numerictextbox"
+                                   data-format="#####"
+                                   data-min="0"
+                                   data-max="99999"
+                                   data-bind="value: paramCodePostal"
+                                   style="width: 100%">
+
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label">Bureau distributeur</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text"
+                                   id="BureauDistributeur"
+                                   name="BureauDistributeur"
+                                   class="k-textbox"
+                                   data-bind="value: paramBureauDistributeur"
+                                   placeholder="Bureau distributeur" style="width:138%" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2 ">
+                            <label class="control-label">Pays</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text"
+                                   id="Pays"
+                                   name="Pays"
+                                   class="k-textbox"
+                                   data-bind="value: paramPays"
+                                   placeholder="Pays" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2 ">
+                            <label class="control-label">Destinataire</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text"
+                                   id="Destinataire"
+                                   name="Destinataire"
+                                   class="k-textbox"
+                                   data-bind="value: paramDestinataire"
+                                   placeholder="Destinataire" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2 ">
+                            <label class="control-label">Lieu</label>
+                        </div>
+                        <div class="col-md-9">
+                            <input type="text"
+                                   id="Lieu"
+                                   name="Lieu"
+                                   class="k-textbox"
+                                   data-bind="value: paramLieu"
+                                   placeholder="Lieu" style="width:100%" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-2 ">
+                            <label class="control-label">Date:</label>
+                        </div>
+                        <div class="col-md-2">
+                            <input data-role="datepicker" data-bind="value: paramDate" style="width:100%;" />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label neoRequiredFieldLabel">Type de clause</label>
+                        </div>
+                        <div class="col-md-2">
+                            <select data-role="dropdownlist" data-option-label="" style="width:80%;"
+                                    id="typeClauseDataSource" name="typeClauseDataSource"
+                                    data-value-field="TYCT_CODE" data-text-field="TYCT_LIBE"
+                                    data-bind="source: typeClauseDataSource, value: selectedTypeClause,
+                             events: { change: typeClauseChanged}"></select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <!--<div class="col-md-2 ">
+                            <label class="control-label">Type de clause</label>
+                        </div>
+                        <div class="col-md-2">
+                            <select data-role="dropdownlist" data-option-label="" style="width:100%;"
+                                    id="typeClauseDataSource" name="typeClauseDataSource"
+                                    data-value-field="TYCT_CODE" data-text-field="TYCT_LIBE"
+                                    data-bind="source: typeClauseDataSource, value: selectedTypeClause,
+                                     events: { change: typeClauseChanged}"></select>
+                        </div>-->
+                        <div class="col-md-2 ">
+                            <label class="control-label">Compteur N°</label>
+                        </div>
+                        <div class="col-md-9">
+                            <!-- The bound field should be maintained as a complex object when data-value-primitive is set to false.-->
+                            <input data-role="autocomplete"
+                                   id="compteurDataSource" name="compteurDataSource"
+                                   data-placeholder="Désignation du compteur"
+                                   data-value-primitive="false"
+                                   data-text-field="ItemLabel"
+                                   data-bind="value: selectedCompteur,
+                              source: compteurDataSource" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2 ">
+                            <label class="control-label">Liste des talents ?</label>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="col-md-1">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="paramListeDesTalents" name="paramListeDesTalents"
+                                       data-bind="checked: paramListeDesTalents"
+                                       type="checkbox">
+                                <label class="k-checkbox-label" for="paramListeDesTalents"></label>
+                                <input name="paramListeDesTalents" type="hidden">
+                            </div>
+                            <div class="col-md-2 col-md-offset-2">
+                                <label class="control-label">Valeurs de la liste</label>
+                            </div>
+                            <div class="col-md-3">
+                                <select data-role="dropdownlist" data-option-label="Tous" style="width:180%;"
+                                        id="listTalentDataSource" name="listTalentDataSource"
+                                        data-value-field="ItemCode" data-text-field="ItemLabel"
+                                        data-bind="source: listTalentDataSource, value: selectedTalent,
+                                enabled:paramListeDesTalents"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2 ">
+                            <label class="control-label neoRequiredFieldLabel">Texte</label>
+                        </div>
+                        <div class="col-md-1">
+                            <input class="k-textbox input-disabled" data-bind="value: paramNumTexte" style="width:100%" disabled />
+                        </div>
+                        <div class="col-md-2">
+                            <button data-bind="events:{click: openPopupLettre}" class="k-button k-default">...</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-2 ">
+                            <label class="control-label">Liste des passages ?</label>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="col-md-1">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="paramListeDesPassages" name="paramListeDesPassages"
+                                       data-bind="checked: paramListeDesPassages"
+                                       type="checkbox">
+                                <label class="k-checkbox-label" for="paramListeDesPassages"></label>
+                                <input name="paramListeDesPassages" type="hidden">
+                            </div>
+                            <div class="col-md-1">
+                                <label class="control-label">Période</label>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="control-label neoRequiredFieldLabel">du:</label>
+                                <input data-role="datepicker" data-bind="value: paramDateDebut,enabled:paramListeDesPassages" style="width:80%" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="control-label neoRequiredFieldLabel">au</label>
+                                <input data-role="datepicker" data-bind="value: paramDateFin,enabled:paramListeDesPassages" style="width:80%" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:30%" onclick="bindReportLettreDuCompteurViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="0" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="1" style="width:30%">Annuler</button>
+    </div>
+</div>
+
+

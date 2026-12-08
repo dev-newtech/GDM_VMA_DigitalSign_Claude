@@ -1,0 +1,17 @@
+﻿@using Kendo.Mvc.UI;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+
+<div class="container">
+    
+    <h3 id="refDataListTitle">@ViewBag.listTitle</h3>
+    
+    <div class="col-md-12" id="tableList">
+
+        @{
+            Html.RenderAction("TableItemList", "TableItemList", new { tableName  = ViewBag.tableName, listTitle= ViewBag.listTitle, Area = "RefData" });
+        }
+
+    </div>
+</div>
+

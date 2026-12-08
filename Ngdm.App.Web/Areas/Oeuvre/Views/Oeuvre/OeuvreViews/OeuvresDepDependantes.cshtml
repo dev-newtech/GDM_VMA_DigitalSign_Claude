@@ -1,0 +1,23 @@
+﻿@model Ngdm.App.ViewModels.VMOeuvre
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels.Core;
+@using Ngdm.App.Enums.Core;
+@using Kendo.Mvc.UI;
+
+<div id="divOuvreHistoTitreTab" class="container">
+    <div class="row">
+
+        @(Html.NeoMvcControls().NeoSubGridReadOnly<VMOeuvreDependante>(readDataJsFunction: "GetCurrentOeuvre"
+        , gridAutoBind: true, pageSize:8)
+        .Columns(columns =>
+        {
+            columns.Bound(p => p.OEUV_ID).Title("Code Oeuvre").Width(100);
+            columns.Bound(p => p.OEUV_TITR).Title("Titre Oeuvre").Width(280);
+        })
+        )
+
+    </div>
+</div>

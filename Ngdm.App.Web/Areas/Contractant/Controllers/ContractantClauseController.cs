@@ -1,0 +1,20 @@
+﻿using Ngdm.App.Core.Mvc;
+using Ngdm.App.Enums.Core;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace Ngdm.App.Web.Areas.Contractant.Controllers
+{
+    public class ContractantClauseController : NeoController
+    {
+        // GET: Contractant/ContractantClause
+        public ActionResult List(decimal idContractant)
+        {
+            return RedirectToAction("List", "Clause", new { Area = "Clause", listMode = EnumListMode.ListClauseContractant, idItem = idContractant });
+
+        }
+    }
+}

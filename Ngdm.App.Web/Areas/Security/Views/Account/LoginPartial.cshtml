@@ -1,0 +1,39 @@
+﻿@model Ngdm.App.ViewModels.Core.VMUserProfile
+@using Ngdm.App.Core.Shared;
+
+<script type="text/javascript">
+    // Fabrication Objet MVVM client (JS) : Important -> Le module Oeuvre est compatbile MVVM
+    var currentUserProfile = @Html.Raw(Json.Encode(Model));
+</script>
+
+@if (ViewBag.IsAuthenticated)
+{
+    <text>
+
+
+    <div>
+        <div id="divWelcome" style="float: left; vertical-align:central;">
+            <b>Utilisateur :</b>&nbsp;@Model.UserFullName &nbsp;&nbsp;|&nbsp;&nbsp;<b>Type :</b>&nbsp;@Model.OperateurTypeLibelle&nbsp;&nbsp;|&nbsp;&nbsp;<b>Société :</b>&nbsp;@Model.UserSocieteLoginLibelle&nbsp;&nbsp;|&nbsp;&nbsp;
+        </div>
+        <div style="float: left; vertical-align: central; ">
+            @using (Html.BeginForm("LogOut", "Account", new { area = "Security", id = Model.CurrentApplication }, 
+                FormMethod.Post, new { id = "LogOutForm" }))
+            {
+                <a title="Se déconnecter" href="javascript:document.getElementById('LogOutForm').submit()">Déconnexion</a>
+
+            }
+        </div>
+
+        <div style="float: left; margin-right: 40px; ">
+        </div>
+        <div id="divHService" style="float: right; vertical-align: central;">
+            @Html.ActionLink("A propos de GDM Web", "About", "Home", routeValues: new { area = "" }, htmlAttributes: new { title = "Description du service GDM Web" })
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            @Html.ActionLink("Nous contacter", "Contact", "Home", routeValues: new { area = "" }, htmlAttributes: new { title = "Nous contacter" })
+            &nbsp;&nbsp;&nbsp;&nbsp;
+        </div>
+    </div>
+
+    </text>
+}
+

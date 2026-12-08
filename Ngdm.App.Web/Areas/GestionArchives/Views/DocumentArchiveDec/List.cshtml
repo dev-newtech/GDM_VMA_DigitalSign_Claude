@@ -1,0 +1,54 @@
+﻿
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMDocument_Archive_Decompte
+
+<div class="container-fluid">
+    <div class="" id="DocumentArchiveDecList">
+        @(Html.NeoMvcControls().NeoGrid<VMDocument_Archive_Decompte, string>
+            (readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+            idName: "DOAR_ID",
+            gridHeight: 320, pageSize: 10,
+            listMode: ((EnumListMode)ViewBag.ListMode),
+            gridSortable: true,
+             gridFiltrable: true,
+            actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+            .Columns(columns =>
+            {
+                // "^ID|<Référence|<Descritif|^Nbre|^Date Doc.|^Date Class.|^Numérisé|^Date Numé.|"
+
+                columns.Bound(p => p.DOAR_ID).Title("ID").Width(70).Hidden()
+                 .ClientTemplate(NeoGridUtils.ClientTemplate_ID("DOAR_ID")); ; ;
+                columns.Bound(p => p.SOCI_CODE).Title("Soc.").Width(20).Filterable(false);
+                columns.Bound(p => p.TYDD_LIBE).Title("Type").Width(50).Filterable(false);
+                columns.Bound(p => p.DOAA_DESC).Title("Descriptif").Width(80);
+                columns.Bound(p => p.DOAA_A_COMPLEMENT).Title("Complément").Width(50)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("DOAA_A_COMPLEMENT")); ;
+                columns.Bound(p => p.DOAA_DATE_DOCU).Title("Date Doc.").Width(70).Filterable(false)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("DOAA_DATE_DOCU"));
+                columns.Bound(p => p.DOAA_DATE_CLASS).Title("Date Class.").Width(50).Filterable(false)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("DOAA_DATE_CLASS"));
+                columns.Bound(p => p.DOAA_NUME_STAT).Title("Numérisé").Width(30).Filterable(false)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("DOAA_NUME_STAT"));
+                columns.Bound(p => p.DOAA_DATE_NUME).Title("Date Numé.").Width(50).Filterable(false)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("DOAA_DATE_NUME"));
+            })
+            .Events(e => e.Change("SelectDocumentArchiveDecompte"))
+            /// SST& YR : 21/01/2018  il faut pas afficher les doc archive avant
+            /// sélection d'un décompte
+            .AutoBind(false)
+        )
+
+
+    </div>
+    <div class="collapse" id="DocumentArchiveDecompteDetail">
+        @{
+            Html.RenderPartial("DocumentArchiveDecompte");
+        }
+    </div>
+</div>

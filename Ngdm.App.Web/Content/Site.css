@@ -1,0 +1,353 @@
+﻿
+/* Override Noty - Afficher la popup de notification inuqiement sur 50 % de la largeur de l'écran*/
+#noty_bottom_layout_container {
+    left: 33% !important;
+    width: 33% !important;
+}
+
+/*
+    Message de notification : 
+    - Success : Mettre en vert
+    - Warning  : Mettre en bleu
+    
+
+*/
+div.noty_bar.noty_type_success {
+    background-color: green;
+    border: none !important;
+}
+
+div.noty_bar.noty_type_warning {
+    background-color: #337ab7;
+    border: none !important;
+}
+
+/* Le contenu doit être aligné à gauche */
+.noty_text {
+    text-align: left;
+}
+
+/* Override Noty - Aligner les messages à gauche */
+.noty_message {
+    text-align: left !important;
+}
+
+/* When the body has the loading class, we turn
+   the scrollbar off with overflow:hidden */
+#content.loading {
+    overflow: hidden;
+}
+
+.AjaxLoad {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba( 255, 255, 255, .8 ) url('/images/ajax-loader.gif') 50% 50% no-repeat;
+}
+/* Anytime the body has the loading class, our
+       AjaxLoad element will be visible */
+#content.loading .AjaxLoad {
+    display: block;
+}
+
+.neoRequiredFieldLabel {
+    color: #1976bd;
+}
+
+.neoValidationFieldRed {
+    border: solid 1px #f05050;
+}
+/* style général des zones disables */
+input:disabled, textarea:disabled, .input-disabled {
+    background-color: #EBEBE4 !important;
+}
+
+
+.neoBlue {
+    color: #1976bd;
+}
+
+.neoTextBlue {
+    color: #1976bd;
+    font-family: Arial;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+.neoTextRed {
+    color: red;
+    font-family: Arial;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.neoRed {
+    color: red;
+}
+
+
+.neoTextRedSummary {
+    color: red;
+    font-family: Arial;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* classe pour lignes de grid rouges comme les oeuvres PILOTES */
+
+.neoGridRowRed td {
+    color: red !important;
+    font-family: Arial;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+/* classe pour lignes de grid bleues comme les contractants supprimés */
+
+.neoGridRowBlue td {
+    color: #1976bd !important;
+    font-family: Arial;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+
+
+/* Alert dialog container */
+div#alertDialogContainer {
+    min-height: 220px;
+}
+
+div#divDialog {
+    /*white-space: pre-wrap;*/
+    font-family: Arial;
+    font-size: 14px;
+    line-height: 18pt;
+    min-width: 260px;
+    max-width:480px;
+}
+
+
+/* style popup lettre compteur */
+#lettreTexte {
+    height: 230px;
+/*    width: 400px;
+    margin-top: 10px;
+    margin-left: 5px;*/
+}
+
+
+/* Le panel heading de bootrap a trops de marge, exemple d'utilisation 
+    \Areas\Compteur\Views\Compteur\Compteur.cshtml
+*/
+
+.panel.panel-primary .panel-heading {
+    padding: 0px;
+}
+
+.panel.panel-default .panel-heading {
+    padding: 5px 10px;
+    /*font-weight:bold;*/
+}
+
+/* Mettre les classes ThemeForest Bootsrap qu'on n'a pas
+    pour l'affichage des nombres et des montants 
+*/
+.label-default {
+    background-color: #5fbeaa !important; /* Ecraser bootstrap*/
+}
+
+.label-primary {
+    background-color: #5d9cec !important; /* Ecraser bootstrap*/
+}
+
+.label-success {
+    background-color: #81c868 !important; /* Ecraser bootstrap*/
+}
+
+.label-info {
+    background-color: #34d3eb !important; /* Ecraser bootstrap*/
+}
+
+.label-warning {
+    background-color: #c19240 !important; /* Ecraser bootstrap*/
+}
+
+.label-danger {
+    background-color: #f05050 !important; /* Ecraser bootstrap*/
+}
+
+.label-purple {
+    background-color: #7266ba !important; /* Ecraser bootstrap*/
+}
+
+.label-pink {
+    background-color: #fb6d9d !important; /* Ecraser bootstrap*/
+}
+
+.label-inverse {
+    background-color: #4c5667 !important; /* Ecraser bootstrap*/
+}
+
+.badge-default {
+    background-color: #5fbeaa !important; /* Ecraser bootstrap*/
+}
+
+.badge-primary {
+    background-color: #5d9cec !important; /* Ecraser bootstrap*/
+}
+
+.badge-success {
+    background-color: #81c868 !important; /* Ecraser bootstrap*/
+}
+
+.badge-info {
+    background-color: #34d3eb !important; /* Ecraser bootstrap*/
+}
+
+.badge-warning {
+    background-color: #c19240 !important; /* Ecraser bootstrap*/
+}
+
+.badge-danger {
+    background-color: #f05050 !important; /* Ecraser bootstrap*/
+}
+
+.badge-purple {
+    background-color: #7266ba !important; /* Ecraser bootstrap*/
+}
+
+.badge-pink {
+    background-color: #fb6d9d !important; /* Ecraser bootstrap*/
+}
+
+.badge-inverse {
+    background-color: #4c5667 !important; /* Ecraser bootstrap*/
+}
+
+/*Retour NBA 07/07/2017 - Le menu en cours doit être allumé en blanc  */
+.bs .bs-navbar-default .bs-navbar-nav > li > a.gdmMenuActif {
+    color: #000;
+    background-color: #e5e5e5 !important;
+    border: 1px solid #FFF !important;
+}
+
+    .bs .bs-navbar-default .bs-navbar-nav > li > a.gdmMenuActif > span#spanMenuText {
+        color: #000 !important;
+    }
+
+    .bs .bs-navbar-default .bs-navbar-nav > li > a.gdmMenuActif > i {
+        color: #000 !important;
+    }
+
+
+/* AFA, SDA , SST et NBA le 12/07/2017 
+        style des span numeric customisés car les numericTextBox ne bindent pas le css
+    */
+span.numericBox {
+    width: 80%;
+    padding-top: 6px;
+    padding-left: 5px;
+    text-align: right;
+    vertical-align: middle;
+}
+
+
+/* SST 07/08/2017  stylme des boutons menu comme btn echéance  dans l'écran décompte */
+.btn-menu-container {
+    vertical-align: middle;
+}
+
+    .btn-menu-container ul {
+        background-color: #fff;
+    }
+
+    .btn-menu-container .btn-menu-emptyItem {
+        border-right-width: 0;
+    }
+
+        .btn-menu-container .btn-menu-emptyItem > .k-link {
+            padding-left: 0 !important;
+        }
+
+    .btn-menu-container .k-menu .k-item > .k-link {
+        display: block;
+        padding: 5px 14px 6px;
+        line-height: 1.34em;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+
+        .btn-menu-container .k-menu .k-item > .k-link.k-state-active {
+            padding: 5px 14px 6px;
+        }
+
+.btn-menu-defaultItem {
+}
+
+.btn-menu-emptyItem {
+}
+
+.btn-menu-subitem {
+}
+
+/*AFA : les parties hachurées de l'ecran NDA Facture talent*/
+/*debut*/
+.stripe {
+  width:90%;
+  margin-left:0px;
+  margin-right:20px;
+  margin-bottom:5px;
+  height:27px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    #000 5px,
+    #000 5px
+  ),
+  linear-gradient(
+    to bottom,
+    #fff,
+    #fff
+  )
+}
+/*fin*/
+
+
+/* change */
+.k-loading-mask .k-loading-image {
+    background-image: url(/Content/kendo/2017.1.118/Bootstrap/loading.gif) !important;
+}
+
+div.k-widget.k-grid .k-loading-mask .k-loading-image {
+    background-image: url(/Content/kendo/2017.1.118/Bootstrap/loading_2x.gif) !important;
+}
+
+/* Pour aérer le selector text en bas du id / btn */
+div.col-md-offset-4 {
+    margin-top : 3px;
+}
+
+
+tr.k-state-selected{
+    background-color: mediumblue !important;
+    color: white;
+}
+#footer-text a {
+    color: #4FC3F7;
+    text-decoration: none;
+}
+
+    #footer-text a:hover {
+        color: #81D4FA;
+        text-decoration: underline;
+    }

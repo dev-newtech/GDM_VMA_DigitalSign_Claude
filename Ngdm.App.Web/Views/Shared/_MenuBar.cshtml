@@ -1,0 +1,296 @@
+﻿@using Ngdm.App.Core.Navigation;
+
+<nav class="navbar navbar-inverse">
+    <div class="container-fluid">
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse">
+            <ul class="nav navbar-nav">
+                <!-- Menu Fichier -->
+                <li class="dropdown active">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Fichier <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="javascript:document.getElementById('LogOutForm').submit()">Changer de société</a></li>
+                        <li><a href="javascript:setCurrentUserPassword()">Changer son mot de passe</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#">Export des talents</a></li>
+                        <li role="separator" class="divider"></li>
+                        @if (HttpContext.Current.IsDebuggingEnabled)
+                        {
+                            <li><a href="#" onclick="fnShowSamplePopup('listView')">listView</a></li>
+                            <li class="dropdown-submenu">
+                                <a tabindex="-1" href="#">Samples MVVM <i class="fa fa-angle-right"></i></a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="#" onclick="fnShowSamplePopup('widget')">widget</a></li>
+                                    <li><a href="#" onclick="fnShowSamplePopup('propget')">property get</a></li>
+
+                                </ul>
+                            </li>
+                        }
+                        <li><a href="#">Quitter</a></li>
+                    </ul>
+                </li>
+                <!-- Menu Assistant(e)s -->
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Assistant(e)s <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="showModeleContratList()">Modèles de contrats / Mandats</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#">Génération références Talent</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('transfertCvSurWeb')">Transfert CV sur le WEB</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listAffairesNonTermineesSansContrat', null, { popupTitle: 'Liste des affaires non terminées sans contrat', remplirTamponMethodName: 'RempliTamponEditionAffairesNonTermineesSansContrat' })">Liste des affaires non terminées sans contrat</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listAffairesNonTermineesSansContrat', null, { popupTitle: 'Liste des affaires avec contrat sans date de retour signé', remplirTamponMethodName: 'RempliTamponEditionAffairesAvecContratSansDateRetourSigne' })">Liste des affaires avec contrat sans date de retour signé</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listAffairesNonTermineesSansContrat', null, { popupTitle: 'Liste des contrats sans texte correspondant', remplirTamponMethodName: 'RempliTamponEditionContratsSansTexteCorrespondant' })">Liste des contrats sans texte correspondant</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#">Texte par défaut des catégories d'oeuvre</a></li>
+                    </ul>
+                </li>
+                <!-- Menu Autres objets -->
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Autres objets <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#">Annuaire</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li>@Html.NeoMenuBarActionLink(@Ajax, "content-inner", false, "Ayant droit", "List", "AyantDroit", "AutresObjets")</li>
+                        <li role="separator" class="divider"></li>
+                        <li>@Html.NeoMenuBarActionLink(@Ajax, "content-inner", false, "Planning", "List", "PlanningAgent", "Planning")</li>
+                        <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Catégorie d'oeuvres", "Categorie_Oeuvre")</li>
+
+                    </ul>
+                </li>
+                <!-- Menu Liste imprimées -->
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Liste imprimées <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="@Url.Content("~/Editions/ReportClient/ReportView/ListAgent")" target="_blank">Agent</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listAffaire')">Affaire...</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listAyantDroit')">Ayant droit...</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listContractants')">Contractant...</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listMandat')">Mandat...</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listOeuvre')">Oeuvre...</a></li>
+
+                        <!-- Editions talent -->
+                        <li class="dropdown-submenu">
+                            <a tabindex="-1" href="#">Editions talent <i class="fa fa-angle-right"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#" onclick="fnShowDialogReport('listTalent')">Talent...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listTalentsTrans')">Talent transféré...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listTalentsParSpec')">Talent par spécialité...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listTalentsParAgent')">Talent par agent...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listtalentsetmandats')">Talent / Mandat...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listTalentsDecedes')">Talent décédé...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listTalentSansAffaireDepuis')">Talent sans affaire depuis...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listTalentAvecCvNonDemande')">Talent trans. CV pas demandés</a></li>
+                            </ul>
+                        </li>
+
+
+                        <li role="separator" class="divider"></li>
+                        <li class="dropdown-submenu">
+                            <a tabindex="-1" href="#">Pourcentage <i class="fa fa-angle-right"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#" onclick="fnShowDialogReport('listAffairePrctSansClausesPrct')">Affaires % sans clause de pourcentage</a></li>
+                                @*<li><a href="#">Batch de relance des lettres de clause de résultat...</a></li>*@
+                                <li><a href="#" onclick="fnShowDialogReport('listCadencier')">Cadencier...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listDecompteAmettereAjour')">Décomptes à mettre à jour...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listDecompteNonFacture')">Décomptes non facturés...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('lettreDuCompteur')">Lettre de compteur...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listClauseSansDecompte')">Liste des clauses sans décompte...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listCompteurSansCompteRecent')">Liste des compteurs sans compte récent...</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('popupLettreCompteur')">Liste des textes pour lettre de compteur</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listRemuSuppParTalent')">Rémunérations supplémentaires par talent</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listRemuParOeuvre')">Rémunérations supplémentaires par oeuvre</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listRemuParContractant')">Rémunérations supplémentaires par Contractant</a></li>
+                            </ul>
+                        </li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listFicheComptableAffaire')">Fiche comptable affaire...</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listAffaTermineNonValide')">Affaires validées non terminées...</a></li>
+                        <li><a href="#" onclick="fnGetCrystalReport('ReportGeneral', 'EditionAffaireNonValide', 'AFF_NnVali', 'Liste des affaires non valides')">Affaires non validés</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listAnniversaire')">Anniversaire...</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listMandatsASurveiller')">Mandats à surveiller...</a></li>
+                        <li><a href="#" onclick="fnShowDialogReportMandatsEnAttenteARelancer()">Mandats en attente à relancer...</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('oeuvresSansAffaire')">Oeuvres sans affaire...</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('listOeuvresModifiees')">Oeuvres modifiées...</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#" onclick="fnGetCrystalReport('ReportGeneral', 'EditionLog', '', 'Liste des incidents')">Liste des incidents</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#" onclick="fnShowDialogReport('editionDuPlanning')">Edition du planning</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('declarationMensuelleAuMinDuTravail')">Déclaration mensuelle au Min. du travail</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('tableauDeSuiviEcheances')">Tableau de suivi échéances</a></li>
+                    </ul>
+                </li>
+                <!-- Menu Comptabilité -->
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Comptabilité <span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li>@Html.NeoMenuBarActionLink(@Ajax, "content-inner", false, "Mouvements de fond", "List", "MvtFond", "Compta")</li>
+                        <li><a href="#">Reprise des 'en attente'</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li class="dropdown-submenu">
+                            <a tabindex="-1" href="#">Editions comptables <i class="fa fa-angle-right"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#" onclick="fnShowDialogReport('listCumulImpayesParContractant')">Cumul des impayés par contractant</a></li>
+                                <li role="separator" class="divider"></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listEcheancesFacturees')">Echéances facturées</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listEcheancesFactureesImpayees')">Echéances facturées impayées</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listEcheancesNonFacturees')">Echéances non facturées</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listRelanceFactureParContractant')">Relance facture / contractant</a></li>
+                                <li role="separator" class="divider"></li>
+                                <li><a href="#" onclick="fnShowDialogReport('journalDesFacturesEtDesAvoirsCommissions')">Journal des factures et des avoirs commissions</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('journalDesFacturesEtDesAvoirsTalents')">Journal des factures et des avoirs talents</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('journalDesProvisions')">Journal des provisions</a></li>
+                                <li role="separator" class="divider"></li>
+                                <li><a href="#" onclick="fnShowDialogReport('journalDesMouvementsDeFondsBancairesComptabilisables')">Journal des mouvements de fond bancaires comptabilisables</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('journalDesMouvementsDeFondsNonComptabilisables')">Journal des mouvements de fond non comptabilisables</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('journalDesAutresMouvementsDeFondsComptabilisables')">Journal des autres mouvements de fond comptabilisables</a></li>
+                                <li role="separator" class="divider"></li>
+
+                                <li><a href="#" onclick="fnShowDialogReport('etatAideALaDeclarationDeTVADesCommissions')">Etat d'aide à la déclaration de TVA des commissions</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('etatAideALaDeclarationDeTVADesTalents')">Etat d'aide à la déclaration de TVA des talents</a></li>
+                                <li role="separator" class="divider"></li>
+                                <li><a href="#" onclick="fnGetCrystalReport('ReportCompta', 'EditionRib', 'EDIT_RIB', 'Liste des RIB')">Liste des RIB (Talent - Ayant Droit)</a></li>
+                                <li role="separator" class="divider"></li>
+                                <li><a href="#" onclick="fnShowDialogReport('releveDesOperationsEnCompteCourant')">Relevé des opérations en compte courant</a></li>
+                                <li role="separator" class="divider"></li>
+                                <li><a href="#" onclick="fnShowDialogReport('talentSoumisATVA')">Talent soumis à TVA</a></li>
+                            </ul>
+                        </li>
+                        <li role="separator" class="divider"></li>
+                        <li class="dropdown-submenu">
+                            <a tabindex="-1" href="#">Récapitulatif revenus perçus <i class="fa fa-angle-right"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#" onclick="loadMvvmModule('viewModelRecapRevenuList')">Modèles des récapitulatifs revenus perçus</a></li>
+                                <li><a href="#" onclick="fnShowDialogReport('listRecapRevenus')">Edition récapitulatif revenus perçus</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#" onclick="loadMvvmModule('viewModelCFCriteria')">Chrono factures et avoirs</a></li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#" onclick="fnShowDialogReport('batchDeFacturation')">Batch de facturation</a></li>
+                        <li>@Html.NeoMenuBarMvvmActionLink(@Ajax, "content-inner", false, "Batch de comptabilisation", "EcrituresComptables", "BatchCompta", "Compta", "BatchCompta")</li>
+                        <li><a href="#" onclick="fnShowDialogReport('duplicataFacture')">Duplicata facture</a></li>
+                        <li><a href="#">Oeuvre...</a></li>
+
+
+
+
+                        <li role="separator" class="divider"></li>
+                        <li>@Html.NeoMenuBarActionLink(@Ajax, "content-inner", false, "Remise de chèques", "List", "RemiseDeCheques", "Compta")</li>
+                    </ul>
+                </li>
+                <!-- Statistiques -->
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Statistiques<span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="fnShowDialogReport('editionstatistiquerecapitulation')">Récapitulation annuelle...</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('statistiquePortefeuille')">Portefeuille mensuel...</a></li>
+                        <li><a href="#" onclick="fnShowDialogReport('statistiqueChiffrePeriodique')">Chiffre périodique...</a></li>
+                        <li><a href="#" onclick="fnGetCrystalReportTableauRecapitulatifCommissionHT()">Tableau récapitulatif Commission HT</a></li>
+                        <!-- <li><a href="#" onclick="EditRecapCommission2021('30/11/2020')">Recap Commission 30/11/2020</a></li>-->
+                    </ul>
+                </li>
+                <!-- Paramétrage -->
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Paramétrage<span class="caret"></span></a>
+                    <ul class="dropdown-menu">
+                        <li>@Html.NeoMenuBarActionLink(@Ajax, "content-inner", false, "Opérateurs", "Liste", "Operateur", "Parametrage")</li>
+                        <li>@Html.NeoMenuBarActionLink(@Ajax, "content-inner", false, "Sociétés", "Liste", "Societe", "Parametrage")</li>
+                        <li role="separator" class="divider"></li>
+                        <li class="dropdown-submenu">
+                            <a tabindex="-1" href="#">Fichiers de paramétrage <i class="fa fa-angle-right"></i></a>
+                            <ul class="dropdown-menu">
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Activités", "Activite")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Assistant(e)s", "Assistante")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Catégorie d'oeuvres", "Categorie_Oeuvre")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Catégorie profesionnelle", "Categorie_Professionnelle")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Civilités", "Civilite")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Chaînes de télévision", "Chaine")</li>
+
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Distributeurs", "Distributeur")</li>
+
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Métiers", "Metier")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Monnaies", "Monnaie")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Modèles", "Modele")</li>
+
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Relations Extérieures", "Contact_presse")</li>
+
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Répertoires", "Repertoire")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Rubriques", "Rubrique")</li>
+
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Secteurs d'activité", "Secteur_Activite")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Sous-types de compteur", "Sous_Type_Compteur")</li>
+
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Type contrat", "Type_Contrat")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Types de documents talent", "Type_Talent_Document")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Type mandat archive", "Type_Document_Mandat")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Type financement décompte", "Type_Document_Decompte")</li>
+
+                                <li><a href="#" onclick="menuCtxParametrage.fnGroupeMailing()">Groupe mailing</a></li>
+                                <li><a href="#" onclick="menuCtxParametrage.fnMiseaJourIdPlurimedia()">Mise à jour id Plurimédia</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li class="dropdown-submenu">
+                            <a tabindex="-1" href="#">Paramétrage talent  <i class="fa fa-angle-right"></i></a>
+                            <ul class="dropdown-menu">
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Couleurs des cheveux", "Cheveux")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Couleurs des yeux", "Yeux")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Langues", "Langue")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Nationalités", "Nationalite")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Pays", "Pays")</li>
+                                @*<li><a href="#">Situation familiale</a></li>*@
+                                @*<li><a href="#" onclick="fnLoadMvvmScafold('Situations Familiales', 'Situation_Familiale')">Situation familiale</a></li>*@
+                                <li><a href="#" onclick="underConstruction('Situations Familiales', 'Situation_Familiale')">Situation familiale</a></li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Spécialités", "Specialite")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Sports", "Sport")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Type d'adresse", "Type_adresse")</li>
+                            </ul>
+                        </li>
+
+                        <li class="dropdown-submenu">
+                            <a tabindex="-1" href="#">Paramétrage compta  <i class="fa fa-angle-right"></i></a>
+                            <ul class="dropdown-menu">
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Charges sociales", "CHARGES_SOCIALES")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Codes TVA commission", "TVA")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Codes TVA talent", "TVA_Talent")</li>
+                                <li><a href="#" onclick="loadMvvmModule('viewModelCompteUtilisable')">Comptes utilisables</a></li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Contacts comptabilité", "Contact_compta")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Contacts juridique", "Contact_juridique")</li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Journaux de comptabilisation", "Journal")</li>
+
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Localisations fiscales contractant", "Localisation_fiscale")</li>
+                                <li><a href="#" onclick="menuCtxParametrage.fnPlafondTVA()">Plafonds TVA</a></li>
+                                @*<li><a href="#">Rémunarations par métier</a></li>*@
+                                @*<li><a href="#" onclick="fnLoadMvvmScafold('Rémunarations par métier', 'Remuneration_Metier')">Rémunarations par métier</a></li>*@
+                                <li><a href="#" onclick="underConstruction()">Rémunarations par métier</a></li>
+                                <li>@Html.NeoMenuBarRefDataActionLink(@Ajax, "Type rémunération", "Type_remuneration")</li>
+
+
+                            </ul>
+                        </li>
+                        <li role="separator" class="divider"></li>
+                        <li><a href="#" onclick="menuCtxParametrage.fnPurgePlanning()">Purge des plannings</a></li>
+                        <li><a href="#">Export du fichier Infocentre</a></li>
+                        @*<li>@Html.NeoMenuBarActionLink(@Ajax, "content-inner", false, "Sync CV Trace", "Liste", "TalentSyncCV", "Talent")</li>*@
+                    </ul>
+                </li>
+            </ul>
+            @*<ul class="nav navbar-nav navbar-right">
+                    <li><a href="#">Link</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Dropdown <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Action</a></li>
+                            <li><a href="#">Another action</a></li>
+                            <li><a href="#">Something else here</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="#">Separated link</a></li>
+                        </ul>
+                    </li>
+                </ul>*@
+        </div><!-- /.navbar-collapse -->
+    </div><!-- /.container-fluid -->
+</nav>
+<div id="popupPwdReset"></div>

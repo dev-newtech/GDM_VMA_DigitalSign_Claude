@@ -1,0 +1,18 @@
+﻿@model Ngdm.App.ViewModels.VMHistorique_Transfere
+
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        @(Html.Kendo().TextBoxFor(m => m.HIST_TRAN_ID).HtmlAttributes(new { @class = "hidden" }))
+        @(Html.NeoMvcControls().NeoFieldBox("Date de transfert", m => m.HIST_TRAN_DATE, col_md: 12))
+        @(Html.NeoMvcControls().NeoCombo("Société d'origine", RefDataUI.GetSelectList<VMSociete>(), m => m.SOCI_CODE, col_md: 12, hasActionChange: true))
+        @(Html.NeoMvcControls().NeoCombo("Société receptrice", RefDataUI.GetSelectList<VMSociete>(), m => m.SOCI_CODE_RECE, col_md: 12, hasActionChange: true))
+        @(Html.NeoMvcControls().NeoCombo("Agent Société d'origine", RefDataUI.GetSelectList<VMAgent>(a => a.SOCI_CODE == Model.SOCI_CODE), m => m.AGENT_SOCI_ORIG, col_md: 12))
+        @(Html.NeoMvcControls().NeoCombo("Agent Société receptrice", RefDataUI.GetSelectList<VMAgent>(a => a.SOCI_CODE == Model.SOCI_CODE_RECE), m => m.AGENT_SOCI_RECE, col_md: 12))
+    </div>
+</div>

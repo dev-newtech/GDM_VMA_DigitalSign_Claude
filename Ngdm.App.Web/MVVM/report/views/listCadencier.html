@@ -1,0 +1,270 @@
+﻿<div class="k-content" id="panelReportListCadencier">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Prolongations</h5>
+        </div>
+        <div class="panel-body">
+
+            <div class="col-md-12" style="padding-bottom:10px;padding-left:0px;">
+
+                <div class="col-md-3" style="padding-left:0px;">
+                    <div class="col-md-7" style="padding-left:0px;">
+                        <label class="control-label">Toutes les affaires</label>
+                    </div>
+                    <div class="col-md-1">
+                        <input type="radio" name="Aff_Tous" id="Aff_Tous" class="k-radio" value="" data-bind="checked: paramProlongation" />
+                        <label class="k-radio-label" for="Aff_Tous"></label>
+                    </div>
+                </div>
+                <div class="col-md-4" style="padding-left:0px;">
+                    <div class="col-md-8">
+                        <label class="control-label">Affaires avec prolongations</label>
+                    </div>
+                    <div class="col-md-1">
+                        <input type="radio" name="Aff_Avec_Pr" id="Aff_Avec_Pr" class="k-radio" value="AVEC_PR" data-bind="checked: paramProlongation" />
+                        <label class="k-radio-label" for="Aff_Avec_Pr"></label>
+                    </div>
+                </div>
+                <div class="col-md-4" style="padding-left:0px;">
+                    <div class="col-md-8">
+                        <label class="control-label">Affaires sans prolongations</label>
+                    </div>
+                    <div class="col-md-1">
+                        <input type="radio" name="Aff_Sans_Pr" id="Aff_Sans_Pr" class="k-radio" value="SANS_PR" data-bind="checked: paramProlongation" />
+                        <label class="k-radio-label" for="Aff_Sans_Pr"></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <h5 style="font-size: 16px;">
+                    Talent / Contractant
+                </h5>
+            </div>
+
+            <div class="col-md-12" style="padding-bottom:5px;padding-left:0px;">
+                <div class="col-md-1">
+                    <label class="control-label">Talent</label>
+                </div>
+                <div id="SelectorTalentContainerId">
+                    <div class="col-md-2">
+                        <input class="k-textbox input-disabled" data-bind="value:TALE_ID" id="TALE_ID" name="TALE_ID"
+                               readonly="readonly" style="width:100%">
+                    </div>
+                    <div class="col-md-1">
+                        <button data-bind="events:{click:selectTalent}" style="width: 40px" type="button"
+                                data-role="button" class="k-button" role="button" aria-disabled="false"
+                                tabindex="0">
+                            ...
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-7" style="padding-left:0px;" id="SelectorTalentContainerText">
+                    <input class="k-textbox input-disabled" data-bind="value:TALE_NOM"
+                           readonly="readonly" style="width:100%">
+                </div>
+            </div>
+
+            <div class="col-md-12" style="padding-bottom:5px;padding-left:0px;">
+
+                <div class="col-md-1">
+                    <label class="control-label">Contractant</label>
+                </div>
+                <div id="SelectorContractantContainerId">
+
+                    <div class="col-md-2">
+                        <input class="k-textbox input-disabled" data-bind="value:CONT_ID" id="CONT_ID" name="CONT_ID"
+                               readonly="readonly" style="width:100%">
+                    </div>
+                    <div class="col-md-1">
+                        <button data-bind="events:{click:selectContractant}" style="width: 40px" type="button"
+                                data-role="button" class="k-button" role="button" aria-disabled="false"
+                                tabindex="0">
+                            ...
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-7" style="padding-left:0px;" id="SelectorContractantContainerText">
+
+                    <input class="k-textbox input-disabled" data-bind="value:CONT_NOM"
+                           readonly="readonly" style="width:100%">
+
+                </div>
+
+            </div>
+
+            <div class="col-md-12">
+                <h5 style="font-size: 16px;">
+                    Catégorie d'oeuvre / Oeuvre
+                </h5>
+            </div>
+            <div class="col-md-12" style="padding-bottom:5px;padding-left:0px;">
+
+                <div class="col-md-1">
+                    <label class="control-label">Oeuvre</label>
+                </div>
+                <div id="SelectorContainerId">
+
+                    <div class="col-md-2">
+                        <input class="k-textbox input-disabled" data-bind="value:OEUV_ID" id="OEUV_ID" name="OEUV_ID"
+                               readonly="readonly" style="width:100%">
+                    </div>
+                    <div class="col-md-1">
+                        <button data-bind="events:{click:selectOeuvre}" style="width: 40px" type="button"
+                                data-role="button" class="k-button" role="button" aria-disabled="false"
+                                tabindex="0">
+                            ...
+                        </button>
+                    </div>
+                    <div class="col-md-7" style="padding-left:0px;" id="SelectorContainerText">
+                        <input class="k-textbox input-disabled" data-bind="value:OEUV_TITR"
+                               style="width:100%">
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-md-12" style="padding-bottom:5px;padding-left:0px;">
+                <div class="col-md-1" style="padding-right:10px;">
+                    <label class="control-label">Catég</label>
+                </div>
+                <div class="col-md-1">
+                    <input type="radio" name="Categ" id="Categ" class="k-radio" value="Categ" data-bind="checked: OeuvreCat" />
+                    <label class="k-radio-label" for="Categ"></label>
+                </div>
+                <div class="col-md-4">
+                    <select data-role="dropdownlist" data-option-label="Tous"
+                            data-value-field="CATE_OEUV_CODE" data-text-field="CATE_OEUV_LIBE"
+                            data-bind="source: categorieOeuvreDataSource, value: selectedCategorieOeuvre,disabled:isOeuvre"></select>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <h5 style="font-size: 16px;">
+                    Dates de fin de droits de l'affaire
+                </h5>
+                <h6>
+                    Sélectionner les affaires dont la date de fin de droits est comprise
+                </h6>
+            </div>
+
+            <div class="col-md-12" style="padding-bottom:5px;padding-left:0px;">
+                <label class="col-md-1 control-label">entre:</label>
+                <div class="col-md-3">
+                    <input id="paramDateDebut" data-role="datepicker" data-bind="value: paramDateDebutDroit" />
+                </div>
+                <label class="col-md-1 control-label">et :</label>
+                <div class="col-md-3">
+                    <input data-role="datepicker" data-bind="value: paramDateFinDroit" />
+                </div>
+            </div>
+            <div class="col-md-12">
+                <h5 style="font-size: 16px;">
+                    Dates de dernier compte
+                </h5>
+                <h6>
+                    Sélectionner les clauses dont la date de dernier compte est comprise
+                </h6>
+            </div>
+
+            <div class="col-md-12" style="padding-bottom:5px;padding-left:0px;">
+                <label class="col-md-1 control-label">entre:</label>
+                <div class="col-md-3">
+                    <input id="paramDateDebut" data-role="datepicker" data-bind="value: paramDateDebutCompte" />
+                </div>
+                <label class="col-md-1 control-label">et :</label>
+                <div class="col-md-3">
+                    <input data-role="datepicker" data-bind="value: paramDateFinCompte" />
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <h5 style="font-size: 16px;">
+                    Statut des clauses
+                </h5>
+            </div>
+            <div class="col-md-12" style="padding-bottom:5px;padding-left:0px;">
+                <div class="col-md-1">
+                    <label class="control-label">Toutes</label>
+                </div>
+                <div class="col-md-1">
+                    <input type="radio" name="clauseToutes" id="clauseToutes" class="k-radio" value="" data-bind="checked: paramClause" />
+                    <label class="k-radio-label" for="clauseToutes"></label>
+                </div>
+
+                <div class="col-md-1">
+                    <label class="control-label">En cours</label>
+                </div>
+                <div class="col-md-1">
+                    <input type="radio" name="clauseEncours" id="clauseEncours" class="k-radio" value="clauseEncours" data-bind="checked: paramClause" />
+                    <label class="k-radio-label" for="clauseEncours"></label>
+                </div>
+
+                <div class="col-md-1">
+                    <label class="control-label">Terminées</label>
+                </div>
+                <div class="col-md-1">
+                    <input type="radio" name="clauseTerminee" id="clauseTerminee" class="k-radio" value="clauseTerminee" data-bind="checked: paramClause" />
+                    <label class="k-radio-label" for="clauseTerminee"></label>
+                </div>
+                <div class="col-md-4">
+                    <input class="k-checkbox"
+                           data-val="true"
+                           id="triParTalent" name="triParTalent"
+                           data-bind="checked: paramTriTalent,disabled:paramTriContractant"
+                           type="checkbox" value="true">
+                    <label class="k-checkbox-label" for="triParTalent">Tri majeur par Talent</label>
+                    <input name="triParTalent" type="hidden" value="false">
+                </div>
+            </div>
+            <div class="col-md-12">
+                <h5 style="font-size: 16px;">
+                    Terminaison des Affaires
+                </h5>
+            </div>
+            <div class="col-md-12" style="padding-bottom:5px;padding-left:0px;">
+                <div class="col-md-1">
+                    <label class="control-label">Toutes</label>
+                </div>
+                <div class="col-md-1">
+                    <input type="radio" name="AffaireToutes" id="AffaireToutes" class="k-radio" value="" data-bind="checked: paramTerminaison" />
+                    <label class="k-radio-label" for="AffaireToutes"></label>
+                </div>
+
+                <div class="col-md-1">
+                    <label class="control-label">En cours</label>
+                </div>
+                <div class="col-md-1">
+                    <input type="radio" name="AffaireEncours" id="AffaireEncours" class="k-radio" value="AffaireEncours" data-bind="checked: paramTerminaison" />
+                    <label class="k-radio-label" for="AffaireEncours"></label>
+                </div>
+
+                <div class="col-md-1">
+                    <label class="control-label">Terminées</label>
+                </div>
+                <div class="col-md-1">
+                    <input type="radio" name="AffaireTerminee" id="AffaireTerminee" class="k-radio" value="AffaireTerminee" data-bind="checked: paramTerminaison" />
+                    <label class="k-radio-label" for="AffaireTerminee"></label>
+                </div>
+                <div class="col-md-3">
+                    <input class="k-checkbox"
+                           data-val="true"
+                           id="triParContactant" name="triParContactant"
+                           data-bind="checked: paramTriContractant,disabled:paramTriTalent"
+                           type="checkbox" value="true">
+                    <label class="k-checkbox-label" for="triParContactant">Tri majeur par Contractant</label>
+                    <input name="triParContactant" type="hidden" value="false">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button k-default" tabindex="0" style="width:30%" onclick="bindReportListCadencierViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+
+</div>
+

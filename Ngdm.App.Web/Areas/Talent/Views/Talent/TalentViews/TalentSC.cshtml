@@ -1,0 +1,156 @@
+﻿@model Ngdm.App.ViewModels.VMTalent
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoCheckBox("Résid. fisc. en France", m => m.TALE_RESI_FRAN_BOOL, col_md: 12, label_col_md: 4, box_col_md: 6
+            , dataBindAttr: "enabled:isChampsComptaEnabled"))
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-4">Abatt fort fais pro : </label>
+                    <div class="col-md-6">
+                        @(Html.NeoMvcControls().NeoCheckBox("Accepte", m => m.TALE_FRAIS_REEL_ACCE_BOOL, col_md: 12, label_col_md: 4, box_col_md: 6
+                          , dataBindAttr: "enabled:isChampsComptaEnabled, events:{change:acceptFraisAbatt}"))
+                        @(Html.NeoMvcControls().NeoCheckBox("Refuse", m => m.TALE_FRAIS_REEL_REFU_BOOL, col_md: 12, label_col_md: 4, box_col_md: 6
+                          , dataBindAttr: "enabled:isChampsComptaEnabled, events:{change:refuseFraisAbatt}"))
+
+                    </div>
+                </div>
+            </div>
+
+            @(Html.NeoMvcControls().NeoCombo("Pays de résidence", RefDataUI.GetSelectList<VMPays>(), m => m.TALE_RESI_FISC_PAYS, col_md: 12, width: 100, unity: "%"
+            , dataBindAttr: "enabled:isChampsComptaEnabled"))
+            @(Html.NeoMvcControls().NeoNumericText(string.Format("Compteur TVA ({0})", DateTime.Now.Year), m => m.TALE_COMP_TVA_M,
+            col_md: 12, width: 100, unity: "%", numericMinValue: 0, numericMaxValue: 999999999999999
+            , dataBindAttr: "enabled:isChampsComptaEnabled"))
+
+            @*@(Html.NeoMvcControls().NeoCombo("Historique TVA", Model.TALE_HIST_LIST, m => m.TALE_HIST_TVA, valueFieldSuffix: "_CLE", col_md: 12, width: 100, unity: "%"
+                , dataBindAttr: "enabled:isChampsComptaEnabled"))*@
+
+            @*YTR correction affichage combo Historique TVA*@
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-4">Historique TVA </label>
+                    <div class="col-md-6">
+                        <select name="TALE_HIST_TVA" data-value-primitive="true"
+                                style="width:100%" data-role="dropdownlist"
+                                data-value-field="TVAT_CLE" data-text-field="TVAT_LIBE"
+                                data-bind="source: taleHistTvaListDataSource,value: TALE_HIST_TVA,enabled:isChampsComptaEnabled"></select>
+                    </div>
+                </div>
+            </div>
+            @(Html.NeoMvcControls().NeoFieldBox("Mode règlement (C/V)", m => m.TALE_MODE_REGL, col_md: 12, width: 100, unity: "%"))
+            @*Sans row, car il est défini à l'interieur du compo*@
+            @*@(Html.NeoMvcControls().NGDMBank(m => m.BANC_RIB_NEW, m => m.BANC_RIB_NEW.BANQUE, m => m.BANC_RIB_NEW.GUICHET, m => m.BANC_RIB_NEW.COMPTE, m => m.BANC_RIB_NEW.CLE, m => m.TALE_BANC_BIC, m => m.TALE_BANC_IBAN, width: 110, unity: "%"))*@
+            <div class="col-md-12">
+                <label class="control-label col-md-1"></label>
+                <div class="col-md-11">
+                    <div style="width:26%;float:left;text-align:center;">Banque</div>
+                    <div style="width:25%;float:left;text-align:start;">Guichet</div>
+                    <div style="width:30%;float:left;text-align:start;">Compte</div>
+                    <div style="width:18%;float:left;text-align:start;">Clé</div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="BANC_RIB_NEW" class="control-label col-md-1  ">RIB</label>
+                    <div class="col-md-10" style="padding:0px;">
+                        <input data-role="numerictextbox"
+                               data-format="0000#"
+                               data-decimals="0"
+                               data-bind="value:BANQUE,enabled:isEditable"
+                               maxlength="5"
+                               data-min="0" data-max="99999"
+                               id="BANQUE" name="BANQUE"
+                               style="width: 24%" autocomplete="off">
+                        <input data-role="numerictextbox"
+                               data-format="0000#"
+                               data-decimals="0"
+                               data-bind="value:GUICHET,enabled:isEditable"
+                               maxlength="5"
+                               data-min="0" data-max="99999"
+                               id="GUICHET"
+                               name="GUICHET" style="width: 24%" autocomplete="off">
+                        <input class="k-textbox"
+                               data-bind="value:COMPTE,enabled:isEditable"
+                               maxlength="11"
+                               id="COMPTE"
+                               name="COMPTE"
+                               style="width: 31%" autocomplete="off">
+                        <input data-role="numerictextbox"
+                               data-format="0#"
+                               data-decimals="0"
+                               data-bind="value:CLE,enabled:isEditable"
+                               maxlength="2"
+                               data-min="0" data-max="99"
+                               id="CLE" name="CLE" style="width: 17%" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="TALE_BANC_IBAN" class="control-label col-md-1  ">IBAN</label>
+                    <div class="col-md-10" style="padding:0px;">
+                        <input class="k-textbox"
+                               maxlength="33"
+                               data-bind="value:TALE_BANC_IBAN,events:{keypress:onChangeIban},enabled:isEditable"
+                               id="TALE_BANC_IBAN" name="TALE_BANC_IBAN"
+                               style="width: 100%;" autocomplete="off">
+                    </div>
+                </div>
+            </div> <div class="col-md-12">
+                <div class="form-group">
+                    <label for="TALE_BANC_BIC" class="control-label col-md-1  ">BIC</label>
+                    <div class="col-md-10" style="padding:0px;">
+                        <input class="k-textbox"
+                               maxlength="12"
+                               data-bind="value:TALE_BANC_BIC,enabled:isEditable"
+                               id="TALE_BANC_BIC" name="TALE_BANC_BIC"
+                               style="width: 55%" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoCheckBox("A opté pour la TVA", m => m.TALE_TVA_BOOL, col_md: 12, label_col_md: 4, box_col_md: 6))
+            @(Html.NeoMvcControls().NeoCheckBox("Facturation sur l'adr. fiscale", m => m.TALE_FACT_ADRE_FISC_BOOL, col_md: 12, label_col_md: 4, box_col_md: 6
+            , dataBindAttr: "enabled:isChampsComptaEnabled"))
+            @(Html.NeoMvcControls().NeoFieldBox("Soumis à TVA depuis", m => m.TALE_DATE_TVA, col_md: 12, width: 100, unity: "%", readOnly: true))
+            @(Html.NeoMvcControls().NeoNumericText(string.Format("Compteur TVA ({0})", DateTime.Now.Year - 1), m => m.TALE_COMP_TVA_N, col_md: 12, width: 100, unity: "%", numericMinValue: 0, numericMaxValue: 999999999999999))
+            @(Html.NeoMvcControls().NeoFieldBox("N° Identification TVA", m => m.TALE_NUME_IDEN_TVA, col_md: 12, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Nom banque", m => m.TALE_BANC_NOM, col_md: 12, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NGDMAddress(m => m.TALE_BANC_ADRE, m => m.TALE_BANC_CP, m => m.TALE_BANC_VILL, m => m.TALE_BANC_PAYS, adressFielsWidth: 100, unity: "%", devisor: 3.1))
+            @(Html.NeoMvcControls().NeoRadioBox("Retraité(e)", "Oui", "Non", m => m.TALE_RETR, col_md: 12))
+            @(Html.NeoMvcControls().NeoCheckBox("Envoi direct à la bq", m => m.TALE_CHQ_DIRE_BQ_BOOL, col_md: 12, label_col_md: 4, box_col_md: 6))
+        </div>
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoFieldBox("Avis tiers détenteur", m => m.TALE_TIER_DETE, col_md: 12, width: 120, unity: "%"
+            , dataBindAttr: "enabled:isChampsComptaEnabled"))
+            @(Html.NeoMvcControls().NeoFieldBox("Ancien Id comptable", m => m.TALE_ANCI_COMP, col_md: 12, width: 120, unity: "%"
+            , dataBindAttr: "enabled:isChampsComptaEnabled"))
+            @(Html.NeoMvcControls().NeoCombo("Comptable habituel", RefDataUI.GetSelectList<VMContact_compta>(), m => m.COMP_CODE, col_md: 12, width: 120, unity: "%"
+            , dataBindAttr: "enabled:isChampsComptaEnabled"))
+            @(Html.NeoMvcControls().NeoFieldBox("N° congés spectacles", m => m.TALE_CAIS_CONG, col_md: 12, width: 120, unity: "%"
+            , dataBindAttr: "enabled:isChampsComptaEnabled"))
+            @(Html.NeoMvcControls().NeoFieldBox("Mot clé", m => m.TALE_CODE, col_md: 12, width: 120, unity: "%"
+            , dataBindAttr: "enabled:isChampsComptaEnabled"))
+            <div class="col-xs-offset-5">
+                @(Html.NeoMvcControls().NeoButton(col_md: 6, btnAction: NeoButtonActions.GenererMotCle, width: 100, unity: "%"
+                , dataBindAttr: "enabled:isChampsComptaEnabled,events:{click:genereMotCle}"))
+            </div>
+            @*Ajouter le bouton*@
+            @(Html.NeoMvcControls().NeoFieldBox("Regroup. statistique", m => m.TALE_STAT, col_md: 12, width: 120, unity: "%"
+            , dataBindAttr: "enabled:isChampsComptaEnabled"))
+
+            @(Html.NeoMvcControls().NeoEditor("Consignes", m => m.TALE_CONS, width: 120, unity: "%", height: 90, col_md: 12))
+
+        </div>
+    </div>
+
+</div>
+@* Pour récup le genre du talent lors de la génération du mot clé *@
+@(Html.Kendo().TextBoxFor(m => m.TALE_SEXE).HtmlAttributes(new { @class = "hidden" }))

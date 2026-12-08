@@ -1,0 +1,153 @@
+﻿@model Ngdm.App.ViewModels.Core.VMBatchEcritureCompta
+<script type="text/javascript">
+    // Passage du viewModel serveur (C#) dans un objet MVVM client (JS)
+    var erituresComptablesRawDataItem = @Html.Raw(Json.Encode(Model));
+</script>
+
+<div class="container p-md" id="panelEcrituresComptables">
+    <div class="panel panel panel-primary">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4>Batch de comptabilisation</h4>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <h5 class="col-md-8">Préparation des écritures</h5>
+                        <button class="col-md-2 k-button k-primary" data-bind="disabled:isEcriturePrepared, events:{click: processEcriturePrepare}"
+                                title="Prépare la liste des écritures à passer en comptabilité">
+                            &gt;&gt;
+                        </button>
+                        <input id="isPrintMode" class="k-checkbox" type="checkbox" data-bind="disabled:isEcriturePrepared, checked:isPrintMode">
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-8 col-md-offset-1">
+                            <input id="processSelectFacture" class="k-checkbox" type="checkbox" data-bind="checked:processSelectFacture, enabled:isEcriturePrepared">
+                            <label class="k-checkbox-label" for="processSelectFacture">Factures</label>
+                            <input name="processSelectFacture" type="hidden">
+                        </div>
+                        <div class="col-md-8 col-md-offset-1">
+                            <input id="processSelectMvtFond" class="k-checkbox" type="checkbox" data-bind="checked:processSelectMvtFond, enabled:isEcriturePrepared">
+                            <label class="k-checkbox-label" for="processSelectMvtFond">Mouvements de fonds</label>
+                            <input name="processSelectMvtFond" type="hidden">
+                        </div>
+                        <div class="col-md-8 col-md-offset-1">
+                            <input id="processSelectProvision" class="k-checkbox" type="checkbox" data-bind="checked:processSelectProvision, enabled:isEcriturePrepared">
+                            <label class="k-checkbox-label" for="processSelectProvision">Provisions</label>
+                            <input name="processSelectProvision" type="hidden">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <h4 data-bind="text:processBalanceText, visible:isEcriturePrepared,
+                               css:{neoBlue : soldeEquilibre, neoRed : soldeNonEquilibre }"></h4>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label class="k-checkbox-label" for="isPrintMode">Imprimer</label>
+                        <input name="isPrintMode" type="hidden">
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-8 col-md-offset-1">
+                            <label class="control-label neoBlue" data-bind="text:txtNbrFacture, visible:isEcriturePrepared"></label>
+                        </div>
+                        <div class="col-md-8 col-md-offset-1">
+                            <label class="control-label neoBlue" data-bind="text:txtNbrMvtFond, visible:isEcriturePrepared"></label>
+                        </div>
+                        <div class="col-md-8 col-md-offset-1">
+                            <label class="control-label neoBlue" data-bind="text:txtNbrProvision, visible:isEcriturePrepared"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <h4 class="col-md-12 neoBlue" data-bind="text:numeroLotTitle, visible:isEcriturePrepared"></h4>
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">Annulation d'un lot d'écritures</h4>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-horizontal">
+                                <div class="col-md-12">
+                                    <h5>Pour décomptabiliser un lot dans la chaine auxiliaire, indiquez son numéro puis faites 'Lancer'</h5>
+                                </div>
+                                <div class="col-md-8">
+                                    <input class="k-textbox" style="width: 100%;" data-bind="value: numeroLotCancel, disabled:isEcriturePrepared" autocomplete="off"/>
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="k-button k-primary"
+                                            data-bind="disabled:isEcriturePrepared, events:{click: annulationLot}">
+                                        Lancer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-4">
+                    @*<div class="form-group" data-bind="visible:COMPTA_LOUMA_ACTIF">
+            <h5 class="col-md-8">Comptabilisation XOTIS LOUMA (.xlsx)</h5>
+            <button class="col-md-2 k-button k-primary" data-bind="enabled:soldeEquilibre, events:{click: processComptaLouma}"
+                    title="Génère le fichier excel à importer en comptabilité dans LOUMA">
+                &gt;&gt;
+            </button>
+        </div>
+        <div class="form-group" data-bind="visible:COMPTA_U2000_ACTIF">
+            <h5 class="col-md-8">Comptabilisation Univers 2000</h5>
+            <button class="col-md-2 k-button k-primary" data-bind="enabled:soldeEquilibre, events:{click: processComptaU2000}"
+                    title="Crée le fichier à importer en comptabilité Univers 2000">
+                &gt;&gt;
+            </button>
+        </div>*@
+                    <div class="form-group">
+                        <h5 class="col-md-8">Impression des écritures</h5>
+                        <button class="col-md-2 k-button k-primary" data-bind="enabled:isEcriturePrepared, events:{click: processEcriturePrint}"
+                                title="Imprime la liste des écritures générées">
+                            &gt;&gt;
+                        </button>
+                    </div>
+                    <div class="form-group" data-bind="visible:COMPTA_CSV_ACTIF">
+                        <h5 class="col-md-8">Comptabilisation EBP</h5>
+                        <button class="col-md-2 k-button k-primary" data-bind="enabled:soldeEquilibre, events:{click: processComptaCsv}"
+                                title="Génère le fichier excel (csv) à importer">
+                            &gt;&gt;
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <button class="k-button"
+                                data-bind="visible:downloadBtnVisible,events:{click:downLoadFile}">
+                            <i class="fa fa-download">&nbsp;&nbsp;</i>Télécharger le fichier
+                        </button>
+                    </div>
+                    <div class="form-group m-t-lg">
+                        <button class="k-button"
+                                data-bind="visible:validerBtnVisible,events:{click:processComptaValidation}">
+                            <i class="fa fa-check">&nbsp;&nbsp;</i>Validation des écritures
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <h5 class="neoBlue">Liste des anomalies</h5>
+                        <div class="alert alert-danger alert-dismissable">
+                            <ul data-bind="html:anomalieContent"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

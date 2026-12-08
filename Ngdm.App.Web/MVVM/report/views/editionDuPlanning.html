@@ -1,0 +1,115 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportEditionDuPlanning">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Sélection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input type="radio" name="paramTypeSelection" id="PAR_TALENT" class="k-radio" value="PAR_TALENT" data-bind="checked: paramTypeSelection" />
+                            <label class="k-radio-label" for="PAR_TALENT">Par talent</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="col-md-8" id="SelectorContainerId">
+                            <input class="k-textbox input-disabled" data-bind="value:TALE_ID" id="TALE_ID" name="TALE_ID"
+                                   readonly="readonly" style="width:100%">
+                        </div>
+                        <div class="col-md-1">
+                            <button data-bind="events:{click:selectTalent} , enabled:isSelectionParTalent" style="width: 40px" type="button"
+                                    data-role="button" class="k-button" role="button" aria-disabled="false"
+                                    tabindex="0">
+                                ...
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input type="radio" name="paramTypeSelection" id="PAR_AGENT" class="k-radio" value="PAR_AGENT" data-bind="checked: paramTypeSelection" />
+                            <label class="k-radio-label" for="PAR_AGENT">Par agent</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <select data-role="dropdownlist" data-value-primitive="true" style="width:90%"
+                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                data-bind="source: agentDataSource, value: paramAgent, disabled:isSelectionParTalent"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <div class="form-group checkbox-inline">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="paramFicheComplete" name="paramFicheComplete"
+                                   data-bind="checked: paramFicheComplete"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="paramFicheComplete">Fiche Complète</label>
+                            <input name="paramFicheComplete" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Période</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-1">
+                        <div class="form-group">
+                            <input type="radio" name="paramTypePeriode" id="INTERVAL" class="k-radio" value="INTERVAL" data-bind="checked: paramTypePeriode" />
+                            <label class="k-radio-label" for="INTERVAL">Du</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <input data-role="datepicker" data-bind="value: paramDateDebut, enabled:isTypePeriodeInterval" data-format="MM/yyyy" />
+                        </div>
+                    </div>
+                    <div class="col-md-5" style="margin-left:25px">
+                        <div class="form-group">
+                            <label class="control-label">Au</label>
+                            <input data-role="datepicker" data-bind="value: paramDateFin, enabled:isTypePeriodeInterval" data-format="MM/yyyy" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-1">
+                        <div class="form-group">
+                            <input type="radio" name="paramTypePeriode" id="VALEUR_UNIQUE" class="k-radio" value="VALEUR_UNIQUE" data-bind="checked: paramTypePeriode" />
+                            <label class="k-radio-label" for="VALEUR_UNIQUE">le</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <input data-role="datepicker" data-bind="value: paramDateSelection, disabled:isTypePeriodeInterval" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:30%" onclick="bindReportEditionDuPlanningViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReportCrystal}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+</div>

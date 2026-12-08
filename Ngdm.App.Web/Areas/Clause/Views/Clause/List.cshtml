@@ -1,0 +1,274 @@
+﻿@model Ngdm.App.ViewModels.VMClause
+@using Ngdm.App.Extensions.Utils;
+
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@{
+    // Écran Clauses : nombre de lignes par page selon la hauteur de l'écran, sans défilement vertical
+    // (pageSizeSelonEcran, gridMethods.js). Seulement dans le mode principal de la liste : les sous-listes
+    // d'autres écrans et les fenêtres de sélection gardent leur affichage.
+    bool pageSizeSelonEcranActif = (EnumListMode)ViewBag.ListMode == EnumListMode.ListClause;
+}
+@if (pageSizeSelonEcranActif)
+{
+    <style>
+        #Clauses .k-grid,
+        #Clauses .k-grid-content { height: auto !important; }
+        /* Nouveau design de la liste des clauses (écran principal uniquement), même habillage que les autres listes.
+           Colonnes, groupes de colonnes (Entrées / Passages / Résultats, affichés selon le type par GDM), filtres et
+           boutons de GDM conservés ; aucun gabarit de colonne n'est modifié. */
+        .cl-design .k-grid { border: 1px solid #e3e8ee; border-radius: 8px; overflow: hidden; background: #fff; }
+
+        /* Barre d'outils : nombre de lignes, boutons GDM */
+        .cl-design .k-grid-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e3e8ee; }
+        .cl-design .cl-compte { color: #5f6b7a; order: 1; }
+        .cl-design .k-grid-toolbar > .pull-right { order: 2; float: none; margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .cl-design .k-grid-toolbar .k-button { border: 1px solid #e3e8ee; background: #fff; color: #1b2430; border-radius: 6px; padding: 5px 12px; box-shadow: none; }
+        .cl-design .k-grid-toolbar .k-button:hover { background: #f2f6fb; }
+
+        /* Filtres actifs (bandeau masqué quand aucun filtre n'est posé) */
+        .cl-design .cl-barre { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: #f8fafc; border-bottom: 1px solid #e3e8ee; }
+        .cl-design .cl-barre[hidden] { display: none; }
+        .cl-design .cl-filtres { display: flex; gap: 6px; flex-wrap: wrap; }
+        .cl-design .cl-filtre { display: inline-flex; align-items: center; gap: 4px; background: #e8f0fa; color: #1c4a80; border: 1px solid #2f6db0; border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 13px; }
+        .cl-design .cl-filtre button { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0 6px; font-size: 13px; }
+
+        /* En-têtes de colonnes (y compris la ligne des groupes Entrées / Passages / Résultats) */
+        .cl-design .k-grid-header th.k-header { background: #fff; color: #5f6b7a; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; border-color: #e3e8ee; }
+        .cl-design .k-grid-header th.k-header .k-link { color: inherit; }
+        .cl-design .k-grid-header .k-grid-filter { border-radius: 4px; }
+        .cl-design .k-grid-header .k-grid-filter.k-state-active { background: #2f6db0; }
+        .cl-design .k-grid-header .k-grid-filter.k-state-active .k-icon { filter: brightness(0) invert(1); }
+
+        /* Lignes : survol, sélection en bleu clair avec liseré */
+        .cl-design .k-grid-content td { padding: 8px 12px; border-color: #e3e8ee; color: #1b2430; background: #fff; }
+        .cl-design .k-grid-content tr.k-alt td { background: #fff; }
+        .cl-design .k-grid-content tr:hover td { background: #f2f6fb; }
+        .cl-design .k-grid-content tr.k-state-selected { background: #e8f0fa !important; color: #1b2430; }
+        .cl-design .k-grid-content tr.k-state-selected td { background: #e8f0fa !important; color: #1b2430 !important; }
+        .cl-design .k-grid-content tr.k-state-selected td:first-child { box-shadow: inset 3px 0 0 #2f6db0; }
+        .cl-design td .pull-right { float: none !important; }
+
+        /* Pagination */
+        .cl-design .k-pager-wrap { background: #fff; border-top: 1px solid #e3e8ee; padding: 8px 12px; color: #5f6b7a; }
+        .cl-design .k-pager-numbers .k-state-selected { background: #2f6db0; border-color: #2f6db0; color: #fff; border-radius: 6px; }
+        .cl-design .k-pager-numbers .k-link { border-radius: 6px; }
+    </style>
+}
+<div class="col-md-12 @(pageSizeSelonEcranActif ? "cl-design" : "")" id="Clauses">
+    @{
+        Html.RenderAction("SearchCriteria", "Clause", new { listMode = ViewBag.ListMode });
+    }
+
+    @(Html.NeoMvcControls().NeoGrid<VMClause, string>(sortWith: a => a.CATE_OEUV_CODE,
+        readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction
+        , actions: ((NavigationContext)ViewBag.NavCtx).BtnActions
+        , listMode: ((EnumListMode)ViewBag.ListMode)
+        , pageSize: pageSizeSelonEcranActif ? 15 : 13
+        , gridSortable: true
+        , serverOperations: ((EnumListMode)ViewBag.ListMode) != EnumListMode.ListClause // peu de donnée donc si clause tal, contr, compt donc intéressant côté perf (pas de soucis pour limite Json)
+        , gridFiltrable: true,
+        gridHeight: 470)
+                          .Columns(columns =>
+                          {
+                              columns.Bound(c => c.CATE_OEUV_CODE).Title("Catég").Width(80)
+                                .Filterable(filter =>
+                                {
+                                    filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                                    .Messages(messages => messages.Info("Catég :").Filter("Appliquer").Clear("Annuler"));
+                                });
+                              columns.Bound(c => c.CLAUSE_STATUT).Title("Statut").Width(80).Filterable(false);
+                              columns.Bound(c => c.OEUV_TITR).Title("Titre oeuvre").Width(160)
+                               .Filterable(filter =>
+                               {
+                                   filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                                   .Messages(messages => messages.Info("Titre oeuvre :").Filter("Appliquer").Clear("Annuler"));
+                               });
+                              columns.Bound(c => c.OEUV_DATE_SORTIE).Title("Sortie").Width(120)
+                              .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("OEUV_DATE_SORTIE"))
+                               .Filterable(filter =>
+                               {
+                                   filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                   .Messages(messages => messages.Info("Sortie :").Filter("Appliquer").Clear("Annuler"));
+                               });
+                              columns.Bound(c => c.AFFA_TALE_NOM).Title("Talent").Width(120)
+                                .Filterable(filter =>
+                                {
+                                    filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                                    .Messages(messages => messages.Info("Talent :").Filter("Appliquer").Clear("Annuler"));
+                                });
+                              columns.Bound(c => c.METI_CODE).Title("Méti").Width(110)
+                           .Filterable(filter =>
+                           {
+                               filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                 .Messages(messages => messages.Info("Méti :").Filter("Appliquer").Clear("Annuler"));
+                           });
+                              columns.Bound(c => c.ACTI_CODE).Title("Acti").Width(110)
+        .Filterable(filter =>
+        {
+            filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+            .Messages(messages => messages.Info("Acti :").Filter("Appliquer").Clear("Annuler"));
+        });
+                              columns.Bound(c => c.AFFA_ID).Title("N° Aff").Width(130)
+             .Filterable(filter =>
+             {
+                 filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                 .Messages(messages => messages.Info("N°Aff :").Filter("Appliquer").Clear("Annuler"));
+             });
+                              columns.Bound(c => c.CLAU_ID).Title("N° Clause").Width(130)
+                                  .Filterable(filter =>
+                                  {
+                                      filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                      .Messages(messages => messages.Info("N° Clause :").Filter("Appliquer").Clear("Annuler"));
+                                  });
+
+                              ////      #region Colonnes_CompteurType_ENTREES
+
+                              ////      strNomsColonnes = "^" ^ Catég.|< Titre oeuvre |^ Sortie |< Talent |^ Mét.| " & _
+                              ////"^Acti.|>N° Aff.|>N° Clause|>Cpteurs Ent.|>Décpt. Ent."
+
+                              ////            sqlcolonne ^= Oeuvre.CATE_OEUV_CODE, Oeuvre.OEUV_TITR,
+                              ////            Oeuvre.OEUV_DATE_SORT,Affaire.AFFA_TALE_NOM, Affaire.METI_CODE,
+                              ////            Affaire.ACTI_CODE, Affaire.AFFA_ID,
+                              ////            Clause.CLAU_ID as ID,CPTR_CUMU_ENTR, CLAU_DECO_NOMB,CPTR_CUMU_COUT,
+
+                              ////      #endregion
+                              columns.Group(g => g.Title("Entrées")
+                                           .Columns(column =>
+                                           {
+
+                                               column.Bound(c => c.CPTR_CUMU_ENTR).Title("Cpteurs Ent").Width(130).Filterable(false)
+                                               .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("CPTR_CUMU_ENTR"));
+
+                                               column.Bound(c => c.CLAU_DECO_NOMB).Title("Décpt. Ent").Width(130).Filterable(false)
+                                               .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("CLAU_DECO_NOMB"));
+
+
+                                           }));
+
+                              //  #region Colonnes_CompteurType_PASSAGES
+                              /*
+                                 strNomsColonnes = "^Catég.|<Titre oeuvre|^Sortie|<Talent|^Mét.|" & _
+                                    "^Acti.|>N° Aff.|>N° Clause|>Pass. cumuls"
+
+                                 SELECT Oeuvre.CATE_OEUV_CODE, Oeuvre.OEUV_TITR,  CONVERT(char(10),Oeuvre.OEUV_DATE_SORT,103) as DateSortie,
+                                 Affaire.AFFA_TALE_NOM, Affaire.METI_CODE,  Affaire.ACTI_CODE,
+                                Affaire.AFFA_ID,  Clause.CLAU_ID as ID,
+                                 (CPTR_CUMU_MONT_HERT + CPTR_CUMU_MONT_NHER) as CptPassages ,
+                                 CPTR_CUMU_COUT, CLAU_DESI, CLAU_TEXT
+
+
+                              #endregion*/
+                              columns.Group(g => g.Title("Passages").HeaderHtmlAttributes(new { @class = "text-center" })
+                                           .Columns(column =>
+                                           {
+                                               column.Bound(c => c.CptPassages).Title("Pass. cumuls").Width(310).Filterable(false)
+                                           .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("CptPassages"));
+
+                                           }));
+
+                              //#region Colonnes_CompteurType_RESULTATS
+                              /*
+
+                               strNomsColonnes = "^Catég.|<Titre oeuvre|^Sortie|<Talent|^Mét.|" & _
+                                    "^Acti.|>N° Aff.|>N° Clause|>Rés. Cpteur|>Rés. Décpt.|>CDF"
+
+
+                                   SELECT Oeuvre.CATE_OEUV_CODE, Oeuvre.OEUV_TITR,
+                                    CONVERT(char(10),Oeuvre.OEUV_DATE_SORT,103) as DateSortie,
+                                    Affaire.AFFA_TALE_NOM, Affaire.METI_CODE,
+                                    Affaire.ACTI_CODE, Affaire.AFFA_ID,
+                                     Clause.CLAU_ID as ID,CPTR_CUMU_BENE ,
+                                    CLAU_DECO_BENE, CPTR_CUMU_COUT,CPTR_CUMU_COUT,
+                                   CLAU_DESI, CLAU_TEXT
+
+                              */
+                              //#endregion
+                              columns.Group(g => g.Title("Résultats")
+                                            .Columns(column =>
+                                            {
+                                                column.Bound(c => c.CPTR_CUMU_BENE).Title("Rés. Cpteur").Width(160).Filterable(false)
+                                                .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("CPTR_CUMU_BENE"));
+
+                                                column.Bound(c => c.CLAU_DECO_BENE).Title("Rés. Décpt.").Width(160).Filterable(false)
+                                                .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("CLAU_DECO_BENE"));
+
+                                                // CDF :  CPTR_CUMU_COUT
+                                                // column.Bound(c => c.CLAU_DECO_BENE).Title("Rés. Décpt.").Width(100).Filterable(false)
+                                                //.ClientTemplate(NeoGridUtils.ClientTemplate_DATE("CLAU_DECO_BENE"));
+
+                                            }));
+
+
+                          }).Excel(excel => excel
+                 .FileName("Liste_Clause.xlsx")
+                 .Filterable(true)
+                 .AllPages(true)
+                 // Ce proxy url ne sera jamais appelé sur Chrome, car : 
+                 // Used in browsers that don't support saving files
+                 // from JavaScript. Mais il faut le garder
+                 .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
+                    ))
+</div>
+<div class="col-md-12" id="txtNoData" style="background-color:red;color: white;text-align:center; font-weight:bold;display:none">
+    Clause non trouvée
+</div>
+<div class="col-md-12 collapse" id="AffaireClauses">
+    @{
+        Html.RenderAction("List", "ClauseAffaire", new { listMode = EnumListMode.ListClauseAffaireNav });
+    }
+</div>
+
+@if (pageSizeSelonEcranActif)
+{
+    <script>
+        $(function () {
+            // Filtres actifs en pastilles et nombre de clauses au-dessus de la grille (nouveau design).
+            var grille = $("#Clauses .k-grid").data("kendoGrid");
+            if (grille) {
+                var barreOutils = grille.wrapper.find(".k-grid-toolbar");
+                barreOutils.prepend('<span class="cl-compte" id="clCompte"></span>');
+                barreOutils.after('<div class="cl-barre" id="clBarre" hidden><div class="cl-filtres" id="clFiltres" aria-live="polite"></div></div>');
+
+                var OPERATEURS = { contains: "contient", startswith: "commence par", eq: "=", neq: "différent de" };
+                function filtresPlats(f, liste) {
+                    if (!f) { return liste; }
+                    if (f.filters) { for (var i = 0; i < f.filters.length; i++) { filtresPlats(f.filters[i], liste); } }
+                    else if (f.field) { liste.push(f); }
+                    return liste;
+                }
+                function titreColonne(champ) {
+                    var trouve = null;
+                    (function chercher(cols) {
+                        $.each(cols || [], function (i, c) { if (c.field === champ) { trouve = c; } chercher(c.columns); });
+                    })(grille.columns);
+                    return trouve && trouve.title ? $.trim(trouve.title) : champ;
+                }
+                function rendreFiltres() {
+                    var filtres = filtresPlats(grille.dataSource.filter(), []);
+                    var zone = $("#clFiltres").empty();
+                    $.each(filtres, function (i, f) {
+                        var puce = $('<span class="cl-filtre"></span>').text(titreColonne(f.field) + " " + (OPERATEURS[f.operator] || f.operator) + " « " + f.value + " »");
+                        var retirer = $('<button type="button">✕</button>').attr("aria-label", "Retirer le filtre " + titreColonne(f.field));
+                        retirer.on("click", function () {
+                            var reste = filtresPlats(grille.dataSource.filter(), []).filter(function (x) { return x.field !== f.field; });
+                            grille.dataSource.filter(reste.length ? { logic: "and", filters: reste } : []);
+                        });
+                        zone.append(puce.append(retirer));
+                    });
+                    $("#clBarre").prop("hidden", filtres.length === 0);
+                    var total = grille.dataSource.total();
+                    $("#clCompte").text(total + " clause" + (total > 1 ? "s" : ""));
+                }
+                grille.bind("dataBound", rendreFiltres);
+                rendreFiltres();
+            }
+
+            pageSizeSelonEcran("Clauses");
+        });
+    </script>
+}

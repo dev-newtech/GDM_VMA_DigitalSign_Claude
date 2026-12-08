@@ -1,0 +1,190 @@
+﻿@model Ngdm.App.ViewModels.VMAffaire
+@using Ngdm.App.Extensions.Utils;
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+
+@using System.Linq.Expressions;
+@{
+    ViewBag.Title = "AffaireCA";
+}
+
+
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+
+        <div class="col-md-5">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Contractants</h6>
+                </div>
+                <div class="panel-body">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="col-md-4 control-label">Contractant origine </label>
+                            <div class="col-md-3">
+                                <input class="k-textbox input-disabled" data-bind="value:AFFA_CONT_ORIG_ID" style="width:100%" autocomplete="off">
+                            </div>
+                            <div class="col-md-5 col-md-offset-4">
+                                <input class="k-textbox input-disabled" data-bind="value:AFFA_CONT_NOM" style="width:100%" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label">Contractant courant </label>
+                            <div class="col-md-3">
+                                <input class="k-textbox input-disabled" data-bind="value:AFFA_CONT_COUR_ID" style="width:100%" autocomplete="off">
+                            </div>
+                            <div class="col-md-5 col-md-offset-4">
+                                <input class="k-textbox input-disabled" data-bind="value:AFFA_CONT_COUR_NOM" style="width:100%" autocomplete="off">
+                            </div>
+                        </div>
+                    
+
+                        <div class="form-group">
+                            <label class="col-md-4 control-label">Nouveau contractant courant</label>
+                            <div class="col-md-3">
+                                <input class="k-textbox input-disabled" disabled data-bind="value:AFFA_CONT_COUR_ID_NEW" style="width:100%" autocomplete="off">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="events:{click:selectNewContractantCourant}, enabled:isEditable"
+                                        style="width: 40px" type="button" data-role="button" class="k-button"
+                                        role="button" aria-disabled="false" tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                            <div class="col-md-5 col-md-offset-4">
+                                <input class="k-textbox input-disabled" disabled  data-bind="value:AFFA_CONT_COUR_NOM_NEW" style="width:100%" autocomplete="off" />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-4 control-label">Contractant subrogé</label>
+                            <div class="col-md-3">
+                                <input class="k-textbox input-disabled" disabled data-bind="value:AFFA_CONT_SUBR_ID" style="width:100%" autocomplete="off">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="events:{click:selectContractantSubroge}, enabled:isEditable"
+                                        style="width: 40px" type="button" data-role="button" class="k-button"
+                                        role="button" aria-disabled="false" tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                            <div class="col-md-5 col-md-offset-4">
+                                <input class="k-textbox input-disabled" disabled  data-bind="value:AFFA_CONT_SUBR_NOM" style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="col-md-4">
+                            <label class='control-label col_md: 1 text-right'>Historique </label>
+                        </div>
+                            @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.ModifierContractant, col_md: 4, width: 80, unity: "%",
+                                dataBindAttr: "events:{click:callModifContractant}, css: { k-primary: ModifierContractant}, enabled:isEditable"))
+                            @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.MuterContractant, col_md: 4, width: 93, unity: "%",
+                                dataBindAttr: "events:{click:callMuterContractant}, css: { k-primary: MuterContractant}, enabled:isEditable"))
+                    </div>
+
+                    <div class="col-md-12">
+                        @(Html.NeoMvcControls().NeoSubGridReadOnly<VMHistorique_Contractant_Affaire>
+                (pageSize: 20, gridHeight: 190, readDataJsFunction: "GetCurrentAffaire")
+                .Columns(columns =>
+                {
+                    // ID
+                    columns.Bound(p => p.HCAF_CONT_COUR_NOM).Title("Cont. courant ").Width(100);
+                    columns.Bound(p => p.HCAF_CONT_SUBR_NOM).Title("Cont. suborogé").Width(100);
+                    columns.Bound(p => p.HCAF_DATE).Title("Date").Width(60)
+                    .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("HCAF_DATE"));
+                    columns.Bound(p => p.HCAF_OPER_CODE).Title("Opé.").Width(40);
+                }))
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Agents</h6>
+                </div>
+                <div class="panel-body">
+                    @(Html.NeoMvcControls().NeoCombo("Ag.1 int. orig.", RefDataUI.GetSelectList<VMAgent>(), m => m.AFFA_AGIN_ORIG_COD1, col_md: 8, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                    @(Html.NeoMvcControls().NeoNumericText("Tx : ", m => m.AFFA_AGIN_ORIG_PCT1, col_md: 4, label_col_md: 2, box_col_md: 5, width: 100, unity: "%", readOnly: true, numericFormat :"n0", numericMinValue: 0, numericMaxValue: 100, labelAfter: "%"))
+
+                    @(Html.NeoMvcControls().NeoCombo("Ag.2 int. orig.", RefDataUI.GetSelectList<VMAgent>(), m => m.AFFA_AGIN_ORIG_COD2, col_md: 8, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                    @(Html.NeoMvcControls().NeoNumericText("Tx : ", m => m.AFFA_AGIN_ORIG_PCT2, col_md: 4, label_col_md: 2, box_col_md: 5, width: 100, unity: "%", readOnly: true, numericFormat :"n0", numericMinValue: 0, numericMaxValue: 100, labelAfter: "%"))
+
+                    @(Html.NeoMvcControls().NeoCombo("Ag.3 int. orig.", RefDataUI.GetSelectList<VMAgent>(), m => m.AFFA_AGIN_ORIG_COD3, col_md: 8, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                    @(Html.NeoMvcControls().NeoNumericText("Tx : ", m => m.AFFA_AGIN_ORIG_PCT3, col_md: 4, label_col_md: 2, box_col_md: 5, width: 100, unity: "%", readOnly: true, numericFormat :"n0", numericMinValue: 0, numericMaxValue: 100, labelAfter: "%"))
+
+                    @(Html.NeoMvcControls().NeoCombo("Ag. ext. orig.", RefDataUI.GetSelectList<VMAgent>(), m => m.AFFA_AGEX_ORIG_CODE, col_md: 8, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                    @(Html.NeoMvcControls().NeoNumericText("Tx : ", m => m.AFFA_AGEX_ORIG_PCTG, col_md: 4, label_col_md: 2, box_col_md: 5, width: 100, unity: "%", readOnly: true, numericFormat :"n0", numericMinValue: 0, numericMaxValue: 100, labelAfter: "%"))
+
+                    @(Html.NeoMvcControls().NeoCombo("Agent 1 int. ", RefDataUI.GetSelectList<VMAgent>(), m => m.AFFA_AGIN_COUR_COD1, col_md: 8, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", dataBindAttr:"enabled:ModifierAgent"))
+                    
+                    @(Html.NeoMvcControls().NeoNumericText("Tx : ", m => m.AFFA_AGIN_COUR_PCT1, col_md: 4, label_col_md: 2, box_col_md: 5, width: 100, unity: "%", dataBindAttr:"enabled:ModifierAgent", numericFormat :"n0", numericMinValue: 0, numericMaxValue: 100, labelAfter: "%"))
+
+                    @(Html.NeoMvcControls().NeoCombo("Agent 2 int. ", RefDataUI.GetSelectList<VMAgent>(), m => m.AFFA_AGIN_COUR_COD2, col_md: 8, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", dataBindAttr:"enabled:ModifierAgent"))
+                    @(Html.NeoMvcControls().NeoNumericText("Tx : ", m => m.AFFA_AGIN_COUR_PCT2, col_md: 4, label_col_md: 2, box_col_md: 5, width: 100, unity: "%", dataBindAttr:"enabled:ModifierAgent", numericFormat :"n0", numericMinValue: 0, numericMaxValue: 100, labelAfter: "%"))
+
+                    @(Html.NeoMvcControls().NeoCombo("Agent 3 int. ", RefDataUI.GetSelectList<VMAgent>(), m => m.AFFA_AGIN_COUR_COD3, col_md: 8, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", dataBindAttr:"enabled:ModifierAgent"))
+                    @(Html.NeoMvcControls().NeoNumericText("Tx : ", m => m.AFFA_AGIN_COUR_PCT3, col_md: 4, label_col_md: 2, box_col_md: 5, width: 100, unity: "%", dataBindAttr:"enabled:ModifierAgent", numericFormat :"n0", numericMinValue: 0, numericMaxValue: 100, labelAfter: "%"))
+
+                    @(Html.NeoMvcControls().NeoCombo("Agent  ext.", RefDataUI.GetSelectList<VMAgent>(), m => m.AFFA_AGEX_COUR_CODE, col_md: 8, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", dataBindAttr:"enabled:ModifierAgent"))
+                    @(Html.NeoMvcControls().NeoNumericText("Tx : ", m => m.AFFA_AGEX_COUR_PCTG, col_md: 4, label_col_md: 2, box_col_md: 5, width: 100, unity: "%", dataBindAttr:"enabled:ModifierAgent", numericFormat :"n0", numericMinValue: 0, numericMaxValue: 100, labelAfter: "%"))
+                    <div class="col-md-12">
+                        <div class="col-md-4">
+                            <label class='control-label col_md: 1 text-right'>Historique </label>
+                        </div>
+                            @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.ModifierAgents, col_md:4, width: 85, unity: "%",
+                                dataBindAttr: "disabled:ModifierAgent, css: { k-primary: ModifierAgent}, events:{click:modifAgent}, enabled:isEditable"))
+                      
+                            @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.MuterAgents, col_md: 4, width: 93, unity: "%",
+                                dataBindAttr: "disabled:ModifierAgent, css: { k-primary: MuterAgent}, events:{click:muterAgent}, enabled:isEditable"))
+                       
+
+
+                    </div>
+
+
+                </div>
+                <div class="col-md-12">
+                    @(Html.NeoMvcControls().NeoSubGridReadOnly<VMHistorique_Agent_Affaire>
+                (pageSize: 20, gridHeight: 150, readDataJsFunction: "GetCurrentAffaire")
+                .Columns(columns =>
+                {
+                    // ID
+                    columns.Bound(p => p.HAAF_AGEN_INT1).Title("Ag.t 1").Width(30);
+
+                    columns.Bound(p => p.HAAF_AGEN_TX1).Title("tx Ag 1").Width(40)
+                    .ClientTemplate(NeoGridUtils.ClientTemplate_PRCT("HAAF_AGEN_TX1"));
+
+                    columns.Bound(p => p.HAAF_AGEN_INT2).Title("Ag.t 2").Width(30);
+
+                    columns.Bound(p => p.HAAF_AGEN_TX2).Title("tx Ag. 2").Width(40)
+                    .ClientTemplate(NeoGridUtils.ClientTemplate_PRCT("HAAF_AGEN_TX2"));
+
+                    columns.Bound(p => p.HAAF_AGEN_INT3).Title("Ag. 3 ").Width(30);
+
+                    columns.Bound(p => p.HAAF_AGEN_TX3).Title("tx Ag. 3").Width(40)
+                    .ClientTemplate(NeoGridUtils.ClientTemplate_PRCT("HAAF_AGEN_TX3"));
+
+                    columns.Bound(p => p.HAAF_AGEN_EXTE).Title("Ag.Ext").Width(50);
+
+                    columns.Bound(p => p.HAAF_AGEN_TXE).Title("tx Ag. Ext").Width(60)
+                    .ClientTemplate(NeoGridUtils.ClientTemplate_PRCT("HAAF_AGEN_TXE"));
+
+                    columns.Bound(p => p.HAAF_DATE).Title("Date").Width(40)
+                    .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("HAAF_DATE"));
+
+                    columns.Bound(p => p.HAAF_OPER_CODE).Title("Opérateur").Width(50);
+                }))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

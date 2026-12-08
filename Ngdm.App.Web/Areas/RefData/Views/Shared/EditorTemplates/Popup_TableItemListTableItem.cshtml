@@ -1,0 +1,132 @@
+﻿@using Ngdm.RefData.ViewModels.Core
+@using Ngdm.RefData.ViewModels;
+@using Ngdm.App.ViewModels;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Core.RefData;
+@model VMTableItem
+
+<div class="container-fluid">
+    <div class="form-horizontal col-md-12">
+        <div class="col-md-5">
+            @(Html.NeoMvcControls().NeoFieldBox("Code", m => m.CodeMain, col_md: 12, label_col_md: 3, box_col_md: 7
+            , dataBindAttr:"enabled:isNew"))
+            @(Html.NeoMvcControls().NeoFieldBox("Libellé", m => m.LibelleMain, col_md: 12, label_col_md: 3, box_col_md: 7))
+            @* Les Dates dynamique *@
+            <div class="col-md-12">
+                @foreach (VMColumnDesc columnDescDate in @ViewBag.TableDescriptor.DateColumnDesc)
+            {
+                <div class="form-group">
+                    @if (columnDescDate.Required)
+                    {//neoRequiredFieldLabel : pour décorer le label en bleu
+                        <label class="col-md-3 control-label neoRequiredFieldLabel">@columnDescDate.Title</label>
+                    }
+                    else
+                    {
+                        <label class="col-md-3 control-label">@columnDescDate.Title</label>
+                    }
+                
+                    <div class="col-md-7">
+                        @Html.NeoMvcControls().NeoRefDataDateTime(string.Format("DateValues.{0:dd/MM/yyyy}", columnDescDate.ModelAttri))
+                    </div>
+                </div>
+                }
+            </div>
+            @*  libelle int*@
+            <div class="col-md-12">
+                @foreach (VMColumnDesc columnDescNumeric in @ViewBag.TableDescriptor.NumericColumnDesc)
+            {
+                <div class="form-group">
+                    @if (columnDescNumeric.Required)
+                    {//neoRequiredFieldLabel : pour décorer le label en bleu
+                        <label class="col-md-3 control-label neoRequiredFieldLabel">@columnDescNumeric.Title</label>
+                    }
+                    else
+                    {
+                        <label class="col-md-3 control-label">@columnDescNumeric.Title</label>
+                    }
+                    <div class="col-md-7">
+                        @Html.NeoMvcControls().NeoRefDataTextBoxNumeric(string.Format("NumericValues.{0}", columnDescNumeric.ModelAttri), maxLength: columnDescNumeric.MaxLength)
+                    </div>
+
+                </div>
+                }
+            </div>
+            @(Html.NeoMvcControls().NeoFieldBox("Opérateur", m => m.UpdateUser, col_md: 12, label_col_md: 3, box_col_md: 7, readOnly: true))
+
+            @if ((@ViewBag.ExisteSupp != null))
+            {
+                @(Html.NeoMvcControls().NeoCheckBox("Supp", m => m.IsDeleted, col_md: 12, label_col_md: 3, box_col_md: 7))
+                @(Html.NeoMvcControls().NeoFieldBox("Date d'effet de suppression", m => m.DeleteDate, col_md: 12, label_col_md: 3, box_col_md: 7))
+            }
+        </div>
+        <div class="col-md-6">
+            @* CheckBoX *@
+            <div class="col-md-12">
+                @foreach (VMColumnDesc columnDescBoolean in @ViewBag.TableDescriptor.BooleanColumnDesc)
+                {
+                <div class="form-group">
+                    <label class="col-md-5 text-right">@columnDescBoolean.Title</label>
+                    <div class="col-md-5">
+                        @Html.NeoMvcControls().NeoRefDataCheckBox(string.Format("BooleanValues.{0}", columnDescBoolean.ModelAttri))
+                    </div>
+
+                </div>
+                }
+            </div>
+            @* Combobox *@
+            <div class="col-md-12">
+                @foreach (VMColumnDesc columnDescCodeRef in @ViewBag.TableDescriptor.CodeRefColumnDesc)
+                {
+                <div class="form-group">
+                    @if (columnDescCodeRef.Required)
+                        {//neoRequiredFieldLabel : pour décorer le label en bleu
+                        <label class="col-md-5 control-label neoRequiredFieldLabel">@columnDescCodeRef.Title</label>
+                        }
+                        else
+                        {
+                        <label class="col-md-5 control-label">@columnDescCodeRef.Title</label>
+                        }
+                    <div class="col-md-5">
+                        @Html.NeoMvcControls().NeoRefDataCombo(string.Format("CodeRefValues.{0}", columnDescCodeRef.ModelAttri), RefDataUI.GetSelectList(columnDescCodeRef.RefEntities), hasActionChange: false, width: 100, unity: "%")
+                    </div>
+                </div>
+                }
+            </div>
+            @* Libellé *@
+            <div class="col-md-12">
+                @foreach (VMColumnDesc columnDescLibelle in @ViewBag.TableDescriptor.LibelleColumnDesc)
+            {
+                <div class="form-group">
+                    @if (columnDescLibelle.Required)
+                    {//neoRequiredFieldLabel : pour décorer le label en bleu
+                        <label class="col-md-5 control-label neoRequiredFieldLabel">@columnDescLibelle.Title</label>
+                    }
+                    else
+                    {
+                        <label class="col-md-5 control-label">@columnDescLibelle.Title</label>
+                    }
+                    <div class="col-md-5">
+                        @Html.NeoMvcControls().NeoRefDataTextBox(string.Format("LibelleValues.{0}", columnDescLibelle.ModelAttri), maxLength: columnDescLibelle.MaxLength)
+                    </div>
+
+                </div>
+                }
+            </div>
+            @* radioBtn *@
+            <div class="col-md-12">
+                @foreach (VMColumnDesc columnDescRadioBtn in @ViewBag.TableDescriptor.RadioBtnColumnDesc)
+                {
+                <div class="form-group">
+                    <label class="col-md-5 text-right">@columnDescRadioBtn.Title</label>
+                    <div class="col-md-5">
+                        @Html.NeoMvcControls().NeoRefdataRadioButton(string.Format("RadioBtnValues.{0}", columnDescRadioBtn.ModelAttri), "Hertzienne", "Non Hertzienne")
+                    </div>
+                </div>
+                }
+            </div>
+            @(Html.NeoMvcControls().NeoFieldBox("Date de Modification", m => m.UpdateDate, col_md: 12, label_col_md: 5, box_col_md: 5, readOnly: true))
+            @(Html.NeoMvcControls().NeoFieldBox("Date de Creation", m => m.CreateDate, col_md: 12, label_col_md: 5, box_col_md: 5, readOnly: true))
+        </div>
+    </div>
+</div>

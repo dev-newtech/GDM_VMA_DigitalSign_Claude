@@ -1,0 +1,27 @@
+﻿@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.ViewModels.Search;
+
+@model VMSearchCritere
+
+<div class="row" style="margin-top:130px">
+    <div class="container-fluid">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <div class="collapse navbar-collapse">
+                    <div class="nav navbar-nav col-md-8">
+                        @Html.NeoMvcControls().NeoCombo("Engagement des talents de l'agent: ", bindTo: ViewBag.ListAgentInterne as SelectList, ctrlName: "CritereItemCode_PlannigAgent",
+                            expression: o => o.CritereItemCode, col_md: 12, label_col_md: 4, box_col_md: 6, width: 200, hasActionChange: true)
+                    </div>
+                </div>
+            </div>
+            <div id="PlanningAgentList" style="display:none">
+                <div class="panel-body">
+                    @{
+                        Html.RenderAction("List", "Planning", new { Area = "Planning", listMode = EnumListMode.ListPlanningAgent });
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

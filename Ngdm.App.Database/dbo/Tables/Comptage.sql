@@ -1,0 +1,28 @@
+﻿CREATE TABLE [dbo].[Comptage] (
+    [CPTR_ID]             NUMERIC (18)    NOT NULL,
+    [CMPT_RANG]           NUMERIC (18)    NOT NULL,
+    [CHAI_CODE]           VARCHAR (5)     NULL,
+    [CMPT_DATE]           DATETIME        NULL,
+    [CMPT_ENTR]           NUMERIC (18)    NULL,
+    [CMPT_PASS_MONT_CESS] NUMERIC (18, 2) NULL,
+    [CMPT_COUT_FILM]      NUMERIC (18, 2) NULL,
+    [CMPT_REVE_PROD]      NUMERIC (18, 2) NULL,
+    [CMPT_BENE]           NUMERIC (18, 2) NULL,
+    [CMPT_SALL]           NUMERIC (18, 2) NULL,
+    [CMPT_EXPT]           NUMERIC (18, 2) NULL,
+    [CMPT_TV]             NUMERIC (18, 2) NULL,
+    [CMPT_SFIN]           NUMERIC (18, 2) NULL,
+    [CMPT_VIDE]           NUMERIC (18, 2) NULL,
+    [CMPT_AUTR]           NUMERIC (18, 2) NULL,
+    [CMPT_VERI]           VARCHAR (1)     NULL,
+    [CMPT_COMM]           VARCHAR (500)   NULL,
+    [CMPT_SIGN]           VARCHAR (1)     NULL,
+    [CMPT_OPER_CODE]      VARCHAR (3)     NULL,
+    [CMPT_DATE_CREA]      DATETIME        NULL,
+    [CMPT_DATE_MODI]      DATETIME        NULL,
+    [CMPT_TS]             ROWVERSION      NULL,
+    CONSTRAINT [PK_Comptage] PRIMARY KEY NONCLUSTERED ([CPTR_ID] ASC, [CMPT_RANG] ASC) WITH (FILLFACTOR = 90),
+    CONSTRAINT [FK_Comptage_Chaine] FOREIGN KEY ([CHAI_CODE]) REFERENCES [dbo].[Chaine] ([CHAI_CODE]),
+    CONSTRAINT [FK_Comptage_Compteur] FOREIGN KEY ([CPTR_ID]) REFERENCES [dbo].[Compteur] ([CPTR_ID])
+);
+

@@ -1,0 +1,13 @@
+﻿CREATE TABLE [dbo].[Type_Document_Mandat] (
+    [TYDM_CODE]      VARCHAR (4)  NOT NULL,
+    [TYDM_LIBE]      VARCHAR (50) NULL,
+    [TYDM_DATE_CREA] DATETIME     NULL,
+    [TYDM_DATE_MODI] DATETIME     NULL,
+    [TYDM_OPER_CODE] VARCHAR (3)  NULL,
+    [TYDM_TS]        ROWVERSION   NULL,
+    [TYDM_ID]        INT          IDENTITY (1, 1) NOT NULL,
+    CONSTRAINT [PK_Type_Document_Mandat] PRIMARY KEY CLUSTERED ([TYDM_CODE] ASC) WITH (FILLFACTOR = 90)
+);
+
+
+

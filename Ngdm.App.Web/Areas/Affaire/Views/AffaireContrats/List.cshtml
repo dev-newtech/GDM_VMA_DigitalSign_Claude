@@ -1,0 +1,74 @@
+﻿
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMContrat
+<div class="container-fluid">
+    <div class="col-md-12">
+        @(Html.NeoMvcControls().NeoGrid<VMContrat, string>(sortWith: a => a.COTY_LIBE, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    gridHeight: 300,
+    listMode: ((EnumListMode)ViewBag.ListMode),
+    gridSortable: true,
+    gridFiltrable: true,
+    pageSize: 10,
+    serverOperations: false,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+                      .Columns(columns =>
+                      {
+                      columns.Bound(p => p.COTR_IS_SELECTED).ClientTemplate("<input type='checkbox' id='ctrCheckBoxToSend' cotrID='#= COTR_ID #' />")
+                      .Title("Select").Width(50).Filterable(false);
+
+
+                        @*C_FLEX_FORMAT = "^Sel|<Type|<Statut|^Retour signé|^Date Doc|<Rédaction|^Numérisé|
+                            <Code numérisation|^Opér.|^Créé|^Modifié"*@
+                          columns.Bound(p => p.COTR_ID).Title("ID").Width(50).Filterable(false).Hidden()
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("COTR_ID"));
+
+                          columns.Bound(p => p.COTY_LIBE).Title("Type").Width(50).Filterable(false);
+
+                          columns.Bound(p => p.STTU_LIBE).Title("Statut").Width(70)
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                              .Messages(messages => messages.Info("Statut :").Filter("Appliquer").Clear("Annuler"));
+                          });
+                          columns.Bound(p => p.COTR_DATE_RETO).Title("Retour signé").Width(90).Filterable(false)
+                      .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("COTR_DATE_RETO"));
+
+                          columns.Bound(p => p.COTR_DATE_DOCU).Title("Date Doc").Width(70).Filterable(false)
+                           .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("COTR_DATE_DOCU"));
+
+                          columns.Bound(p => p.COTR_REDA).Title("Rédaction").Width(90).Filterable(false);
+
+                          columns.Bound(p => p.COTR_DATE_NUME).Title("Numérisé").Width(70).Filterable(false)
+                           .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("COTR_DATE_NUME"));
+                          columns.Bound(p => p.COTR_ACCE).Title("Code numérisation").Width(70).Filterable(false);
+                          columns.Bound(p => p.COTR_OPER_CODE).Title("Opér").Width(70).Filterable(false);
+                          columns.Bound(p => p.COTR_DATE_CREA).Title("Créé").Width(70).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("COTR_DATE_CREA"));
+                          columns.Bound(p => p.COTR_DATE_MODI).Title("Modifié").Width(70).Filterable(false)
+                         .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("COTR_DATE_MODI"));
+                      })
+                        .Events(e => e.Change("SelectContratAffaire"))
+
+        )
+
+    </div>
+    <div class="col-md-12 collapse" id="ContratDetail">
+        @{
+            Html.RenderPartial("Contrat");
+        }
+    </div>
+
+</div>
+<div id="divOpenWordSetting" class="collapse">
+    @Html.Partial("~/Views/Shared/Popoup_Warning_Preview_Doc.cshtml")
+</div>
+
+
+
+

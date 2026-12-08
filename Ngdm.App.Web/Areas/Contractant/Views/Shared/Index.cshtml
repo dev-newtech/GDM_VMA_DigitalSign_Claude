@@ -1,0 +1,82 @@
+﻿
+@{
+    Layout = "~/Views/Shared/TabAreas.cshtml";
+}
+
+@section  sidebarMenus{
+    <ul area="Contractant">
+        <li><a href="#TabContractantListe"><i class="fa fa-list"></i><span class="menu-text">Liste</span></a></li>
+        <li><a href="#TabContractantAffaires"><i class="fa fa-window-restore"></i><span class="menu-text">Affaires</span></a></li>
+        <li><a href="#TabContractantAgent"><i class="fa fa-calendar"></i><span class="menu-text">Agent</span></a></li>
+        <li><a href="#TabContractantOeuvres"><i class="fa fa-film"></i><span class="menu-text">Oeuvres</span></a></li>
+        <li><a href="#TabContractantEcheances"><i class="fa fa-hourglass-start"></i><span class="menu-text">Echéances</span></a></li>
+        <li><a href="#TabContractantEncaComm"><i class="fa fa-gg-circle"></i><span class="menu-text">Enca. comm.</span></a></li>
+        <li><a href="#TabContractantEncaTalent"><i class="fa fa-eur"></i><span class="menu-text">Enca. Talent</span></a></li>
+        <li><a href="#TabContractantClauses"><i class="fa fa-file-text"></i><span class="menu-text">Clauses</span></a></li>
+
+
+    </ul>
+
+}
+
+@section  mainContent {
+    <div class="tab-content" id="TabContractantListe">
+        @{
+            Html.RenderAction("List", "Contractant");
+        }
+    </div>
+
+    <div class="tab-content" id="TabContractantAffaires">
+        <div class="col-md-12" id="contractantAffaireList">
+        </div>
+        <div class="col-md-12">
+            <div id="contractantAffaireDetails" class="col-md-12">
+
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabContractantAgent">
+        <div class="col-md-12" id="agentList">
+        </div>
+    </div>
+
+    <div class="tab-content" id="TabContractantOeuvres">
+        <div class="col-md-12" id="oeuvreList">
+        </div>
+        <div class="col-md-12">
+            <div id="oeuvreDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabContractantEcheances">
+        <div class="col-md-12" id="contractantEcheanceList">
+        </div>
+        <div class="col-md-12">
+            <div id="contractantEcheanceDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabContractantEncaComm">
+        <div class="col-md-12" id="contractantEncaCommList">
+        </div>
+        <div class="col-md-12">
+            <div id="contractantEncaCommDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabContractantEncaTalent">
+        <div class="col-md-12" id="contractantEncaTalentList">
+        </div>
+        <div class="col-md-12">
+            <div id="contractantEncaTalentDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabContractantClauses">
+        <div class="col-md-12" id="ContractantClausestList">
+
+        </div>
+    </div>
+
+}
+

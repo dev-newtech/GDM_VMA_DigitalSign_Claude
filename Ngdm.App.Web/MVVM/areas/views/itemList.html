@@ -1,0 +1,55 @@
+﻿<div class="container">
+    <div id="MvvmScafoldView">
+        <div class="form-group">
+            <div class="panel panel-primary">
+                <div class="panel-body">
+                    <div id="MvvmScafoldList" class="col-md-12">
+                        <div class="k-toolbar k-grid-toolbar">
+                            <div class="pull-right">
+                                <button data-bind="events{click:AddMvvmItem},enabled:isBtnGridMvvmItemEnabled" id="btnAjouterMvvmItem" class="k-button">
+                                    <i class="fa fa-plus-circle">&nbsp;&nbsp;</i>Ajouter
+                                </button>
+                                <button data-bind="events{click:UpdateMvvmItem},enabled:isBtnGridMvvmItemEnabled" id="btnModifierMvvmItem" class="k-button">
+                                    <i class="fa fa-pencil">&nbsp;&nbsp;</i>Modifier
+                                </button>
+                                <button data-bind="events{click:confirmDeleteMvvmItem},enabled:isBtnGridMvvmItemEnabled" id="btnSupprimerMvvmItem" class="k-button">
+                                    <i class="fa fa-trash">&nbsp;&nbsp;</i>Supprimer
+                                </button>
+                            </div>
+                        </div>
+                        <div id="GridMvvmItemList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group col-md-12">
+            <div id="MvvmScafoldDetail" data-bind="visible: selectedMvvmItem">
+                <div class="panel panel-primary" style="margin-top:20px">
+                    <div class="panel-heading">
+                        <div class="collapse navbar-collapse">
+                            <div class="nav navbar-nav">
+                                <h4>Données</h4>
+                            </div>
+                            <div class="nav navbar-btn pull-right">
+                                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                                        class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                                    <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                                </button>
+                                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                                        class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                                    <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-horizontal">
+                            <div id="ModelDetails"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

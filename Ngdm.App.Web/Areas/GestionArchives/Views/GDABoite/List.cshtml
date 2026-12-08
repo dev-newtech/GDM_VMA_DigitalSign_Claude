@@ -1,0 +1,48 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMBoite
+
+<div class="container-fluid">
+    <div id="BoiteList">
+        @(Html.NeoMvcControls().NeoGrid<VMBoite, int>(sortWith: a => a.BOIT_CODE, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    idName: "BOIT_CODE",
+    gridHeight: 406, pageSize: 12,
+    listMode: ((EnumListMode)ViewBag.ListMode),
+    gridSortable: true,
+    gridPageable:false,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+                      .Columns(columns =>
+                      {
+                          columns.Bound(p => p.BOIT_CODE).Sortable(true).Title("N° Boite").Width(30)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("BOIT_CODE"))
+                         .Filterable(filter =>
+                         {
+                             filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                             .Messages(messages => messages.Info("N° Boite :").Filter("Appliquer").Clear("Annuler"));
+                         });
+                          columns.Bound(p => p.CART_CODE).Title("N° carton").Width(50);
+
+                          columns.Bound(p => p.BOIT_DATE_CART).Title("Date de mise en carton").Width(50)
+                           .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("BOIT_DATE_CART"));
+
+                      }).Events(e => e.Change("SelectBoite")).DataSource(dataSource => dataSource
+                     .Ajax()
+                     .Aggregates(aggregates =>
+                     {
+                         aggregates.Add(p => p.BOIT_CODE).Max();
+                     }))
+        )
+
+
+    </div>
+    <div class="collapse" id="BoiteDetail">
+        @{
+            Html.RenderPartial("Boite");
+        }
+    </div>
+</div>

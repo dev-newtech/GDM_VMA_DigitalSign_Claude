@@ -1,0 +1,411 @@
+﻿@using System.Configuration;
+
+<script type="text/javascript">
+
+    var urlGedPrefix = '@ConfigurationManager.AppSettings["UrlGed"]';
+
+    var urlIsUserAuthenticated = '@Url.Content("~/Security/Account/IsUserAuthenticated/")';
+
+    var urlLogin = '@Url.Content("~/Security/Account/Login/")';
+    var urlLoginGDA = '@Url.Content("~/Security/Account/LoginGDA/")';
+
+    var urlSecurityLogin = '@Url.Content("~/Security/Account/LoginUser/")';
+
+
+    var urlSecurityResetPassword = '@Url.Content("~/Parametrage/Security/ResetPassword/")';
+    var urlSecurityGeneratePassword = '@Url.Content("~/Parametrage/Security/GeneratePassword/")';
+
+    //Url Navigation
+    var urlNavigation = '@Url.Content("~/Navigation/Excel_Export_Save")';
+
+    //url Preview Item
+    var urlPreviewItem = '@Url.Content("~/Navigation/PreviewItemDetail")';
+
+    // Area Parametrage - Service Societe
+    var urlParametrageSocieteDetail = '@Url.Content("~/Parametrage/Societe/Details/")';
+    var urlParametrageSocieteSave = '@Url.Content("~/Parametrage/Societe/Societe_Save/")';
+    var urlParametrageSocieteCreate = '@Url.Content("~/Parametrage/Societe/NewSociete/")';
+    var urlParametrageSocieteList = '@Url.Content("~/Parametrage/Societe/Liste/")';
+
+    // Area Parametrage - Service Talent
+    var urlTalentData = '@Url.Content("~/Talent/Talent/TalentData/")'; // Json action et non action avec render vue razor
+
+    var urlTalentSave = '@Url.Content("~/Talent/Talent/Talent_Save/")';
+    var urlTalentHistTrans = '@Url.Content("~/Talent/Talent/Talent_HistTrans/")';
+    var urlTalentHistTransSupp = '@Url.Content("~/Talent/Talent/Talent_Historique_Destroy/")';
+    var urlTalentHistTransSave = '@Url.Content("~/Talent/Talent/Talent_HTransf_add/")';
+    var urlTalentSocietesRecep = '@Url.Content("~/Talent/Talent/Talent_SocietesRecep/")';
+    var urlTalentExisteDansSte = '@Url.Content("~/Talent/Talent/Talent_ExisteDansSte/")';
+    var urlTalentExisteDansSteCV = '@Url.Content("~/Talent/Talent/Talent_ExisteDansSte_CV/")';
+    var urlTalentCopyData = '@Url.Content("~/Talent/Talent/Talent_CopyData/")';
+    var urlTalentCopyCVData = '@Url.Content("~/Talent/Talent/Talent_CopyCVData/")';
+    var urlTalentCreerMotCle = '@Url.Content("~/Talent/Talent/Talent_CreateKeyWord/")';
+    var urlTalentModifCompta = '@Url.Content("~/Talent/Talent/Talent_ModifCompta/")';
+    var urlTalentCopieAdresse = '@Url.Content("~/Talent/Talent/Talent_CopieAdresse/")';
+    var urlTalentGetDocActNotorite = '@Url.Content("~/Talent/Talent/GetTalentDocActNotorite/")';
+    var urlUpdateActeNotoriteScanned = '@Url.Content("~/Talent/Talent/UpdateActeNotoriteScanned/")';
+    var urlDocumentACNDestroy = '@Url.Content("~/Talent/Talent/DocumentACN_Destroy/")';
+    var urlTalentMandatSave = '@Url.Content("~/Talent/TalentMandats/TalentMandats_Save/")';
+    var urlTalentMandatsDestroy = '@Url.Content("~/Talent/TalentMandats/TalentMandats_Destroy/")';
+    var urlTalentMandatsGetDateTransfere = '@Url.Content("~/Talent/TalentMandats/TalentMandats_GetDateTransfere/")';
+    var urlTalentMandatArchive = '@Url.Content("~/Talent/TalentMandats/TalentMandats_GetDocumentArchive/")';
+    var urlTalentMandatGenererContrat = '@Url.Content("~/Talent/TalentMandats/TalentMandats_GenererContrat/")';
+    var urlTalentMandatContratDocExist = '@Url.Content("~/Talent/TalentMandats/DocumentContratExiste/")';
+    var urlUploadLocalFileTalentMandat = '@Url.Content("~/Talent/TalentMandats/UploadLocalFile/")';
+    var urlChampFusionMandat = '@Url.Content("~/Contrat/ChampFusion/ListChampFusion/")';
+    var urlUploadPhotoTalent = '@Url.Content("~/Talent/Talent/Talent_UploadPhoto/")';
+    var urlTalentMajTva = '@Url.Content("~/Talent/Talent/Talent_MajTVA/")';
+    var urlSaveInfoTalent = '@Url.Content("~/Talent/Talent/SaveInfoTalent/")';
+    var urlTalentBeforeDestroy = '@Url.Content("~/Talent/Talent/Talent_BeforeDestroy/")';
+    var urlTalentDestroy = '@Url.Content("~/Talent/Talent/Talent_Destroy/")';
+    var urlTalentDocuments = '@Url.Content("~/Talent/TalentDocuments/List/")';
+    var urlUploadLocalFileTalentDocument = '@Url.Content("~/Talent/TalentDocuments/TalentDocuments_UploadFile/")';
+    var urlTalentDocumentSave = '@Url.Content("~/Talent/TalentDocuments/TalentDocuments_Save/")';
+    var urlTelechargerTalentDocument = '@Url.Content("~/Talent/TalentDocuments/TalentDocuments_Download/")';
+    var urlTalentDocumentDelete = '@Url.Content("~/Talent/TalentDocuments/TalentDocuments_Destroy/")';
+    var urlTalentDocumentSendMail = '@Url.Content("~/Talent/TalentDocuments/TalentDocuments_SendMail/")';
+
+    //***************
+    // Contractant
+    //***************
+
+    var urlContractantListe = '@Url.Content("~/Contractant/Contractant/List/")';
+    var urlContractantAffaires = '@Url.Content("~/Contractant/ContractantAffaire/List/")';
+    var urlContractantOeuvres = '@Url.Content("~/Contractant/ContractantOeuvre/List/")';
+    var urlContractantEcheances = '@Url.Content("~/Contractant/ContractantEcheance/List/")';
+    var urlContractantEncaComm = '@Url.Content("~/Contractant/ContractantEncaComm/List/")';
+    var urlContractantEncaTalent = '@Url.Content("~/Contractant/ContractantEncaTalent/List/")';
+    var urlContractantAgent = '@Url.Content("~/Contractant/ContractantAgent/List/")';
+    var urlContractantClauses = '@Url.Content("~/Contractant/ContractantClause/List/")';
+    var urlContractantSave = '@Url.Content("~/Contractant/Contractant/Contractant_Save/")';
+    var urlContractantCheckDoublon = '@Url.Content("~/Contractant/Contractant/Contractant_Check_Doublon/")';
+    var urlContractantBeforeDestroy = '@Url.Content("~/Contractant/Contractant/Contractant_BeforeDestroy/")';
+    var urlContractantDestroy = '@Url.Content("~/Contractant/Contractant/Contractant_Destroy/")';
+
+
+    var urlContractantData = '@Url.Content("~/Contractant/Contractant/ContractantData/")'; // Json action et non action avec render vue razor
+
+    var urlContractantSubView = '@Url.Content("~/Contractant/Contractant/Contractant_subview/")';
+
+
+    var urlTalentSpecialiteSetRang = '@Url.Content("~/Talent/TalentSpecialites/SetRang/")';
+
+
+    var urlTalentListe = '@Url.Content("~/Talent/Talent/List/")';
+    var urlTalentMandats = '@Url.Content("~/Talent/TalentMandats/List/")';
+    var urlTalentSpecialites = '@Url.Content("~/Talent/TalentSpecialites/List/")';
+    var urlTalentAffaires = '@Url.Content("~/Talent/TalentAffaires/List/")';
+    var urlTalentPlanning = '@Url.Content("~/Talent/TalentPlanning/List/")';
+    var urlTalentDistinctions = '@Url.Content("~/Talent/TalentDistinctions/List/")';
+    var urlTalentAyDroit = '@Url.Content("~/Talent/TalentAyDroit/List/")';
+    var urlTalentCV = '@Url.Content("~/Talent/TalentCV/List/")';
+    var urlTalentOeuvres = '@Url.Content("~/Talent/TalentOeuvres/List/")';
+    var urlTalentEcheances = '@Url.Content("~/Talent/TalentEcheances/List/")';
+    var urlTalentEncaComm = '@Url.Content("~/Talent/TalentEncaComm/List/")';
+    var urlTalentEncaTalent = '@Url.Content("~/Talent/TalentEncaTalent/List/")';
+    var urlTalentResumes = '@Url.Content("~/Talent/TalentResumes/List/")';
+    var urlTalentClauses = '@Url.Content("~/Talent/TalentClauses/List/")';
+
+    //-- Talent CV
+    var urlReferenceCVSetRang = '@Url.Content("~/Talent/TalentCV/TalentCV_SetReferenceCVRang/")';
+    var urlTalentCvChapitreMetier = '@Url.Content("~/Talent/TalentCV/TalentCV_ChapitreMetier/")';
+    var urlTalentCVChapitreSetRang = '@Url.Content("~/Talent/TalentCV/TalentCV_SetChapitreRang/")';
+    var urlTalentCVSecteurSetRang = '@Url.Content("~/Talent/TalentCV/TalentCV_SetSecteurRang/")';
+    var urlTalentCVParametrage_AvanceSetRang = '@Url.Content("~/Talent/TalentCV/TalentCV_SetParametrage_AvanceRang/")';
+    var urlSynchroniserCVTalent = '@Url.Content("~/Talent/TalentCV/TalentCV_SynchroniserCVTalent/")';
+    var urlVisualiserCvTalentPdf = '@Url.Content("~/Talent/TalentCV/TalentCV_VisualiserCvTalentPdf")';
+    var urlTalentCvModifierParametrageAvance = '@Url.Content("~/Talent/TalentCV/TalentCV_ModifierParametrageAvance/")';
+    var urlTalentCvSupprimer = '@Url.Content("~/Talent/TalentCV/TalentCV_SuppressionLogique/")';
+    var urlGetTalentCVSupp = '@Url.Content("~/Talent/TalentCV/TalentCV_GetTalentCVSupp/")';
+    var urlGetTalentCVParamAdv = '@Url.Content("~/Talent/TalentCV/TalentCV_GetTalentCVPramAdv/")';
+    var urlGetCVIsSynchronised = '@Url.Content("~/Talent/TalentCV/TalentCV_GetTalentCVIsSynchronised/")';
+    // Area - Service Affaire
+    var urlAffaireData = '@Url.Content("~/Affaire/Affaire/AffaireData/")'; // Json action et non action avec render vue razor
+    //****Sub views : Affaire
+    var urlAffaireClausesMatcopy = '@Url.Content("~/Affaire/AffaireClausesMAT/Copy/")';
+    var urlAffaireList = '@Url.Content("~/Affaire/Affaire/List/")';
+    var urlAffaireAgents = '@Url.Content("~/Affaire/AffaireAgents/List/")';
+    var urlAffaireTalents = '@Url.Content("~/Affaire/AffaireTalents/List/")';
+    var urlAffaireContractants = '@Url.Content("~/Affaire/AffaireContractants/List/")';
+
+    var urlAffaireContrats = '@Url.Content("~/Affaire/AffaireContrats/List/")';
+    var urlValeurModeleAffaire = '@Url.Content("~/Affaire/AffaireContrats/ValeurModele/")';
+    var urlContratSave = '@Url.Content("~/Affaire/AffaireContrats/AffaireContrats_Save/")';
+    var urlGenererContrat = '@Url.Content("~/Affaire/AffaireContrats/AffaireContrats_GenererContrat/")';
+    var urlIsContratExisteDansGda = '@Url.Content("~/Affaire/AffaireContrats/AffaireContrats_IsContratExisteDansGda/")';
+    var urlDestroyContrat = '@Url.Content("~/Affaire/AffaireContrats/AffaireContrats_Destroy/")';
+    var urlGetDossierArchiveAffaire = '@Url.Content("~/Affaire/AffaireContrats/GetDossierArchiveAffaire/")';
+    var urlUploadLocalFileContratAffaire = '@Url.Content("~/Affaire/AffaireContrats/UploadLocalFileContrat/")';
+    var urlContratMail = '@Url.Content("~/Affaire/AffaireContrats/AffaireContrats_Mail/")';
+
+    var urlAffaireClauses = '@Url.Content("~/Affaire/AffaireClauses/List/")';
+    var urlAffaireClausesMat = '@Url.Content("~/Affaire/AffaireClausesMAT/List/")';
+    var urlAffaireEncaComm = '@Url.Content("~/Affaire/AffaireEncaComm/List/")';
+    var urlAffaireEncaTalent = '@Url.Content("~/Affaire/AffaireEncaTalent/List/")';
+    var urlAffaireEcheances = '@Url.Content("~/Affaire/AffaireEcheances/List/")';
+    var urlAffaireSave = '@Url.Content("~/Affaire/Affaire/Affaire_Save/")';
+    var urlAffaireSaisieForcage = '@Url.Content("~/Affaire/Affaire/Affaire_SaisieForcage/")';
+    var urlAffaireEtat = '@Url.Content("~/Affaire/Affaire/AffaireEtat/")';
+    var urlAffaireReprise = '@Url.Content("~/Affaire/Affaire/RepriseIdentifiant/")';
+    var urlGenerateAffaireID = '@Url.Content("~/Affaire/Affaire/GenerateAffaireID/")';
+    var urlAffaireDelete = '@Url.Content("~/Affaire/Affaire/Delete/")';
+    var urlAffaireBeforeDestroy = '@Url.Content("~/Affaire/Affaire/Affaire_BeforeDestroy/")';
+    var urlAffaireDestroy = '@Url.Content("~/Affaire/Affaire/Affaire_Destroy/")';
+
+
+    var urlAffaireSetSecteurActivite = '@Url.Content("~/Affaire/Affaire/SetSecteurActivite/")';
+    var urlAffaireSetMetierCode = '@Url.Content("~/Affaire/Affaire/SetMetierCode/")';
+
+    var urlAffaire_Valider = '@Url.Content("~/Affaire/Affaire/Affaire_Valider/")';
+    var urlAffaire_Terminer = '@Url.Content("~/Affaire/Affaire/Affaire_Terminer/")';
+    var urlAffaire_TransfertWeb = '@Url.Content("~/Affaire/Affaire/Affaire_TransfertWeb/")';
+    var urlAffaire_TransfertWeb_Confirm = '@Url.Content("~/Affaire/Affaire/Affaire_TransfertWeb_Confirm/")';
+    var urlAffaireSetDateContrat = '@Url.Content("~/Affaire/Affaire/SetDateContrat/")';
+    var urlAffaireSetDateSortieOeuvre = '@Url.Content("~/Affaire/Affaire/SetDateSortieOeuvre/")';
+    var urlGetLstAffairePhysicOrMoral = '@Url.Content("~/Affaire/Affaire/GetLstAffairePhysicOrMoral/")';
+    var urlAffaireSaveValidation = '@Url.Content("~/Affaire/Affaire/SaveValidationAffaire/")';
+
+
+    //****************** Distincitons
+    var urlDistinctionSetRang = '@Url.Content("~/Distinction/Distinction/SetRang/")';
+
+
+    //*************** Oeuvre Urls
+    var urlOeuvreListe = '@Url.Content("~/Oeuvre/Oeuvre/List/")';
+    var urlOeuvreTalents = '@Url.Content("~/Oeuvre/OeuvreTalents/List/")';
+    var urlOeuvreAffairesMg = '@Url.Content("~/Oeuvre/OeuvreAffairesMg/List/")';
+    var urlOeuvreAffairesPrc = '@Url.Content("~/Oeuvre/OeuvreAffairesPrc/List/")';
+    var urlOeuvreEcheances = '@Url.Content("~/Oeuvre/OeuvreEcheances/List/")';
+    var urlOeuvrePlanning = '@Url.Content("~/Oeuvre/OeuvrePlanning/List/")';
+    var urlOeuvreDistinctions = '@Url.Content("~/Oeuvre/OeuvreDistinctions/List/")';
+    var urlOeuvreCompteurs = '@Url.Content("~/Oeuvre/OeuvreCompteurs/List/")';
+    var urlOeuvreEncaComm = '@Url.Content("~/Oeuvre/OeuvreEncaComm/List/")';
+    var urlOeuvreEncaTalent = '@Url.Content("~/Oeuvre/OeuvreEncaTalent/List/")';
+
+    var urlOeuvreSave = '@Url.Content("~/Oeuvre/Oeuvre/Oeuvre_Save/")';
+    var urlOeuvreSaisieForcage = '@Url.Content("~/Oeuvre/Oeuvre/Oeuvre_SaisieForcage/")';
+    var urlOeuvreCreate = '@Url.Content("~/Oeuvre/Oeuvre/CreateOeuvre/")';
+    var urlOeuvreDetail = '@Url.Content("~/Oeuvre/Oeuvre/Detail/")';
+    var urlOeuvreBeforeDelete = '@Url.Content("~/Oeuvre/Oeuvre/Oeuvre_BeforeDestroy/")';
+    var urlOeuvreDelete = '@Url.Content("~/Oeuvre/Oeuvre/Oeuvre_Destroy/")';
+    var urlOeuvreHistoTitreDelete = '@Url.Content("~/Oeuvre/Oeuvre/OeuvreHistorique_Titre_Delete/")';
+    var urlOeuvreCheckDoublons = '@Url.Content("~/Oeuvre/Oeuvre/Oeuvre_CheckDoublons/")';
+
+    //**************Oeuvre Archive Url
+    var urlOeuvreArchiveSave = '@Url.Content("~/Oeuvre/OeuvreArchive/OeuvreArchive_Save/")';
+    var urlOeuvreArchiveDelete = '@Url.Content("~/Oeuvre/OeuvreArchive/OeuvreArchive_Destroy/")';
+
+
+    //*************** Echeance Urls
+    var urlEcheanceList = '@Url.Content("~/Echeance/Echeance/List/")';
+    var urlEcheanceSave = '@Url.Content("~/Echeance/Echeance/Echeance_Save/")';
+    var urlEcheanceCopy = '@Url.Content("~/Echeance/Echeance/Echeance_Copy/")';
+    var urlEcheanceSaisieForcage = '@Url.Content("~/Echeance/Echeance/Echeance_SaisieForcage/")';
+    var urlEcheanceBeforeDelete = '@Url.Content("~/Echeance/Echeance/Echeance_BeforeDestroy/")';
+    var urlEcheanceCreate = '@Url.Content("~/Echeance/Echeance/CreateEcheance/")';
+    var urlEcheanceDestroy = '@Url.Content("~/Echeance/Echeance/Echeance_Destroy/")';
+    var urlEcheanceEncaTalent = '@Url.Content("~/Encaissement/EncaTalent/List/")';
+    var urlEcheanceEncaComm = '@Url.Content("~/Encaissement/EncaComm/List/")';
+
+    //*************** FactureTalent Urls
+    var urlFactureTalentList = '@Url.Content("~/Compta/FactureTalent/ListFactureTalent/")';
+    var urlFactureTalentSave = '@Url.Content("~/Compta/FactureTalent/FactureTalent_Save/")';
+    var urlFactureTalentSaisieForcage = '@Url.Content("~/Compta/FactureTalent/FactureTalent_SaisieForcage/")';
+    var urlFactureTalentBeforeDelete = '@Url.Content("~/Compta/FactureTalent/FactureTalent_BeforeDestroy/")';
+    var urlFactureTalentDelete = '@Url.Content("~/Compta/FactureTalent/FactureTalent_Destroy/")';
+    var urlFactureTalentCreate = '@Url.Content("~/Compta/FactureTalent/Create_FactureTalent/")';
+    var urlFactureTalentReprise = '@Url.Content("~/Compta/FactureTalent/FactureTalent_Reprise/")';
+    var urlFactureTalentBeforeDestroy = '@Url.Content("~/Compta/FactureTalent/FactureTalent_BeforeDestroy/")';
+    var urlFactureTalentPreImpremer = '@Url.Content("~/Compta/FactureTalent/FactureTalent_PreImpremer/")';
+    var urlFactureTalentDestroy = '@Url.Content("~/Compta/FactureTalent/FactureTalent_Destroy/")'
+    var urlFactureNDA = '@Url.Content("~/Compta/FactureTalent/Facture_Note_Droit_Auteur/")'
+    var urlFactureChargesSocialesTaux = '@Url.Content("~/Compta/FactureTalent/Facture_ChargeSociale/")'
+    var urlUneFactureParNumeFact = '@Url.Content("~/Compta/FactureTalent/UneFactureParNumeFact/")'
+
+    var urlFactureTalentSaveComment = '@Url.Content("~/Compta/FactureTalent/Facture_SaveComment/")'
+
+    //*************** FactureCommission Urls
+    var urlFactureCommissionList = '@Url.Content("~/Compta/FactureCommission/ListFactureCommission/")';
+    var urlFactureCommissionSave = '@Url.Content("~/Compta/FactureCommission/FactureCommission_Save/")';
+    var urlFactureCommissionSaisieForcage = '@Url.Content("~/Compta/FactureCommission/FactureCommission_SaisieForcage/")';
+    var urlFactureCommissionBeforeDelete = '@Url.Content("~/Compta/FactureCommission/FactureCommission_BeforeDestroy/")';
+    var urlFactureCommissionDelete = '@Url.Content("~/Compta/FactureCommission/FactureCommission_Destroy/")';
+    var urlFactureCommissionCreate = '@Url.Content("~/Compta/FactureCommission/Create_FactureCommission/")';
+    var urlFactureCommissionPreImpremer = '@Url.Content("~/Compta/FactureCommission/FactureCommission_PreImpremer/")';
+    var urlFactureCommissionReprise = '@Url.Content("~/Compta/FactureCommission/FactureCommission_Reprise/")';
+
+    var urlFactureCommissionSaveComment = '@Url.Content("~/Compta/FactureCommission/Facture_SaveComment/")'
+
+
+    //****************** BatchFacturation
+    var urlCreationDesDemandesFact = '@Url.Content("~/Compta/BatchFact/CreationDesDemandesFact/")';
+    var urlFacturationCommission = '@Url.Content("~/Compta/BatchFact/FacturationCommission/")';
+    var urlFacturationFactTalent = '@Url.Content("~/Compta/BatchFact/FacturationFactTalent/")';
+    var urlFacturationAETalent = '@Url.Content("~/Compta/BatchFact/FacturationAETalent/")';
+
+
+    //****************** MvtFond
+    var urlMvtFondsetCOUT_GENE = '@Url.Content("~/Compta/MvtFond/SetCOUT_LIBE/")';
+    var urlMvtFondList = '@Url.Content("~/Compta/MvtFond/List/")';
+    var urlGetBatchMutexStatus = '@Url.Content("~/Compta/MvtFond/GetBatchMutexStatus/")';
+    var urlSetBatchMutexStatus = '@Url.Content("~/Compta/MvtFond/SetBatchMutexStatus/")';
+    var urlUpdateCHARemi = '@Url.Content("~/Compta/MvtFond/UpdateCHARemi/")';
+    var urlMvtFondBeforeDelete = '@Url.Content("~/Compta/MvtFond/MvtFond_BeforeDestroy/")';
+    var urlMvtFondDelete = '@Url.Content("~/Compta/MvtFond/MvtFond_Destroy/")';
+    var urlMvtFondSave = '@Url.Content("~/Compta/MvtFond/MvtFond_Save/")';
+    var urlControleSaisie = '@Url.Content("~/Compta/MvtFond/ControleSaisie/")';
+    var urlMvtFondControleSaisieForcage = '@Url.Content("~/Compta/MvtFond/MvtFond_SaisieForcage/")';
+
+    var urlMvtFondSetAuxiliaireInfo = '@Url.Content("~/Compta/MvtFond/MvtFond_SetAuxiliaireInfo/")';
+    var urlMVTFondContrepasser = '@Url.Content("~/Compta/MvtFond/Contrepasser_CreerMvtFondAndAffectation/")';
+    var urlRechercheInfoFacture = '@Url.Content("~/Compta/MvtFond/RechercheInfoFacture/")';
+    var urlExclureMvtf = '@Url.Content("~/Compta/MvtFond/ExclureMvtf/")';
+    var urlInclureTousMVTF = '@Url.Content("~/Compta/MvtFond/InclureTousMVTF/")';
+    var urlInclureMvtf = '@Url.Content("~/Compta/MvtFond/InclureMvtf/")';
+
+    //**************Affectation
+    var urlGetAffectationFromMvtFond = '@Url.Content("~/Compta/Affectation/GetAffectationFromMvtFond/")';
+    var urlAffectaGetRubri = '@Url.Content("~/Compta/Affectation/GetRubrique/")';
+    var urlSetSigneClasse = '@Url.Content("~/Compta/Affectation/SetSigneClasse/")';
+    var urlAffecSave = '@Url.Content("~/Compta/Affectation/SaveAffectation/")';
+    var urlAffecCommSave = '@Url.Content("~/Compta/Affectation/SaveAffectaComm/")';
+    var urlCumulRubr = '@Url.Content("~/Compta/Affectation/CumulRubr/")';
+    var urlAffectationListe = '@Url.Content("~/Compta/Affectation/List/")';
+    var urlGetAffectationFromAffectationMultiple = '@Url.Content("~/Compta/Affectation/GetAffectationFromAffectationMultiple/")';
+    var urlDestroyAffectation = '@Url.Content("~/Compta/Affectation/Affectation_Destroy/")';
+    var urlAnnulerAffectationAndMVt = '@Url.Content("~/Compta/Affectation/AnnulerAffectationAndMVt/")';
+    var urlSetRubriqueCode = '@Url.Content("~/Compta/Affectation/Affectation_RecupListeRubrique/")';
+    //*****************Bordereau
+    var urlMAJbordereau = '@Url.Content("~/Compta/BordereauDetail/MAJbordereau/")';
+    var urlRemiseDeChequesSave = '@Url.Content("~/Compta/RemiseDeCheques/RemiseDeCheques_Save/")';
+    var urlDestroyRemiseDeCheques = '@Url.Content("~/Compta/RemiseDeCheques/RemiseDeCheques_Destroy/")';
+    var urlRemiseDeChequesBeforeDestroy = '@Url.Content("~/Compta/RemiseDeCheques/RemiseDeCheques_BeforeDestroy/")';
+    var urlDecomptabiliserBordereau = '@Url.Content("~/Compta/RemiseDeCheques/RemiseDeCheques_Decomptabiliser/")';
+    var urlComptabiliserBordereau = '@Url.Content("~/Compta/RemiseDeCheques/RemiseDeCheques_Comptabiliser/")';
+    var urlVerrouillageBordereau = '@Url.Content("~/Compta/RemiseDeCheques/VerrouillageBordereau/")';
+    var urlVerrouillageForce = '@Url.Content("~/Compta/RemiseDeCheques/VerrouillageForce/")';
+
+    //*************** Autres Objets  Urls
+    var urlAyDroitListe = '@Url.Content("~/AutresObjets/AyantDroit/List/")';
+    // var urlPlanningListe = '@Url.Content("~/AutresObjets/Planning/List/")';
+    var urlAyantDroitCreerMotCle = '@Url.Content("~/AutresObjets/AyantDroit/AyantDroit_CreateKeyWord/")';
+    var urlAyantDroitHistTva = '@Url.Content("~/AutresObjets/AyantDroit/AyantDroit_HistoriqueTva/")';
+    var urlAyantDroitGetCiviSexe = '@Url.Content("~/AutresObjets/AyantDroit/AyantDroit_GetCiviSexe/")';
+    var urlAyantDroitGetOne = '@Url.Content("~/AutresObjets/AyantDroit/GetAyantDroit/")';
+    var urlAyantDroitViewOne = '@Url.Content("~/AutresObjets/AyantDroit/ShowAyantDroit/")';
+
+    //*************** Agent Urls
+    var urlAgentListe = '@Url.Content("~/Agent/Agent/List/")';
+    var urlAgentAffaires = '@Url.Content("~/Agent/AgentAffaires/List/")';
+    var urlAgentTalent = '@Url.Content("~/Agent/AgentTalent/List/")';
+    var urlAgentOeuvres = '@Url.Content("~/Agent/AgentOeuvres/List/")';
+    var urlAgentPlannings = '@Url.Content("~/Agent/AgentPlanning/List/")';
+    var urlAgentResumes = '@Url.Content("~/Agent/AgentResumes/ListResume/")';
+    var urlAgentDetail = '@Url.Content("~/Agent/Agent/Detail/")';
+    var urlAgentSubView = '@Url.Content("~/Agent/Agent/Agent_subview/")';
+
+    var urlAgentSave = '@Url.Content("~/Agent/Agent/Agent_Save/")';
+    var urlAgentEnregistreMDP = '@Url.Content("~/Agent/Agent/Agent_EnregistreMDP/")';
+    var urlAgentDestroy = '@Url.Content("~/Agent/Agent/Agent_Destroy/")';
+    var URLAGENTValideClef = '@Url.Content("~/Agent/AgentStatistiques/ValideClef/")';
+
+    //*************** Compteur Urls
+    var urlCompteurListe = '@Url.Content("~/Compteur/Compteur/List/")';
+    var urlCompteurClauses = '@Url.Content("~/Compteur/CompteurClauses/List/")';
+    var urlCompteurDetailSave = '@Url.Content("~/Compteur/CompteurDetail/CompteurDetail_Save/")';
+    var urlExisteClause = '@Url.Content("~/Compteur/CompteurDetail/Compteur_ExisteClause/")';
+    var urlSuppCptr_Cptage = '@Url.Content("~/Compteur/CompteurDetail/Compteur_SuppCptr_Cptage/")';
+    var urlLettreDeCompteurFromBTN = '@Url.Content("~/Compteur/CompteurDetail/LettreDeCompteurFromBTN/")';
+    var urlCompteurDeatilListe = '@Url.Content("~/Compteur/CompteurDetail/List/")';
+
+    //*************** Comptage Urls
+    var urlComptageListe = '@Url.Content("~/Compteur/Comptage/List/")';
+    var urlComptageSave = '@Url.Content("~/Compteur/Comptage/Comptage_Save/")';
+    var urlComptageGetCptrForDeleteCpte = '@Url.Content("~/Compteur/Comptage/Comptage_GetCptrForDeleteCpte/")';
+    var urlComptageDestroy = '@Url.Content("~/Compteur/Comptage/Comptage_Destroy/")';
+    var urlGetChaine = '@Url.Content("~/Compteur/Comptage/GetChaine/")';
+    //*******************Clause Urls
+    var urlClauseListe = '@Url.Content("~/Clause/Clause/List/")';
+
+    //*******************Clause Affaire Urls
+    var urlClauseAffaireListe = '@Url.Content("~/Clause/ClauseAffaire/List/")';
+    var urlClauseAffaireSave = '@Url.Content("~/Clause/ClauseAffaire/ClauseAffaire_Save/")';
+    var urlClauseAffaireBeforeDestroy = '@Url.Content("~/Clause/ClauseAffaire/ClauseAffaire_BeforeDestroy/")';
+    var urlClauseAffaireDestroy = '@Url.Content("~/Clause/ClauseAffaire/ClauseAffaire_Destroy/")';
+    var urlClauseCumulsAffaire = '@Url.Content("~/Clause/ClauseAffaire/ClauseCumuls/")';
+
+
+    //******************* Decompte Urls
+    var urlDecompteListe = '@Url.Content("~/Clause/Decompte/List/")';
+    var urlDecompteSave = '@Url.Content("~/Clause/Decompte/Decompte_Save/")';
+    var urlDecompteBeforeDestroy = '@Url.Content("~/Clause/Decompte/Decompte_BeforeDestroy/")';
+    var urlDecompteDestroy = '@Url.Content("~/Clause/Decompte/Decompte_Destroy/")';
+    var urlDecompteCalculRamuTale = '@Url.Content("~/Clause/Decompte/GetCalculRemunerationBruteTalent/")';
+    var urlDecompteSaisieForcage = '@Url.Content("~/Clause/Decompte/Decompte_SaisieForcage/")';
+    var urlCreateEcheanceFromDecompte = '@Url.Content("~/Clause/Decompte/CreateEcheanceFromDecompte/")';
+    var urlDecompteSuppLogique = '@Url.Content("~/Clause/Decompte/SuppressionLogique/")';
+    var urlAnnulerEcheanceFromDecompte = '@Url.Content("~/Clause/Decompte/AnnulerEcheanceFromDecompte/")';
+
+    //******************* GDA Urls
+    var urlGdaListBoite = '@Url.Content("~/GestionArchives/GDABoite/List/")';
+    var urlBoiteDestroy = '@Url.Content("~/GestionArchives/GDABoite/GDABoite_Destroy/")';
+    var urlBoiteSave = '@Url.Content("~/GestionArchives/GDABoite/GDABoite_Save/")';
+    var urlGdaListCarton = '@Url.Content("~/RefData/TableItemList/TableItemList/")';
+    //var urlGdaListCartonMandat = '@Url.Content("~/RefData/TableItemList/TableItemList/")';
+
+    var urlGdaListArmoire = '@Url.Content("~/GestionArchives/GDAArmoire/List/")';
+    //****************Talent Archive
+    var urlGdaListTalent = '@Url.Content("~/GestionArchives/GDATalent/List/")';
+    var urlTalentArchiveSave = '@Url.Content("~/GestionArchives/GDATalent/GDATalent_Save/")';
+    var urlTalentArchiveDestroy = '@Url.Content("~/GestionArchives/GDATalent/GDATalent_Destroy/")';
+    //*************dossier archive
+    var urlGdaListDossAffaire = '@Url.Content("~/GestionArchives/DossierArchive/List/")';
+    var urlGdaDossMandat = '@Url.Content("~/GestionArchives/DossierArchive/GetDossierMandat/")';
+    var urlRelantionAffaireDossierExiste = '@Url.Content("~/GestionArchives/DossierArchive/RelantionAffaireDossierExiste/")';
+    var urlDossierArchiveSave = '@Url.Content("~/GestionArchives/DossierArchive/DossierArchive_Save/")';
+    var urlDestroyDossArchive = '@Url.Content("~/GestionArchives/DossierArchive/DossierArchive_Destroy/")';
+
+    //************** document archive
+    var urlListeDocumentArchive = '@Url.Content("~/GestionArchives/DocumentArchive/GetList/")';
+    var urlListeDocumentArchiveMandat = '@Url.Content("~/GestionArchives/DocumentArchiveMandat/GetListDocMandat/")';
+    var urlDocumentArchiveSave = '@Url.Content("~/GestionArchives/DocumentArchive/DocumentArchive_Save/")';
+    var urlDocumentArchiveDestroy = '@Url.Content("~/GestionArchives/DocumentArchive/DocumentArchive_Destroy/")';
+    var urlSupprimeDateClassDateNume = '@Url.Content("~/GestionArchives/DocumentArchive/DocumentArchive_SupprimeDateClassDateNume/")';
+    var urlGetContrat = '@Url.Content("~/GestionArchives/DocumentArchive/DocumentArchive_GetContrat/")';
+    var urlAfterCboTypeDocChanged = '@Url.Content("~/GestionArchives/DocumentArchive/DocumentArchive_AfterCboTypeDocChanged/")';
+    var urlUpdateDocumentArchiveScanned = '@Url.Content("~/GestionArchives/DocumentArchive/UpdateDocumentNumeriseAffaire/")';
+    var urlFindDocAttachedToContrat = '@Url.Content("~/GestionArchives/DocumentArchive/FindDocAttachedToContrat/")';
+
+    //******* contrats
+    var urlContratPourArchiveList = '@Url.Content("~/GestionArchives/ContratPourArchive/List/")';
+    var GetNbreContratPourArchiveList = '@Url.Content("~/GestionArchives/ContratPourArchive/GetNbreContratPourArchiveList/")';
+    var GetNbreContratPourUnTalentList = '@Url.Content("~/GestionArchives/MandatsPourUnTalent/GetNbreContratPourTalentList/")';
+    //************* document archive mandat
+    var urlListeDocumentArchiveMandat = '@Url.Content("~/GestionArchives/DocumentArchiveMandat/GetListDocMandat/")';
+    var urlDocumentArchiveMandatSave = '@Url.Content("~/GestionArchives/DocumentArchiveMandat/DocumentArchiveMandat_Save/")';
+    var urlDocumentArchiveMandatDestroy = '@Url.Content("~/GestionArchives/DocumentArchiveMandat/DocumentArchiveMandat_Destroy/")';
+    var urlUpdateDocumentMandatScanned = '@Url.Content("~/GestionArchives/DocumentArchiveMandat/UpdateDocumentNumeriseMandat/")';
+    var urlGetDocumentArchMandatByTaleSocTypDoc = '@Url.Content("~/GestionArchives/DocumentArchiveMandat/GetDocumentArchMandatByTaleSocTypDoc/")';
+
+    //**************document archive Decompte
+    var urlDossierArchiveDecompte = '@Url.Content("~/GestionArchives/DocumentArchiveDec/GetDossierArchiveDecompte/")';
+    var urlDocumentArchiveDecSave = '@Url.Content("~/GestionArchives/DocumentArchiveDec/DocumentArchiveDec_Save/")';
+    var urlDocumentArchiveDecDestroy = '@Url.Content("~/GestionArchives/DocumentArchiveDec/DocumentArchiveDec_Destroy/")';
+    var urlDocumentArchiveDecNumerise = '@Url.Content("~/GestionArchives/DocumentArchiveDec/UpdateDocumentNumeriseDecompte/")';
+    var urlDocumentArchiveDecAddClasseur = '@Url.Content("~/GestionArchives/DocumentArchiveDec/AddClasseur/")';
+
+    var urlMandatsPourUnTalentList = '@Url.Content("~/GestionArchives/MandatsPourUnTalent/List/")';
+
+    //**** Area contrat
+    var urlModeleContratList = '@Url.Content("~/Contrat/ModeleContrat/ListModeleContrat/")';
+    var urlModeleContratSave = '@Url.Content("~/Contrat/ModeleContrat/ModeleContrat_Save/")';
+    var urlModeleContratDestroy = '@Url.Content("~/Contrat/ModeleContrat/ModeleContrat_Destroy/")';
+    var urlUploadLocalFileModeleContrat = '@Url.Content("~/Contrat/ModeleContrat/UploadLocalFile/")';
+    var urlModeleContratDocExist = '@Url.Content("~/Contrat/ModeleContrat/DocumentModeleContratExiste/")';
+
+
+    var urlModeleRecapRevenuList = '@Url.Content("~/Compta/ModeleRecapRevenu/ModeleRecapRevenu_Read")';
+    var urlPurgePlanning = '@Url.Content("~/Planning/Planning/Planning_Purge")';
+
+
+</script>

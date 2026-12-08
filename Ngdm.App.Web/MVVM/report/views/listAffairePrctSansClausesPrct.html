@@ -1,0 +1,107 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportListAffairePrctSansClausesPrct">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Sélection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="col-md-2">
+                <label class="control-label">Oeuvres :   Toutes</label>
+            </div>
+            <div class="col-md-1">
+                <input type="radio" name="oeuvre" id="Toutes" class="k-radio" value="" data-bind="checked: oeuvre , events: { change: toutesOeuvresChanged}" />
+                <label class="k-radio-label" for="Toutes"></label>
+            </div>
+            <div class="col-md-2" style="width:10%;">
+                <label class="control-label">Seulement  </label>
+            </div>
+            <div class="col-md-1">
+                <input type="radio" name="oeuvre" id="Seulement" class="k-radio" value="Seulement" data-bind="checked: oeuvre , events: { change: toutesOeuvresChanged}" />
+                <label class="k-radio-label" for="Seulement"></label>
+            </div>
+
+            <div class="col-md-4" id="SelectorContainerId">
+                <input class="k-textbox input-disabled" data-bind="value:OEUV_ID" id="OEUV_ID" name="OEUV_ID"
+                       readonly="readonly" style="width:100%">
+            </div>
+            <div class="col-md-1">
+                <button data-bind="events:{click:selectOeuvre},disabled:isToutesOeuvres" style="width: 40px"
+                        type="button"
+                        data-role="button"
+                        tabindex="0">
+                    ...
+                </button>
+            </div>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5 class="panel-title">Critères de choix pour les oeuvres</h5>
+            </div>
+            <div class="panel-body">
+
+                <div class="form-horizontal">
+
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="col-md-4">
+                                <label class="control-label">Date de sorite</label>
+                            </div>
+
+                            <div class="col-md-6">
+                                <input data-role="datepicker" data-bind="value: paramDateSortie, enabled:isToutesOeuvres" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-4">
+                                <label class="control-label">Catégorie d'oeuvre</label>
+                            </div>
+
+                            <div class="col-md-6">
+                                <select data-role="dropdownlist" data-option-label="Tous" style="width:100%;"
+                                        data-value-field="CATE_OEUV_CODE" data-text-field="CATE_OEUV_LIBE"
+                                        data-bind="source: categorieOeuvreDataSource, value: selectedCategorieOeuvreItem, enabled:isToutesOeuvres"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-4">
+                                <label class="control-label">Type de clause</label>
+                            </div>
+                            <div class="col-md-6">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="TYCT_CODE" data-text-field="TYCT_LIBE"
+                                        data-bind="source: TypeClauseDataSource, value: selectedTypeClause, enabled:isToutesOeuvres, events: { change: typeClauseChanged}"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+
+
+                            <div class="col-md-4">
+                                <label class="control-label">Sous-type de clause</label>
+                            </div>
+                            <div class="col-md-6">
+                                <select data-role="dropdownlist" data-option-label="Tous" style="width:100%;"
+                                        data-value-field="STCO_CODE" data-text-field="STCO_LIBE"
+                                        data-bind="source: SousTypeClauseDataSource, value: selectedSousTypeClause, enabled:isToutesOeuvres"></select>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:30%" onclick="bindReportListAffairePrctSansClausesPrctViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="0" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="1" style="width:30%">Annuler</button>
+    </div>
+
+
+
+</div>

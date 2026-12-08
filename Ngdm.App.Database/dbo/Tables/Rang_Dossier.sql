@@ -1,0 +1,7 @@
+﻿CREATE TABLE [dbo].[Rang_Dossier] (
+    [TALE_ARCH_ID] NUMERIC (18) NOT NULL,
+    [SOCI_CODE]    VARCHAR (3)  NOT NULL,
+    [RADO_COMP]    NUMERIC (18) NULL,
+    [RADO_TS]      ROWVERSION   NULL
+);
+

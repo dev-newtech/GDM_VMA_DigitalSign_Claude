@@ -1,0 +1,530 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="clauseView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4 data-bind="text:formTitle"></h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <!-- Numéro -->
+                    <div class="col-md-2">
+                        <div class="form-group">
+
+                            <label class="control-label col-md-6">Numéro</label>
+                            <div class="col-md-4">
+                                <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: CLAU_ID" autocomplete="off"/>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <!-- Type compteur -->
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-5 neoBlue">Type compteur </label>
+                            <div class="col-md-5">
+                                <select name="TYCT_CODE" data-value-primitive="true"
+                                        required data-required-msg="Le type  Compteur est obligatoire"
+                                        style="width:100%" data-role="dropdownlist"
+                                        data-value-field="TYCT_CODE" data-text-field="TYCT_LIBE"
+                                        data-bind="source: typeClauseDataSource, value:TYCT_CODE,events:{change:onChangeTypeCptr},enabled:isEditable"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <!--  Sous Type compteur -->
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-4 neoBlue">Sous Type compteur </label>
+                            <div class="col-md-6">
+                                <select name="STCO_CODE" data-value-primitive="true"
+                                        required data-required-msg="Le Sous type  Compteur est obligatoire"
+                                        style="width:100%" data-role="dropdownlist"
+                                        data-value-field="STCO_CODE" data-text-field="STCO_LIBE"
+                                        data-bind="source: sousTypeClauseDataSource, value: STCO_CODE,enabled:isEditable"></select>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Compteur N° -->
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-4">Compteur N° </label>
+                            <div class="col-md-3" id="SelectorContainerId">
+                                <input class="k-textbox input-disabled"
+                                       data-bind="value:CPTR_ID,disabled:isTypeResultat" id="CPTR_ID" name="CPTR_ID"
+                                       readonly="readonly" style="width:135%" autocomplete="off">
+                            </div>
+                            <div class="col-md-1">
+                                <button data-bind="disabled:isTypeResultat,events:{click:selectCompteur}" style="width: 37px" type="button"
+                                        data-role="button" class="k-button" role="button"
+                                        tabindex="0">
+                                    ...
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-1">Désignation</label>
+                        <div class="col-md-10">
+                            <input class="k-textbox" data-bind="value: CLAU_DESI, enabled:isEditable"
+                                   required data-required-msg="La désignation est obligatoire"
+                                   style="width:97%" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Type rémunération-->
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-1">Type rémunération</label>
+                        <div class="col-md-3">
+                            <select name="TYPE_REMU_CODE" data-value-primitive="true"
+                                    style="width:100%" data-role="dropdownlist"
+                                    data-value-field="TYPE_REMU_CODE" data-text-field="TYPE_REMU_LIBE"
+                                    data-bind="source: typeRemunerationDataSource, value: TYPE_REMU_CODE,enabled:isEditable"></select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-horizontal">
+                <!-- Régle automatique-->
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="text-center col-md-6">Règle automatique</label>
+                            <div class="col-md-1">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="regleAuto" name="regleAuto"
+                                       data-bind="checked: CLAU_REGL_AUTO_BOOL,enabled:isTypeEntree,events:{change:onChangeRegAuto}"
+                                       type="checkbox" value="true">
+                                <label class="k-checkbox-label" for="regleAuto"></label>
+                                <input name="regleAuto" type="hidden" value="false">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="col-md-1 pull-right">Règle</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="col-md-7 pull-right">Seuil</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="col-md-7 pull-right">Montant</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-1">
+                        <div class="form-group">
+                            <label class="col-md-5 pull-right">Val.Uni</label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="col-md-8 pull-right">Texte</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-3">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h6 class="panel-title">Statut</h6>
+                            </div>
+                            <div class="panel-body">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-7 neoBlue">Date début effet</label>
+                                        <div class="col-md-6 col-md-offset-6">
+                                            <input name="CLAU_DATE_EFFE" data-role="datepicker"
+                                                       required data-required-msg="La Date début effet est obligatoire"
+                                                   data-bind="value: CLAU_DATE_EFFE,enabled:isEditable"
+                                                   style="width:95%;" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-6">Statut </label>
+                                        <div class="col-md-6">
+                                            <select name="STCL_CODE" data-value-primitive="true"
+                                                    style="width:95%" data-role="dropdownlist"
+                                                    data-value-field="STCL_CODE" data-text-field="STCL_LIBE"
+                                                    data-bind="source: statutClauseDataSource, value: STCL_CODE,enabled:isEditable"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-7">Date terminaison</label>
+                                        <div class="col-md-6 col-md-offset-6">
+                                            <input name="CLAU_DATE_TERM" data-role="datepicker"
+                                                   data-bind="value: CLAU_DATE_TERM,disabled:isStatutEncours"
+                                                   style="width:95%;" />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="col-md-9">
+                                            <label for="Texte">Cause terminaison</label>
+                                            <textarea name="Texte" rows="2" class="k-textbox"
+                                                      data-bind="value: CLAU_COMM_TERM,disabled:isStatutEncours"
+                                                      maxlength="100" style="width:140%" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="col-md-1">
+                        <div class="form-group">
+
+                            <h6 class="pull-right"><strong><=</strong></h6>
+                        </div>
+                        <div class="form-group">
+
+                            <h6 class="pull-right"><strong><=</strong></h6>
+                        </div>
+                        <div class="form-group">
+                            <h6 class="pull-right"><strong><=</strong></h6>
+                        </div>
+                        <div class="form-group">
+                            <h6 class="pull-right"><strong><=</strong></h6>
+                        </div>
+                        <div class="form-group">
+                            <h6 class="pull-right"><strong><=</strong></h6>
+                        </div>
+                        <div class="form-group">
+                            <h6 class="pull-right"><strong><=</strong></h6>
+                        </div>
+                        <div class="form-group">
+                            <h6 class="pull-right"><strong><=</strong></h6>
+                        </div>
+                        <div class="form-group">
+                            <h6 class="pull-right"><strong><=</strong></h6>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-2">
+                        <div class="form-group">
+
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n0"
+                                        data-decimals="0"
+                                       data-bind="value: CLAU_SEU1,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n0"
+                                        data-decimals="0"
+                                       data-bind="value: CLAU_SEU2,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n0"
+                                        data-decimals="0"
+                                       data-bind="value: CLAU_SEU3,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n0"
+                                        data-decimals="0"
+                                       data-bind="value: CLAU_SEU4,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n0"
+                                       data-decimals="0"
+                                       data-bind="value: CLAU_SEU5,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n0"
+                                       data-decimals="0"
+                                       data-bind="value: CLAU_SEU6,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n0"
+                                       data-decimals="0"
+                                       data-bind="value: CLAU_SEU7,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n0"
+                                        data-decimals="0"
+                                       data-bind="value: CLAU_SEU8,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                        data-decimals="2"
+                                       data-bind="value: CLAU_MON1,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                        data-decimals="2"
+                                       data-bind="value: CLAU_MON2,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                        data-decimals="2"
+                                       data-bind="value: CLAU_MON3,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                        data-decimals="2"
+                                       data-bind="value: CLAU_MON4,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                        data-decimals="2"
+                                       data-bind="value: CLAU_MON5,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                        data-decimals="2"
+                                       data-bind="value: CLAU_MON6,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                        data-decimals="2"
+                                       data-bind="value: CLAU_MON7,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                       data-decimals="2"
+                                       data-bind="value: CLAU_MON8,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n5"
+                                       data-decimals="5"
+                                       data-min="0"
+                                       data-max="9999999"
+                                       data-bind="value: CLAU_VUN1,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n5"
+                                       data-decimals="5"
+                                       data-min="0"
+                                       data-max="9999999"
+                                       data-bind="value: CLAU_VUN2,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                      data-format="n5"
+                                       data-decimals="5"
+                                       data-min="0"
+                                       data-max="9999999"
+                                       data-bind="value: CLAU_VUN3,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n5"
+                                       data-decimals="5"
+                                       data-min="0"
+                                       data-max="9999999"
+                                       data-bind="value: CLAU_VUN4,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n5"
+                                       data-decimals="5"
+                                       data-min="0"
+                                       data-max="9999999"
+                                       data-bind="value: CLAU_VUN5,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n5"
+                                       data-decimals="5"
+                                       data-min="0"
+                                       data-max="9999999"
+                                       data-bind="value: CLAU_VUN6,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n5"
+                                       data-decimals="5"
+                                       data-min="0"
+                                       data-max="9999999"
+                                       data-bind="value: CLAU_VUN7,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-4">
+                                <input data-role="numerictextbox"
+                                       data-format="n5"
+                                       data-decimals="5"
+                                       data-min="0"
+                                       data-max="9999999"
+                                       data-bind="value: CLAU_VUN8,enabled:isRegleBoolChecked"
+                                       style="width:100%;" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <textarea name="Texte" rows="16" class="k-textbox" data-bind="value: CLAU_TEXT,enabled:isEditable"
+                                  maxlength="1000" style="width:100%" autocomplete="off"/>
+                    </div>
+
+                </div>
+
+            </div>
+            @*</div>
+                </div>*@
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <!-- Champs techniques -->
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Opérateur</label>
+                            <div class="col-md-4">
+                                <input class="k-textbox" data-bind="value: CLAU_OPER_CODE"
+                                       style="width:100%" disabled autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Date création</label>
+                            <div class="col-md-6">
+                                <input data-role="datepicker" data-bind="value: CLAU_DATE_CREA" disabled />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-6">Date modification</label>
+                            <div class="col-md-6">
+                                <input data-role="datepicker" data-bind="value: CLAU_DATE_MODI" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

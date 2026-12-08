@@ -1,0 +1,513 @@
+﻿@*
+    Compteurs > Relance diff. TV (tous les utilisateurs, voir Index.cshtml) :
+    - « Relancer le batch » / « Arrêter le batch » (même bouton, selon qu'une relance est en cours) : relance le batch Diffusions TV pour la date choisie à partir du zip déjà traité
+      (Traités\GDMWeb_aaaammjj.ZIP), sans téléchargement ; fichiers générés dans Relances, résultat uniquement
+      dans la table temporaire DIFFUSION_TV_TEMP (aucun compteur, comptage ni œuvre modifiés, pas de mail) ;
+    - « Date début traitement » / « Date fin traitement » (vide par défaut) : si la date fin est vide on travaille sur la date début,
+      sinon sur toutes les dates de l'intervalle (liste et relance) ; changer la date début vide la date fin ;
+    - la liste affiche DIFFUSION_TV_TEMP pour la date choisie ; cases à cocher sur les lignes « À valider » et « Non retenue »
+      et « Intégrer la sélection » : même traitement que « Intégrer la sélection » de la liste Diff. TV (comptage), sur la table temporaire ;
+    - « Intégrer tout » / « Arrêter l'intégration » : comme « Intégrer tout » de la liste Diff. TV (du plus récent au plus ancien,
+      reprise après un arrêt) mais avec les zips du dossier « Traités temp », dans la table temporaire, pour la chaîne choisie ;
+    - « Purge Temp » vide entièrement la table temporaire (les deux sociétés) ;
+    - « Purger avant relance » (cochée par défaut) : la table temporaire est vidée juste avant de relancer le batch ;
+    - « Chaîne » : toutes par défaut ; si une chaîne est choisie, la relance ne traite que cette chaîne
+      (seules ses lignes sont remplacées dans DIFFUSION_TV_TEMP) et la liste n'affiche qu'elle.
+    Même habillage que la liste Diff. TV : styles .dtv-design et fonctions dtvStatut / dtvId / dtvTexte / DTV_STATUTS
+    de _DiffusionTvList.cshtml (même page). La grille est créée au premier affichage de l'onglet (dtrAfficher).
+*@
+<style>
+    .dtv-design .k-grid-toolbar .k-button.dtv-principal.dtr-arreter { background: #b42318; border-color: #b42318; }
+    .dtv-design .k-grid-toolbar .k-button.dtv-principal.dtr-arreter:hover { background: #962013; }
+    .dtv-design .k-grid-toolbar .k-button.dtr-arreter-int { background: #b42318; border-color: #b42318; color: #fff; }
+    .dtv-design .k-grid-toolbar .k-button.dtr-arreter-int:hover { background: #962013; }
+    .dtv-design .dtv-criteres label.dtr-purger { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; font-weight: normal; cursor: pointer; }
+    .dtv-design .dtv-criteres label.dtr-purger input { margin: 0; width: 15px; height: 15px; }
+    .dtv-design .dtv-criteres label.dtr-tout { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; font-weight: normal; cursor: pointer; }
+    .dtv-design .dtv-criteres label.dtr-tout input { margin: 0; width: 15px; height: 15px; }
+</style>
+<div class="col-md-12 dtv-design" id="diffusionTvRelance">
+    <div id="GridDiffusionTvRelance"></div>
+</div>
+
+<script>
+    // Date choisie (aujourd'hui par défaut)
+    function dtrDate() {
+        var picker = $("#dtrDate").data("kendoDatePicker");
+        return (picker && picker.value()) || new Date();
+    }
+    // Date fin de traitement (vide par défaut) : si renseignée, on travaille sur toutes les dates de l'intervalle
+    function dtrDateFin() {
+        var picker = $("#dtrDateFin").data("kendoDatePicker");
+        var d = picker && picker.value();
+        return d && d > dtrDate() ? d : null;
+    }
+    // Date début modifiée : la date fin est vidée (et ne peut pas être avant la date début)
+    function dtrDebutChange() {
+        var fin = $("#dtrDateFin").data("kendoDatePicker");
+        if (fin) {
+            fin.value(null);
+            fin.min(dtrDate());
+        }
+        dtrRecharger();
+    }
+
+    // Chaîne choisie (code CHAI_CODE), "" = toutes
+    function dtrChaine() {
+        var liste = $("#dtrChaine").data("kendoDropDownList");
+        return (liste && liste.value()) || "";
+    }
+
+    function dtrChaineLibelle() {
+        var liste = $("#dtrChaine").data("kendoDropDownList");
+        return dtrChaine() && liste ? liste.text() : "toutes les chaînes";
+    }
+
+    // « Afficher tout » : toutes les dates de traitement de la table temporaire (coché par défaut)
+    function dtrToutAfficher() {
+        return $("#dtrTout").is(":checked");
+    }
+
+    // Cases à cocher (1re colonne), seulement sur les lignes « À valider » et « Non retenue » (comme la liste Diff. TV) :
+    // DITV_ID cochés, conservés en changeant de page ou de filtre, remis à zéro au rechargement de la liste.
+    var dtrCochees = {};
+    function dtrCase(id, statut) {
+        if (statut !== "A_VALIDER" && statut !== "NON_RETENU") { return ""; }
+        return "<input type=\"checkbox\" class=\"dtr-coche\" data-id=\"" + kendo.htmlEncode(id) + "\"" + (dtrCochees[id] ? " checked" : "") + " aria-label=\"Cocher la diffusion\" />";
+    }
+    function dtrLignesCochees() {
+        return Object.keys(dtrCochees).map(Number);
+    }
+    // Case « tout cocher » de l'en-tête et bouton « Intégrer la sélection »
+    function dtrMajCaseEntete() {
+        var cases = $("#GridDiffusionTvRelance .k-grid-content .dtr-coche");
+        var cochees = cases.filter(":checked").length;
+        var entete = $("#dtrToutCocher");
+        entete.prop("disabled", cases.length === 0);
+        entete.prop("checked", cases.length > 0 && cochees === cases.length);
+        entete.prop("indeterminate", cochees > 0 && cochees < cases.length);
+        $("#dtrValider").prop("disabled", dtrLignesCochees().length === 0);
+    }
+
+    // « Intégrer la sélection » : même traitement que « Valider la sélection » de la liste Diff. TV
+    // (ServiceCompteurs.ValiderDiffusionsTv) sur les lignes cochées de la table temporaire
+    function dtrValider() {
+        var ids = dtrLignesCochees();
+        if (ids.length === 0) {
+            generateWithModal("Cochez au moins une diffusion à intégrer.", "warning");
+            return;
+        }
+        var n = ids.length;
+        generateWithModalWithTwoButton("Intégrer " + n + " diffusion" + (n > 1 ? "s" : "") + " (« À valider » / « Non retenue ») de la table temporaire ? Un comptage sera créé pour chacune.", "information", function (choix) {
+            if (choix !== "Ok") { return; }
+            ShowSpinner();
+            $.ajax({
+                url: urlWebApiCompteurBaseUrl + "/DiffusionsTvTemp_Valider",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(ids),
+                success: function (r) {
+                    HideSpinner();
+                    var lignes = [];
+                    if (r.Validees) { lignes.push(r.Validees + " diffusion" + (r.Validees > 1 ? "s intégrées" : " intégrée")); }
+                    if (r.DejaComptees) { lignes.push(r.DejaComptees + " déjà comptée" + (r.DejaComptees > 1 ? "s" : "") + " (aucun comptage ajouté)"); }
+                    if (r.Ignorees) { lignes.push(r.Ignorees + " ignorée" + (r.Ignorees > 1 ? "s" : "") + " (ni « À valider » ni « Non retenue »)"); }
+                    if (r.Erreurs && r.Erreurs.length) {
+                        lignes.push("Erreurs :<br>" + r.Erreurs.map(kendo.htmlEncode).join("<br>"));
+                    }
+                    generateWithModal(lignes.join("<br>") || "Rien à intégrer.", r.Erreurs && r.Erreurs.length ? "error" : "success");
+                    dtrRecharger();
+                },
+                error: function () {
+                    HideSpinner();
+                    generateWithModal("L'intégration de la sélection a échoué.", "error");
+                }
+            });
+        });
+    }
+
+    function dtrRecharger() {
+        var grille = $("#GridDiffusionTvRelance").data("kendoGrid");
+        dtrCochees = {};
+        if (grille) {
+            // Colonne « Traitement » (date de traitement) utile quand plusieurs dates sont affichées (tout ou intervalle)
+            if (dtrToutAfficher() || dtrDateFin()) { grille.showColumn("DITV_DATE_TRAIT"); } else { grille.hideColumn("DITV_DATE_TRAIT"); }
+            grille.dataSource.read();
+        }
+    }
+
+    // Bouton « Relancer le batch » / « Arrêter le batch » : libellé selon qu'une relance est en cours
+    var dtrEnCours = false;
+    var dtrSuivi = null;
+    function dtrMajBouton(enCours) {
+        dtrEnCours = enCours;
+        $("#dtrRelancer")
+            .toggleClass("dtr-arreter", enCours)
+            .html(enCours ? '<span class="fa fa-stop"></span> Arrêter le batch' : '<span class="fa fa-refresh"></span> Relancer le batch');
+        clearInterval(dtrSuivi);
+        dtrSuivi = enCours ? setInterval(dtrVerifierEnCours, 5000) : null;
+    }
+    // Pendant la relance : quand le batch se termine, le bouton revient à « Relancer le batch » et la liste est actualisée
+    function dtrVerifierEnCours() {
+        $.get({
+            url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_RelanceEnCours",
+            cache: false,
+            success: function (enCours) {
+                if (enCours && !dtrEnCours) { dtrMajBouton(true); }
+                else if (!enCours && dtrEnCours) { dtrMajBouton(false); dtrRecharger(); }
+            }
+        });
+    }
+    function dtrBouton() {
+        if (dtrEnCours) { dtrArreter(); } else { dtrRelancer(); }
+    }
+
+    // « Arrêter le batch » : arrête la relance en cours
+    function dtrArreter() {
+        generateWithModalWithTwoButton("Arrêter le batch en cours ?<br>Le traitement est interrompu : la table temporaire n'est pas modifiée.", "information", function (choix) {
+            if (choix !== "Ok") { return; }
+            ShowSpinner();
+            $.post({
+                url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_ArreterRelance",
+                success: function (r) {
+                    HideSpinner();
+                    dtrMajBouton(!!(r && r.Lancee));
+                    generateWithModal(kendo.htmlEncode((r && r.Message) || "Batch arrêté."), r && r.Lancee ? "warning" : "success");
+                },
+                error: function () {
+                    HideSpinner();
+                    generateWithModal("L'arrêt du batch a échoué.", "error");
+                }
+            });
+        });
+    }
+
+    // « Relancer le batch » pour la date choisie, ou pour chaque date de l'intervalle si la date fin est renseignée
+    function dtrRelancer() {
+        var d = dtrDate();
+        var fin = dtrDateFin();
+        var chaine = dtrChaine();
+        var purger = $("#dtrPurgerAvant").is(":checked");   // « Purger avant relance »
+        generateWithModalWithTwoButton("Relancer le batch des diffusions TV "
+            + (fin ? "du " + kendo.toString(d, "dd/MM/yyyy") + " au " + kendo.toString(fin, "dd/MM/yyyy") : "du " + kendo.toString(d, "dd/MM/yyyy"))
+            + " (" + kendo.htmlEncode(dtrChaineLibelle()) + ") ?<br>"
+            + (fin ? "Les fichiers GDMWeb_aaaammjj.ZIP déjà traités de chaque date sont repris (sans téléchargement). "
+                : "Le fichier GDMWeb_" + kendo.toString(d, "yyyyMMdd") + ".ZIP déjà traité est repris (sans téléchargement). ")
+            + "Le résultat est écrit uniquement dans la table temporaire : aucun compteur ni œuvre ne sont modifiés."
+            + (purger ? "<br>La table temporaire sera d'abord vidée (toutes les dates, les deux sociétés)." : ""), "information", function (choix) {
+            if (choix !== "Ok") { return; }
+            ShowSpinner();
+            $.post({
+                url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_Relancer?purger=" + purger + (chaine ? "&chaiCode=" + encodeURIComponent(chaine) : "")
+                    + (fin ? "&dateFin=" + kendo.toString(fin, "yyyy-MM-dd") : ""),
+                data: "=" + kendo.toString(d, "yyyy-MM-dd"),
+                success: function (r) {
+                    HideSpinner();
+                    if (r && r.Lancee) { dtrMajBouton(true); }
+                    if (purger) { dtrRecharger(); }   // liste vidée par la purge
+                    generateWithModal(kendo.htmlEncode((r && r.Message) || "Relance lancée.")
+                        + (r && r.Lancee ? "<br>La liste sera actualisée automatiquement à la fin du traitement." : ""), r && r.Lancee ? "success" : "warning");
+                },
+                error: function () {
+                    HideSpinner();
+                    generateWithModal("La relance du batch a échoué.", "error");
+                }
+            });
+        });
+    }
+
+    // « Intégrer tout » / « Arrêter l'intégration » : intégration de tous les zips du dossier « Traités temp » dans la table temporaire,
+    // pour la chaîne choisie (toutes par défaut), du plus récent au plus ancien, avec reprise après un arrêt
+    var dtrIntEnCours = false;
+    var dtrIntSuivi = null;
+    function dtrIntMajBouton(enCours) {
+        dtrIntEnCours = enCours;
+        $("#dtrIntegrer")
+            .toggleClass("dtr-arreter-int", enCours)
+            .html(enCours ? '<span class="fa fa-stop"></span> Arrêter l\'intégration' : '<span class="fa fa-database"></span> Intégrer tout');
+        clearInterval(dtrIntSuivi);
+        dtrIntSuivi = enCours ? setInterval(dtrIntVerifier, 10000) : null;
+    }
+    function dtrIntVerifier() {
+        $.get({
+            url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_IntegrationEnCours?temp=true",
+            cache: false,
+            success: function (enCours) {
+                if (enCours && !dtrIntEnCours) { dtrIntMajBouton(true); }
+                else if (!enCours && dtrIntEnCours) { dtrIntMajBouton(false); dtrRecharger(); }
+            }
+        });
+    }
+    function dtrIntBouton() {
+        if (dtrIntEnCours) { dtrIntArreter(); } else { dtrIntegrer(false); }
+    }
+    // Efface la recherche rapide et les filtres de colonnes (bouton « Effacer les filtres », et au lancement d'« Intégrer tout »)
+    function dtrEffacerFiltres() {
+        $("#dtrRecherche").val("");
+        var grille = $("#GridDiffusionTvRelance").data("kendoGrid");
+        if (grille) { grille.dataSource.filter([]); }
+    }
+
+    function dtrIntegrer(recommencer) {
+        var chaine = dtrChaine();
+        var texte = recommencer
+            ? "Recommencer l'intégration dans la table temporaire depuis le zip le plus récent (" + kendo.htmlEncode(dtrChaineLibelle()) + ") ?"
+            : "Intégrer dans la table temporaire tous les fichiers du dossier « Traités temp », du plus récent au plus ancien ("
+              + kendo.htmlEncode(dtrChaineLibelle()) + ") ?<br>Aucun téléchargement, aucun comptage ni mail.<br>"
+              + "Si le batch est arrêté, il reprendra à la date qui était en cours.";
+        generateWithModalWithTwoButton(texte, "information", function (choix) {
+            if (choix !== "Ok") { return; }
+            dtrEffacerFiltres();   // « Intégrer tout » : toujours sans filtre, pour voir toutes les lignes intégrées
+            ShowSpinner();
+            $.post({
+                url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_Integrer?temp=true&recommencer=" + !!recommencer
+                    + (chaine ? "&chaiCode=" + encodeURIComponent(chaine) : ""),
+                success: function (r) {
+                    HideSpinner();
+                    if (r && r.ToutIntegre) {
+                        generateWithModalWithTwoButton(kendo.htmlEncode(r.Message) + "<br><br>Recommencer depuis le zip le plus récent ?", "information", function (c) {
+                            if (c === "Ok") { dtrIntegrer(true); }
+                        });
+                        return;
+                    }
+                    if (r && r.Lancee) { dtrIntMajBouton(true); }
+                    generateWithModal(kendo.htmlEncode((r && r.Message) || "Intégration lancée."), r && r.Lancee ? "success" : "warning");
+                },
+                error: function () {
+                    HideSpinner();
+                    generateWithModal("Le lancement du batch a échoué.", "error");
+                }
+            });
+        });
+    }
+    function dtrIntArreter() {
+        generateWithModalWithTwoButton("Arrêter l'intégration en cours ?<br>Au prochain lancement, elle reprendra à la date qui était en cours.", "information", function (choix) {
+            if (choix !== "Ok") { return; }
+            ShowSpinner();
+            $.post({
+                url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_ArreterIntegration?temp=true",
+                success: function (r) {
+                    HideSpinner();
+                    dtrIntMajBouton(!!(r && r.Lancee));
+                    generateWithModal(kendo.htmlEncode((r && r.Message) || "Intégration arrêtée."), r && r.Lancee ? "warning" : "success");
+                    dtrRecharger();
+                },
+                error: function () {
+                    HideSpinner();
+                    generateWithModal("L'arrêt du batch a échoué.", "error");
+                }
+            });
+        });
+    }
+
+    // « Purge Temp » : vide la table temporaire (toutes les dates, les deux sociétés)
+    function dtrPurger() {
+        generateWithModalWithTwoButton("Vider la table temporaire des diffusions TV (toutes les dates, les deux sociétés) ?", "information", function (choix) {
+            if (choix !== "Ok") { return; }
+            ShowSpinner();
+            $.post({
+                url: urlWebApiCompteurBaseUrl + "/DiffusionsTvTemp_Purger",
+                success: function (n) {
+                    HideSpinner();
+                    generateWithModal("Table temporaire vidée : " + n + " ligne" + (n > 1 ? "s supprimées" : " supprimée") + ".", "success");
+                    dtrRecharger();
+                },
+                error: function () {
+                    HideSpinner();
+                    generateWithModal("La purge de la table temporaire a échoué.", "error");
+                }
+            });
+        });
+    }
+
+    // « Fichier HTML » : liste HTML produite par la relance (dossier Relances) pour la date choisie
+    function dtrOuvrirHtml() {
+        window.open(urlWebApiCompteurBaseUrl + "/DiffusionsTvRelance_Html?dateTraitement=" + kendo.toString(dtrDate(), "yyyy-MM-dd"), "_blank");
+    }
+
+    // Appelée à chaque affichage de l'onglet Relance diff. TV (DisplayData_Compteur) : crée la grille la première fois
+    function dtrAfficher() {
+        if ($("#GridDiffusionTvRelance").data("kendoGrid")) {
+            return;
+        }
+        var minuterie = null;
+
+        $("#GridDiffusionTvRelance").kendoGrid({
+            dataSource: new kendo.data.DataSource({
+                transport: {
+                    read: {
+                        url: urlWebApiCompteurBaseUrl + "/DiffusionsTvTemp_Read",
+                        type: "GET",
+                        dataType: "json",
+                        data: function () { var fin = dtrDateFin(); return { dateTraitement: kendo.toString(dtrDate(), "yyyy-MM-dd"), dateFin: fin ? kendo.toString(fin, "yyyy-MM-dd") : null, tous: dtrToutAfficher() }; }
+                    }
+                },
+                schema: {
+                    // Chaîne choisie : seules ses diffusions sont affichées
+                    parse: function (donnees) {
+                        var chaine = dtrChaine();
+                        return chaine && $.isArray(donnees)
+                            ? $.grep(donnees, function (l) { return (l.CHAI_CODE || "").toUpperCase() === chaine.toUpperCase(); })
+                            : donnees;
+                    },
+                    model: {
+                        id: "DITV_ID",
+                        fields: {
+                            DITV_ID: { type: "number" },
+                            DITV_DATE_DIFF: { type: "date" },
+                            DITV_DATE_TRAIT: { type: "date" },
+                            OEUV_ID: { type: "number" },
+                            CPTR_ID: { type: "number" }
+                        }
+                    }
+                },
+                pageSize: 15
+            }),
+            autoBind: false,
+            toolbar: [{ template: "<span></span>" }],
+            sortable: true,
+            selectable: "row",
+            scrollable: true,
+            resizable: true,
+            filterable: { extra: false, operators: { string: { contains: "Contient", eq: "Égal à" } } },
+            pageable: { pageSizes: false, messages: { display: "{0} - {1} sur {2} diffusions", empty: "" } },
+            noRecords: { template: "#= dtrToutAfficher() ? 'Aucune diffusion dans la table temporaire.' : 'Aucune diffusion dans la table temporaire pour cette date. Relancez le batch, ou la relance n’est pas encore terminée.' #" },
+            excel: { fileName: "Diffusions_TV_Relance.xlsx", allPages: true, filterable: true },
+            columns: [
+                {
+                    title: "", width: 44, sortable: false, filterable: false,
+                    headerTemplate: "<input type='checkbox' id='dtrToutCocher' aria-label='Cocher toutes les diffusions à valider ou non retenues de la page' />",
+                    template: "#= dtrCase(data.DITV_ID, data.DITV_STATUT) #",
+                    headerAttributes: { "class": "dtv-col-coche" },
+                    attributes: { "class": "dtv-col-coche" }
+                },
+                { field: "DITV_DATE_TRAIT", title: "Traitement", width: 110, format: "{0:dd/MM/yyyy}", filterable: false, hidden: true },
+                { field: "DITV_DATE_DIFF", title: "Diffusion", width: 140, format: "{0:dd/MM/yyyy HH:mm}", filterable: false },
+                { field: "DITV_CHAINE", title: "Chaîne", width: 140 },
+                { field: "DITV_TITRE", title: "Titre Plurimedia", width: 230, template: "#= dtvTexte(data.DITV_TITRE) #" },
+                { field: "DITV_TYPE_PROG", title: "Type", width: 120 },
+                { field: "DITV_SAISON", title: "Saison", width: 80, filterable: false },
+                { field: "DITV_EPISODE", title: "Ép.", width: 70, filterable: false },
+                { field: "OEUV_ID", title: "Œuvre", width: 90, template: "#= dtvId(data.OEUV_ID) #", filterable: false },
+                { field: "DITV_OEUV_TITRE", title: "Titre GDM", width: 230, template: "#= dtvTexte(data.DITV_OEUV_TITRE) #" },
+                { field: "CPTR_ID", title: "Compteur", width: 100, template: "#= dtvId(data.CPTR_ID) #", filterable: false },
+                {
+                    field: "DITV_STATUT", title: "Statut", width: 130, template: "#= dtvStatut(data.DITV_STATUT) #",
+                    filterable: { ui: function (el) { el.kendoDropDownList({ dataSource: Object.keys(DTV_STATUTS).map(function (k) { return { v: k, t: DTV_STATUTS[k] }; }), dataValueField: "v", dataTextField: "t", optionLabel: "--" }); } }
+                },
+                // Commentaire : cause d'une diffusion à valider ou non retenue, erreur, ou « compteur inexistant »
+                { field: "DITV_MESSAGE", title: "Commentaire", width: 380, template: "#= dtvTexte(data.DITV_MESSAGE) #", filterable: false },
+                { field: "DITV_MODE", title: "Mode", width: 90 },
+                { field: "DITV_AFFAIRES", title: "Affaires", width: 300, template: "#= dtvTexte(data.DITV_AFFAIRES) #" },
+                { field: "DITV_CLEEMI", title: "Code CLEEMI", width: 130 }
+            ],
+            dataBound: function () {
+                var total = this.dataSource.total();
+                $("#dtrCompte").text(total + " diffusion" + (total > 1 ? "s" : ""));
+                dtrMajCaseEntete();
+            }
+        });
+
+        var grille = $("#GridDiffusionTvRelance").data("kendoGrid");
+        var barreOutils = grille.wrapper.find(".k-grid-toolbar").empty();
+        barreOutils.append(
+            '<span class="dtv-titre">Relance diffusions TV</span><span class="dtv-compte" id="dtrCompte"></span>' +
+            '<div class="dtv-criteres"><label for="dtrDate">Date début traitement</label><input id="dtrDate" style="width: 150px" />' +
+            '<label for="dtrDateFin" style="margin-left: 12px">Date fin traitement</label><input id="dtrDateFin" style="width: 150px" />' +
+            '<label for="dtrChaine" style="margin-left: 12px">Chaîne</label><input id="dtrChaine" style="width: 180px" />' +
+            '<label class="dtr-tout" for="dtrTout"><input type="checkbox" id="dtrTout" checked /> Afficher tout</label>' +
+            '<label class="dtr-purger" for="dtrPurgerAvant"><input type="checkbox" id="dtrPurgerAvant" checked /> Purger avant relance</label></div>' +
+            '<div class="dtv-boutons">' +
+            '<button type="button" class="k-button dtv-principal" id="dtrRelancer"><span class="fa fa-refresh"></span> Relancer le batch</button>' +
+            '<button type="button" class="k-button" id="dtrValider" disabled><span class="fa fa-check"></span> Intégrer la sélection</button>' +
+            '<button type="button" class="k-button" id="dtrIntegrer"><span class="fa fa-database"></span> Intégrer tout</button>' +
+            '<button type="button" class="k-button" id="dtrActualiser"><span class="fa fa-repeat"></span> Actualiser</button>' +
+            '<button type="button" class="k-button" id="dtrCas"><span class="fa fa-ban"></span> Cas des non retenues</button>' +
+            '<button type="button" class="k-button" id="dtrHtml"><span class="fa fa-file-code-o"></span> Fichier HTML</button>' +
+            '<button type="button" class="k-button" id="dtrExcel"><span class="fa fa-file-excel-o"></span> Export Excel</button>' +
+            '<button type="button" class="k-button" id="dtrPurger"><span class="fa fa-trash"></span> Purge Temp</button>' +
+            '<button type="button" class="k-button" id="dtrEffacer"><span class="fa fa-eraser"></span> Effacer les filtres</button>' +
+            '</div>');
+        barreOutils.after(
+            '<div class="dtv-barre">' +
+            '<label class="dtv-recherche" for="dtrRecherche"><span class="fa fa-search" aria-hidden="true"></span>' +
+            '<input type="search" id="dtrRecherche" placeholder="Recherche rapide : titre, œuvre, chaîne ou affaire…" autocomplete="off" aria-label="Recherche rapide de diffusions"></label>' +
+            '</div>');
+
+        $("#dtrDate").kendoDatePicker({
+            value: new Date(),
+            format: "dd/MM/yyyy",
+            change: dtrDebutChange
+        });
+        $("#dtrDateFin").kendoDatePicker({
+            value: null,
+            min: new Date(),
+            format: "dd/MM/yyyy",
+            change: dtrRecharger
+        });
+        $("#dtrChaine").kendoDropDownList({
+            dataSource: {
+                transport: { read: { url: urlWebApiRefDataBaseUrl + "/ListChaineTV", dataType: "json" } },
+                sort: { field: "CHAI_LIBE", dir: "asc" }
+            },
+            dataTextField: "CHAI_LIBE",
+            dataValueField: "CHAI_CODE",
+            optionLabel: { CHAI_LIBE: "Toutes", CHAI_CODE: "" },
+            filter: "contains",
+            change: dtrRecharger
+        });
+        $("#dtrRelancer").on("click", dtrBouton);
+        $("#dtrCas").on("click", dtvCasOuvrir);   // même popup que la liste Diff. TV (_DiffusionTvList.cshtml)
+        $("#dtrValider").on("click", dtrValider);
+        // Cocher / décocher une ligne, ou toute la page depuis l'en-tête
+        grille.wrapper.on("change", ".dtr-coche", function () {
+            var id = $(this).data("id");
+            if (this.checked) { dtrCochees[id] = true; } else { delete dtrCochees[id]; }
+            dtrMajCaseEntete();
+        });
+        grille.wrapper.on("change", "#dtrToutCocher", function () {
+            var coche = this.checked;
+            grille.wrapper.find(".k-grid-content .dtr-coche").each(function () {
+                this.checked = coche;
+                var id = $(this).data("id");
+                if (coche) { dtrCochees[id] = true; } else { delete dtrCochees[id]; }
+            });
+            dtrMajCaseEntete();
+        });
+        dtrVerifierEnCours();   // relance lancée avant l'ouverture de la page : bouton « Arrêter le batch »
+        $("#dtrIntegrer").on("click", dtrIntBouton);
+        dtrIntVerifier();   // intégration lancée avant l'ouverture de la page : bouton « Arrêter l'intégration »
+        $("#dtrTout").on("change", dtrRecharger);
+        $("#dtrActualiser").on("click", dtrRecharger);
+        $("#dtrHtml").on("click", dtrOuvrirHtml);
+        $("#dtrExcel").on("click", function () { grille.saveAsExcel(); });
+        $("#dtrPurger").on("click", dtrPurger);
+        $("#dtrEffacer").on("click", dtrEffacerFiltres);
+
+        // Recherche rapide sur les colonnes texte principales
+        $("#dtrRecherche").on("input", function () {
+            var texte = $.trim(this.value);
+            clearTimeout(minuterie);
+            minuterie = setTimeout(function () {
+                if (!texte) { grille.dataSource.filter([]); return; }
+                grille.dataSource.filter({
+                    logic: "or",
+                    filters: ["DITV_TITRE", "DITV_OEUV_TITRE", "DITV_CHAINE", "DITV_AFFAIRES", "DITV_MESSAGE"].map(function (c) {
+                        return { field: c, operator: "contains", value: texte };
+                    })
+                });
+            }, 300);
+        });
+
+        // Pagination à la taille de l'écran : calculée dès que la liste affiche des lignes
+        // (la première lecture peut être vide : date sans diffusion, onglet masqué), puis au redimensionnement de la fenêtre
+        var tailleCalculee = false;
+        grille.bind("dataBound", function () {
+            if (!tailleCalculee && typeof pageSizeSelonEcran === "function" && grille.tbody.children("tr:visible").length > 0) {
+                tailleCalculee = true;
+                setTimeout(function () { pageSizeSelonEcran("diffusionTvRelance"); }, 0);
+            }
+        });
+        dtrRecharger();   // « Afficher tout » coché par défaut : colonne « Traitement » affichée, puis lecture
+    }
+</script>

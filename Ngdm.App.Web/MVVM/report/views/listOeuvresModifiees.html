@@ -1,0 +1,126 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportListOeuvresModifiees">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Sélection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Date de Mutation</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du </label>
+                            <input data-role="datepicker" data-bind="value: paramDateDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramDateFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Titre</label>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <input type="text" name="Titre" class="k-textbox" data-bind="value: paramTitre" style="width:100%; margin-left: 22px;"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Catégorie d'oeuvre</label>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <select name="categorieOeuvre" data-value-primitive="true"
+                                    data-role="dropdownlist" style="width:100%;margin-left: 22px;"
+                                    data-value-field="CATE_OEUV_CODE" data-text-field="CATE_OEUV_LIBE"
+                                    data-bind="source: categorieOeuvreDataSource, value: paramCategorieOeuvre"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Tri</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="0" class="k-radio" value="0" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="0">alpha sur le titre courant</label>
+                        </div>
+                    </div>
+                    <div class="col-md-3 checkbox-inline">
+                        <div class="form-group">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="paramRecevoirMail" name="paramRecevoirMail"
+                                   data-bind="checked: paramRecevoirMail"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="paramRecevoirMail">Recevoir par mail</label>
+                            <input name="paramRecevoirMail" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="1" class="k-radio" value="1" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="1">alpha sur l'ancien titre</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="2" class="k-radio" value="2" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="2">alpha sur le producteur/Editeur courant de l'oeuvre</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="3" class="k-radio" value="3" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="3">date mutation</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:30%" onclick="bindReportListOeuvresModifieesViewModel();">Défaut</button>
+        <button data-bind="events:{click: sendAndProcessCrystalReport}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+</div>

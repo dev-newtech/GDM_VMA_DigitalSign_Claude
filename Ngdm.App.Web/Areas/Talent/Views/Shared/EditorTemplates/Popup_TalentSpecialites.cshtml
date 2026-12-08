@@ -1,0 +1,20 @@
+﻿@using Ngdm.RefData.ViewModels.Core
+@using Ngdm.App.Enums.Core;
+@using Ngdm.RefData.ViewModels;
+@using Ngdm.App.ViewModels;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Core.RefData;
+@model VMSpecialite_Talent
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-5">
+            @(Html.NeoMvcControls().NeoCombo("Spécialité", RefDataUI.GetSelectList<VMSpecialite>(), o => o.SPEC_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 200))
+        </div>
+        <div class="col-md-5">
+            @(Html.NeoMvcControls().NeoCombo("Liste", RefDataUI.GetSelectList(EnumListType.TalentSpecialiteInclureListe), o => o.SPTA_LIST, col_md: 12, label_col_md: 4, box_col_md: 6, width: 200))
+        </div>
+    </div>
+    @(Html.NeoMvcControls().NGDMCtrlSupp(footerOperateurExp: m => m.SPTA_OPER_CODE, footerCreaDateExp: m => m.SPTA_DATE_CREA, footerModiDateExp: m => m.SPTA_DATE_MODI))
+</div>

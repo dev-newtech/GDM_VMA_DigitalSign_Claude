@@ -1,0 +1,53 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+<div class="col-md-12" id="talentDocumentList">
+    @(Html.NeoMvcControls().NeoGrid<VMTalentDocument, decimal>(sortWith: a => a.TaleDoc_ID
+, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,idName: "TaleDoc_ID",
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions,
+    pageSize: ((NavigationContext)ViewBag.NavCtx).GridPageSize
+    , gridHeight: 300
+    , listMode: ((EnumListMode)ViewBag.ListMode)
+    , gridSortable: true, gridFiltrable: true)
+                      .Columns(columns =>
+                      {
+                          columns.Bound(p => p.TaleDoc_ID).Hidden(true)
+                            .ClientTemplate(NeoGridUtils.ClientTemplate_ID("TaleDoc_ID"));
+                          columns.Bound(p => p.TaleDoc_Nom).Title("Nom").Width(80).Filterable(false);
+                          columns.Bound(p => p.TaleDoc_DATE_CREA).Title("Date création").Width(100).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("TaleDoc_DATE_CREA"));
+                          columns.Bound(p => p.TDTY_LIBE).Title("Type").Width(80).Filterable(false);
+
+                          columns.Bound(p => p.AFFA_ID).Sortable(true).Title("Affaire Id").Width(100)
+                            .ClientTemplate(NeoGridUtils.ClientTemplate_FK("AFFA_ID"))
+                            .Filterable(filter =>
+                            {
+                                filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                .Messages(messages => messages.Info("Affaire Id :").Filter("Appliquer").Clear("Annuler"));
+                            });
+
+                          columns.Bound(p => p.AFFA_LIBE).Sortable(true).Title("Affaire libellé").Width(150)
+                           .Filterable(filter =>
+                           {
+                               filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")
+                                                                                     .IsEqualTo("Egal")
+                                                                                     .StartsWith("Commencer par")))
+                               .Messages(messages => messages.Info("Affaire libellé :").Filter("Appliquer").Clear("Annuler"));
+                           });
+
+                          columns.Bound(p => p.TaleDoc_ContentType).Title("Type du contenu ").Width(80).Filterable(false);
+                          columns.Bound(p => p.TailleUnite).Title("Taille du contenu").Width(60).Filterable(false);
+
+                      })
+            .Events(e => e.Change("fnSelectTalentDocument"))
+
+    )
+
+    <div class="col-md-12 collapse" id="talentDocumentDetail">
+        @{
+            Html.RenderPartial("TalentDocuementDetail");
+        }
+    </div>
+</div>

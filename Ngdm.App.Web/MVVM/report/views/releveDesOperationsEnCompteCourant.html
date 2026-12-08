@@ -1,0 +1,145 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportReleveDesOperationsEnCompteCourant">
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Selection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input type="radio" name="TypeSelection" id="TALENT" class="k-radio" value="TALENT" data-bind="checked: paramTypeSelection,events:{change:typeSelectionChanged}" />
+                            <label class="k-radio-label" for="TALENT">Talent</label>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <input type="radio" name="TypeSelection" id="AYANT_DROIT" class="k-radio" value="AYANT_DROIT" data-bind="checked: paramTypeSelection,events:{change:typeSelectionChanged}" />
+                            <label class="k-radio-label" for="AYANT_DROIT">Ayant-droit</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-11">
+                <div class="panel panel-primary">
+                    <div class="panel-heading">
+                        <h6 class="panel-title" data-bind="text:panelTitle">Sélection particulière sur le talent</h6>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-horizontal">
+                            <div class="col-md-12">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <input type="radio" name="TypeSelectionParticuliere" id="TOUS" class="k-radio" value="TOUS" data-bind="checked: paramTypeSelectionParticuliere" />
+                                        <label class="k-radio-label" for="TOUS">Tous</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--Talent-->
+                        <div class="form-horizontal" data-bind="visible:isTalent">
+                            <div class="col-md-12">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <input type="radio" name="TypeSelectionParticuliere" id="NUM_COMPTE" class="k-radio" value="NUM_COMPTE" data-bind="checked: paramTypeSelectionParticuliere" />
+                                        <label class="k-radio-label" for="NUM_COMPTE">N° Compte</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="col-md-8" id="SelectorContainerId">
+                                        <input class="k-textbox input-disabled" data-bind="value:TALE_ID" id="TALE_ID" name="TALE_ID"
+                                               readonly="readonly" style="width:100%">
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button data-bind="events:{click:selectTalent} , enabled:isNumCompte" style="width: 40px" type="button"
+                                                data-role="button" class="k-button" role="button" aria-disabled="false"
+                                                tabindex="0">
+                                            ...
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--AYANT_DROIT-->
+                        <div class="form-horizontal" data-bind="visible:isAyantDroit">
+                            <div class="col-md-12">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <input type="radio" name="TypeSelectionParticuliere" id="NUM_COMPTE" class="k-radio" value="NUM_COMPTE" data-bind="checked: paramTypeSelectionParticuliere" />
+                                        <label class="k-radio-label" for="NUM_COMPTE">N° Compte</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="col-md-8" id="SelectorContainerId">
+                                        <input class="k-textbox input-disabled" data-bind="value:AYAN_ID" id="AYAN_ID" name="AYAN_ID"
+                                               readonly="readonly" style="width:100%">
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button data-bind="events:{click:selectAyantDroit} , enabled:isNumCompte" style="width: 40px" type="button"
+                                                data-role="button" class="k-button" role="button" aria-disabled="false"
+                                                tabindex="0">
+                                            ...
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-horizontal">
+                            <div class="col-md-12">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <input type="radio" name="TypeSelectionParticuliere" id="COMPTABLE_PARTICULIER" class="k-radio" value="COMPTABLE_PARTICULIER" data-bind="checked: paramTypeSelectionParticuliere, enabled:isComptableParticulierEnbled" />
+                                        <label class="k-radio-label" for="COMPTABLE_PARTICULIER">Comptable particulier</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6" style="padding-left: 30px;">
+                                    <div class="form-group">
+                                        <select name="paramComptable" data-value-primitive="true"
+                                                data-role="dropdownlist" style="width:84%"
+                                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                data-bind="source: comptableDataSource,
+                                            value:  paramComptable, enabled:isComptableParticulier"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <label class="control-label">Période</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input data-role="datepicker" data-bind="value: paramDateDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramDateFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:25%" onclick="bindReportReleveDesOperationsEnCompteCourantViewModel();">Défaut</button>
+        <button data-bind="events:{click: fillTableTampon}" class="k-button k-primary" tabindex="1" style="width:25%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:25%">Annuler</button>
+    </div>
+</div>

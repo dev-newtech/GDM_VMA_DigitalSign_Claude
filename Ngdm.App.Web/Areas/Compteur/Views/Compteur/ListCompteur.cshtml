@@ -1,0 +1,270 @@
+﻿@model Ngdm.App.ViewModels.VMCompteur
+@using Ngdm.App.Extensions.Utils;
+
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@{
+    // Écran Compteurs : nombre de lignes par page selon la hauteur de l'écran, sans défilement vertical
+    // (pageSizeSelonEcran, gridMethods.js). Seulement dans le mode principal de la liste : les sous-listes
+    // d'autres écrans et les fenêtres de sélection gardent leur affichage.
+    bool pageSizeSelonEcranActif = (EnumListMode)ViewBag.ListMode == EnumListMode.ListCompteur;
+}
+@if (pageSizeSelonEcranActif)
+{
+    <style>
+        #compteurList .k-grid,
+        #compteurList .k-grid-content { height: auto !important; }
+        /* Nouveau design de la liste des compteurs (écran principal uniquement), même habillage que les autres listes.
+           Colonnes, groupes de colonnes (Entrées / Passages / Résultats, affichés selon le type par GDM), filtres et
+           boutons de GDM conservés ; aucun gabarit de colonne n'est modifié. */
+        .cp-design .k-grid { border: 1px solid #e3e8ee; border-radius: 8px; overflow: hidden; background: #fff; }
+
+        /* Barre d'outils : nombre de lignes, boutons GDM */
+        .cp-design .k-grid-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e3e8ee; }
+        .cp-design .cp-compte { color: #5f6b7a; order: 1; }
+        .cp-design .k-grid-toolbar > .pull-right { order: 2; float: none; margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .cp-design .k-grid-toolbar .k-button { border: 1px solid #e3e8ee; background: #fff; color: #1b2430; border-radius: 6px; padding: 5px 12px; box-shadow: none; }
+        .cp-design .k-grid-toolbar .k-button:hover { background: #f2f6fb; }
+
+        /* Filtres actifs (bandeau masqué quand aucun filtre n'est posé) */
+        .cp-design .cp-barre { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: #f8fafc; border-bottom: 1px solid #e3e8ee; }
+        .cp-design .cp-barre[hidden] { display: none; }
+        .cp-design .cp-filtres { display: flex; gap: 6px; flex-wrap: wrap; }
+        .cp-design .cp-filtre { display: inline-flex; align-items: center; gap: 4px; background: #e8f0fa; color: #1c4a80; border: 1px solid #2f6db0; border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 13px; }
+        .cp-design .cp-filtre button { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0 6px; font-size: 13px; }
+
+        /* En-têtes de colonnes (y compris la ligne des groupes Entrées / Passages / Résultats) */
+        .cp-design .k-grid-header th.k-header { background: #fff; color: #5f6b7a; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; border-color: #e3e8ee; }
+        .cp-design .k-grid-header th.k-header .k-link { color: inherit; }
+        .cp-design .k-grid-header .k-grid-filter { border-radius: 4px; }
+        .cp-design .k-grid-header .k-grid-filter.k-state-active { background: #2f6db0; }
+        .cp-design .k-grid-header .k-grid-filter.k-state-active .k-icon { filter: brightness(0) invert(1); }
+
+        /* Lignes : survol, sélection en bleu clair avec liseré */
+        .cp-design .k-grid-content td { padding: 8px 12px; border-color: #e3e8ee; color: #1b2430; background: #fff; }
+        .cp-design .k-grid-content tr.k-alt td { background: #fff; }
+        .cp-design .k-grid-content tr:hover td { background: #f2f6fb; }
+        .cp-design .k-grid-content tr.k-state-selected { background: #e8f0fa !important; color: #1b2430; }
+        .cp-design .k-grid-content tr.k-state-selected td { background: #e8f0fa !important; color: #1b2430 !important; }
+        .cp-design .k-grid-content tr.k-state-selected td:first-child { box-shadow: inset 3px 0 0 #2f6db0; }
+        .cp-design td .pull-right { float: none !important; }
+
+        /* Pagination */
+        .cp-design .k-pager-wrap { background: #fff; border-top: 1px solid #e3e8ee; padding: 8px 12px; color: #5f6b7a; }
+        .cp-design .k-pager-numbers .k-state-selected { background: #2f6db0; border-color: #2f6db0; color: #fff; border-radius: 6px; }
+        .cp-design .k-pager-numbers .k-link { border-radius: 6px; }
+    </style>
+}
+
+@{
+    Html.RenderAction("SearchCriteria", "Compteur", new { listMode = ViewBag.ListMode });
+}
+
+<div id="compteurList" class="@(pageSizeSelonEcranActif ? "cp-design" : "")">
+@(Html.NeoMvcControls().NeoGrid<VMCompteur, string>(sortWith: a => a.CPTR_TITR,
+    readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions,
+    listMode: ((EnumListMode)ViewBag.ListMode),
+    pageSize: pageSizeSelonEcranActif ? 15 : 13
+    , gridSortable: true
+    , gridFiltrable: true,
+    gridHeight: 470)
+                      .Columns(columns =>
+                      {
+                          columns.Bound(c => c.CPTR_TITR).Title("Titre compteur").Width(320)
+                            .Filterable(filter =>
+                            {
+                                filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")
+                                                                                      .IsEqualTo("Egal")
+                                                                                      .StartsWith("Commencer par")))
+                                .Messages(messages => messages.Info("Titre Compteur :").Filter("Appliquer").Clear("Annuler"));
+                            });
+
+                          #region Colonnes_CompteurType_ENTREES
+                          /*
+                               Const C_FLEX_FORMAT_ENTREES
+                               |<Titre compteur|>Cumul ent.|^Dern. compte|^Effet
+                               |<Code oeuvre|<Producteur|<N°|<Type|"
+                               <S.type|<Désignation
+                               |^Actif|^Cat."
+
+                               CPTR_TITR, CPTR_CUMU_ENTR, CPTR_DATE_DERN_CMPT, CPTR_DATE_SORT
+                               OEUV_ID, CONT_NOM, CPTR_ID, TYCT_CODE
+                               STCO_CODE, CPTR_DESI
+                               CPTR_ACTI, CATE_OEUV_CODE
+                        */
+                          #endregion
+                          columns.Group(g => g.Title("Entrées")
+                                       .Columns(column =>
+                                       {
+
+                                           column.Bound(c => c.CPTR_CUMU_ENTR).Title("Cumul ent.").Width(80).Filterable(false)
+                                           .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("CPTR_CUMU_ENTR"));
+
+                                           column.Bound(c => c.CPTR_DATE_DERN_CMPT).Title("Dern. compte").Width(100).Filterable(false)
+                                           .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("CPTR_DATE_DERN_CMPT"));
+
+
+                                       }));
+
+                          #region Colonnes_CompteurType_PASSAGES
+                          /*
+                             Const C_FLEX_FORMAT_PASSAGES
+                             <Titre compteur|>Nb hert.|^Dern. pass.|>Nb non hert.
+                             |^Dern. pass."|^Effet|<Code oeuvre|<Producteur
+                             |<N°|<Type|<S.type|<Désignation
+                             |^Actif|^Cat.
+
+                             CPTR_TITR, CPTR_CUMU_HERT, CPTR_DATE_DERN_HERT, CPTR_CUMU_NHER,
+                             CPTR_DATE_DERN_NHER, CPTR_DATE_SORT, OEUV_ID, CONT.CONT_NOM
+                             CPTR_ID, TYCT_CODE, STCO_CODE, CPTR_DESI
+                             CPTR_ACTI,CATE_OEUV_CODE
+
+                          */
+                          #endregion
+                          columns.Group(g => g.Title("Passages").HeaderHtmlAttributes(new { @class = "text-center" })
+                                       .Columns(column =>
+                                       {
+                                           column.Bound(c => c.CPTR_CUMU_HERT).Title("Nb hert.").Width(80).Filterable(false)
+                                           .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("CPTR_CUMU_HERT"));
+
+                                           column.Bound(c => c.CPTR_DATE_DERN_HERT).Title("Dern. pass.").Width(100).Filterable(false)
+                                           .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("CPTR_DATE_DERN_HERT"));
+
+                                           column.Bound(c => c.CPTR_CUMU_NHER).Title("Nb non hert").Width(100).Filterable(false)
+                                           .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("CPTR_CUMU_NHER"));
+
+                                           column.Bound(c => c.CPTR_DATE_DERN_NHER).Title("Dern. pass.").Width(100).Filterable(false)
+                                           .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("CPTR_DATE_DERN_NHER"));
+                                       }));
+
+                          #region Colonnes_CompteurType_RESULTATS
+                          /*
+
+                            Const C_FLEX_FORMAT_RESULTATS
+                               |<Titre compteur|>Résultat|^Dern. résul.
+                               |^Effet|<Code oeuvre|<Producteur|<N°
+                               |<Type|<S.type|<Désignation
+                               |^Actif|^Cat."
+
+
+                               CPTR_TITR, CPTR_CUMU_BENE, CPTR_DATE_DERN_CMPT
+                               CPTR_DATE_SORT, OEUV_ID, CONT_NOM, CPTR_ID
+                               TYCT_CODE, STCO_CODE, CPTR_DESI
+                               CPTR_ACTI, CATE_OEUV_CODE
+
+                          */
+                          #endregion
+                          columns.Group(g => g.Title("Résultats")
+                                        .Columns(column =>
+                                        {
+                                            column.Bound(c => c.CPTR_CUMU_BENE).Title("Résultat").Width(120).Filterable(false)
+                                            .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("CPTR_CUMU_BENE"));
+
+                                            column.Bound(c => c.CPTR_DATE_DERN_CMPT).Title("Dern. résul.").Width(100).Filterable(false)
+                                            .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("CPTR_DATE_DERN_CMPT"));
+
+                                        }));
+
+                          columns.Bound(c => c.CPTR_DATE_SORT).Title("Effet").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("CPTR_DATE_SORT"));
+
+                          columns.Bound(c => c.OEUV_ID).Title("Code oeuvre").Width(120)
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                              .Messages(messages => messages.Info("Code oeuvre :").Filter("Appliquer").Clear("Annuler"));
+                          }).ClientTemplate(NeoGridUtils.ClientTemplate_FK("OEUV_ID"));
+
+                          columns.Bound(c => c.CONT_NOM).Title("Producteur").Width(260)
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                              .Messages(messages => messages.Info("Producteur :").Filter("Appliquer").Clear("Annuler"));
+                          });
+
+                          columns.Bound(c => c.CPTR_ID).Title("N°").Width(80)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("CPTR_ID"))
+                           .Filterable(filter =>
+                           {
+                               filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Egal")))
+                               .Messages(messages => messages.Info("N° Compteur :").Filter("Appliquer").Clear("Annuler"));
+                           });
+
+                          columns.Bound(c => c.TYCT_CODE).Title("Type").Width(60).HtmlAttributes(new { @class = "text-center" }).Filterable(false);
+
+                          columns.Bound(c => c.STCO_CODE).Title("S.type").Width(60).HtmlAttributes(new { @class = "text-center" }).Filterable(false);
+
+                          columns.Bound(c => c.CPTR_DESI).Title("Désignation").Width(320).Filterable(false);
+
+                          columns.Bound(c => c.CPTR_ACTI).Title("Actif").Width(50)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("CPTR_ACTI")).Filterable(false);
+
+                          columns.Bound(c => c.CATE_OEUV_CODE).Title("Cat.").Width(40).HtmlAttributes(new { @class = "text-center" }).Filterable(false);
+
+                      })
+                      .Excel(excel => excel
+                    .FileName("Liste_Compteur.xlsx")
+                    .Filterable(true)
+                    .AllPages(true)
+                    // Ce proxy url ne sera jamais appelé sur Chrome, car : 
+                    // Used in browsers that don't support saving files
+                    // from JavaScript. Mais il faut le garder
+                    .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
+                    )
+)
+</div>
+
+@if (pageSizeSelonEcranActif)
+{
+    <script>
+        $(function () {
+            // Filtres actifs en pastilles et nombre de compteurs au-dessus de la grille (nouveau design).
+            var grille = $("#compteurList .k-grid").data("kendoGrid");
+            if (grille) {
+                var barreOutils = grille.wrapper.find(".k-grid-toolbar");
+                barreOutils.prepend('<span class="cp-compte" id="cpCompte"></span>');
+                barreOutils.after('<div class="cp-barre" id="cpBarre" hidden><div class="cp-filtres" id="cpFiltres" aria-live="polite"></div></div>');
+
+                var OPERATEURS = { contains: "contient", startswith: "commence par", eq: "=", neq: "différent de" };
+                function filtresPlats(f, liste) {
+                    if (!f) { return liste; }
+                    if (f.filters) { for (var i = 0; i < f.filters.length; i++) { filtresPlats(f.filters[i], liste); } }
+                    else if (f.field) { liste.push(f); }
+                    return liste;
+                }
+                function titreColonne(champ) {
+                    var trouve = null;
+                    (function chercher(cols) {
+                        $.each(cols || [], function (i, c) { if (c.field === champ) { trouve = c; } chercher(c.columns); });
+                    })(grille.columns);
+                    return trouve && trouve.title ? $.trim(trouve.title) : champ;
+                }
+                function rendreFiltres() {
+                    var filtres = filtresPlats(grille.dataSource.filter(), []);
+                    var zone = $("#cpFiltres").empty();
+                    $.each(filtres, function (i, f) {
+                        var puce = $('<span class="cp-filtre"></span>').text(titreColonne(f.field) + " " + (OPERATEURS[f.operator] || f.operator) + " « " + f.value + " »");
+                        var retirer = $('<button type="button">✕</button>').attr("aria-label", "Retirer le filtre " + titreColonne(f.field));
+                        retirer.on("click", function () {
+                            var reste = filtresPlats(grille.dataSource.filter(), []).filter(function (x) { return x.field !== f.field; });
+                            grille.dataSource.filter(reste.length ? { logic: "and", filters: reste } : []);
+                        });
+                        zone.append(puce.append(retirer));
+                    });
+                    $("#cpBarre").prop("hidden", filtres.length === 0);
+                    var total = grille.dataSource.total();
+                    $("#cpCompte").text(total + " compteur" + (total > 1 ? "s" : ""));
+                }
+                grille.bind("dataBound", rendreFiltres);
+                rendreFiltres();
+            }
+
+            pageSizeSelonEcran("compteurList");
+        });
+    </script>
+}

@@ -1,0 +1,13 @@
+﻿CREATE TABLE [dbo].[Type_Document_Decompte] (
+    [TYDD_CODE]      VARCHAR (3)  NOT NULL,
+    [TYDD_LIBE]      VARCHAR (50) NULL,
+    [TYDD_DATE_CREA] DATETIME     NULL,
+    [TYDD_DATE_MODI] DATETIME     NULL,
+    [TYDD_OPER_CODE] VARCHAR (3)  NULL,
+    [TYDD_TS]        ROWVERSION   NULL,
+    [TYDD_ID]        INT          IDENTITY (1, 1) NOT NULL,
+    CONSTRAINT [PK_Type_Document_Financement] PRIMARY KEY CLUSTERED ([TYDD_CODE] ASC) WITH (FILLFACTOR = 90)
+);
+
+
+

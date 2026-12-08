@@ -1,0 +1,186 @@
+﻿<div class="k-content" id="panelReportListMandat">
+
+    <div class="container-fluid">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5 class="panel-title">Filtres</h5>
+            </div>
+            <div class="panel-body">
+
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+
+                        <div class="form-group">
+                            <label class="col-md-2">Metier</label>
+                            <div class="col-md-4">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="METI_CODE" data-text-field="METI_LIBE"
+                                        data-bind="source: metierListDataSource, value: selectedMetier"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <label class="control-label">Avec Mandat</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="AVEC_MANDAT" id="AVEC_MANDAT" class="k-radio" value="AVEC_MANDAT" data-bind="checked: mandatOption" />
+                                <label class="k-radio-label" for="AVEC_MANDAT"></label>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="control-label">Sans Mandat</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="SANS_MANDAT" id="SANS_MANDAT" class="k-radio" value="SANS_MANDAT" data-bind="checked: mandatOption" />
+                                <label class="k-radio-label" for="SANS_MANDAT"></label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-2" data-bind="enabled:avecMandat">Type mandat</label>
+                            <div class="col-md-3">
+
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="TYMA_CODE" data-text-field="TYMA_LIBE"
+                                        data-bind="source: typeMandatListDataSource, value: selectedTypeMandat,disabled:avecMandat
+                     "></select>
+
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-2">Agent</label>
+                            <div class="col-md-3">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="ItemCode" data-text-field="ItemLabel"
+                                        data-bind="source: agentListDataSource, value: selectedAgent
+                     "></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-2">Statut Talent</label>
+                            <div class="col-md-3">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="STAT_TALE_CODE" data-text-field="STAT_TALE_LIBE"
+                                        data-bind="source: statutTalentListDataSource, value: selectedStatuTalent
+                     "></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5 class="panel-title">Tri</h5>
+            </div>
+            <div class="panel-body">
+                <div class="col-md-12">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-6">
+                                <label class="control-label">Par Talent</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="triCriteria" id="TALENT" class="k-radio" value="TALENT" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="TALENT"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-5">
+                                <label class="control-label">Ascendant</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="sensTri" id="ASC" class="k-radio" value="ASC" data-bind="checked: paramTriDirection" />
+                                <label class="k-radio-label" for="ASC"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="col-md-6">
+                                <label class="control-label">Par Métier</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="triCriteria" id="METIER" class="k-radio" value="METIER" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="METIER"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+
+                            <div class="col-md-5">
+                                <label class="control-label">Descendant</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="sensTri" id="DESC" class="k-radio" value="DESC" data-bind="checked: paramTriDirection" />
+                                <label class="k-radio-label" for="DESC"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+                            <div class="col-md-6">
+                                <label class="control-label">Par Type Mandat</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="triCriteria" id="MANDAT" class="k-radio" value="MANDAT" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="MANDAT"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+                            <div class="col-md-6">
+                                <label class="control-label">Par Statut Talent</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="triCriteria" id="STAT" class="k-radio" value="STAT" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="STAT"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+                            <div class="col-md-6">
+                                <label class="control-label">Par Agent</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="triCriteria" id="AGENT" class="k-radio" value="AGENT" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="AGENT"></label>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button k-default" tabindex="0" style="width:30%" onclick="bindReportListMandatViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+
+</div>
+
+

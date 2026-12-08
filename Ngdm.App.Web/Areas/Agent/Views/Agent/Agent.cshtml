@@ -1,0 +1,195 @@
+﻿<div class="panel panel-primary" id="agentView" style="margin-top:20px">
+    <div class="panel-heading">
+        <div class="collapse navbar-collapse">
+            <div class="nav navbar-nav">
+                <h4 data-bind="text:formTitle"></h4>
+            </div>
+            <div class="nav navbar-btn pull-right">
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                    <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                    <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            @*
+            *@
+
+
+            <div class="col-md-5">
+                <div class="form-group">
+                    <div class="col-md-12 radio-inline">
+                        <div class="form-group">
+                            <label class="text-right col-md-4">Agent Interne</label>
+                            <div class="col-md-1 text-center">
+                                <input id="AGENT_INTERNE" class="k-radio" type="radio" value="I"
+                                       data-bind="checked: AGEN_TYPE, enabled: isEditable" autocomplete="off"/>
+                                <label class="k-radio-label" for="AGENT_INTERNE"></label>
+                            </div>
+
+                            <label class="text-right col-md-4">Agent Externe</label>
+                            <div class="col-md-1 text-center">
+                                <input id="AGENT_EXTERNE" class="k-radio" type="radio" value="E"
+                                       data-bind="checked: AGEN_TYPE, enabled: isEditable" autocomplete="off"/>
+                                <label class="k-radio-label" for="AGENT_EXTERNE"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <label class="text-right col-md-4">Code</label>
+                    <div class="col-md-7">
+                        <input name="AGEN_CODE" class="k-textbox neoRequiredFieldLabel"
+                               data-bind="value:AGEN_CODE,enabled: IsNewAgent"
+                               required data-required-msg="Le Code est obligatoire"
+                               maxlength="3" style="width:100%" autocomplete="off"/>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                    <label class="text-right col-md-4">Nom</label>
+                    <div class="col-md-7">
+                        <input type="text" name="AGEN_NOM" class="k-textbox neoRequiredFieldLabel" required data-required-msg="Le Nom est obligatoire"
+                               data-bind="value: AGEN_NOM, enabled: isEditable"
+                               style="width:100%" maxlength="30" autocomplete="off"/>
+                    </div>
+
+                </div>
+                <div class="form-group">
+
+                    <label class="text-right col-md-4">Prénom</label>
+                    <div class="col-md-7">
+                        <input type="text" maxlength="30" style="width:100%" class="k-textbox" data-bind="value: AGEN_PREN, enabled: isEditable" autocomplete="off"/>
+                    </div>
+
+                </div>
+                <div class="form-group">
+                    <label class="text-right col-md-4">Civilité</label>
+                    <div class="col-md-7">
+                        <select name="CIVI_CODE" data-value-primitive="true"
+                                style="width:100%" data-role="dropdownlist"
+                                required data-required-msg="La civilité est obligatoire"
+                                data-value-field="CIVI_CODE" data-text-field="CIVI_LIBE"
+                                data-bind="source: civiliteDataSource, value: CIVI_CODE,enabled:isEditable"></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="text-right col-md-4">E-mail</label>
+                    <div class="col-md-7">
+                        <input type="email" name="AGEN_MAIL" class="k-textbox" maxlength="255" style="width:100%"
+                               data-email-msg="L'e-mail n'est pas valide"
+                               data-bind="value: AGEN_MAIL, enabled: isEditable" />
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-3">Assistant(e)</label>
+                    <div class="col-md-7">
+                        <select name="ASSI_CODE" data-value-primitive="true"
+                                style="width:100%" data-role="dropdownlist"
+                                required data-required-msg="L'assistante est obligatoire"
+                                data-value-field="ASSI_CODE" data-text-field="ASSI_LIBE"
+                                data-bind="source: assistantDataSource, value: ASSI_CODE,enabled:isEditable"></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-3">Assistant(e)</label>
+                    <div class="col-md-7">
+                        <select name="ASSI_COD2" data-value-primitive="true"
+                                style="width:100%" data-role="dropdownlist"
+                                data-value-field="ASSI_COD2" data-text-field="ASSI_LIBE"
+                                data-bind="source: assistantDataSource, value: ASSI_COD2,enabled:isEditable"></select>
+                    </div>
+                </div>
+                <div class="form-group">
+
+                    <label class="control-label col-md-3">Regroupement</label>
+                    <div class="col-md-7">
+                        <input type="text" style="width:100%" class="k-textbox" data-bind="value: AGEN_STAT, enabled: isEditable" autocomplete="off"/>
+                    </div>
+
+                </div>
+                <!-- Commentaire -->
+                <div class="form-group">
+                    <label class="control-label col-md-3">Commentaire</label>
+                    <div class="col-md-7">
+                        <textarea name="Texte" rows="4" class="k-textbox" data-bind="value: AGEN_COMM, enabled: isEditable"
+                                  maxlength="500" style="width:100%" autocomplete="off"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- Champs techniques -->
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Supprimé</label>
+                        <div class="col-md-2 text-right control-label">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="suppcheck" name="suppcheck"
+                                   @*AGEN_SUPP_bool a ajouter !!!*@
+                                   data-bind="enabled: isEditable,checked: AGEN_SUPP_BOOL,events:{change:setCurrentDate}"
+                                   type="checkbox" value="true">
+                            <label class="k-checkbox-label" for="suppcheck"></label>
+                            <input name="suppcheck" type="hidden" value="false">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="control-label col-md-6">Date départ</label>
+                    <div class="col-md-6">
+                        <input  data-role="datepicker"
+                               data-bind="value: AGEN_SUPP_EFFE@*,enabled:AGEN_SUPP_BOOL*@"
+                               style="width:110%; " disabled/>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Opérateur</label>
+                        <div class="col-md-5">
+                            <input class="k-textbox" data-bind="value: AGEN_OPER_CODE"
+                                   style="width:100%" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date création</label>
+                        <div class="col-md-6">
+                            <input data-role="datepicker" data-bind="value: AGEN_DATE_CREA" disabled style="width:100%" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date modif</label>
+                        <div class="col-md-4">
+                            <input data-role="datepicker" data-bind="value: AGEN_DATE_MODI" disabled style="width:110%"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+

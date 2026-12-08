@@ -1,0 +1,377 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="mandatView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-btn pull-right">
+                    <div class="label-success label" data-bind="visible: isMandatValide" style="">VALIDE</div>
+                    <div class="label-danger label" data-bind="invisible: isMandatValide" style="">NON VALIDE</div>
+
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h6 class="panel-title">Données</h6>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-horizontal">
+                                <div class="col-md-12">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-5 neoBlue">Métier</label>
+                                            <div class="col-md-7">
+                                                <select name="METI_CODE" data-value-primitive="true"
+                                                        style="width:95%" data-role="dropdownlist"
+                                                        required data-required-msg="Le métier est obligatoire"
+                                                        data-value-field="METI_CODE" data-text-field="METI_LIBE"
+                                                        data-bind="source: metierListDataSource,value: METI_CODE,enabled: isMetierEditable"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-3 neoBlue">Type</label>
+                                            <div class="col-md-7">
+                                                <select name="TYMA_CODE" data-value-primitive="true"
+                                                        style="width:95%" data-role="dropdownlist"
+                                                        required data-required-msg="Le type du mandat est obligatoire!"
+                                                        data-value-field="TYMA_CODE" data-text-field="TYMA_LIBE"
+                                                        data-bind="source: typeMandatListDataSource, value: TYMA_CODE,enabled: isEditable,
+                                                        events:{select :typeMandatSelected}"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-5">Cpte Sociétaire </label>
+                                            <div class="col-md-7">
+                                                <input class="k-textbox" data-bind="value: MAND_COMP_SOCI,enabled: isCompteEditable"
+                                                       style="width:97%" autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-horizontal">
+                                <div class="col-md-12">
+                                    <div class="col-md-5">
+
+                                        <div class="form-horizontal">
+                                            <div class="col-md-12">
+
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-4">Activité </label>
+                                                    <div class="col-md-5">
+                                                        <select name="TYMA_CODE" data-value-primitive="true"
+                                                                style="width:95%" data-role="dropdownlist"
+                                                                data-value-field="ACTI_CODE" data-text-field="ACTI_LIBE"
+                                                                data-bind="source: activiteListDataSource, value: ACTI_CODE" disabled></select>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-12">
+                                                <div class="form-group col-md-7">
+                                                    <label class="control-label col-md-4 neoBlue">Date début</label>
+                                                    <div class="col-md-7">
+                                                        <input name="MAND_DATE_DEBU" data-role="datepicker"
+                                                               required data-required-msg="La date de début du mandat est obligatoire!"
+                                                               data-bind="value: MAND_DATE_DEBU,enabled: isDateDebutEditable,events: { change: onDateDebutChange }"
+                                                               style="width:100%;" autocomplete="off"/>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group col-md-6">
+                                                    <label class="control-label col-md-4">Société Orig.</label>
+                                                    <div class="col-md-7">
+                                                        <select name="SOCIETE_CODE" data-value-primitive="true"
+                                                                style="width:100%" data-role="dropdownlist"
+                                                                data-value-field="SOCI_CODE" data-text-field="SOCI_LIBE"
+                                                                data-bind="source: societeListDataSource, value: SOCIETE_CODE,enabled: isSocieteOrigineEditable"></select>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-2" style="width:21%">Commentaire</label>
+                                            <div class="col-md-8">
+                                                <textarea name="Texte" rows="5" class="k-textbox"
+                                                          data-bind="value: MAND_COMM,enabled: isEditable"
+                                                          maxlength="100" style="width:100%" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="form-horizontal">
+                                <div class="col-md-12">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-5">Tacite reconduction</label>
+                                            <div class="col-md-5">
+                                                <input class="k-checkbox"
+                                                       data-val="true"
+                                                       id="MAND_TACI_RECO_BOOL" name="MAND_TACI_RECO_BOOL"
+                                                       data-bind="checked: MAND_TACI_RECO_BOOL,enabled: isTaciteRecondEnabled,events:{change:onChangeTaciteRecond}"
+                                                       type="checkbox" value="true" autocomplete="off">
+                                                <label class="k-checkbox-label" for="MAND_TACI_RECO_BOOL"></label>
+                                                <input name="MAND_TACI_RECO_BOOL" type="hidden" value="false">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="form-horizontal">
+                                <div class="col-md-12">
+                                    <div class="col-md-3">
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading">
+                                                <h6 class="panel-title">Période1</h6>
+                                            </div>
+                                            <div class="panel-body">
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label class="control-label col-md-6">Durée init</label>
+                                                        <div class="col-md-2">
+                                                            <input class="k-textbox" data-bind="value: MAND_DURE_INIT,enabled: isTaciteReconductionChecked"
+                                                                   style="width:97%" autocomplete="off"/>
+                                                        </div>
+                                                        <label class="control-label col-md-2">mois</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label class="control-label col-md-6">Durée préavis</label>
+                                                        <div class="col-md-2">
+                                                            <input class="k-textbox" data-bind="value: MAND_PREA_1,enabled: isTaciteReconductionChecked"
+                                                                   style="width:97%" autocomplete="off"/>
+                                                        </div>
+                                                        <label class="control-label col-md-2">mois</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading">
+                                                <h6 class="panel-title">Période2</h6>
+                                            </div>
+                                            <div class="panel-body">
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label class="control-label col-md-6">Durée recond</label>
+                                                        <div class="col-md-2">
+                                                            <input class="k-textbox" data-bind="value: MAND_DURE_TACI,enabled: isTaciteReconductionChecked"
+                                                                   style="width:97%" autocomplete="off"/>
+                                                        </div>
+                                                        <label class="control-label col-md-2">mois</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label class="control-label col-md-6">Durée préavis</label>
+                                                        <div class="col-md-2">
+                                                            <input class="k-textbox" data-bind="value: MAND_PREA_2,enabled: isTaciteReconductionChecked"
+                                                                   style="width:97%" autocomplete="off"/>
+                                                        </div>
+                                                        <label class="control-label col-md-2">mois</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4">Date Tr Mdt</label>
+                                            <div class="col-md-6">
+                                                <input name="MAND_DATE_TRAN" data-role="datepicker"
+                                                       data-bind="value: MAND_DATE_TRAN,enabled: isManDateTranEnabled,"
+                                                       style="width:100%;" autocomplete="off"/>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4">Prochaine fin possible</label>
+                                            <div class="col-md-6">
+                                                <input name="Date_Prochaine_Fin" data-role="datepicker"
+                                                       data-bind="value: Date_Prochaine_Fin" disabled
+                                                       style="width:100%;" autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4">Date butoir décision</label>
+                                            <div class="col-md-6">
+                                                <input name="Date_Butoir" data-role="datepicker"
+                                                       data-bind="value: Date_Butoir" disabled
+                                                       style="width:100%;" autocomplete="off"/>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-horizontal">
+                                <div class="col-md-12">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4">Date fin</label>
+                                            <div class="col-md-4">
+                                                <input name="MAND_DATE_FIN" data-role="datepicker"
+                                                       data-bind="value: MAND_DATE_FIN,enabled: isDateFinEditable"
+                                                       style="width:100%;" autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4">Date de la lettre de résiliation</label>
+                                            <div class="col-md-6">
+                                                <input name="MAND_DATE_RESI" data-role="datepicker"
+                                                       data-bind="value: MAND_DATE_RESI,enabled: isDateResilEnabled"
+                                                       style="width:100%;" autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4">Date Relance</label>
+                                            <div class="col-md-4">
+                                                <input name="MAND_RELA_SIGN" data-role="datepicker"
+                                                       data-bind="value: MAND_RELA_SIGN ,enabled: isDateRelanceEditable"
+                                                       style="width:100%;" autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-horizontal">
+                                <div class="col-md-12">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-1">Modèle </label>
+                                            <div class="col-md-7">
+                                                <input class="k-textbox" data-bind="value: MOCO_NOM" disabled
+                                                       style="width:100%" autocomplete="off"/>
+                                            </div>
+                                            <div class="col-md-1">
+                                                <button data-bind="enabled:isEditable,events:{click:selectMandatModele}"
+                                                        style="width: 37px" type="button"
+                                                        data-role="button" class="k-button" role="button"
+                                                        tabindex="0">
+                                                    ...
+                                                </button>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-5">Date docu.</label>
+                                                    <div class="col-md-7">
+                                                        <input name="MAND_DATE_DOCU" data-role="datepicker"
+                                                               data-bind="value: MAND_DATE_DOCU,enabled: isDateDocEnabled"
+                                                               style="width:100%;" autocomplete="off"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-horizontal">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-1">Nom du fichier: </label>
+                                                <div class="col-md-7">
+                                                    <input class="k-textbox" data-bind="value: MAND_NOM_FICH" disabled
+                                                           style="width:100%" autocomplete="off"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-horizontal">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-1">Fichier Local: </label>
+                                                <div class="col-md-7">
+                                                    <input class="k-textbox" data-bind="value:MAND_FICH_LOCAL" disabled
+                                                           style="width:100%" autocomplete="off"/>
+                                                </div>
+                                                <div class="col-md-1">
+                                                    <input name="fileLocalMandat" id="fileLocalMandat" type="file" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="form-horizontal">
+                    <!-- Champs techniques -->
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Opérateur</label>
+                            <div class="col-md-4">
+                                <input class="k-textbox" data-bind="value: MAND_OPER_CODE"
+                                       style="width:100%" disabled autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Date création</label>
+                            <div class="col-md-6">
+                                <input data-role="datepicker" data-bind="value: MAND_DATE_CREA" disabled />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Date modification</label>
+                            <div class="col-md-6">
+                                <input data-role="datepicker" data-bind="value: MAND_DATE_MODI" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

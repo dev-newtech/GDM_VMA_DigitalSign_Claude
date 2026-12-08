@@ -1,0 +1,282 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="decompteView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4 data-bind="text:formTitle"></h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="enabled: isEditable,events: { click: beforeSave }">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="enabled: isEditable,events: { click: cancel }">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="enabled: isEditable,events: { click: voirRegle }">
+                        <i>&nbsp;&nbsp;</i> Voir régles
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            @*Panel Référence*@
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Référence</h6>
+                </div>
+                <div class="panel-body">
+
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+
+                                    <label class="control-label col-md-4 neoBlue">Décompte au</label>
+                                    <div class="col-md-4">
+                                        <input name="DECO_DATE" required data-required-msg="La date de décompte est obligatoire"
+                                               data-role="datepicker" data-bind="enabled: isEditable,value: DECO_DATE" />
+
+                                    </div>
+
+                                </div>
+                                <div class="form-group">
+                                    <h6 class="col-md-7 pull-right"><strong>Type entrées</strong></h6>
+                                </div>
+                                <div class="form-group">
+                                    <h6 class="col-md-7 pull-right"><strong>Type passages</strong></h6>
+                                </div>
+                                <div class="form-group">
+                                    <h6 class="col-md-7 pull-right"><strong>Type résultats</strong></h6>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Compte N° </label>
+                                    <div class="col-md-3" id="SelectorContainerId">
+                                        <input name="CMPT_RANG" class="k-textbox input-disabled"
+                                               required data-required-msg="Le N° du Compte est obligatoire"
+                                               data-bind="enabled: isEditable,value:CMPT_RANG" id="CMPT_RANG"
+                                               readonly="readonly" style="width:100%" autocomplete="off"/>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button data-bind="disabled: isTypeCompteurIdCompte,events:{click:selectCompte}" style="width: 37px" type="button"
+                                                data-role="button" class="k-button" role="button"
+                                                tabindex="0">
+                                            ...
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+
+                                    <label class="control-label col-md-4">Nombre</label>
+                                    <div class="col-md-5">
+                                        <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: DECO_NOMB" autocomplete="off"/>
+                                    </div>
+
+                                </div>
+                                <div class="form-group">
+
+                                    <label class="control-label col-md-4">Montant base</label>
+                                    <div class="col-md-5">
+                                        <input data-role="numerictextbox" style="width:100%" data-bind="disabled:isTypeCompteurMontantBase, value: DECO_BASE" autocomplete="off"/>
+                                    </div>
+
+                                </div>
+                                <div class="form-group">
+
+                                    <label class="control-label col-md-4">Résultat</label>
+                                    <div class="col-md-5">
+                                        <input data-role="numerictextbox" style="width:100%" data-bind="enabled: isEditable,value: DECO_REFE" autocomplete="off"/>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="Texte neoBlue">Commentaire</label>
+                                    <textarea name="Texte" rows="8" class="k-textbox"
+                                              required data-required-msg="Le commentaire est obligatoire"
+                                              data-bind="enabled: isEditable,value: DECO_COMM"
+                                              maxlength="500" style="width:100%" autocomplete="off"/>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            @*panel échéance*@
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Echéance</h6>
+                </div>
+                <div class="panel-body">
+
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+                            <div class="col-md-4">
+                                <div class="form-group">
+
+                                    <label class="control-label col-md-6 neoBlue">Rémunération brute du talent</label>
+                                    <div class="col-md-4">
+                                        <input name="DECO_REMU_TALE" required data-required-msg="La rémunération brute du talent est obligatoire" id="DECO_REMU_TALE"
+                                               data-role="numerictextbox" style="width:100%" data-bind="enabled: isEditable,value: DECO_REMU_TALE" autocomplete="off"/>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <div class="k-window-buttongroup" role="toolbar">
+
+                                        <button data-bind="enabled: isActifBtnCalcul,click: detailCalculAuto" class="k-button k-default pull-right" tabindex="0" style="width:100%">Voir le détail du calcul auto (entrées)</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <div class="form-group">
+                                    <div class="k-window-buttongroup" role="toolbar">
+
+                                        <button data-bind="enabled: isEditable,click: cumulPrecedent" class="k-button k-default pull-right" tabindex="1" style="width:80%">Voir cumul précédent</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5 neoBlue">Mode de commissionnement</label>
+                                    <div class="col-md-3">
+                                        <select name="DECO_COMM_MODE" data-value-primitive="true"
+                                                style="width:110%" data-role="dropdownlist"
+                                                required data-required-msg="Le mode de commissionnement est obligatoire"
+                                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                data-bind="enabled: isEditable,source: modeCommissionnementDataSource, value: DECO_COMM_MODE,enabled:isEditable"></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="control-label col-md-1 neoBlue">%</label>
+                                        <div class="col-md-5">
+                                            <input name="DECO_COMM_TAUX" type="text" class="k-textbox"
+                                                   required data-required-msg="Le mode de commissionnement est obligatoire"
+                                                   disabled style="width:150%" data-bind="value: DECO_COMM_TAUX" autocomplete="off"/>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-5 neoBlue">Type rémunération</label>
+                                    <div class="col-md-3">
+
+
+                                        <select name="TYPE_REMU_CODE" data-value-primitive="true"
+                                                style="width:110%" data-role="dropdownlist"
+                                                required data-required-msg="Le type rémunération est obligatoire"
+                                                data-value-field="TYPE_REMU_CODE" data-text-field="TYPE_REMU_LIBE"
+                                                data-bind="enabled: isEditable,source: typeRemunerationDataSource, value: TYPE_REMU_CODE,enabled:isEditable"></select>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5 neoBlue">Montant HT commission</label>
+                                    <div class="col-md-3">
+                                        <input name="DECO_COMM_MONT" data-role="numerictextbox"
+                                               required data-required-msg="Le montant HT commission est obligatoire"
+                                               data-bind="enabled: isEditable,value:DECO_COMM_MONT"
+                                               style="width:115%" autocomplete="off"/>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button data-bind="events:{click:calculAutomatiqueMontantHTCommission}" style="width: 37px" type="button"
+                                                data-role="button" class="k-button" role="button"
+                                                tabindex="0">
+                                            ...
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Echéance faite</label>
+                                    <div class="col-md-1 text-right control-label">
+                                        <input class="k-checkbox"
+                                               data-val="true"
+                                               id="echeanFaite" name="echeanFaite"
+                                               @*DECO_ECHE_FAIT_bool à ajouter !!!*@
+                                               data-bind="checked: DECO_ECHE_FAIT_BOOL,events:{change:onChangeEcheanFte}" disabled
+                                               type="checkbox" value="true">
+                                        <label class="k-checkbox-label" for="echeanFaite"></label>
+                                        <input name="echeanFaite" type="hidden" value="false">
+                                    </div>
+                                    <label class="control-label col-md-3">Rang échéance</label>
+                                    <div class="col-md-1">
+                                        <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: DECO_ECHE_RANG" autocomplete="off"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @*footer*@
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <!-- Champs techniques -->
+                    <div class="col-md-1">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Supprimé</label>
+                            <div class="col-md-2 text-right control-label">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="suppcheck" name="suppcheck"
+                                       @*DECO_SUPP_bool a ajouter !!!*@
+                                       data-bind="enabled: isEditable,checked: DECO_SUPP_BOOL"
+                                       type="checkbox" value="true">
+                                <label class="k-checkbox-label" for="suppcheck"></label>
+                                <input name="suppcheck" type="hidden" value="false">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Opérateur</label>
+                            <div class="col-md-5">
+                                <input class="k-textbox" data-bind="value: DECO_OPER_CODE"
+                                       style="width:100%" disabled autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Date création</label>
+                            <div class="col-md-5">
+                                <input data-role="datepicker" data-bind="value: DECO_DATE_CREA" disabled />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label col-md-5">Date modification</label>
+                            <div class="col-md-5">
+                                <input data-role="datepicker" data-bind="value: DECO_DATE_MODI" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

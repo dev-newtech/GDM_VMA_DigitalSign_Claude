@@ -1,0 +1,53 @@
+﻿@model Ngdm.App.ViewModels.VMAyant_droit
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Tools;
+
+<script type="text/javascript">
+    // Fabrication Objet MVVM client (JS) : Important -> Le module Oeuvre est compatbile MVVM
+    var ayantDroitRawDataItem = @Html.Raw(Json.Encode(Model));
+</script>
+
+<div class="container-fluid" id="divAyantDroitPopup">
+    <form id="frmAyantDroit">
+        @(Html.Kendo().TabStrip()
+.Name("ayantDroitTabStrip")
+.Events(events => events.Select("ayantDroitTabStrip_OnSelect"))
+.Animation(animation =>
+
+animation.Open(effect =>
+
+    effect.Fade(FadeDirection.In)))
+.Items(tabstrip =>
+
+{
+tabstrip.Add().Text("Signalétique générale")
+    .Selected(true)
+    .Content(@<text>
+        <div id="divAyantDroitSG">
+            @Html.Partial("AyantDroitViews/AyantDroitSG")
+        </div>
+    </text>);
+
+                tabstrip.Add().Text("Adresse de correspondance")
+        .Content(@<text>
+                <div id="divAyantDroitAC">
+                    @Html.Partial("AyantDroitViews/AyantDroitAC")
+                </div>
+        </text>);
+                tabstrip.Add().Text("Adresse Fiscale")
+        .Content(@<text>
+                <div id="divAyantDroitAF">
+                    @Html.Partial("AyantDroitViews/AyantDroitAF")
+                </div>
+        </text>);
+})
+        )
+
+    </form>
+
+</div>
+
+

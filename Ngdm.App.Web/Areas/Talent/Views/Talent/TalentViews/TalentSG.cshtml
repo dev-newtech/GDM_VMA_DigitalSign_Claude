@@ -1,0 +1,68 @@
+﻿@model Ngdm.App.ViewModels.VMTalent
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoFieldBox("Identifiant", m => m.TALE_ID, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%", readOnly: true))
+            @(Html.NeoMvcControls().NeoFieldBox("Nom pseudo (RS)", m => m.TALE_PSEU_NOM, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%", uppercase:true))
+            @(Html.NeoMvcControls().NeoFieldBox("Nom de signataire", m => m.TALE_NOM, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoCombo("Pays naissance", RefDataUI.GetSelectList<VMPays>(), m => m.TALE_PAYS_NAIS, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Lieu naissance", m => m.TALE_LIEU_NAIS, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoCombo("Situation familiale", RefDataUI.GetSelectList<VMSituation_Familiale>(), m => m.SITU_FAMI_CODE, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoNumericText("Nb enfants", m => m.TALE_ENFA, col_md: 12, label_col_md: 4, box_col_md: 5, width: 50, unity: "%", numericMinValue: 0, numericMaxValue: 20, numericFormat: "#"))
+            @(Html.NeoMvcControls().NeoFieldBox("Passport", m => m.TALE_PASS, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoMultiBox("N° SS(RCS)", new List<System.Linq.Expressions.Expression<Func<VMTalent, string>>>() { m => m.SS_PREFIX, m => m.SS_SUFFIX }, new List<int>() { 70, 25 }, new List<bool>() { false, true }, col_md: 12, label_col_md: 4, box_col_md: 5, unity: "%", dataBindAttr: "events:{change:NRCSChanged}"))
+            @(Html.NeoMvcControls().NeoFieldBox("Adr. SS (Lieu RCS)", m => m.TALE_ADRE_SS, col_md: 12, label_col_md: 4, box_col_md: 5, width: 325, unity: "%"))
+        </div>
+        @* ---------------------------------------------------- *@
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoCombo("Civilité", RefDataUI.GetSelectList<VMCivilite>(), m => m.CIVI_CODE, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Prén. pseudo (Sigle)", m => m.TALE_PSEU_PREN, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Prénom signataire", m => m.TALE_PREN, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Date naissance", m => m.TALE_DATE_NAIS, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoCombo("Nationalité", RefDataUI.GetSelectList<VMNationalite>(), m => m.NATI_CODE, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Nom marital (Cap.)", m => m.TALE_NOM_MARI, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Carte Identité", m => m.TALE_CART_IDEN, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Carte de séjour", m => m.TALE_CART_SEJO, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+
+        </div>
+        @* ---------------------------------------------------- *@
+        <div class="col-md-4">
+            <div class="row">
+                <div class="col-md-5">
+                    @(Html.NeoMvcControls().NeoCombo("Statut Talent", RefDataUI.GetSelectList<VMStatut_Talent>(), m => m.STAT_TALE_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 140, unity: "%"))
+                    @(Html.NeoMvcControls().NeoFieldBox("Date décès", m => m.TALE_DATE_DECE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 140, unity: "%"))
+                    @(Html.NeoMvcControls().NeoFieldBox("Date départ", m => m.TALE_DEPA_DATE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 140, unity: "%"))
+
+                </div>
+                <div class="col-md-5" style="text-align:center">
+                    @*Photo ici*@
+                    @*<img src="@Url.Action("Talent_GetImage", "Talent", new {@talentId = @Model.TALE_ID})" alt="image" height="130" width="80%" style="border:groove #337ab7 8px;margin-left:20px;" />*@
+                    <img id="photoTalent" data-bind="attr: { src: TALE_PHOTO_PATH},events:{ click: onClickImageTalent}" alt="image" class="img-rounded" height="150" width="150" />
+                    <div hidden="hidden">
+                        <input name="photoTalentUpload" id="photoTalentUpload" type="file" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-6" data-bind="visible:acteIsExiste">
+                        @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.VisualiserActeNot, col_md: 5, width: 80, unity: "%"))
+                        @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.SupprimerActeNot, col_md: 4, width: 100, unity: "%"))
+                    </div>
+                    <div class="col-md-6">
+                        @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.ArchiverActeNot, col_md: 10,
+                    width: 100, unity: "%", dataBindAttr: "enabled:isArchiveActNotaEnabled, events:{click:archiverAcnClick}"))
+                    </div>
+                </div>
+            </div>
+            @(Html.NeoMvcControls().NeoFieldBox("Motif départ", m => m.TALE_DEPA_COMM, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoEditor("Commentaire", m => m.TALE_DIVE, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%", height: 70))
+            @(Html.NeoMvcControls().NeoEditor("Commentaire (Fiche indivi.)", m => m.TALE_COMM_FICH_RENS, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%", height: 70))
+        </div>
+    </div>
+</div>

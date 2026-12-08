@@ -1,0 +1,33 @@
+﻿@model Ngdm.App.ViewModels.VMSpecialite_Talent
+@using Kendo.Mvc.UI;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+<div class="col-md-12">
+    <h3 id="listTitle"></h3>
+    @(Html.NeoMvcControls().NeoGridPopup<VMSpecialite_Talent>(sortWith: o => o.SPTA_RANG,
+    pageSize: 25, gridHeight: 620, popupWidth: 900, popupHeigth: 160, popupTitle: "Spécialité du talent",
+    gridSortable: false, gridFiltrable: false, readDataJsFunction: "GetCurrentTalent",
+     actions: new NeoButtonActions[] { NeoButtonActions.Ajouter, NeoButtonActions.Monter, NeoButtonActions.Descendre })
+    .Columns(columns =>
+    {
+        // ID
+        columns.Bound(p => p.SPTA_ID).Groupable(false).Hidden();
+        columns.Bound(p => p.Specialite.SPEC_LIBE).Title("Spécialité.").Width(400);
+        columns.Bound(p => p.SPTA_LIST).Title("Liste.").Width(60);
+        columns.Bound(p => p.SPTA_OPER_CODE).Title("Opé.").Width(60);
+        columns.Bound(item => item.SPTA_DATE_CREA).Format("{0:dd/MM/yyyy}").Title("Créa.").Width(100).HtmlAttributes(new { @class = "text-center" });
+        columns.Bound(p => p.SPTA_RANG).Groupable(false).Title("Rang").Hidden();
+        columns.Command(command => command.Edit().Text(" ")).Width(40).Title("Modifier").HtmlAttributes(new { @class = "text-center" });
+        columns.Command(command => command.Destroy().Text(" ")).Width(40).Title("Supp.").HtmlAttributes(new { @class = "text-center" });
+    })
+    .DataSource(dataSource => dataSource.Ajax().Model(
+            model =>
+            {
+                model.Field(p => p.TALE_ID).DefaultValue(ViewBag.CurrentTalentId);
+                model.Field(p => p.Specialite).DefaultValue(new VMSpecialite());
+                model.Field(p => p.SPTA_OPER_CODE).DefaultValue(ViewBag.CurrentUserLogin);
+                model.Field(p => p.SPTA_DATE_CREA).DefaultValue(DateTime.Now);
+                model.Field(p => p.SPTA_DATE_MODI).DefaultValue(DateTime.Now);
+            }))
+    )
+</div>

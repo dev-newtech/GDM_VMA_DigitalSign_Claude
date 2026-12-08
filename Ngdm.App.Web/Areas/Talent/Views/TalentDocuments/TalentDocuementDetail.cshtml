@@ -1,0 +1,99 @@
+﻿
+<div class="container-fluid">
+    <div class="panel panel-primary" id="talentDocumentView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4 data-bind="text:formTitle"></h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-5">
+                    <div class="form-group">
+                        <label class="text-right col-md-4">Affaire Id :</label>
+                        <div class="col-md-7">
+                            <select id="affaireIdCombo" name="AFFA_ID" data-role="dropdownlist" 
+                                    data-option-label="..."
+                                    data-value-primitive="true"
+                                    data-value-field="ItemCode" data-text-field="ItemCode"
+                                    data-bind="source: talentAffaireListDataSource, enabled:isEditable, 
+                                    events: {change: affaGetLibelle}, value:AFFA_ID"
+                                    style="width:100%"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="text-right col-md-4">Type du Document (Obsolete)</label>
+                        <div class="col-md-7">
+                            <span name="TaleDoc_Nom" data-bind="text:TaleDoc_Type" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="text-right col-md-4">Type du Document</label>
+                        <div class="col-md-7">
+                            <select id="TypeDocumentCombo" name="TDTY_CODE" data-role="combobox"
+                                    data-value-primitive="true"
+                                    required data-required-msg="Le type du document est obligatoire"
+                                    data-value-field="TDTY_CODE" data-text-field="TDTY_LIBE"
+                                    data-bind="source: typeDocumentListDataSource, value: TDTY_CODE,
+                                                enabled:isEditable"
+                                    style="width:100%"></select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="text-right col-md-4">Nom du Document(upload)</label>
+                        <div class="col-md-7">
+                            <input name="TaleDoc_Nom" class="k-textbox neoRequiredFieldLabel"
+                                   data-bind="value:TaleDoc_Nom"
+                                   disabled
+                                   maxlength="250" style="width:100%" autocomplete="off"/>
+                        </div>
+                        <div class="col-md-1">
+                            <input name="filesDocumentTalent" data-bind="enabled:isEditable" id="filesDocumentTalent" type="file" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Affaire libellé :</label>
+                        <div class="col-md-4">
+                            <h5 name="AFFA_LIBE" data-bind="text:AFFA_LIBE" style="width:100%" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Opérateur</label>
+                        <div class="col-md-4">
+                            <input class="k-textbox" data-bind="value: TaleDoc_OPER_CODE"
+                                   style="width:100%" disabled autocomplete="off"/>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date création</label>
+                        <div class="col-md-4">
+                            <input data-role="datepicker" data-bind="value: TaleDoc_DATE_CREA" style="width: 100%;" disabled />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date modification</label>
+                        <div class="col-md-4">
+                            <input data-role="datepicker" data-bind="value: TaleDoc_DATE_MODI" style="width: 100%;" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

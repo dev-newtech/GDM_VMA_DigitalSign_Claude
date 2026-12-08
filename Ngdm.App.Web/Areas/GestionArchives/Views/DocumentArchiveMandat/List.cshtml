@@ -1,0 +1,49 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMDocument_Archive_Mandat
+
+<div class="container-fluid" id="DocumentArchiveMandatList">
+    <div class="" id="DocumentArchiveMandatList">
+        @(Html.NeoMvcControls().NeoGrid<VMDocument_Archive_Mandat, decimal>
+            (sortWith: a => a.DOAR_ID, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+            idName: "DOAR_ID",
+            gridHeight: 406, pageSize: 12,
+            listMode: ((EnumListMode)ViewBag.ListMode),
+            gridSortable: true,
+             gridFiltrable: true,
+            actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+            .Columns(columns =>
+            {
+                // ^ID|^Soc.|<Type|<Métier|^Date Doc.|^Date Class.|^Numérisé|^Date Numé.|"
+
+                columns.Bound(p => p.DOAR_ID).Title("ID").Width(70).Hidden()
+                        .ClientTemplate(NeoGridUtils.ClientTemplate_ID("DOAR_ID"));
+                columns.Bound(p => p.SOCI_CODE).Title("Soc.").Width(30).Filterable(false);
+                columns.Bound(p => p.TYDM_LIBE).Title("Type").Width(70);
+
+                columns.Bound(p => p.METI_LIBE).Title("Métier").Width(100).Filterable(false);
+                columns.Bound(p => p.DOAA_DATE_DOCU).Title("Date Doc.").Width(70).Filterable(false)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("DOAA_DATE_DOCU"));
+                columns.Bound(p => p.DOAA_DATE_CLASS).Title("Date Class.").Width(50).Filterable(false)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("DOAA_DATE_CLASS"));
+                columns.Bound(p => p.DOAA_NUME_STAT).Title("Numérisé").Width(30).Filterable(false)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("DOAA_NUME_STAT"));
+                columns.Bound(p => p.DOAA_DATE_NUME).Title("Date Numé.").Width(50).Filterable(false)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("DOAA_DATE_NUME"));
+            }).AutoBind(true)
+           .Events(e => e.Change("SelectDocumentArchiveMandat"))
+        )
+
+
+    </div>
+    <div class="collapse" id="DocumentArchiveMandatDetail">
+        @{
+            Html.RenderPartial("DocumentArchiveMandat");
+        }
+    </div>
+</div>

@@ -1,0 +1,89 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportlistDesCHAEnAttenteDeVentilation">
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Filtres</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Période</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input data-role="datepicker" data-bind="value: paramDateDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramDateFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <input type="radio" name="TypeSelectionComptable" id="TOUS" class="k-radio" value="TOUS" data-bind="checked: paramTypeSelectionComptable" />
+                        <label class="k-radio-label" for="TOUS">Tous les comptables</label>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input type="radio" name="TypeSelectionComptable" id="INTERVAL" class="k-radio" value="INTERVAL" data-bind="checked: paramTypeSelectionComptable" />
+                            <label class="k-radio-label" for="INTERVAL">Comptable</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <select id="paramComptableDebut" name="paramComptableDebut"
+                                     data-value-primitive="true"
+                                    data-role="dropdownlist"
+                                    data-value-field="COMP_CODE" data-text-field="COMP_CODE"
+                                    data-bind="source: comptableDataSource,
+                                            value:  paramComptableDebutCHA, enabled:isTypeComptableInterval"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> à </label>
+                            <select name="paramComptableFin" data-value-primitive="true"
+                                    data-role="dropdownlist"
+                                    data-value-field="COMP_CODE" data-text-field="COMP_CODE"
+                                    data-bind="source: comptableDataSource,
+                                            value:  paramComptableFinCHA, enabled:isTypeComptableInterval"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Tri</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label" data-bind="text:triText"></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:25%" onclick="bindReportlistDesCHAEnAttenteDeVentilationViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReportCrystal}" class="k-button k-primary" tabindex="1" style="width:25%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:25%">Annuler</button>
+    </div>
+</div>

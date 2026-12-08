@@ -1,0 +1,110 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="BordereauDetailView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4 data-bind="text:formTitle"></h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h6 class="panel-title neoBlue">Chéque</h6>
+                        </div>
+                        <div class="panel-body">
+                            <div class="col-md-12">
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+
+                                        <label class="control-label col-md-4">ID mvt de Fonds</label>
+                                        <div class="col-md-8">
+                                            <input type="text" style="width:100%" class="k-textbox"
+                                                   disabled data-bind="value: MVTF_NUME_OPER" autocomplete="off"/>
+                                        </div>
+
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">N° de chèque</label>
+                                        <div class="col-md-8">
+                                            <input name="MVTF_NUME_CHQ"
+                                                   type="text" class="k-textbox"
+                                                   @*required validationMessage="Le numéro est obligatoire"*@
+                                                   data-bind="value: MVTF_NUME_CHQ,enabled: isEditable"
+                                                   style="width:100%;" autocomplete="off"/>
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Montant</label>
+                                        <div class="col-md-8">
+                                            <input name="MVTF_MONT"
+                                                   data-role="numerictextbox"
+                                                   data-format="n2"
+                                                   data-bind="value: MVTF_MONT,enabled: isEditable"
+                                                   style="width:100%;" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+
+                                        <label class="control-label col-md-6">Type</label>
+                                        <div class="col-md-5">
+                                            <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: TYMO_CODE" autocomplete="off"/>
+                                        </div>
+
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-6">Localisation</label>
+                                        <div class="col-md-5">
+                                            <input name="MVTF_VILL_BANQ" class="k-textbox" data-bind="value: MVTF_VILL_BANQ,enabled: isEditable"
+                                                   required data-required-msg="La Localisation est obligatoire"
+                                                   style="width:100%" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5">Banque du tiré</label>
+                                        <div class="col-md-6">
+                                            <input name="MVTF_NOM_BANQ" class="k-textbox" data-bind="value: MVTF_NOM_BANQ,enabled: isEditable"
+                                                   required data-required-msg="La date est obligatoire"
+                                                   style="width:100%" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5">Référence du tiré</label>
+                                        <div class="col-md-6">
+                                            <input name="MVTF_REFE_TIRE" class="k-textbox" data-bind="value: MVTF_REFE_TIRE,enabled: isEditable"
+                                                   required data-required-msg="La Référence du tiré CNE est obligatoire"
+                                                   style="width:110%" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,6 @@
+﻿CREATE TABLE [dbo].[Idx_Oeuvre] (
+    [IDX_OEUV_ID]  NUMERIC (18)  NOT NULL,
+    [IDX_OEUV_MOT] VARCHAR (100) NULL,
+    [IDX_OEUV_TS]  ROWVERSION    NULL
+);
+

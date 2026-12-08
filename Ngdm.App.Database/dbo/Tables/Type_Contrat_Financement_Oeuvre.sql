@@ -1,0 +1,10 @@
+﻿CREATE TABLE [dbo].[Type_Contrat_Financement_Oeuvre] (
+    [TYCF_CODE]      VARCHAR (3)  NOT NULL,
+    [TYCF_LIBE]      VARCHAR (50) NULL,
+    [TYCF_DATE_CREA] DATETIME     NULL,
+    [TYCF_DATE_MODI] DATETIME     NULL,
+    [TYCF_OPER_CODE] VARCHAR (3)  NULL,
+    [TYCF_TS]        ROWVERSION   NULL,
+    CONSTRAINT [PK_Type_Contrat_Financement_Oeuvre] PRIMARY KEY CLUSTERED ([TYCF_CODE] ASC) WITH (FILLFACTOR = 90)
+);
+

@@ -1,0 +1,77 @@
+﻿<div class="container-fluid" id="panelMAJIDPlurimedia">
+    <div class="panel panel-primary">
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-10">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">Date départ</label>
+                        <div class="col-md-5 control-label">
+                            <input name="DATE_DIFFUSION" data-role="datepicker"
+                                   required data-required-msg="Veuillez saisir la date de diffusion !"
+                                   data-bind="value: DATE_DIFFUSION"
+                                   style="width:100%; " />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-4">Titre de l'oeuvre</label>
+                        <div class="col-md-5 control-label">
+                            <textarea name="TITRE_OEUV" type="text" style="width:100%"
+                                      required data-required-msg="Veuillez saisir le titre de l'oeuvre !"
+                                      class="k-textbox" disabled
+                                      data-bind="value: TITRE_OEUV" maxlength="100" rows="6"/>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-4">Titre de l'oeuvre Plurimedia (modifiable)</label>
+                        <div class="col-md-5 control-label">
+                            <textarea type="text" style="width:100%"
+                                      class="k-textbox" 
+                                      data-bind="value: TITRE_OEUV_MODIF" maxlength="100" rows="3" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-4">Chaine</label>
+                        <div class="col-md-5 control-label">
+                            <select name="CHAINE_CODE" data-value-primitive="true"
+                                    style="width:100%" data-role="dropdownlist"
+                                    data-value-field="CHAI_CODE" data-text-field="CHAI_LIBE"
+                                    data-bind="source: CHAINEDataSource, value:CHAINE_CODE"></select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-4">ID plurimedia</label>
+                        <div class="col-md-5 control-label">
+                            <input type="text" style="width:100%" class="k-textbox"
+                                   data-bind="value: selectedIdPlurimedia" disabled />
+                        </div>
+
+                    </div>
+                    <div class="form-group" data-bind="visible:nbHoursPlurimedia">
+                        <label class="control-label col-md-4">Heures</label>
+                        <div class="col-md-5 control-label">
+                            <select name="selectedIdPlurimedia" data-role="dropdownlist"
+                                    data-value-field="idPlurimedia" data-text-field="heure"
+                                    data-value-primitive="true"
+                                    data-bind="source: HourList, value: selectedIdPlurimedia"
+                                    style="width:100%"></select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <button style="width: 100px" type="button" class="btn btn-primary"
+                                data-bind="events: { click: findIdPlurimedia  }">
+                            <i class="fa fa-search">&nbsp;&nbsp;</i> Chercher ID
+                        </button>
+                        <button style="width: 75px" type="button" class="btn btn-success"
+                                data-bind="events: { click: setIdPlurimedia }, enabled: isIDPlurimediaFULL">
+                            <i class="fa fa-check-circle">&nbsp;&nbsp;</i> OK
+                        </button>
+                        <button style="width: 75px" type="button" class="btn btn-light"
+                                data-bind="events: { click: closeMAJIDPlurimedia }, enabled: isIDPlurimediaEmpty">
+                            <i class="fa fa-close">&nbsp;&nbsp;</i> Fermer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

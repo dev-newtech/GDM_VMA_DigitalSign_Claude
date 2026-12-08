@@ -1,0 +1,19 @@
+﻿@model Ngdm.App.ViewModels.VMSociete
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-5">
+            @(Html.NeoMvcControls().NeoFieldBox("1er Signataire", m => m.SOCI_1ER_SIGN, col_md: 12, label_col_md: 3, width: 400))
+            @(Html.NeoMvcControls().NeoFieldBox("2nd Signataire", m => m.SOCI_2EME_SIGN, col_md: 12, label_col_md: 3, width: 400))
+            @(Html.NeoMvcControls().NeoFieldBox("Licence", m => m.SOCI_LICE, col_md: 12, label_col_md: 3, width: 400))
+        </div>
+        <div class="col-md-6">
+            @(Html.NeoMvcControls().NeoFieldBox("Mail", m => m.SOCI_MAIL, col_md: 12))
+            @(Html.NeoMvcControls().NeoFieldBox("Site Internet", m => m.SOCI_INTE, col_md: 12))
+            @(Html.NeoMvcControls().NeoCombo("Agent %", RefDataUI.GetSelectList<VMAgent>(), m => m.SOCI_AGEN_POUR_CODE, col_md: 12))
+        </div>
+    </div>
+</div>

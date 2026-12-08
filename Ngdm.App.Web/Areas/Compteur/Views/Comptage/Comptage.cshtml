@@ -1,0 +1,292 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="comptageView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4 data-bind="text:formTitle"></h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-4">
+                    <div class="form-horizontal">
+                        <!-- Date du compte -->
+                        <div class="col-md-10">
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Compte au</label>
+                                <div class="col-md-6">
+                                    <input id="datepicker" name="CMPT_DATE" data-role="datepicker"
+                                           data-bind="value: CMPT_DATE, enabled: isEditable"
+                                           style="width:100%;"
+                                           required data-required-msg="La date du compte est obligatoire" />
+                                </div>
+                            </div>
+
+                            <!-- Entrées (cumul) -->
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Entrées (cumul)</label>
+                                <div class="col-md-4">
+                                    <input data-role="numerictextbox"
+                                           data-format="n0"
+                                           data-bind="value: CMPT_ENTR, enabled:isEnabledCompteEntree"
+                                           style="width:100%;" autocomplete="off">
+
+                                </div>
+                                @* MCA : 22/01/2018
+                                    3.	Modifier compte Passage : « Entrées Cumul » sur compte de type Passage ne doit pas être activé*@  
+                                <div class="col-md-2">
+                                    <button data-bind="events:{click:SaisieEntree}, enabled:isEnabledCompteEntree" style="width: 50px" type="button"
+                                            data-role="button" class="k-button pull-right" role="button"
+                                            tabindex="0">
+                                        ...
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Chaîne TV -->
+                            <div class="form-group">
+                                <!-- Périodicité obligatoire si appel des comptes coché -->
+                                <label class="control-label col-md-4">Passage sur</label>
+                                <div class="col-md-6">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                             data-value-primitive="true"
+                                            data-value-field="CHAI_CODE" data-text-field="CHAI_LIBE"
+                                            style="width:100%;"
+                                            data-bind="source: chaineTVDataSource, value: CHAI_CODE,
+                                            enabled: isEnabledComptePassage, events : {change : chaineTVChanged}"></select>
+                                </div>
+                            </div>
+                            <!-- Libellé Hertzien -->
+                            <div class="form-group">
+                                <div class="col-md-6 col-md-offset-4">
+                                    <input class="k-textbox" disabled data-bind="value:chaineHertzLibelle"
+                                           style="width:100%" autocomplete="off">
+                                </div>
+                            </div>
+
+                            <!-- Mt. cession -->
+                            <div class="form-group">
+                                <label class="control-label col-md-4"> Mt. cession</label>
+                                <div class="col-md-6">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-bind="value: CMPT_PASS_MONT_CESS, enabled: isEnabledComptePassage"
+                                           style="width:100%;" autocomplete="off">
+
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Exploitation -->
+                <div class="col-md-8">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h5 class="panel-title">Exploitation</h5>
+                        </div>
+                        <div class="panel-body">
+                            <div class="col-md-4">
+                                <!-- Coût -->
+                                @* MCA : 22/01/2018 
+                                    4.	Modifier compte Passage : Cout doit être locked*@
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Coût</label>
+                                    <div class="col-md-6">
+                                        <input data-role="numerictextbox"
+                                               data-format="n2"
+                                               data-bind="value: CMPT_COUT_FILM, enabled: isEnabledComptResultat, events:{change:CalculEtMAJBenefice}"
+                                               style="width:100%;" autocomplete="off">
+                                    </div>
+                                </div>
+                                <!-- Ligne séparateur détails -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-8">Détails montant référénce</label>
+                                </div>
+                                <!-- Salle -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Salle</label>
+                                    <div class="col-md-6">
+                                        <input data-role="numerictextbox"
+                                               data-format="n2"
+                                               data-bind="value: CMPT_SALL, enabled: isEnabledComptResultat"
+                                               style="width:100%;" autocomplete="off">
+                                    </div>
+                                </div>
+                                <!-- Expt -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Expt</label>
+                                    <div class="col-md-6">
+                                        <input data-role="numerictextbox"
+                                               data-format="n2"
+                                               data-bind="value: CMPT_EXPT, enabled: isEnabledComptResultat"
+                                               style="width:100%;" autocomplete="off">
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-4">
+                                <!-- Montant réf. -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Montant réf</label>
+                                    <div class="col-md-6">
+                                        <input data-role="numerictextbox"
+                                               data-format="n2"
+                                               data-bind="value: CMPT_REVE_PROD, enabled: isEnabledComptResultat,
+                                               events : {change:CalculEtMAJBenefice}"
+                                               style="width:100%;" autocomplete="off">
+                                    </div>
+                                </div>
+                                <!-- Ligne séparateur -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-12">&nbsp;</label>
+                                </div>
+                                <!-- Télé. -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Télé</label>
+                                    <div class="col-md-6">
+                                        <input data-role="numerictextbox"
+                                               data-format="n2"
+                                               data-bind="value: CMPT_TV, enabled: isEnabledComptResultat"
+                                               style="width:100%;" autocomplete="off">
+                                    </div>
+                                </div>
+                                <!-- S.F. -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">S.F.</label>
+                                    <div class="col-md-6">
+                                        <input data-role="numerictextbox"
+                                               data-format="n2"
+                                               data-bind="value: CMPT_SFIN, enabled: isEnabledComptResultat"
+                                               style="width:100%;" autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <!-- Résultat. -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Résultat</label>
+                                    <div class="col-md-6">
+                                        <span class="k-numeric-wrap k-state-default numericBox input-disabled"
+                                              data-bind="text: CMPT_BENE, css: { neoTextBlue: beneficePositif,neoTextRed: beneficeNegatif }"
+                                              data-format="n2" style="width:100%;"></span>
+                                    </div>
+                                </div>
+                                <!-- Ligne séparateur -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-12">&nbsp;</label>
+                                </div>
+
+                                <!-- Vidéo. -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Vidéo</label>
+                                    <div class="col-md-6">
+                                        <input data-role="numerictextbox"
+                                               data-format="n2"
+                                               data-bind="value: CMPT_VIDE, enabled: isEnabledComptResultat"
+                                               style="width:100%;" autocomplete="off">
+                                    </div>
+                                </div>
+                                <!-- Autres. -->
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Autres</label>
+                                    <div class="col-md-6">
+                                        <input data-role="numerictextbox" disabled
+                                               data-format="n2"
+                                               data-bind="value: calculMontantAutre"
+                                               style="width:100%;" autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-horizontal">
+                        <!-- Comptes vérifiés -->
+                        <div class="col-md-4 checkbox-inline">
+                            <div class="form-group">
+                                <label class="text-right col-md-7">Comptes vérifiés</label>
+                                <div class="col-md-2">
+                                    <input class="k-checkbox" id="chkCMPT_VERI_BOOL"
+                                           data-bind="checked: CMPT_VERI_BOOL, enabled: isEnabledComptResultat"
+                                           type="checkbox">
+                                    <label class="k-checkbox-label" for="chkCMPT_VERI_BOOL"></label>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Résultat (Positif ou Négatif) -->
+                        <div class="col-md-6 radio-inline">
+                            <div class="form-group">
+                                <label class="text-right col-md-2">Positif</label>
+                                <div class="col-md-1">
+                                    <input class="k-radio" type="radio" value="P" id="radioCPTR_ACTI_P"
+                                           data-bind="checked: CMPT_SIGN, enabled: isEnabledComptResultat" />
+                                    <label class="k-radio-label" for="radioCPTR_ACTI_P"></label>
+                                </div>
+
+                                <label class="text-right col-md-2">Négatif</label>
+                                <div class="col-md-3">
+                                    <input class="k-radio" type="radio" value="N" id="radioCPTR_ACTI_N"
+                                           data-bind="checked: CMPT_SIGN, enabled: isEnabledComptResultat" />
+                                    <label class="k-radio-label" for="radioCPTR_ACTI_N"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <!-- Commentaire -->
+                    <div class="form-group">
+                        <label class="control-label col-md-1">Commentaire</label>
+                        <div class="col-md-11">
+                            <textarea name="Texte" class="k-textbox" data-bind="value: CMPT_COMM, enabled: isEditable"
+                                      maxlength="500" style="width:100%" autocomplete="off"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <!-- Champs techniques -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Opérateur</label>
+                        <div class="col-md-4">
+                            <input class="k-textbox" data-bind="value: CMPT_OPER_CODE"
+                                   style="width:100%" disabled autocomplete="off"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Date création</label>
+                        <div class="col-md-6">
+                            <input data-role="datepicker" data-bind="value: CMPT_DATE_CREA" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">Date modification</label>
+                        <div class="col-md-5">
+                            <input data-role="datepicker" data-bind="value: CMPT_DATE_MODI" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

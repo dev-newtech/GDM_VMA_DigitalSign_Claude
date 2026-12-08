@@ -1,0 +1,495 @@
+<div class="panel panel-primary" id="factureTalentView">
+    <div class="panel-heading">
+        <div class="collapse navbar-collapse">
+            <div class="nav navbar-nav">
+                <h4>Facture talent</h4>
+            </div>
+            <div class="nav navbar-btn pull-right">
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                    <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                    <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: editComment }, enabled: isCommentEnabled">
+                    <i class="fa fa-pencil">&nbsp;&nbsp;</i> Comment.
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: edit }, visible: isAdminEditable">
+                    <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Modifier
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- 1ere colonne -->
+                <div class="col-md-3">
+                    <!-- Rang -->
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Rang</label>
+                        <div class="col-md-4">
+                            <input type="text" style="width:100%" class="k-textbox"
+                                   disabled data-bind="value: FARE_RANG"
+                                   name="FARE_RANG" />
+                        </div>
+                    </div>
+                    <!-- Type -->
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Type</label>
+                        <div class="col-md-4">
+                            <input type="text" style="width:100%" class="k-textbox"
+                                   disabled data-bind="value: FARE_STAT" />
+                        </div>
+                    </div>
+                </div>
+                <!-- 2eme colonne -->
+                <div class="col-md-8">
+                    <!-- Commentaire -->
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Commentaire</label>
+                        <div class="col-md-8">
+                            <textarea style="width:100%" rows="4" class="k-textbox"
+                                      maxlength="200"
+                                      data-bind="value: FARE_COMM, enabled: isEditable" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- 1ere colonne -->
+                <div class="col-md-3">
+                    <!-- Numéro -->
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Numéro</label>
+                        <div class="col-md-4">
+                            <input type="text" style="width:100%" class="k-textbox"
+                                   disabled data-bind="value: FARE_NUME, enabled:isModeReprise"
+                                   name="FARE_NUME" />
+                        </div>
+                    </div>
+                </div>
+                <!-- 2eme colonne -->
+                <div class="col-md-8">
+                    <!-- Référence -->
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Référence</label>
+                        <div class="col-md-8">
+                            <input type="text" style="width:100%" class="k-textbox"
+                                   data-bind="value: FARE_REFE"
+                                   disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- 1ere colonne -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Montant HT</label>
+                        <div class="col-md-4">
+                            <input name="FARE_MONT_BRUT_HT"
+                                   data-role="numerictextbox"
+                                   data-bind="value: FARE_MONT_BRUT_HT"
+                                   disabled>
+                        </div>
+                    </div>
+                </div>
+                <!-- 2eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Mode réglement</label>
+                        <div class="col-md-2 checkbox-inline">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="FARE_MODE_REGL" name="FARE_MODE_REGL"
+                                   data-bind="checked: FARE_MODE_REGL, enabled: isEditable"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="FARE_MODE_REGL"></label>
+                            <input name="FARE_MODE_REGL" type="hidden">
+                        </div>
+                    </div>
+                </div>
+                <!-- 3eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Monnaie</label>
+                        <div class="col-md-4">
+                            <input type="text" style="width:100%" class="k-textbox"
+                                   disabled data-bind="value: Monnaie"
+                                   name="Monnaie" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- 1ere colonne -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Mail</label>
+                        <div class="col-md-4 checkbox-inline">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="REPORT_SENDMAIL" name="REPORT_SENDMAIL"
+                                   data-bind="checked: REPORT_SENDMAIL"
+                                   type="checkbox" value="true">
+                            <label class="k-checkbox-label" for="REPORT_SENDMAIL"></label>
+                            <input name="REPORT_SENDMAIL" type="hidden" value="false">
+                        </div>
+                    </div>
+
+                    <!--ce champs n'est pas toujour visible ,
+                    et il partage sa position dans l'ecran avec
+                    (Retenue à la source et Cot. Maladie Majoree)-->
+                    <div class="form-group" data-bind="visible:isCSGControlGroupVisible">
+                        <label class="control-label col-md-6">CSG déductible</label>
+                        <div class="col-md-4">
+                            <input name="FARE_CSG_DEDU"
+                                   data-role="numerictextbox"
+                                   data-bind="value: FARE_CSG_DEDU, enabled:isCSGControlGroupEnabled">
+                        </div>
+                    </div>
+                    <!--ce champs n'est pas toujour visible ,
+                        et il partage sa position dans l'ecran avec
+                        (CSG déductible et Cot. Maladie Majoree)-->
+                    <div class="form-group" data-bind="visible:isRetenueALaSourceVisible">
+                        <label class="control-label col-md-6">Retenue à la source</label>
+                        <div class="col-md-4">
+                            <input name="FARE_RETE_SOUR"
+                                   data-role="numerictextbox"
+                                   data-bind="value: FARE_RETE_SOUR, enabled: isRetenueALaSourceEnabled">
+                        </div>
+                    </div>
+
+                    <!--ce champs n'est pas toujour visible ,
+                        et il partage sa position dans l'ecran avec
+                        (CSG déductible et Retenue à la source)-->
+                    <div class="form-group" data-bind="visible:isCotMaladieMajoreeVisible">
+                        <label class="control-label col-md-6">Cot. Maladie Majoree</label>
+                        <div class="col-md-4">
+                            <input name="FARE_COTI_MALA_MAJO"
+                                   data-role="numerictextbox"
+                                   data-bind="value: FARE_COTI_MALA_MAJO, enabled: isCotMaladieMajoreeEnabled">
+                        </div>
+                    </div>
+                </div>
+                <!-- 2eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Tiers Payeur</label>
+                        <div class="col-md-3">
+                            <input class="k-textbox input-disabled"
+                                   data-bind="value:FARE_TIER_PAYR , events:{change:tiersPayeurChanged}"
+                                   name="FARE_TIER_PAYR"
+                                   readonly="readonly" style="width:110%">
+                        </div>
+                        <div class="col-md-1  text-center">
+                            <button data-bind="events:{click:selectTiersPayeur}, enabled:isSelectTiersPayeurEnabled"
+                                    style="width: 50px" type="button"
+                                    data-role="button" class="k-button" role="button" aria-disabled="false"
+                                    tabindex="0">
+                                ...
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 3eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date de rappel</label>
+                        <div class="col-md-4">
+                            <input data-role="datepicker" data-bind="value: FARE_DATE_RAPP" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- 1ere colonne -->
+                <div class="col-md-3">
+                    <div class="form-group" data-bind="visible:isCSGControlGroupVisible">
+                        <label class="control-label col-md-6">CSG non déductible</label>
+                        <div class="col-md-4">
+                            <input name="FARE_CSG_NON_DEDU"
+                                   data-role="numerictextbox"
+                                   data-bind="value: FARE_CSG_NON_DEDU, enabled:isCSGControlGroupEnabled">
+                        </div>
+                    </div>
+                </div>
+                <!-- 2eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5"></label>
+                        <div class="col-md-4">
+                            <input class="k-textbox input-disabled"
+                                   data-bind="value:PAYEUR_FULL_NAME"
+                                   name="PAYEUR_FULL_NAME"
+                                   readonly="readonly" style="width:110%">
+                        </div>
+                    </div>
+                </div>
+                <!-- 3eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Assujetti TVA</label>
+                        <div class="col-md-2 checkbox-inline">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="FARE_ASSU_TVA" name="FARE_ASSU_TVA"
+                                   data-bind="checked: FARE_ASSU_TVA_BOOL, enabled: isTvaEditable"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="FARE_ASSU_TVA"></label>
+                            <input name="FARE_ASSU_TVA" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- 1ere colonne -->
+                <div class="col-md-3">
+                    <div class="form-group" data-bind="visible:isCSGControlGroupVisible">
+                        <label class="control-label col-md-6">RDS non déductible</label>
+                        <div class="col-md-4">
+                            <input name="FARE_RDS_NON_DEDU"
+                                   data-role="numerictextbox"
+                                   data-bind="value: FARE_RDS_NON_DEDU, enabled:isCSGControlGroupEnabled">
+                        </div>
+                    </div>
+                </div>
+                <!-- 2eme colonne -->
+                <!-- Ayant Droit -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Ayant Droit</label>
+                        <div class="col-md-3">
+                            <input class="k-textbox input-disabled"
+                                   data-bind="value:FARE_TIER_PAYE , events:{change:tiersPayeChanged}"
+                                   name="FARE_TIER_PAYE"
+                                   readonly="readonly" style="width:110%">
+                        </div>
+                        <div class="col-md-1  text-center">
+                            <button data-bind="events:{click:selectAyantDroit},enabled: isSelectAyantDroitEnabled"
+                                    style="width: 50px" type="button"
+                                    data-role="button" class="k-button" role="button" aria-disabled="false"
+                                    tabindex="0">
+                                ...
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 3eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Nombre de rappel</label>
+                        <div class="col-md-4">
+                            <input name="FARE_NOMB_RAPP"
+                                   data-role="numerictextbox"
+                                   data-min="0"
+                                   data-bind="value: FARE_NOMB_RAPP" disabled>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- 1ere colonne -->
+                <div class="col-md-3">
+                    <div class="form-group" data-bind="visible:isCSGControlGroupVisible">
+                        <label class="control-label col-md-6">Pllt social && Con add</label>
+                        <div class="col-md-4">
+                            <input name="FARE_PLLT_SOCI_CONT_ADDI"
+                                   data-role="numerictextbox"
+                                   data-bind="value: FARE_PLLT_SOCI_CONT_ADDI, enabled:isCSGControlGroupEnabled">
+                        </div>
+                    </div>
+                </div>
+                <!-- 2eme colonne -->
+                <!-- Ayant Droit -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5"></label>
+                        <div class="col-md-4">
+                            <input class="k-textbox input-disabled"
+                                   data-bind="value: AYANT_FULL_NAME"
+                                   name="AYANT_FULL_NAME"
+                                   readonly="readonly" style="width:110%">
+                        </div>
+                    </div>
+                </div>
+                <!-- 3eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Montant TVA</label>
+                        <div class="col-md-4">
+                            <input name="FARE_MONT_TVA"
+                                   data-role="numerictextbox"
+                                   data-bind="value: FARE_MONT_TVA, enabled : isTvaEditable"
+                                   >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- 1ere colonne -->
+                <div class="col-md-3">
+
+                </div>
+                <!-- 2eme colonne -->
+                <div class="col-md-4">
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- 1ere colonne -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Taux TVA</label>
+                        <div class="col-md-4">
+                            <input name="FARE_TVA_TAUX"
+                                   data-role="numerictextbox"
+                                   data-bind="value: FARE_TVA_TAUX, enabled : isTvaEditable, events : {change : calculMontants}"
+                                   >
+                        </div>
+                    </div>
+                </div>
+                <!-- 2eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Date d'exigibilite</label>
+                        <div class="col-md-5">
+                            <input data-role="datepicker" data-bind="value: FARE_DATE_EXIG" disabled/>
+                        </div>
+                    </div>
+                </div>
+                <!-- 3eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Comptable</label>
+                        <div class="col-md-4">
+                            <select name="COMP_CODE" data-value-primitive="true"
+                                    style="width:120%" data-role="dropdownlist"
+                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                    data-bind="source: comptableDataSource,
+                                    value:  COMP_CODE, enabled: isEditable"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- 1ere colonne -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Code TVA</label>
+                        <div class="col-md-4">
+                            <input name="TTVA_CODE"
+                                   data-role="numerictextbox"
+                                   data-bind="value: TTVA_CODE, enabled : isTvaEditable"
+                                   >
+                        </div>
+                    </div>
+                </div>
+                <!-- 2eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Date de facture</label>
+                        <div class="col-md-5">
+                            <input data-role="datepicker" data-bind="value: FARE_DATE_EDIT, enabled:isModeReprise" />
+                        </div>
+                    </div>
+                </div>
+                <!-- 3eme colonne -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Montant TTC</label>
+                        <div class="col-md-2">
+                            <input name="FARE_MONT_TTC" data-role="numerictextbox"
+                                   data-bind="value: FARE_MONT_TTC, enabled : isTvaEditable">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <!-- Champs techniques -->
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Opérateur</label>
+                        <div class="col-md-4">
+                            <input class="k-textbox" data-bind="value: FARE_OPER_CODE"
+                                   style="width:100%" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Date création</label>
+                        <div class="col-md-5">
+                            <input data-role="datepicker" data-bind="value: FARE_DATE_CREA" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date modification</label>
+                        <div class="col-md-2">
+                            <input data-role="datepicker" data-bind="value: FARE_DATE_MODI" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+

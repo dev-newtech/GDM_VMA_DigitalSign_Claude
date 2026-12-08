@@ -1,0 +1,19 @@
+﻿CREATE TABLE [dbo].[Distinction] (
+    [SOCI_CODE]      VARCHAR (3)   NOT NULL,
+    [DIST_ID]        NUMERIC (18)  IDENTITY (1, 1) NOT NULL,
+    [DIST_ANNE]      NUMERIC (18)  NULL,
+    [DIST_RANG]      NUMERIC (18)  NULL,
+    [DIST_LIBE]      VARCHAR (100) NULL,
+    [DIST_TYPE]      VARCHAR (1)   NULL,
+    [OEUV_ID]        NUMERIC (18)  NULL,
+    [TALE_ID]        NUMERIC (11)  NULL,
+    [DIST_DATE_CREA] DATETIME      NULL,
+    [DIST_DATE_MODI] DATETIME      NULL,
+    [DIST_OPER_CODE] VARCHAR (3)   NULL,
+    [DIST_TS]        ROWVERSION    NULL,
+    CONSTRAINT [PK_Distinction] PRIMARY KEY NONCLUSTERED ([DIST_ID] ASC) WITH (FILLFACTOR = 90),
+    CONSTRAINT [FK_Distinction_Oeuvre] FOREIGN KEY ([OEUV_ID]) REFERENCES [dbo].[Oeuvre] ([OEUV_ID]),
+    CONSTRAINT [FK_Distinction_Societe] FOREIGN KEY ([SOCI_CODE]) REFERENCES [dbo].[Societe] ([SOCI_CODE]),
+    CONSTRAINT [FK_Distinction_Talent] FOREIGN KEY ([TALE_ID], [SOCI_CODE]) REFERENCES [dbo].[Talent] ([TALE_ID], [SOCI_CODE])
+);
+

@@ -1,0 +1,94 @@
+﻿
+@{
+    Layout = "~/Views/Shared/TabAreas.cshtml";
+}
+
+@section  sidebarMenus{
+    <ul area="Affaire">
+        <li><a href="#TabAffaireListe"><i class="fa fa-list"></i><span class="menu-text">Liste</span></a></li>
+        <li><a href="#TabAffaireTalents"><i class="fa fa-id-card"></i><span class="menu-text">Talents</span></a></li>
+        <li><a href="#TabAffaireAgents"><i class="fa fa-user-circle"></i><span class="menu-text">Agents</span></a></li>
+        <li><a href="#TabAffaireContractants"><i class="fa fa-university"></i><span class="menu-text">Contractants</span></a></li>
+        <li><a href="#TabAffaireEcheances"><i class="fa fa-hourglass-start"></i><span class="menu-text">Echéances</span></a></li>
+        <li><a href="#TabAffaireEncaComm"><i class="fa fa-gg-circle"></i><span class="menu-text">Enca. Comm</span></a></li>
+        <li><a href="#TabAffaireEncaTalent"><i class="fa fa-eur"></i><span class="menu-text">Enca. Talent</span></a></li>
+        <li><a href="#TabAffaireContrats"><i class="fa fa-file-text-o"></i><span class="menu-text">Contrats</span></a></li>
+        <li><a href="#TabAffaireClausesMat"><i class="fa fa-file-text"></i><span class="menu-text">Clauses Mat</span></a></li>
+        <li><a href="#TabAffaireClauses"><i class="fa fa-percent"></i><span class="menu-text">Clauses %</span></a></li>
+    </ul>
+}
+@section  mainContent {
+    <div class="tab-content" id="TabAffaireListe">
+        @{
+            Html.RenderAction("List", "Affaire");
+        }
+    </div>
+    <div class="tab-content" id="TabAffaireTalents">
+        @*<div class="col-md-12" id="talentList">
+        </div>
+        <div class="col-md-12">
+            <div id="talentDetails" class="col-md-12">
+            </div>
+        </div>*@
+    </div>
+    <div class="tab-content" id="TabAffaireAgents">
+        <div class="col-md-12" id="agentList">
+        </div>
+        <div class="col-md-12">
+            <div id="agentDetail" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabAffaireContractants">
+        @*<div class="col-md-12" id="contractantList">
+        </div>
+        <div class="col-md-12">
+            <div id="contractantDetails" class="col-md-12">
+            </div>
+        </div>*@
+
+    </div>
+    <div class="tab-content" id="TabAffaireEcheances">
+        <div class="col-md-12" id="echeanceList">
+        </div>
+        <div class="col-md-12">
+            <div id="echeanceDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabAffaireEncaComm">
+        <div class="col-md-12" id="encaCommList">
+        </div>
+        <div class="col-md-12">
+            <div id="encaCommDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabAffaireEncaTalent">
+        <div class="col-md-12" id="encaTalentList">
+        </div>
+        <div class="col-md-12">
+            <div id="encaTalentDetails" class="col-md-12">
+            </div>
+        </div>
+
+    </div>
+    <div class="tab-content" id="TabAffaireContrats">
+
+    </div>
+    <div class="tab-content" id="TabAffaireClausesMat">
+        <div class="col-md-12" id="clausesMatList">
+        </div>
+    </div>
+    <div class="tab-content" id="TabAffaireClauses">
+        <div class="col-md-12" id="AffaireClauses">
+        </div>
+
+    </div>
+
+
+}
+
+
+
+

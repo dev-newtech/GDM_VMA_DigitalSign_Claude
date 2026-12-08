@@ -1,0 +1,171 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportJournalDesFacturesEtDesAvoirsCommissions">
+    
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Sélections</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Exercice</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input data-role="datepicker" data-bind="value: paramExerciceDebut" data-format="MM/yyyy"/>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramExerciceFin" data-format="MM/yyyy"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Période</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input data-role="datepicker" data-bind="value: paramDateDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramDateFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Factures et Avoirs</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramFacturesEtAvoirs" id="Toutes" class="k-radio" value="Toutes" data-bind="checked: paramFacturesEtAvoirs" checked />
+                            <label class="k-radio-label" for="Toutes">Toutes</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramFacturesEtAvoirs" id="TransfereesEnComptabilite" class="k-radio" value="TransfereesEnComptabilite" data-bind="checked: paramFacturesEtAvoirs" checked />
+                            <label class="k-radio-label" for="TransfereesEnComptabilite">Transférées en comptabilité</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramFacturesEtAvoirs" id="NonTransfereesEnComptabilite" class="k-radio" value="TransfereesEnComptabilite" data-bind="checked: paramFacturesEtAvoirs" checked />
+                            <label class="k-radio-label" for="NonTransfereesEnComptabilite">Non transférées en comptabilité</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Type</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramType" id="Tous" class="k-radio" value="Tous" data-bind="checked: paramType" checked />
+                            <label class="k-radio-label" for="Tous">Tous</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramType" id="SurAvoirSeulement" class="k-radio" value="SurAvoirSeulement" data-bind="checked: paramType" checked />
+                            <label class="k-radio-label" for="SurAvoirSeulement">Sur Avoir seulement</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramType" id="SurFactureSeulement" class="k-radio" value="SurFactureSeulement" data-bind="checked: paramType" checked />
+                            <label class="k-radio-label" for="SurFactureSeulement">Sur Facture seulement</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Tri</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <label class="control-label" style="padding-bottom: 10px;">Tri sur Numéro de Facture et Date</label>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <input type="radio"
+                                   name="SensTri"
+                                   id="ASC"
+                                   class="k-radio"
+                                   value="ASC"
+                                   data-bind="checked: paramSensTri" />
+                            <label class="k-radio-label" for="ASC">Ascendant</label>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <input type="radio"
+                                   name="SensTri"
+                                   id="DESC"
+                                   class="k-radio"
+                                   value="DESC"
+                                   data-bind="checked: paramSensTri" />
+                            <label class="k-radio-label" for="DESC">Descendant</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:25%" onclick="bindReportJournalDesFacturesEtDesAvoirsCommissionsViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReportCrystal}" class="k-button k-primary" tabindex="1" style="width:25%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:25%">Annuler</button>
+    </div>
+</div>

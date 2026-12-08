@@ -1,0 +1,329 @@
+﻿@using Ngdm.App.Core.Shared;
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gestion Des Archives</title>
+
+    <!-- C'est le bootstrap v3.3.7  -->
+    <link href="@Url.Content("~/Content/bootstrap.css")" rel="stylesheet" type="text/css" />
+
+    <!--- Cette feuille css également se trouve que dans Layout et pas Public car elle fournit le style des menus d'accès aux modules  -->
+    <link href="@Url.Content("~/Content/bs-Menu/bootstrap-menu.css")" rel="stylesheet" type="text/css" />
+
+    @* Content-box fixes as per http://docs.telerik.com/kendo-ui/third-party/using-kendo-with-twitter-bootstrap article  *@
+    <link href="@Url.Content("~/Content/box-sizing-fixes.css")" rel="stylesheet" type="text/css" />
+
+    @Scripts.Render("~/bundles/modernizr")
+
+    <!-- Kendo Common bootstrap Theme dependency -->
+    <link href="@Url.Content("~/Content/kendo/2017.1.118/kendo.common-" + UIContext.UserThemeKendo + ".min.css")" rel="stylesheet" type="text/css" />
+
+    <!-- Kendo Theme Independant -->
+    <link href="@Url.Content("~/Content/kendo/2017.1.118/kendo.mobile.all.min.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/kendo/2017.1.118/kendo.dataviz.min.css")" rel="stylesheet" type="text/css" />
+
+    <!-- Kendo Custom Theme dependency -->
+    <link href="@Url.Content("~/Content/kendo/2017.1.118/kendo." + UIContext.UserThemeKendo + ".min.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/kendo/2017.1.118/kendo.dataviz." + UIContext.UserThemeKendo + ".min.css")" rel="stylesheet" type="text/css" />
+
+    <!-- Kendo Override CSS -->
+    <link href="@Url.Content("~/Content/Kendo-override.css")" rel="stylesheet" type="text/css" />
+
+    <!-- CloudAdmin Slider CSS -->
+    <link href="@Url.Content("~/Content/CloudAdmin.css")" rel="stylesheet" />
+
+    <!-- General Custom Theme dependency -->
+    <link href="@Url.Content("~/Content/themes/" + UIContext.UserThemeAppUI + ".css")" rel="stylesheet" type="text/css" />
+
+
+    <link href="@Url.Content("~/Content/Site.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/Layout.css")" rel="stylesheet" type="text/css" />
+
+    <!--- Cette feuille css se trouve que dans Layout et pas Public car elle fournit le style des menus d'accès aux modules  -->
+    <!-- C'est le bootstrap préfixé par .bs qui s'applique qu'au div primary-bar (il a une classe .bs)  -->
+    <link href="@Url.Content("~/Content/bs-Menu/bs-menu.css")" rel="stylesheet" type="text/css" />
+    <!-- Style de menu bootsrap noir (fonctionnalités annexes )  / personaliser la navbar de type inverse de bootstrap -->
+    <link href="@Url.Content("~/Content/bs-Menu/menubar.css")" rel="stylesheet" type="text/css" />
+
+    <!-- Css pour adpater l'affichage des menus selon la taille de l'écran-->
+    <link href="@Url.Content("~/Content/Responsive.css")" rel="stylesheet" type="text/css" />
+    <!-- Css d'affichage des icônes font-awsome-->
+    <link href="@Url.Content("~/Content/font-awesome/css/font-awesome.min.css")" rel="stylesheet" type="text/css" />
+
+
+
+    <script src="@Url.Content("~/Scripts/kendo/2017.1.118/jquery.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/kendo/2017.1.118/jszip.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/kendo/2017.1.118/kendo.all.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/kendo/2017.1.118/kendo.aspnetmvc.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/cultures/kendo.culture.fr-FR.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/kendo.modernizr.custom.js")"></script>
+    <script src="@Url.Content("~/Scripts/underscore-min.js")"></script>
+    <script src="@Url.Content("~/Scripts/moment-with-locales.min.js")"></script>
+    
+
+    <script type="text/javascript">
+        kendo.culture("fr-FR");
+        kendo.ui.DatePicker.fn.options.parseFormats = ["dd/MM/yyyy", "ddMMyyyy", "yyyy-MM-ddTHH:mm:ss"];
+    </script>
+
+    <!-- Script common App -->
+    <script src="@Url.Content("~/Scripts/Common/common.js")"></script>
+
+    <!-- Script security current profile -->
+    <script src="@Url.Content("~/Scripts/Common/security.js")"></script>
+
+    <!-- Script global dataItemPicker (Chargement en popup de liste de Area depuis une autre Area)  -->
+    <script src="@Url.Content("~/Scripts/Common/dataItemPicker.js")"></script>
+
+    <!-- Script global MvvmListSelector (Chargement en popup de liste dans les popup MVVM)  -->
+    <script src="@Url.Content("~/Scripts/Common/mvvmListSelector.js")"></script>
+
+
+    <!-- Script global de navigation client (tabContent dynamic title, chemin de fer)  -->
+    <script src="@Url.Content("~/Scripts/Common/navigation.js")"></script>
+
+    <!-- Script des fonctions de grid kendo  -->
+    <script src="@Url.Content("~/Scripts/Common/gridMethods.js")"></script>
+
+    <!-- Script global de gestion des évènements  sur les gridPopup et autres grid -->
+    <script src="@Url.Content("~/Scripts/Common/gridEvents.js")"></script>
+
+    <!-- Script global Navigation (filtre des opération read Kendo sur les Grid)  -->
+    <script src="@Url.Content("~/Scripts/Common/listReadParams.js")"></script>
+
+    <!-- Script validation kendo générale -->
+    <script src="@Url.Content("~/Scripts/Common/validation.js")"></script>
+
+    <!-- Script d'affichages des boîtes de dialogues kendo -->
+    <script src="@Url.Content("~/Scripts/Common/dialogs.js")"></script>
+
+    <!-- Script de gestion des popup de saisie des paramètres des éditions Kendo -->
+    <script src="@Url.Content("~/Scripts/Common/reportDialog.js")"></script>
+
+    <!-- Script class de base pour les MVVM client side des popup éditions -->
+    <script src="@Url.Content("~/MVVM/report/base/reportViewModelBase.js")"></script>
+
+    <!-- Script class de base pour le générateur de tables de références -->
+    <script src="@Url.Content("~/Scripts/Areas/RefData/RefData.js")"></script>
+
+    <!-- Script des areas -->
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/Scripts/Areas/GestionArchives/GDATalent.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/Scripts/Areas/GestionArchives/GDABoite.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/Scripts/Areas/GestionArchives/GDACarton.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/Scripts/Areas/GestionArchives/GDAArmoire.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/Scripts/Areas/GestionArchives/ArtGedExternal.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/Scripts/Areas/GestionArchives/DossierArchive.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/Scripts/Areas/GestionArchives/DocumentArchive.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/Scripts/Areas/GestionArchives/DocumentArchiveMandat.js")"></script>
+    <!-- Script class de base pour le générateur de tables de références -->
+    <script src="@Url.Content("~/Scripts/Areas/RefData/RefData.js")"></script>
+    <script src="@Url.Content("~/Scripts/Areas/GestionArchives/ContratPourArchive.js")"></script>
+    <!-- Scripts pour les ui-tabs et la side bar-->
+    @Scripts.Render("~/Scripts/jquery.cookie.min.js")
+    <script src="@Url.Content("~/Scripts/ui-tabs/sidebar.js")"></script>
+    <script src="@Url.Content("~/Scripts/ui-tabs/jquery-ui.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/ui-tabs/ui-tabs.js")"></script>
+
+    <!-- Notification Noty -->
+    @Scripts.Render("~/Scripts/jquery.noty.packaged.min.js")
+
+
+    @{
+        // Application Ajax Urls
+        Html.RenderPartial("_AjaxUrls");
+
+        // Application Json Urls (servis par les webAPI)
+        Html.RenderPartial("_JsonUrls");
+
+
+        // Kendo Grid Validation Ajax Urls
+        Html.RenderPartial("_KendoValidation");
+
+    }
+    <!-- Scripts pour le binding MVVM areas côté client -->
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/MVVM/areas/viewModels/viewModelContext.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/MVVM/areas/viewModels/viewModelContextSearch.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/MVVM/popup/viewModels/viewModelPopupContext.js")"></script>
+
+    @*http://nbconseil-helpdesk.com/cockpit/tickets/edit/207*@
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/MVVM/areas/viewModels/viewModelSearch.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/Scripts/Areas/Affaire/AffaireMain.js")"></script>
+
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/MVVM/areas/viewModels/viewModelBoite.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/MVVM/areas/viewModels/viewModelTalentArchive.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/MVVM/areas/viewModels/viewModelDossierArchive.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/MVVM/areas/viewModels/viewModelDossierArchiveMandat.js")"></script>
+
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/MVVM/areas/viewModels/viewModelDocumentArchive.js")"></script>
+    <script type="text/javascript" charset="utf-8" src="@Url.Content("~/MVVM/areas/viewModels/viewModelDocumentArchiveMandat.js")"></script>
+
+    <script type='text/javascript'>
+        var appInsights = window.appInsights || function (config) {
+            function r(config) { t[config] = function () { var i = arguments; t.queue.push(function () { t[config].apply(t, i) }) } }
+            var t = { config: config }, u = document, e = window, o = 'script', s = u.createElement(o), i, f; for (s.src = config.url || '//az416426.vo.msecnd.net/scripts/a/ai.0.js', u.getElementsByTagName(o)[0].parentNode.appendChild(s), t.cookie = u.cookie, t.queue = [], i = ['Event', 'Exception', 'Metric', 'PageView', 'Trace', 'Ajax']; i.length;) r('track' + i.pop()); return r('setAuthenticatedUserContext'), r('clearAuthenticatedUserContext'), config.disableExceptionTracking || (i = 'onerror', r('_' + i), f = e[i], e[i] = function (config, r, u, e, o) { var s = f && f(config, r, u, e, o); return s !== !0 && t['_' + i](config, r, u, e, o), s }), t
+        }({
+            instrumentationKey: '@System.Web.Configuration.WebConfigurationManager.AppSettings["appInsightKey"]'
+        });
+
+        window.appInsights = appInsights;
+        appInsights.trackPageView();
+    </script>
+</head>
+
+<body>
+    <div id="page">
+        <div id="page-inner">
+
+            <!-- Entete de page -->
+            <header id="header" role="banner">
+                <div id="header-inner">
+                    <div id="secondary-bar">
+                        <div id="secondary-bar-inner">
+
+                            <div class="navbar-header">
+                                <a class="navbar-brand" title="Accueil" href="@Url.Content("~/Home")">
+                                    <i class="fa fa-home">
+                                    </i><span>&nbsp;Gestion Des Archives</span>
+                                </a>
+                            </div>
+                            <div class="searchform">
+                                <nav id="loginPartial">
+                                    <ul id="secondary-header-nav-menu" class="simple-menu meta">
+                                        @{
+                                            Html.RenderAction("LoginPartial", "Account", new { Area = "Security" });
+                                        }
+                                    </ul>
+                                </nav>
+                            </div>
+
+
+                        </div>
+                        <!-- #secondary-bar-inner -->
+                    </div>
+                    <!-- #secondary-bar Noire de smenus annexes-->
+                    <div id="menu-bar">
+                        @{
+                            Html.RenderPartial("_MenuBarGDA");
+                        }
+                    </div>
+                    <div id="primary-bar" class="bs">
+                        <nav class="bs-navbar bs-navbar-default">
+                            <div class="container-fluid">
+                                <div class="bs-navbar-header">
+                                    <button type="button" class="bs-navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                                        <span class="sr-only">Toggle navigation</span>
+                                        <span class="icon-bar"></span>
+                                        <span class="icon-bar"></span>
+                                        <span class="icon-bar"></span>
+                                    </button>
+                                    <div id="sidebar-collapse" class="sidebar-collapse invisible">
+                                        <i class="fa fa-ellipsis-v" data-icon2="fa fa-ellipsis-v" data-icon1="fa fa-ellipsis-v"></i>
+                                    </div>
+                                    <a class="bs-navbar-brand" href="#">
+                                        <img alt="artMedia" src="@Url.Content("~/Images/logo_gda.png")" class="logoImgPrivate" />
+                                    </a>
+                                </div>
+                                <div id="navbar" class="bs-navbar-collapse collapse">
+                                    @{
+                                        Html.RenderAction("MenuGDA", "GDAMain", new { area = "GestionArchives" });
+                                    }
+                                </div>
+                                <!--/.nav-collapse -->
+                            </div>
+                            <!--/.container-fluid -->
+                        </nav>
+                        <!-- #primary-bar-inner -->
+                        <div class="background">
+                            <div class="pattern"></div>
+                            <div class="flare">
+                                <div></div>
+                                <div></div>
+                            </div>
+                        </div>
+                        <!-- #primary-nav -->
+                    </div>
+                    <!-- #primary-bar -->
+                    <!-- #header-inner -->
+                    <div class="background">
+                        <div></div>
+                    </div>
+                </div>
+            </header>
+
+
+
+
+            <!-- Corps -->
+            <div id="content" class="">
+                <div class="AjaxLoad"></div>
+                <div id="content-inner">
+                    @RenderBody()
+                </div>
+                <!-- ce formulaire sert à poster les paramètres du viewModel aux édtions
+                    côté serveur reportClientController -->
+                <form id="frmPostReportParam">
+                    <input type="hidden" id="reportParam" name="reportConfig" />
+                </form>
+                <!-- Div pour afficher la popup de report -->
+                <div id="ReportContent"></div>
+                <!-- Div pour afficher la popup de sélection de Item intra-Area (dataItemPicker.js) -->
+                <div id="selector-content"> </div>
+                <!-- Div pour afficher une fenêtre kendoWindow -->
+                <div id="divKendoWindow" popupLevel="1"></div>
+                <!-- Div pour afficher une fenêtre kendoWindow -->
+                <div id="divKendoWindow" popupLevel="2"></div>
+                <!-- Div pour afficher une fenêtre kendoWindow -->
+                <div id="divKendoWindow" popupLevel="3"></div>
+                <!-- Div pour afficher la popup kendoDialog Ok, OkCancel ou YesNo -->
+                <div id="divDialog"></div>
+                <!-- Div pour afficher la popup kendoPrompt -->
+                <div id="divPrompt"></div>
+                <!-- IFrame download  -->
+                <iframe id="fraDownload" name="fraDownload" class="hidden"></iframe>
+                <!-- IFrame GestionArchive  -->
+                <div id="fraGDAContainer" class="hidden">
+                    <iframe id="fraGDA" name="fraGDA" frameborder="0"></iframe>
+                </div>
+                <form id="frmGDAPost">
+                    <input type="hidden" id="dataGDA" name="dataGDA" />
+                </form>
+
+                <!-- #content-inner -->
+                <div class="background">
+                    <div></div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+    <!-- Pied de page-->
+    <footer id="footer" role="contentinfo" class="layout-nav-text">
+        <div id="footer-inner">
+            <p id="footer-text">
+                Copyright © 2017 | <a href="https://www.dev-newtech.com" target="_blank" rel="noopener">DevNewTech</a> - Tous droits réservés.
+            </p>
+            <nav id="footer-nav">
+            </nav>
+        </div>
+        <!-- #footer-inner -->
+        <div class="background">
+            <div class="shadow"></div>
+            <div class="pattern"></div>
+            <div class="flare">
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </footer>
+    <!-- Common Bootstrap JS -->
+    @Scripts.Render("~/Scripts/bootstrap.js")
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <!-- Specific module : exemple, talent, societe, .. -->
+    @RenderSection("scriptsModule", required: false)
+</body>
+
+</html>

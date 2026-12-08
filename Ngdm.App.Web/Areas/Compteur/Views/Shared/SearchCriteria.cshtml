@@ -1,0 +1,78 @@
+﻿@using Ngdm.App.Enums.Core;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.ViewModels.Search;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.Enums.Business;
+@model VMSearchCritere
+
+
+
+
+<!-- Barre nav bootstrap Ecran Liste Oeuvre -->
+<div class="container-fluid" id="divSearchCritere_@Model.ListMode" data-bind="visible:isCritereVisible">
+    <div class="form-horizontal">
+        @{
+            switch (Model.ListMode)
+            {
+                case EnumListMode.ListCompteur:
+                case EnumListMode.ListCompteurDetail:
+
+                    <div class="col-md-2">
+                        @Html.NeoMvcControls().NeoCombo("Statut", ctrlName: "CritereEtat_Compteur_" + Model.ListMode.ToString(),
+              bindTo: RefDataUI.GetSelectList(EnumListType.StatutCompteur), expression: o => o.CritereEtat,
+              col_md: 12, label_col_md: 4, box_col_md: 6, width: 80
+              , dataBindAttr: "events:{change:refreshData}",
+              optionLabel: "Tous")
+                    </div>
+
+                    <div class="col-md-3">
+                        @Html.NeoMvcControls().NeoCombo("Catégorie", ctrlName: "CritereFiltre_Compteur_" + Model.ListMode.ToString(),
+             bindTo: RefDataUI.GetSelectList<VMCategorie_Oeuvre>(), expression: o => o.CritereFiltre,
+             col_md: 12, label_col_md: 4, box_col_md: 6, width: 200
+             , dataBindAttr: "events:{change:refreshData}",
+             optionLabel: "Tous")
+                    </div>
+                    break;
+
+            }
+        }
+
+        <div class="col-md-2">
+            @Html.NeoMvcControls().NeoCombo("Type", ctrlName: "CritereType_Compteur_" + Model.ListMode.ToString(),
+     bindTo: RefDataUI.GetSelectList<VMType_Compteur>(), expression: o => o.CritereType,
+     col_md: 12, label_col_md: 4, box_col_md: 6, width: 100,
+     dataBindAttr: "events:{change:changeCompteurType}")
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label col-md-4  ">Sous-Type</label>
+                <div class="col-md-6">
+                    <select data-role="dropdownlist" data-option-label="Tous" style="width:100%;"
+                            id="CritereSousType_Compteur_@Model.ListMode.ToString()"
+                            name="CritereSousType_Compteur_@Model.ListMode.ToString()"
+                            data-value-field="STCO_CODE" data-text-field="STCO_LIBE"
+                            data-bind="source: sousTypeDataSource, value: CritereSousType,
+                            events:{change:refreshData}"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-1">
+            <div class="form-group">
+                <div class="text-right">
+                    @Html.NeoMvcControls().NeoButton(col_md: 12, btnAction: NeoButtonActions.Ok,
+                   width: 100, unity: "%", subview: Model.ListMode.ToString(), drawParent: false,
+                    dataBindAttr: "events:{click:refreshData}")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    // Fabrication Objet MVVM client search  (JS)
+    let dataItem = @Html.Raw(Json.Encode(Model));
+    // Binding MVVM
+    viewModelContextSearch.bindViewModel_SearchCritereCompteur('@Model.ListMode',dataItem);
+</script>

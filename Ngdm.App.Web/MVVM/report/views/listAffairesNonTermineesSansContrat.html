@@ -1,0 +1,50 @@
+﻿<div class="k-content" id="panelReportAffairesNonTermineesSansContrat">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Options</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-group">
+                <input class="k-checkbox"
+                       data-val="true"
+                       id="AffaireAvecEcheance" name="AffaireAvecEcheance"
+                       data-bind="checked: paramAffaireAvecEcheance"
+                       type="checkbox" value="true">
+                <label class="k-checkbox-label" for="AffaireAvecEcheance">Sans les échéances abandonnées</label>
+                <input name="AffaireAvecEcheance" type="hidden" value="false">
+            </div>
+            <div class="form-group">
+                <label class="control-label">Sélection par assistante</label>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <input type="radio" name="SelectionParAssistante_Toutes" id="SelectionParAssistante_Toutes" class="k-radio" value="TOUTES" data-bind="checked: paramSelectionParAssistante" />
+                        <label class="k-radio-label" for="SelectionParAssistante_Toutes">Toutes</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="col-md-3">
+                        <input type="radio" name="SelectionParAssistante_Uniquement" id="SelectionParAssistante_Uniquement" class="k-radio" value="UNIQUEMENT" data-bind="checked: paramSelectionParAssistante" />
+                        <label class="k-radio-label" for="SelectionParAssistante_Uniquement">Uniquement</label>
+                    </div>
+                    <div class="col-md-6">
+                        <select data-role="dropdownlist"
+                                style="width:100%"
+                                data-value-primitive="true"
+                                data-value-field="ASSI_CODE" data-text-field="ASSI_LIBE"
+                                data-bind="source: assistanteDataSource, value: paramAssistanteCode,enabled:isSpecificAssistante"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button k-default" tabindex="0" style="width:30%" onclick="bindReportAffairesNonTermineesSansContrat();">Défaut</button>
+        <button data-bind="events:{click: processReportCrystal}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+</div>
+

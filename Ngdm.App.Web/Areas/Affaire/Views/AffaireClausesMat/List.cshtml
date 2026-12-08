@@ -1,0 +1,36 @@
+﻿@model Ngdm.App.ViewModels.VMClause_Materiel
+@using Kendo.Mvc.UI;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Constants;
+<div class="col-md-12">
+
+    @(Html.NeoMvcControls().NeoGridPopup<VMClause_Materiel>(sortWith: c => c.CLMA_COMM,
+pageSize: 15, popupWidth: 1100, popupHeigth: 360, popupTitle: "Clause Materiel", gridSortable: true, gridFiltrable: true, readDataJsFunction: "GetCurrentAffaire", actions: new NeoButtonActions[] { NeoButtonActions.Ajouter, NeoButtonActions.Copier, NeoButtonActions.Imprimer })
+.Columns(columns =>
+{
+    // ID
+    columns.Bound(c => c.CLMA_OBJE).Sortable(true).Title("objet").Width(100)
+                           .Filterable(filter =>
+                           {
+                               filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                               .Messages(messages => messages.Info("objet Clauses materiel :").Filter("Appliquer").Clear("Annuler"));
+                           });
+
+    columns.Bound(c => c.CLMA_DATE_APPE).Title("Date demande ").Format("{0:dd/MM/yyyy}").Width(100).Filterable(false);
+    columns.Bound(c => c.CLMA_DATE_EDIT).Title("Date édition ").Format("{0:dd/MM/yyyy}").Width(100).Filterable(false);
+
+    columns.Command(command => command.Edit().Text(" ")).Width(7).Title("Modifier").HtmlAttributes(new { @class = "text-center" });
+    columns.Command(command => command.Destroy().Text(" ")).Width(7).Title("Supp.").HtmlAttributes(new { @class = "text-center" });
+    columns.Bound(p => p.CLMA_ID).Visible(false);
+})
+       .DataSource(dataSource => dataSource.Ajax().Model(
+            model =>
+            {
+                model.Field(p => p.AFFA_ID).DefaultValue(ViewBag.CurrentAffaireID);
+                model.Field(p => p.CLMA_OPER_CODE).DefaultValue(ViewBag.CurrentUserLogin);
+                model.Field(p => p.CLMA_DATE_CREA).DefaultValue(DateTime.Now);
+                model.Field(p => p.CLMA_DATE_MODI).DefaultValue(DateTime.Now);
+            }))
+    )
+</div>

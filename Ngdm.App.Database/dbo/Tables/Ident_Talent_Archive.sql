@@ -1,0 +1,6 @@
+﻿CREATE TABLE [dbo].[Ident_Talent_Archive] (
+    [SOCI_CODE] VARCHAR (3)  NOT NULL,
+    [IDTR_COMP] NUMERIC (11) NOT NULL,
+    [IDTT_TS]   ROWVERSION   NULL
+);
+

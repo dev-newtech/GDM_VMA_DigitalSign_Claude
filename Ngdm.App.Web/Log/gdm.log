@@ -1,0 +1,37 @@
+2026-07-09 13:45:34,595 [8] ERROR Ngdm.App.Web.ErrorHandler.NeoException 
+RenderCrystalReport : Erreur lors du chargement de l'édition : "EditionStatistiqueRecapitulationSynthese"
+USER_GDM : sti
+Une connexion a été établie avec le serveur, mais une erreur s'est ensuite produite pendant le processus d'ouverture de session. (provider: Shared Memory Provider, error: 0 - Il n’y a pas de processus à l’autre extrémité du canal.)
+Il n’y a pas de processus à l’autre extrémité du canal
+   à System.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, DbConnectionPool pool, String accessToken, Boolean applyTransientFaultHandling, SqlAuthenticationProviderManager sqlAuthProviderManager)
+   à System.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   à System.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   à System.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   à System.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   à System.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   à System.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   à System.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   à System.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   à System.Data.SqlClient.SqlConnection.TryOpenInner(TaskCompletionSource`1 retry)
+   à System.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry)
+   à System.Data.SqlClient.SqlConnection.Open()
+   à Ngdm.App.Business.Base.ServiceBase.get_gdmSqlConnection() dans D:\Projects\Vma\VmaGdm\Ngdm.App.Business\Base\ServiceBase.cs:ligne 65
+   à Ngdm.App.Business.Services.ServiceEdition.InitialisationTableTamponEdition(Decimal Annee, Boolean CumuleProgressif, Boolean TousAgents, String CodeAgent, DateTime DateEdition, DateTime dtDebutEx, DateTime dtFinEx, String typeEdition) dans D:\Projects\Vma\VmaGdm\Ngdm.App.Business\Services\ServiceEdition.cs:ligne 4482
+   à Ngdm.App.Business.Services.ServiceEdition.RempliTamponEditionStatistiqueRecapitulationAnnuelle(Decimal AnneeRecapitulation, Boolean TousAgents, String CodeAgent, Boolean Facturations, Boolean CumuleProgressif, String typeEdition) dans D:\Projects\Vma\VmaGdm\Ngdm.App.Business\Services\ServiceEdition.cs:ligne 2099
+   à Ngdm.App.Business.Services.ServiceEdition.PrepareEditionAndFillDBTable(ReportConfig reportConfig) dans D:\Projects\Vma\VmaGdm\Ngdm.App.Business\Services\ServiceEdition.cs:ligne 988
+   à Ngdm.App.Web.Areas.Editions.Controllers.ReportClientController.RenderCrystalReport(ReportConfig reportConfig) dans D:\Projects\Vma\VmaGdm\Ngdm.App.Web\Areas\Editions\Controllers\ReportClientCrystal.cs:ligne 107
+2026-09-24 13:06:42,565 [3] ERROR Ngdm.App.Web.ErrorHandler.NeoException 
+La référence d'objet n'est pas définie à une instance d'un objet.
+   à Ngdm.App.Business.Talents.ServiceTalent.CopieAdresses(Decimal idFrom, Decimal idTo) dans D:\Projects\Vma\VmaGdm\Ngdm.App.Business\Talents\ServiceTalent.cs:ligne 637
+   à Ngdm.App.Web.Areas.Talent.Controllers.TalentController.Talent_CopieAdresse(Decimal idFrom, Decimal idTo) dans D:\Projects\Vma\VmaGdm\Ngdm.App.Web\Areas\Talent\Controllers\TalentController.cs:ligne 245
+   à lambda_method(Closure , ControllerBase , Object[] )
+   à System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   à System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   à System.Web.Mvc.Async.AsyncControllerActionInvoker.<BeginInvokeSynchronousActionMethod>b__39(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   à System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   à System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   à System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<InvokeActionMethodFilterAsynchronouslyRecursive>b__3d()
+   à System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass46.<InvokeActionMethodFilterAsynchronouslyRecursive>b__3f()
+   à System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   à System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass21.<>c__DisplayClass2b.<BeginInvokeAction>b__1c()
+   à System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass21.<BeginInvokeAction>b__1e(IAsyncResult asyncResult)

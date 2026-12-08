@@ -1,0 +1,49 @@
+﻿@model Ngdm.App.ViewModels.VMClause
+@using Ngdm.App.Extensions.Utils;
+
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+<div class="col-md-12" id="clauseListContainer">
+    @(Html.NeoMvcControls().NeoGrid<VMClause, string>
+    (
+    readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction
+    ,actions: ((NavigationContext)ViewBag.NavCtx).BtnActions
+    ,gridPageable:false
+    , gridHeight: 200
+    , gridSortable: true
+    ,serverOperations:false // peu de donnée donc intéressant côté perf (pas de soucis pour limite Json)
+    , gridFiltrable: false)
+    .Columns(columns =>
+    {
+        @*Numéro|<Type|<Sous-type|<Texte|>Cumuls|>Compteur
+        *@
+
+    columns.Bound(c => c.CLAU_ID).Title("Numéro").Width(150)
+    .ClientTemplate(NeoGridUtils.ClientTemplate_ID("CLAU_ID"));
+    columns.Bound(c => c.TYCT_CODE).Title("Type").Width(80);
+    columns.Bound(c => c.STCO_CODE).Title("Sous-type").Width(80);
+
+    columns.Bound(c => c.CLAU_TEXT).Title("Texte").Width(300);
+
+    @* Cumul *@
+        columns.Bound(c => c.CUMUL).Title(" Cumuls").Width(150)
+     //MCA : voir pk le ClientTemplate_NUMBER 
+     /*   .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("Cumuls"))*/;
+
+        columns.Bound(c => c.CPTR_ID).Title("Compteur").Width(150);
+
+    }).AutoBind(((EnumListMode)ViewBag.ListMode) != EnumListMode.ListClauseAffaireNav)
+    .Events(e => e.Change("SelectClauseAffaire"))
+
+    )
+
+</div>
+<div class="col-md-12 collapse" id="clauseAffaireDetail">
+    @{
+        Html.RenderPartial("Clause");
+    }
+</div>

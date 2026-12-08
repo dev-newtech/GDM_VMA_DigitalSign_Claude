@@ -1,0 +1,199 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportListTalentsEtMandats">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Filtres</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-5">
+                    <!--Langue-->
+                    <div class="col-md-12">
+                        <div class="col-md-2">
+                            <label class="control-label">Langue</label>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <select name="Langue" data-value-primitive="true" data-option-label="Tout"
+                                        data-role="dropdownlist" style="width:110%;margin-left: 22px;"
+                                        data-value-field="LANG_CODE" data-text-field="LANG_LIBE"
+                                        data-bind="source: langueDataSource, value: paramLangue"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Sport-->
+                    <div class="col-md-12">
+                        <div class="col-md-2">
+                            <label class="control-label">Sport</label>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <select name="Sport" data-value-primitive="true" data-option-label="Tout"
+                                        data-role="dropdownlist" style="width:110%;margin-left: 22px;"
+                                        data-value-field="SPOR_CODE" data-text-field="SPOR_LIBE"
+                                        data-bind="source: sportDataSource, value: paramSport"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Métier -->
+                    <div class="col-md-12">
+                        <div class="col-md-2">
+                            <label class="control-label">Métier</label>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <select name="Metier" data-value-primitive="true" data-option-label="Tout"
+                                        data-role="dropdownlist" style="width:110%;margin-left: 22px;"
+                                        data-value-field="METI_CODE" data-text-field="METI_LIBE"
+                                        data-bind="source: metierDataSource, value: paramMetier"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Sexe -->
+                    <div class="col-md-12">
+                        <div class="col-md-2">
+                            <label class="control-label">Sexe</label>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <select name="Metier" data-value-primitive="true" data-option-label="Tout"
+                                        data-role="dropdownlist" style="width:110%;margin-left: 22px;"
+                                        data-value-field="ItemCode" data-text-field="ItemLabel"
+                                        data-bind="source: sexeDataSource, value: paramSexe"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <!--Empty line-->
+                    <div class="col-md-12">
+                    </div>
+                    <!--Année de naissance-->
+                    <div class="col-md-12">
+                        <div class="col-md-6">
+                            <label class="control-label">Année de naissance</label>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <input data-role="numerictextbox" data-value-update="keyup" 
+                                       data-bind="value: paramAnneeNaissance" max="2500" min="1753" data-format="####" style="width:100%"
+                                       required data-required-msg="Année non valide">
+                            </div>
+                        </div>
+                    </div>
+                    <!--Min-->
+                    <div class="col-md-12">
+                        <div class="col-md-6">
+                            <label class="control-label" style="margin-top: 15px;">Taille en cm</label>
+                        </div>
+                        <div class="col-md-4" style="margin-left: -14px;">
+                            <div class="form-group">
+                                <label class="control-label">Min</label>
+                                <input data-role="numerictextbox" data-value-update="keyup" data-bind="value: paramTailleMin,events:{change:tailleMinChanged}" min="0"  data-format="#" style="width:70%">
+                            </div>
+                        </div>
+                    </div>
+                    <!--Max-->
+                    <div class="col-md-12">
+                        <div class="col-md-6">
+                        </div>
+                        <div class="col-md-4" style="margin-left: -15px;">
+                            <div class="form-group">
+                                <label class="control-label">Max</label>
+                                <input data-role="numerictextbox" data-value-update="keyup" data-bind="value: paramTailleMax,enabled:isMaxValueEnabled" min="0" data-format="#" style="width:70%">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="form-horizontal">
+        <div class="col-md-6">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h5 class="panel-title">Tri</h5>
+                </div>
+                <div class="panel-body">
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <input type="radio" name="paramTri" id="triParIdentifiant" class="k-radio" value="0" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="triParIdentifiant">Par identifiant</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <input type="radio" name="paramSensTri" id="triAscendant" class="k-radio" value="0" data-bind="checked: paramSensTri" />
+                                <label class="k-radio-label" for="triAscendant">Ascendant</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <input type="radio" name="paramTri" id="triParPseudonyme" class="k-radio" value="1" data-bind="checked: paramTri" />
+                                <label class="k-radio-label" for="triParPseudonyme">Par pseudonyme</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <input type="radio" name="paramSensTri" id="triDescendant" class="k-radio" value="1" data-bind="checked: paramSensTri" />
+                                <label class="k-radio-label" for="triDescendant">Descendant</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h5 class="panel-title">Commentaire</h5>
+                </div>
+                <div class="panel-body">
+                    <div class="col-md-12">
+                        <div class="form-group checkbox-inline" style="padding-left: 20px;">
+                            <div class="form-group">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="paramCommentaireTalent" name="paramCommentaireTalent"
+                                       data-bind="checked: paramCommentaireTalent"
+                                       type="checkbox">
+                                <label class="k-checkbox-label" for="paramCommentaireTalent">Commentaire Talent</label>
+                                <input name="paramCommentaireTalent" type="hidden">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group checkbox-inline" style="padding-left: 20px;">
+                            <div class="form-group">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="paramCommentaireMandat" name="paramCommentaireMandat"
+                                       data-bind="checked: paramCommentaireMandat"
+                                       type="checkbox">
+                                <label class="k-checkbox-label" for="paramCommentaireMandat">Commentaire Mandat</label>
+                                <input name="paramCommentaireMandat" type="hidden">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:30%" onclick="bindReportListTalentsEtMandatsViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReportCrystal}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+</div>

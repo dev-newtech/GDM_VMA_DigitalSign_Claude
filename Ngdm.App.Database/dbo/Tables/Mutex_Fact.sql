@@ -1,0 +1,4 @@
+﻿CREATE TABLE [dbo].[Mutex_Fact] (
+    [MUTE_FACT_ID] NUMERIC (18) IDENTITY (1, 1) NOT NULL
+);
+

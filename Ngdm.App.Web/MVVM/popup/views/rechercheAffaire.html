@@ -1,0 +1,43 @@
+﻿<div class="k-content" id="panelRechercheAffaire">
+    <div class="panel">
+
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+
+                    <div class="form-group">
+
+                        <label class="control-label col-md-8">Tapez votre recherche et cliquer sur valider</label>
+
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-4">N° Facture comm</label>
+                        <div class="col-md-4">
+                            <input data-role="numerictextbox"
+                                   data-format="#"
+                                   data-decimals="0"
+                                   data-bind="value: numeroFactureComm, events:{change:editFactCom}"
+                                   style="width:100%;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-4">N° Facture Talent</label>
+                        <div class="col-md-4">
+                            <input data-role="numerictextbox"
+                                   data-format="#"
+                                   data-decimals="0"
+                                   data-bind="value: numeroFactureTalent, events:{change:editFactTal}"
+                                   style="width:100%;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+        <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+            <button data-bind="click: valider" class="k-button k-primary" tabindex="0">Valider</button>
+            <button data-bind="click: close" class="k-button k-default" tabindex="1">Annuler</button>
+        </div>
+    </div>
+

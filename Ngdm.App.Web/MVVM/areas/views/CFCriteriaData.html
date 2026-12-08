@@ -1,0 +1,246 @@
+﻿<div class="container-fluid" id="divCFCriteriaData">
+    <div class="panel panel-primary">
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-horizontal">
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <select name="Type_Facture_Data" data-role="dropdownlist"
+                                        data-value-primitive="true"
+                                        data-bind="source: TypeFactureListDataSource, value:CFData.Type_Facture_Data,
+                                 events: {change: onChangeTypeFacture}"
+                                        style="width: 80%; "></select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <select name="Annee_Data" data-role="dropdownlist"
+                                        data-value-primitive="true"
+                                        data-option-label="Choisissez une année"
+                                        data-bind="source: AnneeListDataSource, value: CFData.Annee_Data,enabled: isCboAnneeEditable,
+                                events: {change: refreshGridCF}"
+                                        style="width:80%"></select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <select name="Mois_Data" data-role="dropdownlist"
+                                    data-value-primitive="true"
+                                    data-option-label="Choisissez un mois"
+                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                    data-bind="source: MoisListDataSource, value: CFData.Mois_Data,enabled: isCboMoisEditable,
+                            events: {change: refreshGridCF}"
+                                    style="width:80%"></select>
+                        </div>
+                        <div class="col-md-2">
+                            <select name="Categorie_Data" data-role="dropdownlist"
+                                    data-value-primitive="true"
+                                    data-option-label="Tous"
+                                    data-bind="source: CategorieListDataSource, value:CFData.Categorie_Data,
+                            events: {change: onChangeCF_Categorie}"
+                                    style="width: 80%; "></select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <input data-role="autocomplete"
+                                   data-placeholder="Tous"
+                                   data-value-primitive="false"
+                                   data-text-field="ItemLabel"
+                                   data-bind="value: CFData.ItemFilter_Data,
+                           source: ListFiltreDataSource,
+                           enabled:isListFiltreEnabled,
+                           events: {change: OnChangeListFilterData}"
+                                   style="width: 80%;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-horizontal">
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <select name="Facture_Reglee" data-role="dropdownlist"
+                                        data-value-primitive="true"
+                                        data-value-field="value" data-text-field="libelle"
+                                        data-bind="source: RegleeListDataSource, value:CFData.Reglee,
+                                 events: {change: refreshGridCF}"
+                                        style="width: 90%; "></select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <input data-role="autocomplete"
+                                   data-placeholder="Choisissez une affaire"
+                                   data-text-field="ItemLabel"
+                                   data-bind="value: CFData.Affa_Id_Data,
+                              source: ListAffaireDataSource,
+                            events: {change: refreshGridCF}"
+                                   style="width: 80%;" />
+                        </div>
+
+                        <div class="col-md-2">
+                            <select name="TypeEch_Data" data-role="dropdownlist"
+                                    data-value-primitive="true"
+                                    data-option-label="Tous"
+                                    data-bind="source: typeEcheanceDataSource, value:CFData.TypeEch_Data, events: {change: refreshGridCF}"
+                                    style="width: 80%; "></select>
+                        </div>
+                        <div class="col-md-1">
+                            <div class="form-group">
+                                <div class="col-md-7">
+                                    <label class="control-label">Prolongation</label>
+                                </div>
+                                <div class="col-md-1 control-label">
+                                    <!--<input type="checkbox"
+                data-val="true"
+                data-bind="checked: CFData.Prologation_Data,events: {click: refreshGridCF}" />-->
+                                    <input class="k-checkbox"
+                                           data-val="true"
+                                           id="Prologation_Data" name="Prologation_Data"
+                                           data-bind="checked: CFData.Prologation_Data,events: {change: refreshGridCF}"
+                                           type="checkbox">
+                                    <label class="k-checkbox-label" for="Prologation_Data"></label>
+                                    <input name="Prologation_Data" type="hidden">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <div class="col-md-4">
+                                    <label class="control-label pull-right">Logo</label>
+                                </div>
+                                <div class="col-md-1 control-label">
+                                    <input class="k-checkbox" type="checkbox"
+                                           id="logo_Data" name="logo_Data"
+                                           data-bind="checked: CFData.Logo_Data,enabled:isLogoDataEnabled" />
+                                    <label class="k-checkbox-label" for="logo_Data"></label>
+                                    <input name="logo_Data" type="hidden">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- MCA  03/07/2018 -> vu avec sst : attente de validation de nouredine -->
+                        <!--<div class="col-md-2">
+        <div class="form-group">
+            <div class="col-md-4">
+                <label class="control-label pull-right">Toutes</label>
+            </div>
+            <div class="col-md-1 control-label">
+                <input class="k-checkbox" type="checkbox"
+                       id="Toutes_Data" name="Toutes_Data"
+                       data-bind="checked: CFData.Toutes_Data" />
+                <label class="k-checkbox-label" for="Toutes_Data"></label>
+                <input name="logo_Data" type="hidden">
+            </div>
+        </div>
+    </div>-->
+                    </div>
+
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-horizontal">
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Date début:</label>
+                                <div class="col-md-6">
+                                    <input data-role="datepicker"
+                                           data-bind="value: CFData.Date_Debut_Data,events: { change: refreshGridCF }"
+                                           style="width:100%" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label class="control-label col-md-3">Date Fin:</label>
+                                <div class="col-md-6">
+                                    <input data-role="datepicker"
+                                           data-bind="value: CFData.Date_Fin_Data,events: { change: refreshGridCF }"
+                                           style="width:100%" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-1">
+                            <div class="form-group">
+                                <button data-role="button"
+                                        data-icon="refresh"
+                                        data-bind="events: { click: fnCFDataInitDate }">
+                                    Init Date
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-1">
+                            <div class="form-group">
+                                <button data-role="button"
+                                        data-icon="print"
+                                        data-bind="events: { click: fnImprimerChronoFacture }">
+                                    Imprimer
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <button data-role="button"
+                                        data-icon="email"
+                                        data-bind="events: { click: fnMailChronoFacture }">
+                                    Recevoir par mail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div id="gridCFCritere" data-role="grid"
+                 data-columns='[
+             { "field" : "NUM_FACTURE","footerTemplate":"Totaux","title" : "N°Facture","width": 100, "filterable": {extra: false, operators: {string: { contains: "Contains"}},messages:{ info: "Facture numéro:"}}},
+             { "field" : "DATE_EDITION","title" : "Date Em","width": 90, "filterable":false , "format": "{0:dd/MM/yyyy}" },
+             { "field" : "AFFA_ID","title" : "ID Affaire","width": 100 , "filterable": {extra: false, operators: {number: { contains: "Contains"}},messages:{ info: "Affaire numéro:"}}},
+             { "field" : "NOMPREN_TALE","title" : "Nom Talent","width": 180 , "filterable": {extra: false, operators: {string: { contains: "Contains"}},messages:{ info: "Nom du Talent:"}}},
+             { "field" : "DATE_ECHEANCE","title" : "Date Ech","width": 90 , "filterable":false ,"format": "{0:dd/MM/yyyy}"},
+             { "field" : "ECHE_LIBE","title" : "Lib Echeance.", "width": 180 , "filterable":false },
+             { "field" : "AFFA_LIBE","title" : "Lib Affaire" ,"width": 150 , "filterable": {extra: false, operators: {string: { contains: "Contains"}},messages:{ info: "Affaire libellé :"}}},
+             { "field" : "MONTANT_HT","title" : "Mont HT","width": 120 ,
+                "template" : "#= CFColumnTemplate(MONTANT_HT)#",
+                "footerTemplate":"#=kendo.toString(data.MONTANT_HT ? data.MONTANT_HT.sum : 0, \"C\")#", "filterable":false  },
+             { "field" : "TVA", "title" : "TVA","width": 120,
+                "template" : "#= CFColumnTemplate(TVA)#",
+                "footerTemplate":"#=kendo.toString(data.TVA ? data.TVA.sum : 0, \"C\")#", exportAlignment: "right","filterable":false  },
+            { "field" : "MONTANT_TTC","title" : "Mont TTC", "width": 120,"filterable":false ,
+                "template" : "#= CFColumnTemplate(MONTANT_TTC)#",
+                "footerTemplate" :"#=kendo.toString(data.MONTANT_TTC ? data.MONTANT_TTC.sum : 0, \"C\")#"  }
+            ,{ "field" : "FA_STAT","title" : "FA_STAT", "width": 70, "filterable":false  }
+                 ]'
+                 data-bind="source: ListChronoFact_Datasource_Data,events: {excelExport: onExcelExportCF}"
+                 data-sortable="true"
+                 data-scrollable="true"
+                 data-resizable="true"
+                 data-editable="false"
+                 data-selectable="true"
+                 data-pageable="{ refresh: true, pageSizes: [10,20,50,100]  }"
+                 data-filterable="true"
+                 data-toolbar="[{name: 'excel', text: 'Export Excel'}]"
+                 data-excel="{fileName: 'ListeFactures.xlsx',filterable: true, allPages:true, proxyURL: '~/Navigation/Excel_Export_Save'}"
+                 style='height: 350px'>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<script>
+    function CFColumnTemplate(value) {
+        let stringHtml;
+        if (value < 0) {
+            stringHtml = "<span class='pull-right' style='color:red'>" + value + "</span>";
+        } else {
+            stringHtml = "<span class='pull-right'>" + value + "</span>";
+        }
+        return stringHtml;
+    }
+</script>

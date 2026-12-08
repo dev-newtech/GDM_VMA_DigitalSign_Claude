@@ -1,0 +1,298 @@
+﻿<div class="container">
+    <div id="CompteUtilisable">
+        <div class="form-group">
+            <div class="panel panel-primary">
+                <div class="panel-body">
+                    <div id="compteUtilsabletList" class="col-md-12">
+                        <div class="k-toolbar k-grid-toolbar">
+                            <div class="pull-right">
+                                <button data-bind="events{click:AjoutCompteUtil},enabled:isBtnGridToolbarEnabled" id="btnAjouterCompteUti" class="k-button">
+                                    <i class="fa fa-plus-circle">&nbsp;&nbsp;</i>Ajouter
+                                </button>
+                                <button data-bind="events{click:ModifCompteUtil},enabled:isBtnGridToolbarEnabled" id="btnModifierCompteUti" class="k-button">
+                                    <i class="fa fa-pencil">&nbsp;&nbsp;</i>Modifier
+                                </button>
+                                <button data-bind="events{click:confirmSuppressionCompteUtil},enabled:isBtnGridToolbarEnabled" id="btnSupprimerCompteUti" class="k-button">
+                                    <i class="fa fa-trash">&nbsp;&nbsp;</i>Supprimer
+                                </button>
+                                <div class="btn-menu-container" style="display: inline-block">
+                                    <ul data-role="menu" data-bind="events: { select: onSelectBtnList }">
+                                        <li>
+                                            Liste
+                                            <ul>
+                                                <li>Liste des comptes</li>
+                                                <li>Liste des banques</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="GridCompteUtilisable" data-role="grid"
+                             data-columns="[{ field: 'COUT_GENE',title : 'Numéro',width: 80,
+                                filterable: {extra: false, operators: {string: { contains: 'Contains'}},messages:{ info: 'Numero:'}}}
+                               ,{ field : 'COUT_LIBE',title : 'Libellé',width: 100, filterable:false }
+                               ,{ field : 'TYCO_CODE',title : 'Type Cpte',width: 80 , filterable:false }
+                               ,{ field : 'COUT_SIGL_MOTC',title : 'Mot clé/Sigle',width: 80 , filterable:false }
+                               ,{ field : 'COUT_SUPP',title : 'Supp',width: 20 , filterable:false}]"
+                             data-bind="source: ListCompteUtilisableDatasource,events: { change: onSelectCompteUti }"
+                             data-sortable="true"
+                             data-scrollable="false"
+                             data-resizable="true"
+                             data-editable="false"
+                             data-selectable="true"
+                             data-pageable="true"
+                             data-filterable="true"
+                             style='height: 210px'></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group col-md-12">
+            <div id="compteUtilsabletDetail" data-bind="visible: selectedCompte">
+
+                <div class="panel panel-primary" style="margin-top:20px">
+                    <div class="panel-heading">
+                        <div class="collapse navbar-collapse">
+                            <div class="nav navbar-nav">
+                                <h4>Données</h4>
+                            </div>
+                            <div class="nav navbar-btn pull-right">
+                                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                                        class="k-button" data-bind="events: { click: save }, enabled: isEditable">
+                                    <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                                </button>
+                                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                                        class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                                    <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-horizontal">
+                            <div class="col-md-10">
+                                <div class="form-group col-md-5">
+                                    <label class="text-right col-md-5 neoBlue">Numéro: </label>
+                                    <div class="col-md-7">
+                                        <input name="COUT_GENE" data-role="numerictextbox"
+                                               data-format="#"
+                                               data-decimals="0"
+                                               maxlength="11"
+                                               data-bind="value:selectedCompte.COUT_GENE,enabled: isEditable"
+                                               required data-required-msg="Le code compte utilisable est obligatoire"
+                                               style="width:100%" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group col-md-5">
+                                    <label class="text-right col-md-4 neoBlue">Sigle/Mot-Clé: </label>
+                                    <div class="col-md-7">
+                                        <input name="COUT_SIGL_MOTC" class="k-textbox neoRequiredFieldLabel"
+                                               data-bind="value:selectedCompte.COUT_SIGL_MOTC,enabled: isEditable"
+                                               required data-required-msg="Le sigle/mot-clé est obligatoire."
+                                               maxlength="11" style="width:100%" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-horizontal">
+                                <div class="col-md-10">
+                                    <div class="form-group">
+                                        <label class="text-right col-md-2 neoBlue">Libellé: </label>
+                                        <div class="col-md-7">
+                                            <input name="COUT_LIBE" class="k-textbox neoRequiredFieldLabel"
+                                                   data-bind="value:selectedCompte.COUT_LIBE,enabled: isEditable"
+                                                   required data-required-msg="Le libellé compte utilisable est obligatoire"
+                                                   maxlength="30" style="width:100%" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-horizontal">
+                                <div class="col-md-10">
+                                    <div class="form-group">
+                                        <label class="text-right col-md-2 neoBlue">Type Compte: </label>
+                                        <div class="col-md-5">
+                                            <select name="TYCO_CODE" data-value-primitive="true"
+                                                    style="width:100%" data-role="dropdownlist"
+                                                    required data-required-msg="Le type de compte utilisable est obligatoire"
+                                                    data-value-field="TYCO_CODE" data-text-field="TYCO_LIBE"
+                                                    data-bind="source: TypeCompteDataSource, value:selectedCompte.TYCO_CODE,events : { change : onChangeTypeCompte},enabled:isEditable"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-horizontal">
+                                <div class="col-md-10">
+                                    <label class="control-label col-md-2"></label>
+                                    <div class="col-md-5">
+                                        <div style="width:22%;float:left;text-align:center;">Banque</div>
+                                        <div style="width:22%;float:left;text-align:center;">Guichet</div>
+                                        <div style="width:40%;float:left;text-align:center;">Compte</div>
+                                        <div style="width:15%;float:left;text-align:center;">Clé</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-10">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-2">RIB: </label>
+                                        <div class="col-md-5">
+                                            <input data-role="numerictextbox"
+                                                   data-format="0000#"
+                                                   data-decimals="0"
+                                                   data-bind="value:selectedCompte.BANQUE,enabled: isTypeCompteBanque"
+                                                   maxlength="5"
+                                                   data-min="0" data-max="99999"
+                                                   id="BANQUE" name="BANQUE"
+                                                   style="width: 24%">
+                                            <input data-role="numerictextbox"
+                                                   data-format="0000#"
+                                                   data-decimals="0"
+                                                   data-bind="value:selectedCompte.GUICHET,enabled:isTypeCompteBanque"
+                                                   maxlength="5"
+                                                   data-min="0" data-max="99999"
+                                                   id="GUICHET"
+                                                   name="GUICHET" style="width: 24%">
+                                            <input class="k-textbox"
+                                                   data-bind="value:selectedCompte.COMPTE,enabled:isTypeCompteBanque"
+                                                   maxlength="11"
+                                                   id="COMPTE"
+                                                   name="COMPTE"
+                                                   style="width: 29%">
+                                            <input data-role="numerictextbox"
+                                                   data-format="0#"
+                                                   data-decimals="0"
+                                                   data-bind="value:selectedCompte.CLE,enabled:isTypeCompteBanque"
+                                                   maxlength="2"
+                                                   data-min="0" data-max="99"
+                                                   id="CLE" name="CLE" style="width: 19%">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-horizontal">
+                                <div class="col-md-10">
+                                    <div class="form-group">
+                                        <label class="text-right col-md-2">Nom: </label>
+                                        <div class="col-md-5">
+                                            <input name="COUT_BANC_NOM" class="k-textbox"
+                                                   data-bind="value:selectedCompte.COUT_BANC_NOM,enabled: isTypeCompteBanque"
+                                                   maxlength="30" style="width:100%" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-horizontal">
+                                <div class="col-md-10">
+                                    <div class="form-group">
+                                        <label class="text-right col-md-2">Adresse: </label>
+                                        <div class="col-md-5">
+                                            <input name="COUT_BANC_ADR1" class="k-textbox"
+                                                   data-bind="value:selectedCompte.COUT_BANC_ADR1,enabled: isTypeCompteBanque"
+                                                   maxlength="30" style="width:100%" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-horizontal">
+                                <div class="col-md-10">
+                                    <div class="form-group">
+                                        <label class="text-right col-md-2"></label>
+                                        <div class="col-md-5">
+                                            <input name="COUT_BANC_ADR2" class="k-textbox"
+                                                   data-bind="value:selectedCompte.COUT_BANC_ADR2,enabled: isTypeCompteBanque"
+                                                   maxlength="30" style="width:100%" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-horizontal">
+                                <div class="col-md-10">
+                                    <div class="form-group col-md-5">
+                                        <label class="text-right col-md-5">CP: </label>
+                                        <div class="col-md-7">
+                                            <input class="k-textbox"
+                                                   data-bind="value:selectedCompte.COUT_BANC_CP,enabled:isTypeCompteBanque"
+                                                   maxlength="5"
+                                                   id="COUT_BANC_CP"
+                                                   name="COUT_BANC_CP"
+                                                   style="width: 100%">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group col-md-5">
+                                        <label class="text-right col-md-4">Ville: </label>
+                                        <div class="col-md-7">
+                                            <input class="k-textbox"
+                                                   data-bind="value:selectedCompte.COUT_BANC_VILL,enabled:isTypeCompteBanque"
+                                                   maxlength="11"
+                                                   id="COUT_BANC_VILL"
+                                                   name="COUT_BANC_VILL"
+                                                   style="width: 100%">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-horizontal">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <div class="col-md-4">
+                                            <label class="control-label">Supprimé logiquement: </label>
+                                        </div>
+                                        <div class="col-md-1">
+                                            <input class="k-checkbox"
+                                                   data-val="true"
+                                                   id="COUT_SUPP" name="COUT_SUPP"
+                                                   data-bind="checked: selectedCompte.COUT_SUPP_BOOL,enabled: isEditable"
+                                                   type="checkbox">
+                                            <label class="k-checkbox-label" for="COUT_SUPP"></label>
+                                            <input name="COUT_SUPP" type="hidden">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="form-horizontal">
+                            <div class="col-md-10">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-6">Opérateur</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox" data-bind="value:selectedCompte.COUT_OPER_CODE"
+                                                   style="width:100%" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-6">Date de création</label>
+                                        <div class="col-md-6">
+                                            <input data-role="datepicker" data-bind="value: selectedCompte.COUT_DATE_CREA" disabled style="width:100%" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-6">Date de modification</label>
+                                        <div class="col-md-6">
+                                            <input data-role="datepicker" data-bind="value: selectedCompte.COUT_DATE_MODI" disabled style="width:110%" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

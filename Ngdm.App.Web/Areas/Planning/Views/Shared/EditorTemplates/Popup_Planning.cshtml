@@ -1,0 +1,60 @@
+﻿@using Ngdm.App.Enums.Core;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Core.RefData;
+@using Kendo.Mvc.UI;
+@model VMPlanning
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="form-horizontal">
+            <div class="col-md-6">
+
+
+                <div class="col-md-12">
+                    <div class="form-horizontal">
+                        <div class="col-md-4">
+                            @Html.NeoMvcControls().NeoCombo("Type", bindTo: RefDataUI.GetSelectList<VMType_Planning>(), expression: m => m.TYPL_CODE
+       , col_md: 12, label_col_md: 2, box_col_md: 6, width: 100, unity: "%", hasActionChange: true)
+
+                        </div>
+                        <div class="col-md-6">
+                            @{
+                                Html.RenderAction("DataItemSelection", "Navigation", new
+                                {
+                                    Area = "",
+                                    listMode = EnumListMode.Selector_AffairePlanning,
+                                    popupTitle = "Affaire : Sélection",
+                                    popupWidth = "1150px",
+                                    popupHeight = "600px",
+                                    selectionDisabled = false,
+                                    layout = EnumDataItemPickerLayout.OnlyId
+                                });
+                            }
+                        </div>
+                    </div>
+                </div>
+
+
+                @Html.NeoMvcControls().NeoEditor("Titre", m => m.PLAN_TITR, col_md: 12, label_col_md: 2, box_col_md: 6, width: 100, unity: "%", height: 80)
+                @Html.NeoMvcControls().NeoCombo("Catégorie d'oeuvre", bindTo: RefDataUI.GetSelectList<VMCategorie_Oeuvre>(), expression: m => m.CATE_OEUV_CODE
+       , col_md: 12, label_col_md: 2, box_col_md: 6, width: 100, unity: "%", hasActionChange: false)
+                @Html.NeoMvcControls().NeoFieldBox("Producteur", m => m.PLAN_PROD, col_md: 12, label_col_md: 2, box_col_md: 6, width: 100, unity: "%")
+
+            </div>
+            <div class="col-md-5">
+                @Html.NeoMvcControls().NeoFieldBox("Réalisateur", m => m.PLAN_REAL, col_md: 12, label_col_md: 3, box_col_md: 6, width: 100, unity: "%")
+                @Html.NeoMvcControls().NeoCombo("Activité", bindTo: RefDataUI.GetSelectList<VMActivite>(), expression: m => m.ACTI_CODE
+       , col_md: 12, label_col_md: 3, box_col_md: 6, width: 100, unity: "%", hasActionChange: false)
+                @Html.NeoMvcControls().NeoFieldBox("Auteur", m => m.PLAN_AUTE, col_md: 12, label_col_md: 3, box_col_md: 6, width: 100, unity: "%")
+                @Html.NeoMvcControls().NeoCombo("Chaine TV", bindTo: RefDataUI.GetSelectList<VMChaine>(), expression: m => m.CHAI_CODE
+       , col_md: 12, label_col_md: 3, box_col_md: 6, width: 100, unity: "%", hasActionChange: false)
+                @Html.NeoMvcControls().NeoFieldBox("Date sortie", m => m.PLAN_DATE_SORT, col_md: 12, label_col_md: 3, box_col_md: 6, width: 100, unity: "%")
+                @Html.NeoMvcControls().NeoFieldBox("Opér. modi.", m => m.PLAN_MODI_OPER_CODE, col_md: 12, label_col_md: 3, box_col_md: 6, width: 50, unity: "%", readOnly: true)
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        @(Html.NeoMvcControls().NeoEditor(" ", m => m.PLAN_COMM, width: 100, unity: "%", height: 90, col_md: 12, label_col_md: 1, box_col_md: 10))
+    </div>
+</div>

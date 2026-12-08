@@ -1,0 +1,54 @@
+﻿<div class="k-content" id="calculEntree">
+    <div class="panel">
+
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+
+                    <div class="form-group">
+
+                        <label class="control-label col-md-5">Cumul actuel des entrées</label>
+                        <div class="col-md-5">
+                            <input data-role="numerictextbox"
+                             data-format="n2" style="width:100%" data-bind="value: cumulActuel" disabled />
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="control-label col-md-5">Nombre d'entrées à ajouter</label>
+                        <div class="col-md-5">
+                            <input data-role="numerictextbox" data-value-update="keyup"
+                                           data-format="n2" style="width:100%" data-bind="value: valeurToAdd"/>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label class="control-label col-md-5">Nouveau Cumul des entrées</label>
+                        <div class="col-md-5">
+                            <input data-role="numerictextbox"
+                                           data-format="n2" style="width:100%" data-bind="value: nouveauCumul" disabled/>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="events:{click: annuler}" class="k-button k-default pull-right" tabindex="0" style="width:15%">Annuler</button>
+         <button data-bind="events:{click: valider}" class="k-button k-primary pull-right" tabindex="1" style="width:15%">Valider</button>
+       
+    </div>
+</div>
+

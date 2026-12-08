@@ -1,0 +1,31 @@
+﻿<div id="panelPurgePlanning">
+    <div class="alert alert-info" role="alert">
+        <!--<div class="col-md-12">-->
+        <h5>
+            Indiquez la date de purge des plannings (toutes sociétés).<br />
+            Les fiches plannings dont tous les engagements sont antérieurs à cette date seront supprimées.<br />
+            La date doit être antérieure à la date du jour<strong> d'au moins 6 mois.</strong>
+        </h5>
+        <!--</div>-->
+        <!--<div class="col-md-12">-->
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    Date:
+                </label>
+                <div class="col-md-3">
+                    <input name="DATE_PURGE" required data-required-msg="Date: Zone obligatoire"
+                           data-role="datepicker" data-bind="value: DATE_PURGE" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="click: purge" class="k-button k-primary" tabindex="0">Purger</button>
+        <button data-bind="click: close" class="k-button k-default" tabindex="1">Fermer</button>
+    </div>
+</div>
+

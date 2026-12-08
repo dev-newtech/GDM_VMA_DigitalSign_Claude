@@ -1,0 +1,82 @@
+﻿<div class="container-fluid" id="divCFCriteriaStat">
+    <div class="col-md-12">
+        <div class="form-horizontal">
+            <div class="col-md-10">
+                <div class="form-horizontal">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <select name="Type_Facture_Stat" data-role="dropdownlist"
+                                    data-value-primitive="true"
+                                    data-bind="source: TypeFactureListDataSource, value:CFStat.Type_Facture_Stat, events: {change: OnchangeTypeFactStat}"
+                                    style="width: 80%; "></select>
+
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-1">
+                                <label class="control-label">De</label>
+                            </div>
+                            <div class="col-md-8">
+                                <select name="Annee_Deb_Stat" data-role="dropdownlist"
+                                        data-value-primitive="true"
+                                        data-option-label="Année"
+                                        data-bind="source: AnneeListDataSource, value: CFStat.Annee_Deb_Stat,
+                                    events: {change: RefreshChartStat}"
+                                        style="width:80%"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-1">
+                                <label class="control-label">à</label>
+                            </div>
+                            <div class="col-md-8">
+                                <select name="Annee_Fin_Stat" data-role="dropdownlist"
+                                        data-value-primitive="true"
+                                        data-option-label="Année"
+                                        data-bind="source: AnneeFinStatListDataSource, value: CFStat.Annee_Fin_Stat,
+                                    events: {change: onChangeAnneFinStat}"
+                                        style="width:80%"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-1">
+                                <label class="control-label">Agent: </label>
+                            </div>
+                            <div class="col-md-8">
+                                <input data-role="autocomplete"
+                                       data-placeholder="Choisissez Agent"
+                                       data-value-primitive="false"
+                                       data-text-field="ItemLabel"
+                                       data-bind="value: CFStat.Agent_Stat,
+                                source: ListAgentDataSource,events: {change: RefreshChartStat}"
+                                       style="width: 80%;" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="form-horizontal">
+                <div id="CFStatChart" data-role="chart"
+                     data-theme="blueOpal"
+                     data-title="{color:'#0069a5'}"
+                     data-legend="{ position: 'bottom' }"
+                     data-auto-bind="false"
+                     data-series-defaults="{ type: 'column' }"
+                     data-series="[{ field: 'CA_HT'}]"
+                     data-category-axis="{field: 'X'}"
+                     data-bind="source: CFCritereStatDatasource"
+                     data-tooltip="{visible: true}"
+                     style="height: 400px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

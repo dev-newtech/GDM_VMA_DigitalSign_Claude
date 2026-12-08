@@ -1,0 +1,300 @@
+﻿<div class="k-content" id="panelReportlistRecapRevenus">
+    <div class="panel panel-default">
+        <!--<div class="panel-heading">
+            <h5 class="panel-title">Prolongations</h5>
+        </div>-->
+        <div class="panel-body">
+            <div class="col-md-12">
+                <label class="col-md-1 control-label">Date début :</label>
+                <div class="col-md-3">
+                    <input id="paramDateDebut" data-role="datepicker" data-bind="value: paramDateDebut" />
+                </div>
+                <label class="col-md-1 control-label">Date fin :</label>
+                <div class="col-md-3">
+                    <input data-role="datepicker" data-bind="value: paramDateFin" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h5 class="panel-title">Talents</h5>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label class="control-label">Tous les Talents</label>
+                            <div class="col-md-1">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="paramTousLesTalents" name="paramTousLesTalents"
+                                       data-bind="checked: paramTousLesTalents, events: { change: changeCheckTouslesTalent}" type="checkbox"><!--,enabled: triMajeurAgentIsEnabled"-->
+
+                                <label class="k-checkbox-label" for="paramTousLesTalents"></label>
+                                <input name="paramTousLesTalents" type="hidden">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-1">
+                                <label class="control-label">Talent</label>
+                            </div>
+                            <div id="SelectorTalentContainerId">
+                                <div class="col-md-2">
+                                    <input class="k-textbox" data-bind="value:TALE_ID,events:{change:getLiblleTalent}" id="TALE_ID" name="TALE_ID"
+                                            style="width:100%">
+                                </div>
+                                <div class="col-md-1">
+                                    <button data-bind="events:{click:selectTalent},enabled: triMajeurAgentIsEnabled" style="width: 40px" type="button"
+                                            data-role="button" class="k-button" role="button" aria-disabled="false"
+                                            tabindex="0">
+                                        ...
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-3" id="SelectorTalentContainerText">
+                                <input class="k-textbox input-disabled" data-bind="value:TALE_NOM"
+                                       readonly="readonly" style="width:190%">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h5 class="panel-title">Ayants droit</h5>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label class="control-label">Tous les Ayants droit</label>
+                            <div class="col-md-1">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="paramTousLesAyantsDroit" name="paramTousLesAyantsDroit"
+                                       data-bind="checked: paramTousLesAyantsDroit, events: { change: changeCheckTouslesAyantDroit}" type="checkbox"><!--,enabled: triMajeurAgentIsEnabled"-->
+
+                                <label class="k-checkbox-label" for="paramTousLesAyantsDroit"></label>
+                                <input name="paramTousLesAyantsDroit" type="hidden">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label">Ayant droit</label>
+                            </div>
+                            <div id="SelectorTalentContainerId">
+                                <div class="col-md-2">
+                                    <input class="k-textbox input-disabled" data-bind="value:AYAN_ID" id="AYAN_ID" name="AYAN_ID"
+                                           readonly="readonly" style="width:100%">
+                                </div>
+                                <div class="col-md-1">
+                                    <button data-bind="events:{click:selectAyantDroit}" style="width: 40px" type="button"
+                                            data-role="button" class="k-button" role="button" aria-disabled="false"
+                                            tabindex="0">
+                                        ...
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-3" id="SelectorAYANContainerText">
+                                <input class="k-textbox input-disabled" data-bind="value:AYANT_FULL_NAME"
+                                       readonly="readonly" style="width:170%">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h5 class="panel-title">tri majeur</h5>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-horizontal">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Tri majeur sur le comptable</label>
+                                    <div class="control-label col-md-1">
+                                        <input class="k-checkbox"
+                                               data-val="true"
+                                               id="triMajeurComptable" name="triMajeurComptable"
+                                               data-bind="checked: paramTriMajeurComptable,enabled:isTriComptableEnabled, events: { change: changeCheckTriComptable}"
+                                               type="checkbox">
+                                        <label class="k-checkbox-label" for="triMajeurComptable"></label>
+                                        <input name="triMajeurComptable" type="hidden">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Tri majeur sur l'agent</label>
+                                    <div class="control-label col-md-1">
+                                        <input class="k-checkbox"
+                                               data-val="true"
+                                               id="paramTriMajeurAgent" name="paramTriMajeurAgent"
+                                               data-bind="checked: paramTriMajeurAgent,enabled:isTriAgentEnabled, events: { change: changeCheckTriAgent}"
+                                               type="checkbox">
+                                        <label class="k-checkbox-label" for="paramTriMajeurAgent"></label>
+                                        <input name="paramTriMajeurAgent" type="hidden">
+                                    </div>
+                                </div>
+                   
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5">Comptable</label>
+                                        <div class="col-md-4">
+                                            <select data-role="dropdownlist" data-option-label="Tous"
+                                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                    data-bind="source: comptableDataSource,value:  paramComptable,enabled:isComboComptableEnabled"></select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-5">Agent</label>
+                                        <div class="col-md-4">
+                                            <select data-role="dropdownlist" data-option-label="Tous"
+                                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                    data-bind="source: agentInterneDataSource, value: paramAgent,enabled:isComboAgentEnabled"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h5 class="panel-title">Affaire</h5>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-horizontal">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Affaire</label>
+                                    <div class="col-md-3">
+                                        <input class="k-textbox input-disabled"
+                                               data-bind="value:AFFA_ID" id="AFFA_ID" name="AFFA_ID"
+                                               readonly="readonly" style="width:100%">
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button data-bind="enabled:isAffaireEnabled, events:{click:selectAffaireWithoutLab}" style="width: 40px" type="button"
+                                                data-role="button" class="k-button" role="button" aria-disabled="false"
+                                                tabindex="0">
+                                            ...
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+
+                                    <label class="control-label col-md-3">Récaputilation par affaire</label>
+
+                                    <div class="col-md-1 control-label">
+                                        <input type="radio" id="RecapParAffaire" class="k-radio" value="RecapParAffaire" data-bind="checked: paramRecapParAffaireEncaissement" />
+                                        <label class="k-radio-label" for="RecapParAffaire"></label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+
+                                    <label class="control-label col-md-3">Détail des encaissements</label>
+
+                                    <div class="col-md-1 control-label">
+                                        <input type="radio" id="DetailEncaissements" class="k-radio" value="DetailEncaissements" data-bind="checked: paramRecapParAffaireEncaissement" />
+                                        <label class="k-radio-label" for="DetailEncaissements"></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h5 class="panel-title">Modèles</h5>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-horizontal">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Salaire</label>
+                                    <div class="col-md-7">
+                                        <select data-role="dropdownlist"  data-value-primitive="true"
+                                                data-option-label="..."
+                                                data-value-field="MORE_ID" data-text-field="MORE_NOM_MODE"
+                                                data-bind="source: salaireDataSource, value: paramSalaire"style="width:90%"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Droits d'auteur</label>
+                                    <div class="col-md-7">
+                                        <select data-role="dropdownlist" data-value-primitive="true"
+                                                 data-option-label="..."
+                                                data-value-field="MORE_ID" data-text-field="MORE_NOM_MODE"
+                                                data-bind="source: droitAuteurDataSource, value: paramDroitAuteur"style="width:90%"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Indemnité transactionnelle</label>
+                                    <div class="col-md-7">
+                                        <select data-role="dropdownlist" data-value-primitive="true"
+                                                 data-option-label="..."
+                                                data-value-field="MORE_ID" data-text-field="MORE_NOM_MODE"
+                                                data-bind="source: indemniteDataSource, value: paramIndemnite"style="width:90%"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Produit financier</label>
+                                    <div class="col-md-7">
+                                        <select data-role="dropdownlist" data-value-primitive="true"
+                                                 data-option-label="..."
+                                                data-value-field="MORE_ID" data-text-field="MORE_NOM_MODE"
+                                                data-bind="source: produitFinanceDataSource, value: paramProduitFinancier"style="width:90%"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Redevances disque</label>
+                                    <div class="col-md-7">
+                                        <select data-role="dropdownlist" data-value-primitive="true"
+                                                 data-option-label="..."
+                                                data-value-field="MORE_ID" data-text-field="MORE_NOM_MODE"
+                                                data-bind="source: redevanceDisqueDataSource, value: paramredevanceDisque"style="width:90%"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Redevances mannequin</label>
+                                    <div class="col-md-7">
+                                        <select data-role="dropdownlist" data-value-primitive="true"
+                                                 data-option-label="..."
+                                                data-value-field="MORE_ID" data-text-field="MORE_NOM_MODE"
+                                                data-bind="source: mannequinDataSource, value: paramMannequin"style="width:90%"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Redevances autre</label>
+                                    <div class="col-md-7">
+                                        <select data-role="dropdownlist" data-value-primitive="true"
+                                                 data-option-label="..."
+                                                data-value-field="MORE_ID" data-text-field="MORE_NOM_MODE"
+                                                data-bind="source: autreDataSource, value: paramAutre"style="width:90%"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Vider les modéles</label>
+                                    <div class="col-md-7">
+                                        <input class="k-checkbox"
+                                               data-val="true"
+                                               id="paramInitModele" name="paramInitModele"
+                                               data-bind="checked: paramInitModele, events: { change: changeParamInitModele}" type="checkbox">
+
+                                        <label class="k-checkbox-label" for="paramInitModele"></label>
+                                        <input name="paramInitModele" type="hidden">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="events:{click: displayReportCrystal}" class="k-button k-primary" tabindex="0" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="1" style="width:30%">Annuler</button>
+    </div>
+</div>
+

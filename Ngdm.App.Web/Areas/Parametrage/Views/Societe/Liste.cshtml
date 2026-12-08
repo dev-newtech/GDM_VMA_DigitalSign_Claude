@@ -1,0 +1,31 @@
+﻿@model Ngdm.App.ViewModels.VMSociete
+@using Kendo.Mvc.UI;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+
+@Scripts.Render("~/Scripts/Areas/Parametrage/Societe.js")
+
+<div class="container-fluid">
+    <div class="row" id="talentList">
+        <h3>Liste des sociétés</h3>
+        @(Html.NeoMvcControls().NeoGrid<VMSociete, decimal>(sortWith: s => s.SOCI_ID, actions: new NeoButtonActions[] {NeoButtonActions.Visualiser,
+    NeoButtonActions.Modifier, NeoButtonActions.Ajouter, NeoButtonActions.Enregistrer, NeoButtonActions.Annuler }, pageSize: 10, gridHeight: 250)
+        .Columns(columns =>
+        {
+            columns.Bound(p => p.SOCI_ID).Sortable(true).Title("Id").Width(7);
+            columns.Bound(p => p.SOCI_CODE).Title("Code").Width(7);
+            columns.Bound(p => p.SOCI_LIBE).Title("Libellé").Width(15);
+            columns.Bound(p => p.SOCI_TYPE_COMP).Title("Mode Compta").Width(7);
+            columns.Bound(p => p.SOCI_MONT_SIGN).Title("Signe").Width(7);
+            columns.Bound(p => p.SOCI_REPE_TALE).Title("Rép. Talent").Width(7);
+            columns.Bound(p => p.SOCI_REPE_AGEN).Title("Rép. Agent").Width(7);
+            columns.Bound(p => p.SOCI_REPE_AYAN).Title("Rép. Ayant droit").Width(7);
+        }))
+    </div>
+    <hr />
+    <div class="row">
+        <div id="SocieteDetails">
+            
+        </div>
+    </div>
+</div>

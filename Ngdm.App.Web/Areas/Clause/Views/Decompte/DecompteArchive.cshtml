@@ -1,0 +1,70 @@
+﻿<div class="form-horizontal" id="DossierArchiveDecView">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label class="control-label col-md-3">Index </label>
+            <div class="col-md-4">
+                <input class="k-textbox" data-bind="value: DOSS_RANG" disabled
+                       style="width:50%" autocomplete="off"/>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-10">
+        <div class="col-md-5">  
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Classement</h6>
+                </div>
+                <div class="panel-body">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Classeur</label>
+                            <div class="col-md-7">
+                                 <select name="CLASS_CODE" data-role="dropdownlist"
+                                    data-value-primitive="true"
+                                    data-value-field="CLASS_ID" data-text-field="CLASS_CODE"
+                                    data-bind="source: typeClasseurListDataSource, value: CLASS_ID"disabled
+                                    style="width:100%"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Date de classement</label>
+                            <div class="col-md-7">
+                                <input name="DOSS_RANG_DATE" data-role="datepicker"
+                                       data-bind="value: DOSS_RANG_DATE" disabled
+                                       style="width:80%;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Date dernier décompte</label>
+                            <div class="col-md-7">
+                                <input name="DateDernierDecompte" data-role="datepicker"
+                                       data-bind="value: DateDernierDecompte" disabled
+                                       style="width:80%;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Commentaires :</label>
+                            <div class="col-md-7">
+                                <textarea name="Texte" rows="6" class="k-textbox"
+                                          data-bind="value: DOSS_RANG_MOUV" disabled
+                                          maxlength="500" style="width:80%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <div class="col-md-offset-4">
+                    <button style="width: 250px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: previewArchiveFolderDec }, enabled: isBtnArchiveDecEnabled">
+                        <i class="fa fa-archive"> Archive Numérique</i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

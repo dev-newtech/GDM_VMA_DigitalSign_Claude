@@ -1,0 +1,32 @@
+﻿@using Ngdm.App.Core.Navigation;
+
+@{
+    Layout = "~/Views/Shared/TabAreas.cshtml";
+}
+
+@section  sidebarMenus{
+    <ul area="GestionArchives_Talent">
+        <li><a href="#TabGDATalentList"><i class="fa fa-list"></i><span class="menu-text">Liste</span></a></li>
+        <li><a href="#TabGDATalentAffaire"><i class="fa fa-window-restore"></i><span class="menu-text">Doss. Affaire</span></a></li>
+        <li><a href="#TabGDATalentMandat"><i class="fa fa-newspaper-o"></i><span class="menu-text">Doss. Mandat</span></a></li>
+    </ul>
+
+}
+
+@section  mainContent {
+    <div class="tab-content" id="TabGDATalentList">
+        <div class="col-md-12" id="talentList">
+            @{
+                Html.RenderAction("List", "GDATalent");
+            }
+        </div>
+    </div>
+    <div class="tab-content" id="TabGDATalentAffaire">
+        <div class="col-md-12" id="docAffaireList">
+        </div>
+    </div>
+    <div class="tab-content" id="TabGDATalentMandat">
+        <div class="col-md-12" id="docMandatList">
+        </div>
+    </div>
+}

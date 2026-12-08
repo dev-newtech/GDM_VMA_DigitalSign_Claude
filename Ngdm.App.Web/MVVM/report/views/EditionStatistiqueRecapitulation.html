@@ -1,0 +1,153 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportEditionStatistiqueRecapitulation">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-4 neoBlue">Année de récapittlation</label>
+                        <div class="control-label col-md-2">
+                            <input data-role="numerictextbox"
+                                   data-format="#"
+                                   data-min="1990"
+                                   data-max="9999"
+                                   name="paramAnnee"
+                                   required data-msg-required="Veuillez saisir une année de récapitulation"
+                                   data-bind="value: paramAnnee, events: {change: setYearData}"
+                                   style="width:100%;">
+                        </div>
+                        <div class="col-md-2 control-label">
+                            <label class="control-label" data-bind="text: yearLabel"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5 class="panel-title">Option</h5>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <input type="radio"
+                                       id="FACTURATIONS"
+                                       class="k-radio"
+                                       value="FACTURATIONS"
+                                       data-bind="checked: paramOption" />
+                                <label class="k-radio-label" for="FACTURATIONS">Facturations</label>
+                            </div>
+                            <div class="form-group">
+                                <input class="k-checkbox"
+                                       id="paramEditionFormatComptable"
+                                       name="paramEditionFormatComptable"
+                                       data-val="true"
+                                       data-bind="checked: paramEditionFormatComptable"
+                                       type="checkbox">
+                                <label class="k-checkbox-label" for="paramEditionFormatComptable">Edition au format comptable</label>
+                                <input name="paramEditionFormatComptable" type="hidden">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <input type="radio"
+                                       id="ENCAISSEMENTS"
+                                       class="k-radio"
+                                       value="ENCAISSEMENTS"
+                                       data-bind="checked: paramOption" />
+                                <label class="k-radio-label" for="ENCAISSEMENTS">Encaissements</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5 class="panel-title">Agent</h5>
+            </div>
+            <div class="panel-body">
+
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <input type="radio"
+                                   id="TOUS"
+                                   class="k-radio"
+                                   value="TOUS"
+                                   data-bind="checked: paramAgent,enabled:isEtatSynthese" />
+                            <label class="k-radio-label" for="TOUS">Tous</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="radio"
+                                   id="SEULEMENT"
+                                   class="k-radio"
+                                   value="SEULEMENT"
+                                   data-bind="checked: paramAgent,enabled:isEtatSynthese" />
+                            <label class="k-radio-label" for="SEULEMENT">Seulement</label>
+                            <select data-role="dropdownlist" data-option-label="Tous" data-value-primitive="true"
+                                    data-value-field="Value" data-text-field="Value"
+                                    data-bind="source: agentDataSource,value:  paramAgentCode,enabled:isSeuelentChecked"></select>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5 class="panel-title">Etats de synthèse</h5>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+                        <div class="col-md-7 ">
+                            <div class="form-group">
+                                <input type="radio" id="SANS_SYNTHESE" class="k-radio" value="SANS_SYNTHESE" data-bind="checked: paramEtatSynthese" />
+                                <label class="k-radio-label" for="SANS_SYNTHESE">Sans les états de synthèse</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+                        <div class="col-md-7 ">
+                            <div class="form-group">
+                                <input type="radio" id="AVEC_SYNTHESE" class="k-radio" value="AVEC_SYNTHESE" data-bind="checked: paramEtatSynthese" />
+                                <label class="k-radio-label" for="AVEC_SYNTHESE">Avec les états de synthèse</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+                        <div class="col-md-7 ">
+                            <div class="form-group">
+                                <input type="radio" id="UNIQUEMENT_SYNTHESE" class="k-radio" value="UNIQUEMENT_SYNTHESE" data-bind="checked: paramEtatSynthese" />
+                                <label class="k-radio-label" for="UNIQUEMENT_SYNTHESE">Uniquement les états de synthèse</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="badge-danger text-center" style="color:white" data-bind="text:validationMessage, visible:validationMessage">
+            </div>
+        </div>
+        <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+            <button type="button" class="k-button" tabindex="0" style="width:25%" onclick="bindReportEditionStatistiqueRecapitulation();">Défaut</button>
+            <button data-bind="events:{click: displayReportCrystal}" class="k-button k-primary" tabindex="1" style="width:25%">Valider</button>
+            <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:25%">Annuler</button>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,26 @@
+﻿@using Ngdm.App.Enums.Core;
+
+@{
+    Layout = "~/Views/Shared/TabAreas.cshtml";
+}
+
+@section  sidebarMenus
+    {
+    <ul area="Clause">
+        <li><a href="#TabClauseListe"><i class="fa fa-list"></i><span class="menu-text">Liste</span></a></li>
+      
+     </ul>
+}
+@section  mainContent {
+
+    <div class="tab-content" id="TabClauseListe">
+
+        @*Clause *@
+        <div class="col-md-12">
+            @{
+                Html.RenderAction("List", "Clause");
+            }
+        </div>
+    </div>
+}
+

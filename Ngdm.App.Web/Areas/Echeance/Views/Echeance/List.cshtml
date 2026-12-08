@@ -1,0 +1,305 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMEcheance
+@{
+    // Écran Échéances (encaissées, non soldées, reprises en attente) : nouveau design, sans changer la hauteur de la
+    // grille ni la pagination. Les échéances affichées dans d'autres écrans (affaire, talent, œuvre…) ne changent pas.
+    EnumListMode modeEcheance = (EnumListMode)ViewBag.ListMode;
+    bool design = modeEcheance == EnumListMode.ListEcheanceEncaisses
+        || modeEcheance == EnumListMode.ListEcheanceNonSoldees
+        || modeEcheance == EnumListMode.ListEcheanceRepriseAttente;
+    // Les gabarits appellent des fonctions JavaScript définies avant la grille (aucune condition dans le gabarit Kendo).
+    Func<string, string> tplTexte = champ => "#: ecTexte(data." + champ + ") #";
+    Func<string, string> tplCode = champ => "#= ecCode(data." + champ + ") #";
+}
+@if (design)
+{
+    <style>
+        /* Nouveau design de la liste des échéances (écran Échéances uniquement), même habillage que les autres listes.
+           La hauteur de la grille et la pagination ne changent pas. Toutes les colonnes, tous les filtres, les boutons,
+           le regroupement et les totaux de GDM sont conservés. */
+        .ec-design .k-grid { border: 1px solid #e3e8ee; border-radius: 8px; overflow: hidden; background: #fff; }
+
+        /* Barre d'outils : nombre d'échéances, boutons GDM */
+        .ec-design .k-grid-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e3e8ee; }
+        .ec-design .ec-compte { color: #5f6b7a; order: 1; }
+        .ec-design .k-grid-toolbar > .pull-right { order: 2; float: none; margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .ec-design .k-grid-toolbar .k-button { border: 1px solid #e3e8ee; background: #fff; color: #1b2430; border-radius: 6px; padding: 5px 12px; box-shadow: none; }
+        .ec-design .k-grid-toolbar .k-button:hover { background: #f2f6fb; }
+        .ec-design .k-grid-toolbar .k-button[btn-action-id="Visualiser"] { background: #2f6db0; border-color: #2f6db0; color: #fff; }
+        .ec-design .k-grid-toolbar .k-button[btn-action-id="Visualiser"]:hover { background: #285e98; }
+
+        /* Filtres actifs (bandeau masqué quand aucun filtre n'est posé) */
+        .ec-design .ec-barre { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: #f8fafc; border-bottom: 1px solid #e3e8ee; }
+        .ec-design .ec-barre[hidden] { display: none; }
+        .ec-design .ec-filtres { display: flex; gap: 6px; flex-wrap: wrap; }
+        .ec-design .ec-filtre { display: inline-flex; align-items: center; gap: 4px; background: #e8f0fa; color: #1c4a80; border: 1px solid #2f6db0; border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 13px; }
+        .ec-design .ec-filtre button { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0 6px; font-size: 13px; }
+
+        /* En-têtes de colonnes */
+        .ec-design .k-grid-header th.k-header { background: #fff; color: #5f6b7a; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; border-color: #e3e8ee; }
+        .ec-design .k-grid-header th.k-header .k-link { color: inherit; }
+        .ec-design .k-grid-header .k-grid-filter { border-radius: 4px; }
+        .ec-design .k-grid-header .k-grid-filter.k-state-active { background: #2f6db0; }
+        .ec-design .k-grid-header .k-grid-filter.k-state-active .k-icon { filter: brightness(0) invert(1); }
+
+        /* Lignes d'échéances (hors lignes de groupe et sous-totaux) : survol, sélection en bleu clair avec liseré */
+        /* Espacement des lignes d'origine : la grille a une hauteur fixe, des lignes plus hautes feraient apparaître un défilement */
+        .ec-design .k-grid-content tr:not(.k-grouping-row):not(.k-group-footer) > td { border-color: #e3e8ee; color: #1b2430; background: #fff; }
+        .ec-design .k-grid-content tr:not(.k-grouping-row):not(.k-group-footer):hover > td { background: #f2f6fb; }
+        .ec-design .k-grid-content tr.k-state-selected { background: #e8f0fa !important; color: #1b2430; }
+        .ec-design .k-grid-content tr.k-state-selected > td { background: #e8f0fa !important; color: #1b2430 !important; }
+        .ec-design .k-grid-content tr.k-state-selected > td:first-of-type { box-shadow: inset 3px 0 0 #2f6db0; }
+
+        /* Regroupement : ligne de groupe, sous-totaux de groupe, totaux en bas de grille */
+        .ec-design .k-grouping-row td { background: #f4f6f9; color: #1b2430; font-weight: 600; border-color: #e3e8ee; }
+        .ec-design .k-group-footer td { background: #f8fafc; border-color: #e3e8ee; font-weight: 600; }
+        .ec-design .k-footer-template td,
+        .ec-design .k-grid-footer { background: #f4f6f9; border-color: #e3e8ee; font-weight: 600; }
+
+        /* Contenu des cellules : Type et Rémun. en badges */
+        .ec-design td .pull-right { float: none !important; }
+        .ec-design .ec-code { display: inline-block; min-width: 26px; background: #e8f0fa; color: #1c4a80; border-radius: 4px; font-size: 11px; font-weight: 700; padding: 3px 6px; text-align: center; }
+        .ec-design .k-grid-content tr.k-state-selected .ec-code { background: #cfe0f5; }
+
+        /* Pagination */
+        .ec-design .k-pager-wrap { background: #fff; border-top: 1px solid #e3e8ee; padding: 8px 12px; color: #5f6b7a; }
+        .ec-design .k-pager-numbers .k-state-selected { background: #2f6db0; border-color: #2f6db0; color: #fff; border-radius: 6px; }
+        .ec-design .k-pager-numbers .k-link { border-radius: 6px; }
+    </style>
+}
+<script>
+    // Affichage des cellules de la liste des échéances (gabarits de colonnes). Le texte est toujours encodé.
+    function ecTexte(v) { return v === null || v === undefined ? "" : v; }
+    function ecCode(v) { return v ? "<span class=\"ec-code\">" + kendo.htmlEncode(v) + "</span>" : ""; }
+</script>
+<div class="col-md-12 @(design ? "ec-design" : "")" id="echeanceListContainer">
+
+    @{
+        Html.RenderAction("SearchCriteria", "Echeance", new { listMode = ViewBag.ListMode });
+    }
+
+    @(Html.NeoMvcControls().NeoGrid<VMEcheance, decimal>(sortWith: null, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+                        actions: ((NavigationContext)ViewBag.NavCtx).BtnActions
+                         , listMode: ((EnumListMode)ViewBag.ListMode)
+                        , pageSize: 9, gridPageable: (EnumListMode)ViewBag.ListMode != EnumListMode.ListEcheanceAffaire
+                        && (EnumListMode)ViewBag.ListMode != EnumListMode.ListEcheanceTalent,
+                        gridSortable: true, gridFiltrable: true)
+                                      .Columns(columns =>
+                                      {
+                                          columns.Bound(p => p.ECHE_ID).Title("ID Echéance").Hidden()
+                                           .ClientTemplate(NeoGridUtils.ClientTemplate_ID("ECHE_ID"));
+                                          columns.Bound(p => p.AFFA_ID).Sortable(true).Title("Affaire").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("AFFA_ID"))
+                                          .ClientFooterTemplate("<div class=\"neoTextRedSummary text-right\">Totaux</div>")
+                                          .Filterable(filter =>
+                                          {
+                                              filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                              .Messages(messages => messages.Info("Code Affaire :").Filter("Appliquer").Clear("Annuler"));
+                                          });
+                                          columns.Bound(p => p.CONT_ID).Title("Contract.").Width(70)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("CONT_ID"))
+                                          .Filterable(filter =>
+                                          {
+                                              filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                              .Messages(messages => messages.Info("Cod. contract :").Filter("Appliquer").Clear("Annuler"));
+                                          });
+                                          columns.Bound(p => p.ECHE_LIBE).Title("Libellé").Width(180).Filterable(false);
+                                          columns.Bound(p => p.CONTRACTANT_NOM).Title("Nom contract.").Width(110)
+                                             .Filterable(filter =>
+                                             {
+                                                 filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                                                 .Messages(messages => messages.Info("Nom contract :").Filter("Appliquer").Clear("Annuler"));
+                                             });
+
+                                          columns.Bound(p => p.TALE_ID).Title("Talent").Width(70)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("TALE_ID"))
+                                             .Filterable(filter =>
+                                             {
+                                                 filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                                 .Messages(messages => messages.Info("Cod. talent :").Filter("Appliquer").Clear("Annuler"));
+                                             });
+
+                                          columns.Bound(p => p.TALENT_FULL_NAME).Title("Nom talent.").Width(100)
+                                             .Filterable(filter =>
+                                             {
+                                                 filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                                                 .Messages(messages => messages.Info("Nom talent :").Filter("Appliquer").Clear("Annuler"));
+                                             });
+
+
+                                          columns.Bound(p => p.ECHE_RANG).Title("Rg.").Width(40)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("ECHE_RANG")).Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_TYPE).Title("Type").Width(design ? 60 : 45).HtmlAttributes(new { @class = "text-center" }).Filterable(false)
+                                          .ClientTemplate(design ? tplCode("ECHE_TYPE") : tplTexte("ECHE_TYPE"));
+                                          columns.Bound(p => p.ECHE_DATE).Title("Dat.Ech.").Width(80)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("ECHE_DATE")).Filterable(false);
+                                          columns.Bound(p => p.ECHE_FARE_STAT).Title("Tal.").Width(50).Filterable(false);
+                                          columns.Bound(p => p.ECHE_TALE_MONT).Title("Tal. brut").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("ECHE_TALE_MONT"))
+                                          .ClientGroupFooterTemplate("<div class=\"neoTextBlue text-right\">#= kendo.toString(data.ECHE_TALE_MONT.sum, 'C') #</div>")
+                                          .ClientFooterTemplate("<div class=\"neoTextRedSummary text-right\">#= kendo.toString(data.ECHE_TALE_MONT.sum, 'C') #</div>").Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_TALE_SOLD).Title("Sold. Tal.").Width(90)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("ECHE_TALE_SOLD"))
+                                          .ClientGroupFooterTemplate("<div class=\"neoTextBlue text-right\">#= kendo.toString(data.ECHE_TALE_SOLD.sum, 'C') #</div>")
+                                          .ClientFooterTemplate("<div class=\"neoTextRedSummary text-right\">#= kendo.toString(data.ECHE_TALE_SOLD.sum, 'C') #</div>").Filterable(false);
+                                          columns.Bound(p => p.ECHE_FACO_STAT).Title("COMM").Width(60).Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_COMM_MONT).Title("Com. HT").Width(100)
+.ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("ECHE_COMM_MONT"))
+.ClientGroupFooterTemplate("<div class=\"neoTextBlue text-right\">#= kendo.toString(data.ECHE_COMM_MONT.sum, 'C') #</div>")
+.ClientFooterTemplate("<div class=\"neoTextRedSummary text-right\">#= kendo.toString(data.ECHE_COMM_MONT.sum, 'C') #</div>").Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_COMM_SOLD).Title("Sold.Com").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("ECHE_COMM_SOLD"))
+                                          .ClientGroupFooterTemplate("<div class=\"neoTextBlue text-right\">#= kendo.toString(data.ECHE_COMM_SOLD.sum, 'C') #</div>")
+                                          .ClientFooterTemplate("<div class=\"neoTextRedSummary text-right\">#= kendo.toString(data.ECHE_COMM_SOLD.sum, 'C') #</div>").Filterable(false);
+
+
+                                          columns.Bound(p => p.AFFA_LIBE).Title("Libellé affaire").Width(240)
+                                            .Filterable(filter =>
+                                            {
+                                                filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                                                .Messages(messages => messages.Info("Libellé affaire").Filter("Appliquer").Clear("Annuler"));
+                                            });
+
+                                          columns.Bound(p => p.TYPE_REMU_CODE).Title("Rémun.").Width(design ? 70 : 60).Filterable(false)
+                                          .ClientTemplate(design ? tplCode("TYPE_REMU_CODE") : tplTexte("TYPE_REMU_CODE"));
+                                          columns.Bound(p => p.ECHE_MONT_STAT).Title("Mont.").Width(50).Filterable(false);
+                                          columns.Bound(p => p.ECHE_DATE_STAT).Title("Date.").Width(50).Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_FARE_DATE_EDIT).Title("Date Impr.").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("ECHE_FARE_DATE_EDIT")).Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_FACO_NUME).Title("Num CO.Fact.").Width(80)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("ECHE_FACO_NUME"))
+                                          .Filterable(filter =>
+                                          {
+                                              filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                              .Messages(messages => messages.Info("Facture COMM N° :").Filter("Appliquer").Clear("Annuler"));
+                                          });
+                                          columns.Bound(p => p.ECHE_FARE_NUME).Title("Num RE.Fact.").Width(80)
+                                         //.ClientTemplate(NeoGridUtils.ClientTemplate_FK("ECHE_FACO_NUME"))
+                                         .Filterable(filter =>
+                                         {
+                                             filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                             .Messages(messages => messages.Info("Facture REMU N° :").Filter("Appliquer").Clear("Annuler"));
+                                         });
+                                          columns.Bound(p => p.ECHE_FACO_DATE_EXIG).Title("Date Exgigib.").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("ECHE_FACO_DATE_EXIG")).Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_FACO_DATE_RAPP).Title("Date Rappel.").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("ECHE_FACO_DATE_RAPP")).Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_TALE_CUMU).Title("Cum.Enc.Tal.").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("ECHE_TALE_CUMU"))
+                                          .ClientGroupFooterTemplate("<div class=\"neoTextBlue text-right\">#= kendo.toString(data.ECHE_TALE_CUMU.sum, 'C') #</div>")
+                                          .ClientFooterTemplate("<div class=\"neoTextRedSummary text-right\">#= kendo.toString(data.ECHE_TALE_CUMU.sum, 'C') #</div>").Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_FACO_COMP).Title("Comp.").Width(50).Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_COMM_CUMU).Title("Cum.Enc.Com.").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("ECHE_COMM_CUMU"))
+                                          .ClientGroupFooterTemplate("<div class=\"neoTextBlue text-right\">#= kendo.toString(data.ECHE_COMM_CUMU.sum, 'C') #</div>")
+                                          .ClientFooterTemplate("<div class=\"neoTextRedSummary text-right\">#= kendo.toString(data.ECHE_COMM_CUMU.sum, 'C') #</div>").Filterable(false);
+
+
+                                          columns.Bound(p => p.ECHE_TIER_PAYR).Title("Cod.T.Payeur.").Width(60)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("ECHE_TIER_PAYR")).Filterable(false);
+
+                                          columns.Bound(p => p.PAYEUR_NOM).Title("Nom.T.Payeur.").Width(220).Filterable(false);
+
+                                          columns.Bound(p => p.OEUV_ID).Title("Oeuvre").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("OEUV_ID")).Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_DATE_MODI).Title("Date.Dern.Mod.").Width(100)
+                                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("ECHE_DATE_MODI")).Filterable(false);
+
+                                          columns.Bound(p => p.ECHE_OPER_CODE).Title("Opé.").Width(50).HtmlAttributes(new { @class = "text-center" }).Filterable(false);
+                                      })
+                                        .DataSource(dataSource => dataSource
+                                            .Ajax()
+                                            .Aggregates(aggregates =>
+                                            {
+                                                aggregates.Add(p => p.ECHE_TALE_MONT).Sum();
+                                                aggregates.Add(p => p.ECHE_TALE_SOLD).Sum();
+                                                aggregates.Add(p => p.ECHE_COMM_MONT).Sum();
+                                                aggregates.Add(p => p.ECHE_COMM_SOLD).Sum();
+                                                aggregates.Add(p => p.ECHE_TALE_CUMU).Sum();
+                                                aggregates.Add(p => p.ECHE_COMM_CUMU).Sum();
+                                            })
+                .Group(groups =>
+                {
+                    if (((NavigationContext)ViewBag.NavCtx).GridGroupingEnabled == true)
+                    {
+                        groups.Add<string>(((NavigationContext)ViewBag.NavCtx).GridGroupingFieldName);
+                    }
+                })
+                ).Events(e => e.Change("SelectEcheance")).Excel(excel => excel
+                  .FileName("Liste_Echeance.xlsx")
+                  .Filterable(true)
+                  .AllPages(true)
+                  // Ce proxy url ne sera jamais appelé sur Chrome, car :
+                  // Used in browsers that don't support saving files
+                  // from JavaScript. Mais il faut le garder
+                  .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
+                    )
+    )
+</div>
+<div class="col-md-12 collapse" id="echeanceDetail">
+    @{
+        Html.RenderPartial("Echeance");
+    }
+</div>
+
+@if (design)
+{
+    <script>
+        $(function () {
+            // Filtres actifs en pastilles et nombre d'échéances au-dessus de la grille (nouveau design).
+            var grille = $("#echeanceListContainer .k-grid").data("kendoGrid");
+            if (!grille) { return; }
+            var barreOutils = grille.wrapper.find(".k-grid-toolbar");
+            barreOutils.prepend('<span class="ec-compte" id="ecCompte"></span>');
+            barreOutils.after('<div class="ec-barre" id="ecBarre" hidden><div class="ec-filtres" id="ecFiltres" aria-live="polite"></div></div>');
+
+            var OPERATEURS = { contains: "contient", startswith: "commence par", eq: "=", neq: "différent de" };
+
+            function filtresPlats(f, liste) {
+                if (!f) { return liste; }
+                if (f.filters) { for (var i = 0; i < f.filters.length; i++) { filtresPlats(f.filters[i], liste); } }
+                else if (f.field) { liste.push(f); }
+                return liste;
+            }
+            function titreColonne(champ) {
+                var col = grille.columns.filter(function (c) { return c.field === champ; })[0];
+                return col && col.title ? $.trim(col.title) : champ;
+            }
+            function rendreFiltres() {
+                var filtres = filtresPlats(grille.dataSource.filter(), []);
+                var zone = $("#ecFiltres").empty();
+                $.each(filtres, function (i, f) {
+                    var puce = $('<span class="ec-filtre"></span>').text(titreColonne(f.field) + " " + (OPERATEURS[f.operator] || f.operator) + " « " + f.value + " »");
+                    var retirer = $('<button type="button">✕</button>').attr("aria-label", "Retirer le filtre " + titreColonne(f.field));
+                    retirer.on("click", function () {
+                        var reste = filtresPlats(grille.dataSource.filter(), []).filter(function (x) { return x.field !== f.field; });
+                        grille.dataSource.filter(reste.length ? { logic: "and", filters: reste } : []);
+                    });
+                    zone.append(puce.append(retirer));
+                });
+                $("#ecBarre").prop("hidden", filtres.length === 0);
+                var total = grille.dataSource.total();
+                $("#ecCompte").text(total + " échéance" + (total > 1 ? "s" : ""));
+            }
+            grille.bind("dataBound", rendreFiltres);
+            rendreFiltres();
+        });
+    </script>
+}

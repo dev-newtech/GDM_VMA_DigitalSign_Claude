@@ -1,0 +1,97 @@
+﻿@model Ngdm.App.ViewModels.VMAyant_droit
+
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+<div class="container-fluid">
+    @(Html.NeoMvcControls().NeoGridPopup<VMAyant_droit>(sortWith: a => a.AYAN_NOM, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions, gridPageable:false
+    , popupWidth: 1100, popupHeigth: 668, popupTitle: "Ayant droit", gridSortable: true, gridFiltrable: true,listMode: ((EnumListMode)ViewBag.ListMode))
+                      .Columns(columns =>
+                      {
+                          columns.Bound(p => p.AYAN_ID).Sortable(true).Title("ID").Width(40)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("AYAN_ID"))
+                            .Filterable(filter =>
+                            {
+                                filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                .Messages(messages => messages.Info("Code Ayant Droit :").Filter("Appliquer").Clear("Annuler"));
+                            });
+
+                          columns.Bound(p => p.CIVI_CODE).Title("Civ.").Width(50).Filterable(false);
+
+                          columns.Bound(p => p.AYAN_NOM).Title("Nom").Width(200)
+                              .Filterable(filter =>
+                              {
+                                  filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                                  .Messages(messages => messages.Info("Nom Ayant Droit :").Filter("Appliquer").Clear("Annuler"));
+                              });
+
+
+                          columns.Bound(p => p.AYAN_PREN).Title("Prénom").Width(50).Filterable(false);
+
+                          columns.Bound(p => p.AYAN_TVA).Title("TVA").Width(30).HtmlAttributes(new { @class = "text-center" }).Filterable(false);
+
+                          columns.Bound(p => p.TalentFullName).Title("Talent").Width(150)
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                              .Messages(messages => messages.Info("Talent :").Filter("Appliquer").Clear("Annuler"));
+                          });
+
+                          columns.Bound(p => p.AYAN_DATE_CREA).Title("Création").Width(100).Width(100).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("AYAN_DATE_CREA"));
+
+                          columns.Bound(p => p.AYAN_SUPP).Title("Supp.").Width(50).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("AYAN_SUPP"));
+
+                          columns.Bound(p => p.AYAN_SUPP_EFFE).Title("Date supp.").Width(100).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("AYAN_SUPP_EFFE"));
+
+                          columns.Bound(p => p.AYAN_OPER_CODE).Title("Opér.").Width(50).HtmlAttributes(new { @class = "text-center" }).Filterable(false);
+                          columns.Bound(p => p.CIVI_SEXE).Visible(false).Filterable(false);
+                          columns.Bound(p => p.NATI_CODE).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_CONS).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_MOT_CLE).Title("mot cle").Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_RESI_FISC_PAYS).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_DATE_TVA).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AD_COMP_TVA_M).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AD_COMP_TVA_N).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_DROI_HIST_TVA).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_NUME_IDEN_TVA).Visible(false).Filterable(false);
+                          columns.Bound(p => p.SS_PREFIX).Visible(false).Filterable(false);
+                          columns.Bound(p => p.SS_SUFFIX).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_ADRE_SS).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_BANC_NOM).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_BANC_ADRE).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_BANC_CP).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_BANC_VILL).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_CHQ_DIRE_BQ).Visible(false).Filterable(false);
+                          columns.Bound(p => p.SOCI_CODE).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_DROIT_ADRE_CORR.ADRE_ID).Visible(false).Filterable(false);
+                          columns.Bound(p => p.AYAN_DROIT_ADRE_FISC.ADRE_ID).Visible(false).Filterable(false);
+
+
+                          columns.Command(command => command.Edit().Text(" ")).Width(100).Title("Modifier").HtmlAttributes(new { @class = "text-center" });
+                          columns.Command(command => command.Destroy().Text(" ")).Width(100).Title("Supp.").HtmlAttributes(new { @class = "text-center" });
+
+                      })
+                       .DataSource(dataSource => {dataSource.Ajax().Model(
+                model =>
+                {
+                    model.Field(p => p.AYAN_DROIT_ADRE_CORR).DefaultValue(new VMAdresse());
+                    model.Field(p => p.AYAN_DROIT_ADRE_FISC).DefaultValue(new VMAdresse());
+                    //model.Field(p => p.AYAN_DROIT_CIVI).DefaultValue(new VMCivilite());
+                    model.Field(p => p.AYAN_OPER_CODE).DefaultValue(ViewBag.CurrentUserLogin);
+                });
+                           dataSource.Ajax().Events(events => events.RequestStart("OnAyantDroitSave"));
+                       }
+            )
+    )
+
+</div>
+

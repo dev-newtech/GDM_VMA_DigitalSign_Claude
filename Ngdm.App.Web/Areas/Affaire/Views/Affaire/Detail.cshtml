@@ -1,0 +1,118 @@
+﻿@model Ngdm.App.ViewModels.VMAffaire
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+<!-- Barre nav bootstrap Ecran Détail -->
+<div class="collapse navbar-collapse">
+    <div class="nav navbar-nav">
+        <h4 data-bind="text:formTitle"></h4>
+    </div>
+    <div class="nav navbar-btn pull-right">
+        <!-- Bouton Valider -->
+        <button data-bind="events:{click:validate},enabled:isActionEnabled" class="k-button">
+            <i class="fa fa-lock" data-bind="invisible:AFFA_VALI_BOOL">&nbsp;&nbsp;</i>
+            <i class="fa fa-unlock-alt" data-bind="visible:AFFA_VALI_BOOL">&nbsp;&nbsp;</i>
+            <span data-bind="text:validationText" />
+        </button>
+
+        <!-- Bouton Terminer -->
+        @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Terminer, drawParent: false,
+          dataBindAttr: "events:{click:terminate},enabled:isActionEnabled")
+
+        <!-- Bouton Enregistrer -->
+        @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Enregistrer, drawParent: false,
+       dataBindAttr: "events:{click:beforeSave}")
+
+        <!-- Bouton Annuler -->
+        @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Annuler, drawParent: false,
+       dataBindAttr: "events:{click:close}")
+        
+        <!-- Bouton Fermer -->
+        @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Fermer, drawParent: false,
+       dataBindAttr: "events:{click:close}, invisible:isEditable, enabled:true")
+
+    </div>
+</div>
+
+
+<div class="row">
+    <form id="frmAffaireFiche">
+        @(Html.Kendo().TabStrip()
+      .Name("AffaireTabStrip")
+      .Events(events => events.Select("onSelectAffaireTabStrip"))
+      .Animation(animation =>
+          animation.Open(effect =>
+              effect.Fade(FadeDirection.In)))
+      .Items(tabstrip =>
+      {
+      tabstrip.Add().Text("Identifiant")
+              .Selected(true)
+              .Content(@<text>
+                <div id="divAffaireID">
+                    @Html.Partial("AffaireViews/AffaireID")
+                </div>
+            </text>);
+
+
+tabstrip.Add().Text("Contractants et Agents")
+.Content(@<text>
+                <div id="divAffaireContrAgent">
+                    @Html.Partial("AffaireViews/AffaireContrAgent")
+                </div>
+</text>);
+
+    tabstrip.Add().Text("Engagement")
+  .Content(@<text>
+                <div id="divAffaireEngagement">
+                    @Html.Partial("AffaireViews/AffaireEngagement")
+                </div>
+</text>);
+
+tabstrip.Add().Text("Droits")
+.Content(@<text>
+                <div id="divAffaireDroit">
+                    @Html.Partial("AffaireViews/AffaireDroit")
+                </div>
+</text>);
+tabstrip.Add().Text("Comptabilité")
+.Content(@<text>
+                <div id="divAffaireCompta">
+                    @Html.Partial("AffaireViews/AffaireCompta")
+                </div>
+</text>);
+tabstrip.Add().Text("Résumé")
+.Content(@<text>
+                <div id="divAffaireResume">
+                    @Html.Partial("AffaireViews/AffaireResume")
+                </div>
+</text>);
+tabstrip.Add().Text("Etat")
+.Content(@<text>
+                <div id="divAffaireEtat">
+                    @Html.Partial("AffaireViews/AffaireEtat")
+                </div>
+</text>);
+            tabstrip.Add().Text("Archive")
+      .Content(@<text>
+                <div id="divAffaireArchive">
+                    @Html.Partial("AffaireViews/AffaireArchive")
+                </div>
+    </text>);
+
+      })
+
+        )
+
+
+        @************ FOOTER **********@
+
+        @(Html.NeoMvcControls().NGDMCtrlSupp(footerOperateurExp: m => m.AFFA_OPER_CODE, footerCreaDateExp: m => m.AFFA_DATE_CREA, footerModiDateExp: m => m.AFFA_DATE_MODI))
+
+        @******************************@
+
+
+    </form>
+
+</div>
+

@@ -1,0 +1,31 @@
+﻿@model Ngdm.App.ViewModels.VMTalent
+
+@using Kendo.Mvc.UI;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+
+
+@(Html.Kendo().Window()
+    .Name("windowSocietesRecep")
+    .Title("Transfert du talent")
+    .Content(@<text>
+        <div class="form-horizontal">
+            @(Html.NeoMvcControls().NeoCombo(labelText:"List des sociétés disponibles", 
+            bindTo:ViewData["refDataSocietesRecep"] as IEnumerable<VMSociete>, 
+            expression:m => m.SOCI_CODE, col_md: 12, textFieldSuffix: "SOCI_CODE_LIBE",unity:"%",width:100))
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-btn text-center">
+                    <!-- Bouton Ok -->
+                    @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Ok, drawParent: false, subview: "Choix_Societe_Recep")
+                    <!-- Bouton Annuler -->
+                    @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Annuler, drawParent: false, subview: "Choix_Societe_Recep")
+                </div>
+            </div>
+         </div>
+    </text>)
+    .Draggable()
+    .Scrollable(false)
+    .Width(500)
+    .Visible(false)
+    .Height(100)
+    .Actions(actions => actions.Close()))

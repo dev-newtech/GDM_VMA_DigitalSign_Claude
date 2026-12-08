@@ -1,0 +1,36 @@
+﻿
+<div class="k-content" id="panelReportLisTalentsParAgent">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-1">Agent :</label>
+                    <div class="col-md-4">
+                        <select data-role="dropdownlist" data-option-label="choisissez agent"
+                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                data-bind="source: agentListDataSource, value: selectedAgent"
+                                style="width:200px"></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="fraisCHB" name="fraisCHB"
+                               data-bind="checked: paramSansFrais,events:{change:changevalue}"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="fraisCHB">Sans frais acceptés ou refusés</label>
+                        <input name="fraisCHB" type="hidden" value="false">
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="0">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="1">Annuler</button>
+    </div>
+</div>
+

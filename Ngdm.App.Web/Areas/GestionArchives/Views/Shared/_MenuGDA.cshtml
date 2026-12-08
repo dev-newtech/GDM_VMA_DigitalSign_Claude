@@ -1,0 +1,13 @@
+﻿
+@using Ngdm.App.ViewModels.Core;
+@using Ngdm.App.Core.Navigation;
+@model IEnumerable<VMMenu>
+<ul class="bs-nav bs-navbar-nav">
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "TALENTS", "fa-id-card")</li>
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "BOITES", "fa-archive")</li>
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "CARTONS", "fa-folder-open")</li>
+    <li>@Html.NeoMenuActionLink(@Ajax, "content-inner", true, Model, "ARMOIRES", "fa-th")</li>
+</ul>
+
+
+

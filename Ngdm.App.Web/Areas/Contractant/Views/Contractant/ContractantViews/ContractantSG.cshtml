@@ -1,0 +1,103 @@
+﻿@model Ngdm.App.ViewModels.VMContractant
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoFieldBox("Identifiant", m => m.CONT_ID, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+            @(Html.NeoMvcControls().NeoRadioBox("Type", "Société", "Personne", m => m.CONT_TYPE,
+            positiveValue: "S", negativeValue: "P", col_md: 12))
+
+            @(Html.NeoMvcControls().NeoCombo("Civilité", RefDataUI.GetSelectList<VMCivilite>(), m => m.CIVI_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Nom (RS)", m => m.CONT_NOM, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Prenom (Single)", m => m.CONT_PREN, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Mot clé", m => m.CONT_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoCombo("Nationalité", RefDataUI.GetSelectList<VMNationalite>(), m => m.NATI_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+
+        </div>
+        @* ---------------------------------------------------- *@
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoFieldBox("Représentant", m => m.CONT_REPR_LEGA, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Qualité du rep", m => m.CONT_QUAL, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+
+            <div class="col-md-12">
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoFieldBox("Capital", m => m.CONT_CAPI, col_md: 12, label_col_md: 6, box_col_md: 4, width: 100, unity: "%"))
+                </div>
+                <div class="col-md-4">
+                    @(Html.NeoMvcControls().NeoCombo("", RefDataUI.GetSelectList<VMMonnaie>(), m => m.MONN_CODE, col_md: 7, label_col_md: 0, box_col_md: 4, width: 87, unity: "%"))
+                </div>
+            </div>
+
+            @(Html.NeoMvcControls().NeoFieldBox("Siren/Siret", m => m.CONT_SIRE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Lieu RCS", m => m.CONT_LIEU_RCS, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoCombo("Local fisc.", RefDataUI.GetSelectList<VMLocalisation_fiscale>(), m => m.LOCA_FISC_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("N° Fiscal", m => m.CONT_FISC, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+
+
+
+        </div>
+        @* ---------------------------------------------------- *@
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoCombo("Payeur", RefDataUI.GetSelectList<VMQualite_Payeur>(), m => m.QUAL_PAYE_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Compte Artmédia", m => m.CONT_COMP_ARTM, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            @(Html.NeoMvcControls().NeoFieldBox("Compte VMA", m => m.CONT_COMP_VMA, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    @{
+                        Html.RenderAction("DataItemSelection", "Navigation", new
+                        {
+                            Area = "",
+                            listMode = EnumListMode.Selector_ContractantRegroupement,
+                            popupTitle = "Contractant : Sélection",
+                            popupWidth = "1150px",
+                            popupHeight = "600px",
+                            selectionDisabled = false,
+                            showSelectionText = true,
+                            layout = EnumDataItemPickerLayout.TowRows
+                        });
+                    }
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    @{
+                        Html.RenderAction("DataItemSelection", "Navigation", new
+                        {
+                            Area = "",
+                            listMode = EnumListMode.Selector_ContractantTransfert,
+                            popupTitle = "Contractant : Sélection",
+                            popupWidth = "1150px",
+                            popupHeight = "600px",
+                            selectionDisabled = false,
+                            showSelectionText = true,
+                            layout = EnumDataItemPickerLayout.TowRows
+                        });
+                    }
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+    <div class="form-horizontal">
+        <div class="col-md-9">
+            @(Html.NeoMvcControls().NeoEditor("Commentaire", m => m.CONT_COMM, col_md: 8, label_col_md: 2, box_col_md: 9, width: 100, unity: "%", height: 70))
+
+        </div>
+        <div class="col-md-2">
+            <button data-bind="enabled:isTypeSocieteFR, events:{click:openSiteSociete}"
+                    style="width: 80%" type="button" data-role="button" class="k-button"
+                    role="button" aria-disabled="false" tabindex="0">
+                <i class="fa fa-external-link"></i>
+                Verifier Siren/Siret
+            </button>
+        </div>
+    </div>
+</div>

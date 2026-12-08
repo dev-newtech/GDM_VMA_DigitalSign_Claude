@@ -1,0 +1,69 @@
+﻿<div class="k-content" id="panelRechercheMvtFond">
+    <div class="panel">
+
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+
+                    <div class="form-group">
+
+                        <label class="control-label col-md-8">Tapez votre recherche et cliquer sur valider</label>
+
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Date début</label>
+                        <div class="col-md-4">
+                            <input name="CritereDateStart"  required data-required-msg="La date de début est obligatoire" data-role="datepicker" data-bind="value: CritereDateStart" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Date fin</label>
+                        <div class="col-md-4">
+                            <input name="CritereDateEnd"  data-role="datepicker" data-bind="value: CritereDateEnd" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="col-md-2">Comptabilisés</label>
+
+
+                        <div class="col-md-2">
+                            <label class="pull-right">Tous</label>
+                        </div>
+                        <div class="col-md-1">
+                            <input type="radio" name="CritereEtat" id="Tous" class="k-radio" value="T" data-bind="checked: CritereEtat" />
+                            <label class="k-radio-label" for="Tous"></label>
+                        </div>
+
+                        <div class="col-md-1">
+                            <label>Oui</label>
+                        </div>
+                        <div class="col-md-1">
+                            <input type="radio" name="CritereEtat" id="Oui" class="k-radio" value="O" data-bind="checked: CritereEtat" />
+                            <label class="k-radio-label" for="Oui"></label>
+                        </div>
+
+                        <div class="col-md-1">
+                            <label>Non</label>
+                        </div>
+                        <div class="col-md-1">
+                            <input type="radio" name="CritereEtat" id="Non" class="k-radio" value="N" data-bind="checked: CritereEtat" />
+                            <label class="k-radio-label" for="Non"></label>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+            <button data-bind="click: valider" class="k-button k-primary" tabindex="0">Valider</button>
+            <button data-bind="click: close" class="k-button k-default" tabindex="1">Annuler</button>
+        </div>
+    </div>
+

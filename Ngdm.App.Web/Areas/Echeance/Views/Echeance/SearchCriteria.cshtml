@@ -1,0 +1,97 @@
+﻿@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.ViewModels.Search;
+@using Ngdm.App.Core.RefData;
+@model VMSearchCritere
+
+<!-- Barre nav bootstrap Ecran Liste Oeuvre -->
+<div class="container-fluid" id="divSearchCritereEcheance">
+
+    <div class="form-horizontal">
+
+        @Html.NeoMvcControls().NeoCombo("Affichage", ctrlName: "CritereSelection_Echeance", bindTo: RefDataUI.GetSelectList(EnumListType.EcheanceAffichage), expression: o => o.CritereSelection
+       , col_md: 3, label_col_md: 3, box_col_md: 7, width: 100, unity: "%", dataBindAttr: "events:{change:refreshData}")
+
+
+        @{
+            switch (Model.ListMode)
+            {
+                case EnumListMode.ListEcheanceEncaisses:
+                case EnumListMode.ListEcheanceTalent:
+                case EnumListMode.ListEcheanceContractant:
+                case EnumListMode.ListEcheanceOeuvre:
+                    @Html.NeoMvcControls().NeoNumericText("Année", m => m.CritereAnnee, inputName: "CritereAnnee_Echeance", col_md: 2, label_col_md: 4, box_col_md: 6
+     , width: 80, unity: "%", numericFormat: "####", numericNDecimal: 0, numericMinValue: 1900, numericMaxValue: 2099)
+                    break;
+            }
+        }
+
+        @{
+            switch (Model.ListMode)
+            {
+                case EnumListMode.ListEcheanceEncaisses:
+
+                    <div class="col-md-2">
+                        @Html.NeoMvcControls().NeoCombo("Trimestre", ctrlName: "CritereTrimestre_Echeance", bindTo: RefDataUI.GetSelectList(EnumListType.Trimestre), expression: o => o.CritereTrimestre
+                     , col_md: 12, label_col_md: 3, box_col_md: 9, width: 90, unity: "%", dataBindAttr: "events:{change:changeCritereTrimestre}")
+                    </div>
+                    <div class="col-md-2">
+                        @Html.NeoMvcControls().NeoCombo("Mois", ctrlName: "CritereMois_Echeance", bindTo: RefDataUI.GetSelectList(EnumListType.Mois), expression: o => o.CritereMois
+                     , col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", dataBindAttr: "events:{change:changeCritereMois}")
+                    </div>
+
+                    break;
+            }
+        }
+
+        <div class="col-md-2">
+            @{
+                switch (Model.ListMode)
+                {
+                    case EnumListMode.ListEcheanceNonSoldees: // retard
+                    <!-- Echéance type :  Standard, Recherche, Oeuvre -->
+                        @Html.NeoMvcControls().NeoCombo("Sélection", ctrlName: "CritereFiltre_Echeance", bindTo: RefDataUI.GetSelectList(EnumListType.EcheanceCritereTypeRetard)
+                       , expression: o => o.CritereFiltre, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%", dataBindAttr: "events:{change:refreshData}")
+                        break;
+
+                    case EnumListMode.ListEcheanceAffectation:
+                    case EnumListMode.ListEcheanceMvtFond:
+                    case EnumListMode.ListEcheanceRepriseAttente:
+                    <!-- Echéance type :  Standard -->
+                        @Html.NeoMvcControls().NeoCombo("Sélection", ctrlName: "CritereFiltre_Echeance", bindTo: RefDataUI.GetSelectList(EnumListType.EcheanceCritereTypeStandard)
+                       , expression: o => o.CritereFiltre, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%", dataBindAttr: "events:{change:refreshData}")
+                        break;
+
+                    case EnumListMode.ListEcheanceAffaire:
+                    <!-- Echéance type :  Standard, MG, %, V%  -->
+                        @Html.NeoMvcControls().NeoCombo("Sélection", ctrlName: "CritereFiltre_Echeance", bindTo: RefDataUI.GetSelectList(EnumListType.EcheanceCritereType)
+                       , expression: o => o.CritereFiltre, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%", dataBindAttr: "events:{change:refreshData}")
+                        break;
+
+                    case EnumListMode.ListEcheanceTalent:
+                    case EnumListMode.ListEcheanceContractant:
+                    case EnumListMode.ListEcheanceOeuvre:
+                    <!-- Echéance état :  Echues soldées, Echues non soldées, Echues a échoir  -->
+                        @Html.NeoMvcControls().NeoCombo("Sélection", ctrlName: "CritereEtat_Echeance", bindTo: RefDataUI.GetSelectList(EnumListType.EcheanceCritereEtat)
+                       , expression: o => o.CritereEtat, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%", dataBindAttr: "events:{change:refreshData}")
+                        break;
+
+                    case EnumListMode.ListEcheanceEncaisses:
+                    <!-- Echéance facturation : Encaissée, Escomptée certaine, Escomptée possible, Facturée  -->
+                        @Html.NeoMvcControls().NeoCombo("Sélection", ctrlName: "CritereFacturation_Echeance", bindTo: RefDataUI.GetSelectList(EnumListType.EcheanceCritereFacturation)
+                       , expression: o => o.CritereFacturation, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%", dataBindAttr: "events:{change:refreshData}")
+                        break;
+                }
+            }
+        </div>
+        <div class="col-md-1">
+            @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.OkSearch, drawParent: false, width: 100, unity: "%", dataBindAttr: "events:{click:refreshData}")
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    // Fabrication Objet MVVM client search  (JS)
+    let dataItem = @Html.Raw(Json.Encode(Model));
+    // Binding MVVM
+    viewModelContextSearch.bindViewModel_SearchCritereEcheance('@Model.ListMode',dataItem);
+</script>

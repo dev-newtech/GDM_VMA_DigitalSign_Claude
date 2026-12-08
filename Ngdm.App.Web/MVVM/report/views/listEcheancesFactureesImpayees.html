@@ -1,0 +1,393 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportListEcheancesFactureesImpayees">
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Statut</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <input type="radio"
+                                   name="statut"
+                                   id="COM_TAL"
+                                   class="k-radio"
+                                   value="COM_TAL"
+                                   data-bind="checked: paramStatut" />
+                            <label class="k-radio-label" for="COM_TAL">Commissions et Rémunérations Talent</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input type="radio"
+                                   name="Statut"
+                                   id="COM"
+                                   class="k-radio"
+                                   value="COM"
+                                   data-bind="checked: paramStatut" />
+                            <label class="k-radio-label" for="COM">Commissions</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input type="radio"
+                                   name="Statut"
+                                   id="TAL"
+                                   class="k-radio"
+                                   value="TAL"
+                                   data-bind="checked: paramStatut" />
+                            <label class="k-radio-label" for="TAL">Rémunérations Talent</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Filtres</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Contractant</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input type="text" name="ContractantDebut" class="k-textbox" data-bind="value: paramContractantDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Au </label>
+                            <input type="text" name="ContractantFin" class="k-textbox" data-bind="value: paramContractantFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Affaire</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input data-role="numerictextbox"
+                                   data-min="0"
+                                   data-format="#"
+                                   data-decimals="0"
+                                   name="AffaireDebut"
+                                   data-bind="value: paramAffaireDebut">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="numerictextbox"
+                                   data-min="0"
+                                   data-format="#"
+                                   data-decimals="0"
+                                   name="AffaireFin"
+                                   data-bind="value: paramAffaireFin">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Oeuvre</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input data-role="numerictextbox"
+                                   data-min="0"
+                                   data-format="#"
+                                   data-decimals="0"
+                                   name="OeuvreDebut"
+                                   data-bind="value: paramOeuvreDebut">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="numerictextbox"
+                                   data-min="0"
+                                   data-format="#"
+                                   data-decimals="0"
+                                   name="OeuvreFin"
+                                   data-bind="value: paramOeuvreFin">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Date d'exigibilité</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input data-role="datepicker" data-bind="value: paramDateDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramDateFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Talent</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input type="text" name="TalentDebut" class="k-textbox" data-bind="value: paramTalentDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Au </label>
+                            <input type="text" name="TalentFin" class="k-textbox" data-bind="value: paramTalentFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Code Agent</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input type="text" name="AgentDebut" class="k-textbox" data-bind="value: paramAgentDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Au </label>
+                            <input type="text" name="AgentFin" class="k-textbox" data-bind="value: paramAgentFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Comptable</label>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="form-group">
+                            <select name="ComptableCode" data-value-primitive="true"
+                                    style="width:100%" data-role="dropdownlist"
+                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                    data-bind="source: comptableDataSource,
+                                            value:  paramComptable"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Type d'échéance</label>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="form-group">
+                            <select name="TypeEcheance" data-value-primitive="true"
+                                    data-option-label="Tout"
+                                    style="width:100%" data-role="dropdownlist"
+                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                    data-bind="source: typeEcheanceDataSource,
+                                            value:  paramTypeEcheance"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Etat d'échéance</label>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="form-group">
+                            <select name="TypeEcheance" data-value-primitive="true"
+                                    style="width:100%" data-role="dropdownlist"
+                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                    data-bind="source: etatEcheanceDataSource,
+                                            value:  paramEtatEcheance"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Export</label>
+                    </div>
+                    <div class="col-md-2 checkbox-inline">
+                        <div class="form-group">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="paramExport" name="paramExport"
+                                   data-bind="checked: paramExport"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="paramExport"></label>
+                            <input name="paramExport" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Tri par contractant, affaire, talent, échéance, agent</h5>
+        </div>
+    </div>
+    <!--
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Tri</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="ECHE_CONT_AFFA_AGEN_TALE" class="k-radio" value="ECHE_CONT_AFFA_AGEN_TALE" data-bind="checked: paramTri" checked />
+                            <label class="k-radio-label" for="ECHE_CONT_AFFA_AGEN_TALE">1 - Date échéance, contractant, affaire, agent, talent</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="AFFA_TALE_ECHE_CONT_AGEN" class="k-radio" value="AFFA_TALE_ECHE_CONT_AGEN" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="AFFA_TALE_ECHE_CONT_AGEN">2 - Affaire, talent, échéance, contractant, agent</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="CONT_AFFA_ECHE_TALE_AGEN" class="k-radio" value="CONT_AFFA_ECHE_TALE_AGEN" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="CONT_AFFA_ECHE_TALE_AGEN">3 - Contractant, affaire, échéance, talent, agent</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="AGEN_TALE_AFFA_ECHE_CONT" class="k-radio" value="AGEN_TALE_AFFA_ECHE_CONT" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="AGEN_TALE_AFFA_ECHE_CONT">4 - Agent, talent, affaire, échéance, contractant</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    -->
+
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Option</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-8 checkbox-inline">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="paramTriMajeurComptable" name="paramTriMajeurComptable"
+                                   data-bind="checked: paramTriMajeurComptable, disabled: paramTriMajeurAgent"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="paramTriMajeurComptable">Tri majeur sur le comptable de l'affaire</label>
+                            <input name="paramTriMajeurComptable" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-8 checkbox-inline">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="paramTriMajeurTypeEcheance" name="paramTriMajeurTypeEcheance"
+                                   data-bind="checked: paramTriMajeurTypeEcheance"
+                                   type="checkbox"
+                                   disabled>
+                            <label class="k-checkbox-label" for="paramTriMajeurTypeEcheance">Tri majeur sur le type d'échéance</label>
+                            <input name="paramTriMajeurTypeEcheance" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-8 checkbox-inline">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="paramTriMajeurAgent" name="paramTriMajeurAgent"
+                                   data-bind="checked: paramTriMajeurAgent, disabled: paramTriMajeurComptable"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="paramTriMajeurAgent">Tri majeur sur l'agent</label>
+                            <input name="paramTriMajeurAgent" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-8 checkbox-inline">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="paramTotalisationsSeulement" name="paramTotalisationsSeulement"
+                                   data-bind="checked: paramTotalisationsSeulement"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="paramTotalisationsSeulement">Totalisations seulement</label>
+                            <input name="paramTotalisationsSeulement" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:20%" onclick="bindReportListEcheancesFactureesImpayeesViewModel();">Défaut</button>
+        <button data-bind="events:{click: exportExcel}" class="k-button" tabindex="1"  type="button" 
+                style="width:20%">Excel</button>
+        <button data-bind="events:{click: displayCrystalReport}" class="k-button k-primary" tabindex="2"  style="width:20%">PDF</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="3" style="width:20%">Annuler</button>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+﻿@model Ngdm.App.ViewModels.VMOeuvre
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Kendo.Mvc.UI;
+
+<div id="divOuvreHistoTitreTab" class="container">
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            @(Html.NeoMvcControls().NeoFieldBox("Ancien titre", m => m.OEUV_TITR_OLD, col_md: 12, label_col_md: 1, box_col_md: 9, width: 100, unity: "%", readOnly: true))
+            @(Html.NeoMvcControls().NeoFieldBox("Nouveau titre", m => m.OEUV_TITR_NEW, col_md: 12, label_col_md: 1, box_col_md: 9, width: 100, unity: "%"))
+        </div>
+    </div>
+
+    <!-- Barre nav bootstrap Ecran Détail -->
+    <div class="collapse navbar-collapse">
+        <div class="nav navbar-btn  pull-right">
+            <!-- Bouton Modifier contractant courant -->
+            @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.ModifierTitre, col_md: 5, subview: "OeuvHistProd", drawParent: false)
+            <!-- Bouton Munter contractant courant -->
+            @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.MuterTitre, col_md: 5, subview: "OeuvHistProd", drawParent: false))
+            <!-- Bouton Supprimer historique -->
+            @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.SupprimerHistoTitre, col_md: 5, drawParent: false))
+        </div>
+    </div>
+
+    <div class="row">
+
+        @(Html.NeoMvcControls().NeoSubGridReadOnly<VMHistorique_Titre>(readDataJsFunction: "GetCurrentOeuvre", gridAutoBind: true)
+        .Columns(columns =>
+        {
+            columns.Bound(p => p.HIST_TITR_ID).Visible(false);
+            columns.Bound(p => p.OEUV_ID).Visible(false);
+            columns.Bound(p => p.HIST_TITR_LIBE).Title("Ancien titre").Width(180);
+            columns.Bound(p => p.HIST_TITR_DATE_CREA).Format("{0:dd/MM/yyyy}").Title("Date mutation").Width(120).HtmlAttributes(new { @class = "text-center" });
+            columns.Bound(p => p.HIST_TITR_OPER_CODE).Title("Opérateur").Width(80).HtmlAttributes(new { @class = "text-center" });
+
+        })
+        )
+
+    </div>
+</div>

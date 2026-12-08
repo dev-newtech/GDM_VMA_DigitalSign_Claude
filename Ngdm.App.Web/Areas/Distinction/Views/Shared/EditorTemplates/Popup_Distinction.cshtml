@@ -1,0 +1,49 @@
+﻿@using Ngdm.RefData.ViewModels.Core
+@using Ngdm.App.Enums.Core;
+@using Ngdm.RefData.ViewModels;
+@using Ngdm.App.ViewModels;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Core.RefData;
+@model VMDistinction
+
+<div class="container-fluid">
+    @{
+        switch ((EnumListMode)(ViewBag.ListMode))
+        {
+            case EnumListMode.ListDistinctionOeuvre:
+                // Sur les distinctios de l'eouvre, pas de zone DataItemSelection de l'oeuvre 
+                break;
+            case EnumListMode.ListDistinctionTalent:
+                <div class="form-horizontal">
+                    @(Html.NeoMvcControls().NeoCombo("Catégorie d'oeuvre", RefDataUI.GetSelectList<VMCategorie_Oeuvre>(), o => o.CategorieOeuvre, col_md: 12, label_col_md: 4, box_col_md: 4, width: 100, unity: "%"))
+                </div>
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+                        @{
+                            Html.RenderAction("DataItemSelection", "Navigation", new
+                            {
+                                Area = "",
+                                listMode = EnumListMode.Selector_OeuvreTalentDistinction,
+                                popupTitle = "Oeuvre : Sélection",
+                                popupWidth = "1150px",
+                                popupHeight = "600px",
+                                selectionDisabled = false,
+                                layout = EnumDataItemPickerLayout.Default
+                            });
+                        }
+                    </div>
+                </div>
+             break;
+         }
+    }
+    <div class="form-horizontal">
+        <div class="col-md-2">
+            @Html.NeoMvcControls().NeoFieldBox("Année", m => m.DIST_ANNE, col_md: 10, label_col_md: 2, box_col_md: 6, width: 100, unity: "%")
+        </div>
+        <div class="col-md-9">
+            @Html.NeoMvcControls().NeoFieldBox("Désignation", m => m.DIST_LIBE, col_md: 12, label_col_md: 2, box_col_md: 9, width: 100, unity: "%")
+        </div>
+    </div>
+</div>
+@(Html.NeoMvcControls().NGDMCtrlSupp(footerOperateurExp: m => m.DIST_OPER_CODE, footerCreaDateExp: m => m.DIST_DATE_CREA, footerModiDateExp: m => m.DIST_DATE_MODI))

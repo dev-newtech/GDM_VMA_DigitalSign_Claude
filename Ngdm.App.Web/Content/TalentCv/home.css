@@ -1,0 +1,215 @@
+td {
+    color: #000000;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+}
+
+span {
+    page-break-inside: avoid !important;
+}
+
+.bleuclair {
+    font-family: "Arial Black", Arial, Helvetica, "sans serif";
+    font-size: 16pt;
+    color: #AABAD6;
+}
+
+.bleufonce {
+    font-family: "Arial Black", Arial, Helvetica, "sans serif";
+    font-size: 10pt;
+    color: #02327A;
+}
+
+.talentsliens {
+    color: #000000;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: xx-small;
+    text-decoration: underline;
+}
+
+.liens {
+    color: #02327A;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    ;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+a {
+    font-family: "Arial Black", Arial, Helvetica, "sans serif";
+    font-size: 16pt;
+    color: #AABAD6;
+    text-decoration: none;
+}
+
+.actualitetitre {
+    font-family: "Arial Black", Arial, Helvetica, "sans serif";
+    font-size: 16pt;
+    color: #02327A;
+}
+
+.talentstitre {
+    font-family: "Arial Black", Arial;
+    font-size: 24px;
+    color: #02327A;
+    text-decoration: none;
+}
+
+.talentsnoms {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #02327A;
+    text-decoration: none;
+    font-weight: normal;
+}
+
+.tramedroite {
+    background-image: url(../img/entete/tramedroite.gif);
+    background-repeat: repeat-y;
+}
+
+.lettres {
+    font-family: "Arial Black", Arial;
+    font-size: 24px;
+    color: #313585;
+    text-decoration: underline;
+}
+
+.lettrestitre {
+    font-family: "Arial Black", Arial;
+    font-size: 36px;
+    color: #313585;
+    text-decoration: underline;
+}
+
+h1 {
+    font-family: Arial,serif;
+    font-size: 18pt;
+    color: rgb(150,135,122);
+    text-transform: uppercase;
+}
+
+h2 {
+    font-family: Arial,serif;
+    font-size: 15pt;
+    margin-bottom: 12px;
+    margin-top: 12px;
+    text-transform: uppercase;
+}
+
+.bleuclair_pt {
+    font-family: "Arial Black, Arial, Helvetica, sans serif";
+    font-size: 12pt;
+    color: #AABAD6;
+}
+
+.copyright {
+    color: #FFFFFF;
+    background-color: #000000;
+    font-size: xx-small;
+}
+
+li {
+    list-style-image: url("http://www.artmedia.fr/img/actualite/point.gif");
+}
+
+
+.entete {
+    float: right;
+}
+
+body {
+    padding: 20px;
+    font-family: Arial,serif;
+}
+
+.firstRow{
+    float:left;
+    width:100%;
+    /*flex-direction:row;*/
+    margin-bottom:20px;
+}
+
+.firstRowLeft {
+    /*display: flex;
+    flex: 1*/
+    width: 20%;
+    float: left;
+}
+
+.photoTalent {
+    margin: 0;
+    width: 200px;
+    height: 240px;
+}
+
+
+.firstRowCenter {
+    /*display: flex;
+    flex-direction: column;
+    flex: 3;*/
+    float: left;
+    width: 50%;
+    padding-top: 120px;
+    padding-left: 10px;
+}
+
+    .firstRowCenter .talentNom {
+        font-family: Arial,serif;
+        font-size: 26px;
+        color: rgb(0,0,0);
+        font-weight: bold;
+        font-style: normal;
+        text-decoration: none;
+        text-transform:uppercase;
+    }
+
+    .firstRowCenter .talentSpecialites {
+        font-family: Arial,serif;
+        font-size: 18px;
+        color: rgb(0,0,0);
+        font-weight: bold;
+        font-style: normal;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+
+.firstRowRight {
+    float: left;
+    width: 20%;
+}
+
+    .firstRowRight .rowRightAgent {
+        font-family: Arial,serif;
+        font-size: 14px;
+        color: rgb(0,0,0);
+        font-style: normal;
+        text-decoration: none;
+        padding-left: 7px;
+    }
+    .firstRowRight .rowRightFirstAgent {
+        font-weight: bold;
+        font-family: Arial,serif;
+        font-size: 13px;
+        color: rgb(0,0,0);
+        font-style: normal;
+        text-decoration: none;
+        padding-left: 7px;
+    }
+
+    .firstRowRight .rowRightOther {
+        font-family: Arial,serif;
+        font-size: 12px;
+        color: rgb(0,0,0);
+        font-style: normal;
+        text-decoration: none;
+        padding-left: 7px;
+    }
+
+    .firstRowRight .firstRowRightLogo {
+        margin: 0;
+    }
+    
+

@@ -1,0 +1,23 @@
+﻿<div id="tabs" class="ui-tabs-vertical ui-helper-clearfix">
+    <div id="sidebar" class="sidebar sidebar-fixed">
+        <div class="sidebar-menu nav-collapse">
+            @RenderSection("sidebarMenus", true)
+        </div>
+    </div>
+    <div id="main-content" class="container-fluid">
+
+        <!--  Cette div sera utilsée uniquement en JQUERYTab
+            cad avec des menus de cette forme
+            <li><a href="#TabTalentListe"><i class="fa fa-list"></i><span class="menu-text">Liste</span></a></li>
+            -->
+        @RenderSection("mainContent", true)
+
+        <!--  Cette div sera utilisée uniquement pour le pickerDataItem
+            exemples : 
+            1)- Affichage de la liste des oeuvres pour en affecter une à une distinction
+            2)- Affichage de la liste des contractants pour en affecter un à une affaire
+            3)- Affichage de la liste des agents pour en affecter un à une affaire
+            ....
+            -->
+    </div>
+</div>

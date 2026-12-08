@@ -1,0 +1,44 @@
+﻿@using Ngdm.RefData.ViewModels.Core
+@using Ngdm.App.Enums.Core;
+@using Ngdm.RefData.ViewModels;
+@using Ngdm.App.ViewModels;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Core.RefData;
+@model VMOperateur
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoFieldBox("Code", m => m.OPER_CODE, col_md: 12, label_col_md: 2, box_col_md: 8))
+            @(Html.NeoMvcControls().NeoFieldBox("Nom", m => m.OPER_NOM, col_md: 12, label_col_md: 2, box_col_md: 8, width: 280))
+            @(Html.NeoMvcControls().NeoFieldBox("Login", m => m.OPER_USER, col_md: 12, label_col_md: 2, box_col_md: 8, width: 240))
+            @(Html.NeoMvcControls().NeoFieldBox("E-mail", m => m.OPER_MAIL, col_md: 12, label_col_md: 2, box_col_md: 8, width: 320))
+        </div>
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoCombo("Type", RefDataUI.GetSelectList(EnumListType.OperateurType), o => o.OPER_TYPE, col_md: 12, label_col_md: 4, box_col_md: 6
+            ,dataBindAttr: "events:{change:setGroupEnabled}"))
+            @(Html.NeoMvcControls().NeoFieldBox("Prénom", m => m.OPER_PREN, col_md: 12, label_col_md: 4, box_col_md: 6, width: 220))
+            @(Html.NeoMvcControls().NeoFieldBox("Numéro de poste", m => m.OPER_NUME_PCB, col_md: 12, label_col_md: 4, box_col_md: 6, width: 120))
+            @(Html.NeoMvcControls().NeoFieldBox("User Cindoc", m => m.OPER_USER_CIND, col_md: 12, label_col_md: 4, box_col_md: 6, width: 180))
+        </div>
+        <div class="col-md-3">
+            @(Html.NeoMvcControls().NeoFieldBox("Mot de passe NGDM Win.", m => m.OPER_MDP, col_md: 12, label_col_md: 4, box_col_md: 6, isPassword: true, readOnly:true))
+            @(Html.NeoMvcControls().NeoFieldBox("Mot de passe NGDM Web", m => m.OPER_MDP_WEB, col_md: 12, label_col_md: 4, box_col_md: 6, isPassword: true, readOnly:true))
+            @(Html.NeoMvcControls().NeoCombo("Groupe", RefDataUI.GetSelectList(EnumListType.OperateurGroupe), o => o.OPER_GROU, col_md: 12, label_col_md: 4, box_col_md: 6
+            ,dataBindAttr: "enabled:groupEnabled"))
+            @(Html.NeoMvcControls().NeoFieldBox("MDP cindoc", m => m.OPER_MDP_CIND, col_md: 12, label_col_md: 4, box_col_md: 6, isPassword: true))
+
+        </div>
+    </div>
+    <div class="form-horizontal">
+        <div class="col-md-8">
+            @(Html.NeoMvcControls().NeoFieldBox("Droit Société", m => m.OPER_DROI_STE, col_md: 12, label_col_md: 2, box_col_md: 8, width: 600))
+            @(Html.NeoMvcControls().NeoFieldBox("Droit Domaine", m => m.OPER_DROI_CLAS, col_md: 12, label_col_md: 2, box_col_md: 8, width: 800))
+        </div>
+        <div class="col-md-3">
+            @(Html.NeoMvcControls().NeoCombo("Société par défaut", RefDataUI.GetSelectList<VMSociete>(), o => o.SOCI_CODE, col_md: 12, label_col_md: 6, box_col_md: 4, width: 120))
+        </div>
+    </div>
+</div>
+

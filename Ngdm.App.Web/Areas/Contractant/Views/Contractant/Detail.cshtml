@@ -1,0 +1,71 @@
+﻿@model Ngdm.App.ViewModels.VMContractant
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Tools;
+<div class="container-fluid">
+    <div class="panel panel-default" id="contractantDetailView">
+        <div class="panel-heading">
+
+            <!-- Barre nav bootstrap Ecran Détail -->
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4 data-bind="text:ecranDetailTitle"></h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <!-- Bouton Enregistrer -->
+                    @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Enregistrer, drawParent: false,
+                    dataBindAttr: "events:{click:beforeSave}")
+
+                    <!-- Bouton Annuler -->
+                    @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Annuler, drawParent: false,
+                    dataBindAttr: "events:{click:close}")
+
+                    <!-- Bouton Fermer -->
+                    @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Fermer, drawParent: false,
+                    dataBindAttr: "events:{click:close}, invisible:isEditable, enabled:true")
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <form id="frmContractantFiche">
+                @(Html.Kendo().TabStrip()
+.Name("contractantTabStrip")
+.Events(events => events.Select("onSelectContractant_TabStrip"))
+.Items(tabstrip =>
+{
+tabstrip.Add().Text("Signalétique générale")
+    .Selected(true)
+    .Content(@<text>
+        <div id="divContractantSG">
+            @Html.Partial("ContractantViews/ContractantSG")
+        </div>
+    </text>);
+
+                                tabstrip.Add().Text("Adresse de correspondance")
+                .Content(@<text>
+                        <div id="divContractantAC">
+                            @Html.Partial("ContractantViews/ContractantAC")
+                        </div>
+                </text>);
+                                tabstrip.Add().Text("Adresse Fiscale")
+                .Content(@<text>
+                        <div id="divContractantAF">
+                            @Html.Partial("ContractantViews/ContractantAF")
+                        </div>
+                </text>);
+})
+                )
+
+                @************ FOOTER *********@
+
+                @(Html.NeoMvcControls().NGDMCtrlSupp(footerSuppDateExp: m => m.CONT_SUPP_EFFE, footerCheckExp: m => m.CONT_SUPP_BOOL, footerOperateurExp: m => m.CONT_OPER_CODE, footerCreaDateExp: m => m.CONT_DATE_CREA, footerModiDateExp: m => m.CONT_DATE_MODI))
+
+                @******************************@
+
+            </form>
+
+        </div>
+    </div>
+</div>

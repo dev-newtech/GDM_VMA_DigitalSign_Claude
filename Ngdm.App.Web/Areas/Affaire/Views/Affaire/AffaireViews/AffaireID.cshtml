@@ -1,0 +1,260 @@
+﻿@model Ngdm.App.ViewModels.VMAffaire
+
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-4">
+
+            <div class="col-md-8">
+                @(Html.NeoMvcControls().NeoFieldBox("Identifiant(affaire)", m => m.AFFA_ID, col_md: 12, label_col_md: 6, box_col_md: 4, width: 100, unity: "%", readOnly: true,
+                    dataBindAttr: "value:idAffaire"))
+            </div>
+            <div class="col-md-1">
+                @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.RepriseIdentifiantAffaire, col_md: 12, width: 60, unity: "%",
+                        dataBindAttr: "enabled:isCmdRepriseEnabled, events:{click:generateAffaireId}"))
+            </div>
+
+            <div class="col-md-12" id="SelectorContainerId">
+                <div class="form-group">
+                    <label class="col-md-4 control-label">Talent</label>
+                    <div class="col-md-5">
+                        <input class="k-textbox input-disabled" disabled data-bind="value:TALE_ID" style="width:100%" autocomplete="off">
+                    </div>
+                    <div class="col-md-1">
+                        <button id="btnSelect_Selector_TalentAffaire"
+                                data-bind="enabled:isTalentSelectorEnabled, events:{click:selectTalent}"
+                                style="width: 40px" type="button" data-role="button" class="k-button"
+                                role="button" aria-disabled="false" tabindex="0">
+                            ...
+                        </button>
+                    </div>
+                    <div class="col-md-5 col-md-offset-4">
+                        <textarea class="k-textbox input-disabled" disabled data-bind="value:AFFA_TALE_NOM" style="width:100%" autocomplete="off"/>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                @(Html.NeoMvcControls().NeoCombo("Activité", RefDataUI.GetSelectList<VMActivite>(), m => m.ACTI_CODE, col_md: 12, label_col_md: 4, box_col_md: 5,
+                width: 100, unity: "%", hasActionChange: false, dataBindAttr: "events:{change:setMetiCode},enabled:isEnableActiviteAndCatOeuv"))
+                @(Html.NeoMvcControls().NeoFieldBox(" ", m => m.METI_CODE_ACTI_WEB, col_md: 12, label_col_md: 4, box_col_md: 7, width: 100, unity: "%", readOnly: true))
+                @*@(Html.NeoMvcControls().NeoFieldBox("Code Métier", m => m.METI_CODE, col_md: 12, label_col_md: 4, box_col_md: 3, width: 100, unity: "%", readOnly: true))*@
+
+
+                @(Html.NeoMvcControls().NeoCombo("Categorie d'oeuvre", RefDataUI.GetSelectList<VMCategorie_Oeuvre>(), m => m.CATE_OEUV_CODE, col_md: 12, label_col_md: 4, box_col_md: 5,
+            width: 100, unity: "%", dataBindAttr: "events:{change:categoryOeuvreChanged},enabled:isEnableActiviteAndCatOeuv"))
+                @(Html.NeoMvcControls().NeoFieldBox(" ", m => m.SEAC_CODE_CATE_OEUV_CODE, col_md: 12, label_col_md: 4, box_col_md: 7, width: 100, unity: "%", readOnly: true))
+
+
+                @*@{
+                        Html.RenderAction("DataItemSelection", "Navigation", new
+                        {
+                            Area = "",
+                            listMode = EnumListMode.Selector_OeuvreAffaire,
+                            popupTitle = "Oeuvre : Sélection",
+                            popupWidth = "1150px",
+                            popupHeight = "600px",
+                            selectionDisabled = false,
+                            layout = EnumDataItemPickerLayout.TowRows
+                        });
+                    }*@
+                @*SST 09/08/2017 remplacer le renderAction DataItemSelection du selector oeuvre par du html pour pouvoir
+                    binder en MVVM car il  y a des règles de gestion spécifiques *@
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="col-md-4 control-label">Contractant</label>
+                        <div class="col-md-3">
+                            <input class="k-textbox input-disabled" disabled data-bind="value:AFFA_CONT_COUR_ID" style="width:100%" autocomplete="off">
+                        </div>
+                        <div class="col-md-3">
+                            <button data-bind="enabled:IsNewAffaire, events:{click:selectContractantCourant}"
+                                    style="width: 40px" type="button" data-role="button" class="k-button"
+                                    role="button" aria-disabled="false" tabindex="0">
+                                ...
+                            </button>
+                            <a href="javascript:navigationContext.showAreaOpenWindow('contractant', '')" class="k-button k-primary" tabindex="1" style="width:40px">+</a>
+                        </div>
+                        <div class="col-md-5 col-md-offset-4">
+                            <input class="k-textbox input-disabled" disabled data-bind="value:AFFA_CONT_COUR_NOM" style="width:100%" autocomplete="off"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12" id="SelectorContainerId">
+                <div class="form-group">
+                    <label class="col-md-4 control-label">Oeuvre</label>
+                    <div class="col-md-3">
+                        <input class="k-textbox input-disabled" disabled data-bind="value:OEUV_ID" style="width:100%" autocomplete="off">
+                    </div>
+                    <div class="col-md-3">
+                        <button id="btnSelect_Selector_OeuvreAffaire"
+                                data-bind="enabled:isOuvreSelectorEnabled, events:{click:selectOeuvre}"
+                                style="width: 40px" type="button" data-role="button" class="k-button"
+                                role="button" aria-disabled="false" tabindex="0">
+                            ...
+                        </button>
+
+                        <a href="javascript:navigationContext.showAreaOpenWindow('oeuvre', viewModelAffaire.CATE_OEUV_CODE)" class="k-button k-primary" tabindex="1" style="width:40px">+</a>
+
+                    </div>
+                    <div class="col-md-5 col-md-offset-4">
+                        <textarea class="k-textbox" disabled data-bind="value:AFFA_LIBE, enabled:isLibelleEnabled" style="width:100%" autocomplete="off"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+
+
+            @(Html.NeoMvcControls().NeoNumericText("MG Talent estimé", m => m.AFFA_PREV_GLOB, col_md: 11, label_col_md: 4, box_col_md: 3, width: 100, unity: "%", numericNDecimal: 2, numericMinValue: 0, numericMaxValue: 999999999, labelAfter: "Eur"))
+            <div class="col-md-11">
+                <div class="form-group">
+                    <label class="control-label col-md-4">MG indexé</label>
+                    <div class="col-md-1 text-right control-label">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="AFFA_MG_INDEX_BOOL" name="AFFA_MG_INDEX_BOOL"
+                               @*DECO_SUPP_bool a ajouter !!!*@
+                               data-bind="enabled: isEditable,checked: AFFA_MG_INDEX_BOOL"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="AFFA_MG_INDEX_BOOL"></label>
+                        <input name="AFFA_MG_INDEX_BOOL" type="hidden" value="false">
+                    </div>
+                </div>
+            </div>
+                @(Html.NeoMvcControls().NeoFieldBox("Montant(en devise)", m => m.AFFA_PREV_DEVI, col_md: 8, label_col_md: 6, box_col_md: 4, width: 100, unity: "%"))
+
+                @(Html.NeoMvcControls().NeoCombo("", RefDataUI.GetSelectList<VMMonnaie>(), m => m.MONN_CODE, col_md: 2, label_col_md: 3, box_col_md: 10, width: 110, unity: "%"))
+
+                @(Html.NeoMvcControls().NeoCombo("Mode comm", RefDataUI.GetSelectList(EnumListType.AffaireModeCommissionnement), m => m.AFFA_COMM_MODE, col_md: 8, label_col_md: 6, box_col_md: 4, width: 100, unity: "%"))
+
+                @(Html.NeoMvcControls().NeoNumericText("Taux", m => m.AFFA_COMM_TAUX, col_md: 4, label_col_md: 2, box_col_md: 5, width: 100, unity: "%", numericNDecimal: 2, numericMinValue: 0, numericMaxValue: 100, labelAfter: "%"))
+
+                @(Html.NeoMvcControls().NeoFieldBox("Rôle tenu principal", m => m.AFFA_ROLE_TENU, col_md: 12, label_col_md: 4, box_col_md: 7, width: 100, unity: "%"))
+                @(Html.NeoMvcControls().NeoCombo("Langue du rôle", RefDataUI.GetSelectList<VMLangue>(), m => m.LANG_CODE, col_md: 12, label_col_md: 4, box_col_md: 7, width: 100, unity: "%"))
+                @(Html.NeoMvcControls().NeoEditor("Commentaire", m => m.AFFA_COMM, col_md: 12, label_col_md: 4, box_col_md: 7, width: 97, unity: "%", height: 50))
+                @(Html.NeoMvcControls().NeoCombo("Comptable habituel", RefDataUI.GetSelectList<VMContact_compta>(), m => m.COMP_CODE, col_md: 12, label_col_md: 4, box_col_md: 7, unity: "%", width: 100))
+
+                @(Html.NeoMvcControls().NeoCombo("Assistant(e)", RefDataUI.GetSelectList<VMAssistante>(), m => m.ASSI_CODE, col_md: 12, label_col_md: 4, box_col_md: 7, unity: "%", width: 100))
+                @(Html.NeoMvcControls().NeoCombo("Contact juridique", RefDataUI.GetSelectList<VMContact_juridique>(), m => m.JURI_CODE, col_md: 12, label_col_md: 4, box_col_md: 7, unity: "%", width: 100))
+
+
+
+            </div>
+
+        <div class="col-md-4">
+
+
+            @*Partie Contrat*@
+
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Contrat</h6>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        @(Html.NeoMvcControls().NeoCombo("Type", RefDataUI.GetSelectList(EnumListType.AffaireTypeContrat), m => m.AFFA_CTRT_INTE, col_md: 5, label_col_md: 3, box_col_md: 6, width: 100, unity: "%"))
+                        @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.VoirContrat, col_md: 3, width: 100, unity: "%",
+                                dataBindAttr: "events:{click:viewContrat},enabled:isActionEnabled"))
+
+                        @(Html.NeoMvcControls().NeoCheckBox("Clauses pourcent.", m => m.AFFA_CLAU_PCTG_BOOL, col_md: 5, label_col_md: 7, box_col_md: 2))
+                        @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.VoirClauses, col_md: 3, width: 100, unity: "%",
+                                        dataBindAttr: "events:{click:viewClause},enabled:isActionEnabled"))
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Statut de validation</h6>
+                </div>
+                <div class="panel-body" id="AFFA_PANEL_VALIDATION">
+
+                    @(Html.NeoMvcControls().NeoCheckBox("Validé", m => m.AFFA_VALI_BOOL, col_md: 3, label_col_md: 3, box_col_md: 1, readOnly: true))
+                    @(Html.NeoMvcControls().NeoFieldBox("Opérateur", m => m.AFFA_OPER_VALI, col_md: 4, label_col_md: 4, box_col_md: 5, width: 100, unity: "%", readOnly: true))
+                    @(Html.NeoMvcControls().NeoFieldBox("Date", m => m.AFFA_DATE_VALI, col_md: 2, label_col_md: 3, box_col_md: 6, width: 220, unity: "%", readOnly: true))
+
+
+                </div>
+            </div>
+
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Transfert sur le CV</h6>
+                </div>
+                <div class="panel-body" id="AFFA_PANEL_TRANSFERT_WEB">
+                    @(Html.NeoMvcControls().NeoCheckBox("Demandé ", m => m.AFFA_TRAN_WEB_BOOL, col_md: 3, label_col_md: 5, box_col_md: 1
+                    , dataBindAttr: "enabled:TRANSFERT_WEB_FRAME_ENABLED, events:{change:transfertWebChanged}"))
+                    @(Html.NeoMvcControls().NeoFieldBox("le", m => m.AFFA_TRAN_DATE_DEMA, col_md: 4, label_col_md: 1, box_col_md: 5,
+                    width: 130, unity: "%", readOnly: true))
+                    @(Html.NeoMvcControls().NeoFieldBox("effectué le ", m => m.AFFA_TRAN_DATE_EFFE,
+                    col_md: 2, label_col_md: 6, box_col_md: 4, width: 310, unity: "%", readOnly: true))
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="form-horizontal">
+        <div class="col-md-7">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Terminaison</h6>
+                </div>
+                <div class="panel-body" id="AFFA_PANEL_TERMINAISON">
+                    <div class="col-md-6">
+                        @(Html.NeoMvcControls().NeoCombo("Type", RefDataUI.GetSelectList(EnumListType.AffaireTypeTerminaison)
+                        , m => m.AFFA_TYPE_CLOT, col_md: 7, label_col_md: 3, box_col_md: 6, width: 185
+                        , dataBindAttr: "enabled:isTerminaisonEnabled, events:{change:typeTerminaisonChanged}"))
+
+
+                        @(Html.NeoMvcControls().NeoFieldBox("Date", m => m.AFFA_TERM_DATE, col_md: 7, label_col_md: 3,
+                        box_col_md: 6, width: 100, unity: "%", dataBindAttr: "enabled:isDateTerminaisonEnabled"))
+
+                        @(Html.NeoMvcControls().NeoFieldBox("", m => m.AFFA_TERM_OPER, col_md: 2, box_col_md: 6,
+                        width: 100, unity: "%", readOnly: true))
+
+                    </div>
+                    <div class="col-md-6">
+                        @(Html.NeoMvcControls().NeoEditor("Motif :", m => m.AFFA_TERM_TEXT, col_md: 12, label_col_md: 2,
+                        box_col_md: 8, width: 100, unity: "%", height: 60, dataBindAttr: "enabled:isTerminaisonEnabled"))
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 pull-right">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Divers</h6>
+                </div>
+                <div class="panel-body">
+                    @(Html.NeoMvcControls().NeoFieldBox("Lieu :", m => m.AFFA_LIEU, col_md: 10, width: 100, unity: "%"))
+                    @(Html.NeoMvcControls().NeoCombo("Presse :", RefDataUI.GetSelectList<VMContact_presse>(), m => m.PRES_CODE, col_md: 10, width: 100, unity: "%"))
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            @*@{
+                Html.RenderAction("DataItemAutoComplete", "NavigationAutoComplete", new
+                {
+                    area  = "",
+                    labelText = "Métier",
+                    valueBinding = "METI_CODE",
+                    paramDataSource = "metierListDataSource"
+                });
+            }*@
+        </div>
+    </div>
+
+</div>
+

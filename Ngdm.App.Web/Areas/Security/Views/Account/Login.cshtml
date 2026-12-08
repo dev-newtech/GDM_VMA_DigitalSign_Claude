@@ -1,0 +1,68 @@
+﻿@model Ngdm.App.ViewModels.Core.VMUserProfile
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+
+@{
+    Layout = "~/Views/Shared/_Public.cshtml";
+}
+@using (Html.BeginForm("Login", "Account", FormMethod.Post, new { id = "frmLogin" }))
+{
+    string myStyle = string.Empty;
+    <div>
+        <div class="login-area">
+            <div class="login-container">
+
+                @{
+                    switch (Model.CurrentApplication)
+                    {
+                        case EnumCurrentApplication.AccessGDM:
+                            <div class="text-center">
+                                <img src="@Url.Content("~/Images/logo_ngdm_welcome.png")" />
+                            </div>
+                            <div class="text-center">
+                                @{
+                                    string version = System.Configuration.ConfigurationManager.AppSettings["VersionApp"];
+                                    string nomApp = string.Empty;
+
+                                    if (version == "Recette")
+                                    {
+                                        myStyle = "style=background-color:red;";
+                                        <h1 style="color:red;">Gestion Des Mandataires Recette <span><font size="1">&nbsp;V @ViewContext.Controller.GetType().Assembly.GetName().Version </font></span></h1><br>
+                                    }
+                                    else
+                                    {
+                                        <h1>Gestion Des Mandataires<span><font size="1">&nbsp;V @ViewContext.Controller.GetType().Assembly.GetName().Version </font></span></h1><br>
+                                    }
+                                }
+                            </div>
+                            break;
+                        case EnumCurrentApplication.AccessGDA:
+                            <div class="text-center">
+                                <img src="@Url.Content("~/Images/logo_gda_welcome.png")" />
+                            </div>
+                                <h1>Gestion Des Archives</h1><br>
+                            break;
+                    }
+                }
+                <form>
+                    @Html.Kendo().TextBoxFor(m => m.UserLogin).HtmlAttributes(new { @maxlength = "3", TabIndex = 1, placeholder = "Code opérateur" })
+                    @Html.Kendo().TextBoxFor(m => m.UserPassword).HtmlAttributes(new { @maxlength = "20", TabIndex = 2, type = "password", placeholder = "Mot de passe" })
+                    @Html.Kendo().DropDownListFor(model => model.UserSocieteLoginCode).SelectedIndex(2).BindTo(RefDataUI.GetSelectList<VMSociete>()).HtmlAttributes(new { TabIndex = 3, style = "width:100%" })
+                    @Html.HiddenFor(m => m.CurrentApplication)
+                    <input type="button" id="btnLogin" class="login loginmodal-submit" value="Login" @myStyle>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+                    }
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/Scripts/Areas/Security.js")
+
+}

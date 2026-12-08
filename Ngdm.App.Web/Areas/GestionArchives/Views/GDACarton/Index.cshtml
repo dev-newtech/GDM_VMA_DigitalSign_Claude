@@ -1,0 +1,32 @@
+﻿@using Ngdm.App.Core.Navigation;
+
+@{
+    Layout = "~/Views/Shared/TabAreas.cshtml";
+}
+
+@section  sidebarMenus{
+    <ul area="GestionArchives_Carton">
+        <li><a href="#TabGDACartonList"><i class="fa fa-list"></i><span class="menu-text">Liste</span></a></li>
+        <li><a href="#TabGDACartonMandat"><i class="fa fa-newspaper-o"></i><span class="menu-text">Carton Mandat</span></a></li>
+    </ul>
+}
+
+@section  mainContent {
+    <div class="tab-content" id="TabGDACartonList">
+        <div class="col-md-12" id="cartonList">
+            @{
+                Html.RenderAction("TableItemList", "TableItemList", new
+                {
+                    Area = "RefData",
+                    Controller = "TableItemList",
+                    tableName = "Carton",
+                    listTitle = "Cartons Liste"
+                });
+            }
+        </div>
+    </div>
+    <div class="tab-content" id="TabGDACartonMandat">
+        <div class="col-md-12" id="cartonMandatList">
+        </div>
+    </div>
+}

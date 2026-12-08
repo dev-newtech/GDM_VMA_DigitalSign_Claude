@@ -1,0 +1,27 @@
+﻿
+<div class="k-content" id="panelReportLisTalentsParSpec">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label">Tapez votre recherche et cliquez sur valider</label>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <label class="control-label">Spécialité :</label>
+                    </div>
+                    <div class="col-md-3">
+                        <select data-role="dropdownlist" data-option-label="Tous"
+                                data-value-field="SPEC_CODE" data-text-field="SPEC_LIBE"
+                                data-bind="source: specialiteListDataSource, value: selectedSpecialite
+                     "></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="0">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="1">Annuler</button>
+    </div>
+</div>

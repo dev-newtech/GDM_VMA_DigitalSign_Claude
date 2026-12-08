@@ -1,0 +1,94 @@
+﻿@model Ngdm.App.ViewModels.VMCompteur
+@using Ngdm.App.Extensions.Utils;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.ViewModels;
+
+@{
+    Html.RenderAction("SearchCriteria", "Compteur", new { listMode = ViewBag.ListMode });
+}
+
+@(Html.NeoMvcControls().NeoGrid<VMCompteur, string>(sortWith: a => a.CPTR_TITR,
+    readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions,
+    listMode: ((EnumListMode)ViewBag.ListMode),
+    pageSize: ((NavigationContext)ViewBag.NavCtx).GridPageSize
+    , gridSortable: true
+    , gridFiltrable: true)
+                      .Columns(columns =>
+                      {
+                          #region Colonnes_Compteur_Oeuvre
+                          /*
+                                <N°|<Type|<S.type
+                                |<Désignation|<Entrées|<PH
+                                |<Montants|<PNH|<Montants
+                                |<Résultat|<Date effet|<App. CDF|<Actif
+                                |<App. Cpte|<Date|<Périod.|<Prochain
+
+
+                                CPTR, TYCT_CODE, STCO_CODE, CPTR_DESI, CPTR_CUMU_ENTR, CPTR_CUMU_HERT
+                                CPTR_CUMU_MONT_HERT, CPTR_CUMU_NHER, CPTR_CUMU_MONT_NHER
+                                CPTR_CUMU_BENE, CPTR_DATE_SORT, CPTR_APPE_COUT, CPTR_ACTI
+                                CPTR_APPE_COMP, CPTR_APPE_DATE, PERI_LIBE, DATE_APPEL_PROCHAINE
+                        */
+                          #endregion
+
+                          columns.Bound(c => c.CPTR_ID).Title("N°").Width(100)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("CPTR_ID"))
+                           .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Egal")))
+                              .Messages(messages => messages.Info("N° Compteur :").Filter("Appliquer").Clear("Annuler"));
+                          });
+
+                          columns.Bound(c => c.TYCT_CODE).Title("Type").Width(60)
+                          .HtmlAttributes(new { @class = "text-center" }).Filterable(false);
+
+                          columns.Bound(c => c.STCO_CODE).Title("S.type").Width(60).
+                          HtmlAttributes(new { @class = "text-center" }).Filterable(false);
+
+                          columns.Bound(c => c.CPTR_DESI).Title("Désignation").Width(250).Filterable(false);
+
+                          columns.Bound(c => c.CPTR_CUMU_ENTR).Title("Entrées").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("CPTR_CUMU_ENTR"));
+
+                          columns.Bound(c => c.CPTR_CUMU_HERT).Title("PH").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("CPTR_CUMU_HERT"));
+
+                          columns.Bound(c => c.CPTR_CUMU_MONT_HERT).Title("Montants").Width(120).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("CPTR_CUMU_MONT_HERT"));
+
+                          columns.Bound(c => c.CPTR_CUMU_NHER).Title("PNH").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("CPTR_CUMU_NHER"));
+
+                          columns.Bound(c => c.CPTR_CUMU_MONT_NHER).Title("Montants").Width(120).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("CPTR_CUMU_MONT_NHER"));
+
+                          columns.Bound(c => c.CPTR_CUMU_BENE).Title("Résultat").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("CPTR_CUMU_BENE"));
+
+                          columns.Bound(c => c.CPTR_DATE_SORT).Title("Date effet").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("CPTR_DATE_SORT"));
+
+                          columns.Bound(c => c.CPTR_APPE_COUT).Title("App. CDF").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("CPTR_APPE_COUT"));
+
+                          columns.Bound(c => c.CPTR_ACTI).Title("Actif").Width(50).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("CPTR_ACTI"));
+
+                          columns.Bound(c => c.CPTR_APPE_COMP).Title("App. Cpte").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("CPTR_APPE_COMP"));
+
+                          columns.Bound(c => c.CPTR_APPE_DATE).Title("Date").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("CPTR_APPE_DATE"));
+
+                          columns.Bound(c => c.PERI_LIBE).Title("Périod.").Width(80).Filterable(false);
+
+                          columns.Bound(c => c.DATE_APPEL_PROCHAINE).Title("Prochain").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("DATE_APPEL_PROCHAINE"));
+                      })
+)
+
+<div class="neoTextBlue">Cet onglet affiche simplement la liste des compteurs de l'oeuvre. La gestion complète des compteurs est accessible depuis le module Compteur</div>

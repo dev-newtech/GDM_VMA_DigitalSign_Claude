@@ -1,0 +1,45 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMMandat
+
+    <div class="container-fluid" id="MandatsPourTalentList">
+        <div class="" id="MandatsList">
+            @(Html.NeoMvcControls().NeoGrid<VMMandat, decimal>
+            (sortWith: a => a.MAND_ID,
+            readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+            idName: "MAND_ID",
+            gridHeight: 406,
+            gridPageable: false,
+            listMode: ((EnumListMode)ViewBag.ListMode),
+            gridSortable: true,
+             gridFiltrable: true,
+            actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+            .Columns(columns =>
+            {
+                columns.Bound(p => p.MAND_ID).Title("ID").Width(70).Hidden()
+                .ClientTemplate(NeoGridUtils.ClientTemplate_ID("MAND_ID"));
+                columns.Bound(p => p.SOCIETE_CODE).Title("Ste.Code").Width(50);
+                columns.Bound(p => p.STATUT).Title("Statut").Width(70);
+                columns.Bound(p => p.METI_CODE).Title("Métier").Width(50).Filterable(false);
+                columns.Bound(p => p.ACTI_CODE).Title("Activité").Width(50).Filterable(false);
+                columns.Bound(p => p.TYMA_CODE).Title("Type ").Width(50).Filterable(false);
+                columns.Bound(p => p.MAND_DATE_DEBU).Title("Début").Width(70).Filterable(false)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MAND_DATE_DEBU"));
+                columns.Bound(p => p.MAND_DATE_FIN).Title("Fin").Width(70).Filterable(false)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MAND_DATE_FIN"));
+                columns.Bound(p => p.MAND_DATE_TRAN).Title("TrMdt").Width(70).Filterable(false)
+                .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MAND_DATE_FIN"));
+
+            })
+            )
+
+
+        </div>
+    </div>
+
+

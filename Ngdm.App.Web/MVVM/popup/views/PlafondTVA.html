@@ -1,0 +1,39 @@
+﻿<div id="panelPlafondTVA">
+    <div class="alert alert-info" role="alert">
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label col-md-6">
+                    Plafond TVA année en cours:
+                </label>
+                <div class="col-md-5">
+                    <input name="TVA_AN_ENCOUR"
+                           data-decimals="0"
+                           data-format="#"
+                           data-role="numerictextbox"
+                           data-bind="value: TVA_AN_ENCOUR"
+                           style="width:100%">
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label col-md-6">
+                    Plafond TVA année précedente:
+                </label>
+                <div class="col-md-5">
+                    <input name="TVA_AN_PRECEDENTE"
+                           data-decimals="0"
+                           data-format="#"
+                           data-role="numerictextbox"
+                           data-bind="value: TVA_AN_PRECEDENTE"
+                           style="width:100%">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="click: save" class="k-button k-primary" tabindex="0">Modifier</button>
+        <button data-bind="click: close" class="k-button k-default" tabindex="1">Annuler</button>
+    </div>
+</div>
+

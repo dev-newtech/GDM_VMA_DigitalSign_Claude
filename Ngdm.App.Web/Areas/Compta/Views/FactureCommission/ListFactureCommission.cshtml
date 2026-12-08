@@ -1,0 +1,137 @@
+﻿@model Ngdm.App.ViewModels.VMFacture_Commission
+@using Ngdm.App.Extensions.Utils;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+
+<div class="container-fluid">
+
+    <div class="form-horizontal" id="factureCommissionList">
+
+        @(Html.NeoMvcControls().NeoGrid<VMFacture_Commission, decimal?>(sortWith: a => a.FACO_RANG,
+    readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction
+    , actions: ((NavigationContext)ViewBag.NavCtx).BtnActions
+    , gridHeight: 220
+    , gridSortable: true
+    , gridPageable: false
+    , serverOperations: false
+    // szligne = "<ID|^Rang|<Type|
+    //|<Mont HT|<Code TVA |<TVA|^Mont TVA|<Mont TTC
+    //|^Mode réglement|<Date d'exigibilité|<Numéro|<Monnaie
+    //|<Tiers Payeur|<Comptable|<Commentaire
+    //|<Référence|<Impression|<Comptabilisé|<Date Compt.
+    //|<Journal|<Date Créa.|<Date Modif.|<Opérateur
+    //|<Compte Vente|<Compte TVA Coll|<Compte TVA à payer|"
+    /*
+                          strSQLSelect.AppendLine(" SELECT FACO_ID,FACO_TYPE_FACT,FACO_RANG,FACO_STAT,FACO_MONT_HT, ");
+                          strSQLSelect.AppendLine(" FACTURE_COMMISSION.TVA_CODE,FACO_TVA_TAUX, ");
+                          strSQLSelect.AppendLine(" FACO_MONT_TVA, FACO_MONT_TTC, FACO_MODE_REGL,CONVERT(char(10),FACO_DATE_EXIG ,103),FACO_NUME, ");         strSQLSelect.AppendLine(" FACO_MONN_CODE, FACO_TIER_PAYR, FACO_TIER_PAYE, COMP_CODE, FACO_COMM, ");
+                          strSQLSelect.AppendLine("  FACO_MONN_CODE, FACO_TIER_PAYR,COMP_CODE,FACO_COMM,FACO_REFE, ");
+                          strSQLSelect.AppendLine(" FACO_DATE_EDIT, FACO_COMP, FACO_DATE_COMP, FACO_JNAL, FACO_NUME_PIEC, ");
+                          strSQLSelect.AppendLine(" FACO_DATE_MODI, FACO_DATE_CREA, FACO_OPER_CODE, FACO_COMP_VENT, ");
+                          strSQLSelect.AppendLine(" FACO_COMP_TVA_COLL, FACO_COMP_TVA_PAYE, FACO_DATE_RAPP, FACO_NOMB_RAPP, ");
+                          strSQLSelect.AppendLine(" FACO_MODE_COMP, FACO_MODE_COMP, ECHE_ID, FACO_DATE_EXIG, ");
+                          strSQLSelect.AppendLine(" Facture_Commission.SOCI_CODE, FACO_MODE_COMP, LOCA_FISC_CODE, ");
+                          strSQLSelect.AppendLine(" FACO_TYPE_ADR, ANNEE_COMPTA ");
+*/
+
+
+    )
+
+                      // appelant
+                      .Columns(columns =>
+                      {
+
+                          columns.Bound(c => c.FACO_ID).Title("ID").Width(40)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("FACO_ID")).Hidden(true);
+
+                          columns.Bound(c => c.FACO_NUME).Title("Num. Fact.").Width(90)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("FACO_NUME"));
+
+                          columns.Bound(c => c.FACO_DATE_EDIT).Title("Date Fact.").Width(120)
+                            .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("FACO_DATE_EDIT"));
+
+
+                          // TYPE ??
+                          //columns.Bound(c => c.CMPT_DATE).Title("Date").Width(50);
+
+                          columns.Bound(c => c.FACO_RANG).Title("Rang").Width(50)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("FACO_RANG"));
+
+                          columns.Bound(c => c.FACO_STAT).Title("TYPE").Width(50);
+
+                          columns.Bound(c => c.FACO_MONT_HT).Title("Mont HT").Width(120)
+                            .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("FACO_MONT_HT"));
+
+
+                          columns.Bound(c => c.TVA_CODE).Title("Code TVA").Width(50);
+
+                          columns.Bound(c => c.FACO_TVA_TAUX).Title("TVA").Width(60)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRCT("FACO_TVA_TAUX"));
+
+                          columns.Bound(c => c.FACO_MONT_TVA).Title("Mont TVA").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("FACO_MONT_TVA"));
+
+                          columns.Bound(c => c.FACO_MONT_TTC).Title("Mont TTC").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("FACO_MONT_TTC"));
+
+                          columns.Bound(c => c.FACO_MODE_REGL).Title("Mode réglement").Width(80);
+
+                          columns.Bound(c => c.FACO_DATE_EXIG).Title("Date d'exigibilité").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("FACO_DATE_EXIG"));
+
+                          columns.Bound(c => c.FACO_NUME).Title("Numéro").Width(80);
+
+                          columns.Bound(c => c.FACO_MONN_CODE).Title("Monnaie").Width(100);
+
+                          columns.Bound(c => c.FACO_TIER_PAYR).Title("Tiers Payeur").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("FACO_TIER_PAYR"));
+
+                          columns.Bound(c => c.COMP_CODE).Title("Comptable").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("COMP_CODE"));
+
+                          columns.Bound(c => c.FACO_COMM).Title("Commentaire").Width(240);
+
+                          columns.Bound(c => c.FACO_REFE).Title("Référence").Width(140)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("FACO_REFE"));
+
+                          columns.Bound(c => c.FACO_COMP).Title("Comptabilisé").Width(120)
+                         .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("FACO_COMP"));
+
+                          columns.Bound(c => c.FACO_DATE_COMP).Title("Date Compt.").Width(120)
+                        .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("FACO_DATE_COMP"));
+
+                          columns.Bound(c => c.FACO_JNAL).Title("Journal").Width(180);
+
+                          columns.Bound(c => c.FACO_DATE_CREA).Title("Date Créa").Width(120)
+                            .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("FACO_DATE_CREA"));
+
+                          columns.Bound(c => c.FACO_DATE_MODI).Title("Date Modif").Width(120)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("FACO_DATE_MODI"));
+
+                          columns.Bound(c => c.FACO_OPER_CODE).Title("Opérateur").Width(80);
+
+                          //|<Compte Vente|<Compte TVA Coll|<Compte TVA à payer|"
+                          columns.Bound(c => c.FACO_COMP_VENT).Title("Compte Vente").Width(80);
+                          columns.Bound(c => c.FACO_COMP_TVA_COLL).Title("Compte TVA Coll").Width(80);
+                          columns.Bound(c => c.FACO_COMP_TVA_PAYE).Title("Compte TVA à payer").Width(80);
+                      })
+                      .Events(e => e.Change("SelectFactureCommission"))
+                      .DataSource(dataSource => dataSource
+                      .Ajax()
+                      .Aggregates(aggregates =>
+                      {
+                          aggregates.Add(p => p.FACO_ID).Max();
+                      }))
+        )
+
+
+    </div>
+    <div class="form-horizontal collapse" id="factureCommissionDetail">
+        @{
+            Html.RenderPartial("FactureCommission");
+        }
+    </div>
+
+</div>

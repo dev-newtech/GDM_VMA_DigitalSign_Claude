@@ -1,0 +1,15 @@
+﻿@model Ngdm.App.ViewModels.VMSociete
+@using Ngdm.App.Extensions;
+
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-5">
+            @(Html.NeoMvcControls().NeoFieldBox("Nom banque", m => m.SOCI_BANC_NOM, col_md: 12, label_col_md: 2, box_col_md: 8, width: 95, unity: "%"))
+            @(Html.NeoMvcControls().NGDMAddress(m => m.SOCI_BANC_ADRE, m => m.SOCI_BANC_CP, m => m.SOCI_BANC_VILL, m => m.SOCI_BANC_PAYS, adressFielsWidth: 95, unity: "%", label_col_md: 2, box_col_md: 8, devisor: 3))
+        </div>
+        <div class="col-md-6">
+            @(Html.NeoMvcControls().NGDMBank(m => m.BANC_RIB_NEW, m => m.BANC_RIB_NEW.BANQUE, m => m.BANC_RIB_NEW.GUICHET, m => m.BANC_RIB_NEW.COMPTE, m => m.BANC_RIB_NEW.CLE, m => m.SOCI_BANC_BIC, m => m.SOCI_BANC_IBAN, label_col_md: 3))
+        </div>
+    </div>
+</div>

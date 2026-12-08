@@ -1,0 +1,215 @@
+﻿@model Ngdm.App.ViewModels.VMDossier_Archive
+
+@using Ngdm.App.Enums.Core;
+<script type="text/javascript">
+    // Passage du viewModel serveur (C#) dans un objet MVVM client (JS)
+    var DossArchiveMandatRawDataItem = @Html.Raw(Json.Encode(Model));
+    fnBindDossierArchiveMandat(DossArchiveMandatRawDataItem)
+</script>
+
+<div class="panel panel-primary" id="DossierArchiveMandatView" style="margin-top:20px">
+    <div class="panel-heading">
+        <div class="collapse navbar-collapse">
+            <div class="nav navbar-nav">
+                <h4 data-bind="text:formTitle"></h4>
+            </div>
+            <div class="nav navbar-btn pull-right">
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: modifierDossMandat  }, enabled: gestionBtn">
+                    <i class="fa fa-pencil">&nbsp;&nbsp;</i> Modifier
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: supprimerDossMandat }, enabled: gestionBtn">
+                    <i class="fa fa-trash">&nbsp;&nbsp;</i> Supprimer
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: visualiserDossMandat }, enabled: gestionBtn">
+                    <i class="fa fa-search">&nbsp;&nbsp;</i> Visualiser
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: visualiserDocuments }, enabled: gestionBtn">
+                    <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Documents
+                </button>
+
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: etiquetteMandat }, enabled: gestionBtn">
+                    <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Etiquette
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <div class="col-md-3">
+                    <div class="panel panel-default">
+                        @*<div class="panel-heading">
+                                <h6 class="panel-title">Index</h6>
+                            </div>*@
+                        <div class="panel-body">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Rangé/Archivé</label>
+                                    <div class="col-md-7 radio-inline">
+                                        <div class="form-group">
+                                            <label class="col-md-4">Rangé</label>
+                                            <div class="col-md-2 text-center">
+                                                <input id="rangemMan" class="k-radio" type="radio" value="O"
+                                                       data-bind="checked: DOSS_RANG_STAT, enabled: isEditable" />
+                                                <label class="k-radio-label" for="rangemMan"></label>
+                                            </div>
+
+                                            <label class="text-right col-md-4">Archivé</label>
+                                            <div class="col-md-1 text-center">
+                                                <input id="archiveMan" class="k-radio" type="radio" value="N"
+                                                       data-bind="checked: DOSS_RANG_STAT, enabled: isEditable" />
+                                                <label class="k-radio-label" for="archiveMan"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Opérateur</label>
+                                    <div class="col-md-8">
+                                        <input type="text" style="width:90%" class="k-textbox"
+                                               data-bind="value: DOSS_OPER_CODE" disabled />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Date modif</label>
+                                    <div class="col-md-8">
+                                        <input name="DOSS_RANG_DATE" data-role="datepicker"
+                                               data-bind="value: DOSS_DATE_MODI" disabled
+                                               style="width:90%;" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h6 class="panel-title">Rangement</h6>
+                        </div>
+                        <div class="panel-body">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Armoire</label>
+                                    <div class="col-md-7">
+                                        <select name="DOSS_RANG_ARMO" data-role="dropdownlist" data-option-label="Talent hors classeur pour l’in"
+                                                data-value-primitive="true"
+                                                data-value-field="ARMO_LIBE" data-text-field="ARMO_LIBE"
+                                                data-bind="source: armoireListDataSource, value: DOSS_RANG_ARMO,enabled:isRangement"
+                                                style="width:100%"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Date de rangement</label>
+                                    <div class="col-md-7">
+                                        <input name="DOSS_RANG_DATE" data-role="datepicker"
+                                               data-bind="value: DOSS_RANG_DATE,enabled:isRangement"
+                                               style="width:100%;" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Date du dernier mouv</label>
+                                    <div class="col-md-7">
+                                        <input name="DOSS_RANG_DATE_MOUV" data-role="datepicker"
+                                               data-bind="value: DOSS_RANG_DATE_MOUV,enabled:isRangement"
+                                               style="width:100%;" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Dernier mouv</label>
+                                    <div class="col-md-7">
+                                        <textarea name="Texte" rows="2" class="k-textbox"
+                                                  data-bind="value: DOSS_RANG_MOUV,enabled:isRangement"
+                                                  maxlength="500" style="width:100%" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h6 class="panel-title">Archivage</h6>
+                        </div>
+                        <div class="panel-body">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Boite</label>
+                                    <div class="col-md-6">
+                                        <select name="BOIT_MAND_CODE" data-role="dropdownlist" data-option-label="..."
+                                                data-value-primitive="true"
+                                                data-value-field="BOIT_MAND_CODE" data-text-field="BOIT_MAND_CODE"
+                                                data-bind="source: boiteMandatListDataSource, value: BOIT_MAND_CODE,enabled: isArchive"
+                                                style="width:80%"></select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Date d'archivage</label>
+                                    <div class="col-md-6">
+                                        <input name="DOSS_ARCH_DATE" data-role="datepicker"
+                                               data-bind="value: DOSS_ARCH_DATE,enabled:isArchive"
+                                               style="width:80%;" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Date du dernier mouv</label>
+                                    <div class="col-md-6">
+                                        <input name="DOSS_ARCH_DATE_MOUV" data-role="datepicker"
+                                               data-bind="value: DOSS_ARCH_DATE_MOUV,enabled:isArchive"
+                                               style="width:80%;" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Dernier mouv</label>
+                                    <div class="col-md-6">
+                                        <textarea name="Texte" rows="2" class="k-textbox"
+                                                  data-bind="value: DOSS_ARCH_MOUV,enabled:isArchive"
+                                                  maxlength="500" style="width:80%" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="nav navbar-btn pull-right">
+                <button btn-action-droit="10" style="width: 120px"
+                        class="btn btn-primary" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                    <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                </button>
+                <button btn-action-droit="10" style="width: 120px"
+                        class="btn btn-primary" data-bind="events: { click: cancel }, enabled: isEditable">
+                    <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                </button>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-12 collapse" id="DocumentArchiveMandatListDetail">
+    @{
+        Html.RenderAction("List", "DocumentArchiveMandat", new { listMode = EnumListMode.ListDocumentMandat , idTalent = ViewBag.idTalent });
+    }
+</div>
+
+
+
+
+
+

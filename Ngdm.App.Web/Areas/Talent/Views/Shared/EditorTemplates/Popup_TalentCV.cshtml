@@ -1,0 +1,135 @@
+﻿@using Ngdm.RefData.ViewModels.Core
+@using Ngdm.App.Enums.Core;
+@using Ngdm.RefData.ViewModels;
+@using Ngdm.App.ViewModels;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Core.RefData;
+@model VMReference_CV
+<div class="col-md-12">
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            @Html.NeoMvcControls().NeoCombo("Origine", bindTo: RefDataUI.GetSelectList(EnumListType.OrigineReferenceCV), expression: m => m.RECV_ORIG
+       , col_md: 2, label_col_md: 4, box_col_md: 5, width: 100, unity: "%", hasActionChange: true)
+            @*</div>*@
+            @*</div>
+                <div class="form-horizontal">*@
+            <div class="col-md-2">
+                @{
+                    Html.RenderAction("DataItemSelection", "Navigation", new
+                    {
+                        Area = "",
+                        listMode = EnumListMode.Selector_AffaireTalentCV,
+                        popupTitle = "Affaire : Sélection",
+                        popupWidth = "1150px",
+                        popupHeight = "600px",
+                        selectionDisabled = false,
+                        layout = EnumDataItemPickerLayout.OnlyId
+                    });
+                }
+            </div>
+            <div class="col-md-3">
+                @(Html.NeoMvcControls().NeoCombo("Cat. d'oeuvre", RefDataUI.GetSelectList<VMCategorie_Oeuvre>(), r => r.CATE_OEUV_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", hasActionChange: true, readOnly: false))
+            </div>
+            <div class="col-md-3">
+                @* @(Html.NeoMvcControls().NeoFieldBox("ID Oeuvre", r => r.OEUV_ID, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%"))
+                    </div>*@
+                @{
+                    Html.RenderAction("DataItemSelection", "Navigation", new
+                    {
+                        Area = "",
+                        listMode = EnumListMode.Selector_OeuvreTalentCV,
+                        popupTitle = "Oeuvre : Sélection",
+                        popupWidth = "1150px",
+                        popupHeight = "600px",
+                        selectionDisabled = false,
+                        layout = EnumDataItemPickerLayout.OnlyId
+                    });
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="panel panel-default">
+            <div class="panel-body">
+                @(Html.Kendo().PanelBar()
+                                .Name("panelBarTalentCV_OeuvreData")
+                                .ExpandMode(PanelBarExpandMode.Single)
+                                .Items(panelbar =>
+                                {
+                                panelbar.Add().Text("Réference CV")
+                        .Expanded(true)
+                        .Content(@<div>
+                            <div class="container-fluid">
+                                <div class="form-horizontal">
+                                    <div class="col-md-5">
+                                        @(Html.NeoMvcControls().NeoNumericText("Année", m => m.RECV_ANNE, col_md: 5, label_col_md: 2, box_col_md: 6, width: 80, unity: "%", numericFormat: "####", numericNDecimal: 0, numericMinValue: 1900, numericMaxValue: 2099))
+                                        @(Html.NeoMvcControls().NeoNumericText("Fin", m => m.RECV_FIN, col_md: 5, label_col_md: 2, box_col_md: 6, width: 80, unity: "%", numericFormat: "####", numericNDecimal: 0, numericMinValue: 1900, numericMaxValue: 2099))
+                                        @(Html.NeoMvcControls().NeoCombo("Activité", RefDataUI.GetSelectList<VMActivite>(a => a.ACTI_WEB == "O"), r => r.ACTI_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", hasActionChange: true))
+                                        @(Html.NeoMvcControls().NeoFieldBox("Ouvre de regroupement", r => r.RECV_OEUV_REGR_TITR, col_md: 12, label_col_md: 4, box_col_md: 6, width: 340, unity: "%"))
+                                    </div>
+                                    <div class="col-md-6">
+                                        @(Html.NeoMvcControls().NeoFieldBox("Titre", r => r.RECV_TITR, col_md: 12, label_col_md: 1, box_col_md: 8, width: 120, unity: "%"))
+                                        @(Html.NeoMvcControls().NeoCombo("Chapitre", RefDataUI.GetSelectList<VMChapitre>(), r => r.CHAP_CODE, col_md: 5, label_col_md: 2, box_col_md: 6, width: 120, unity: "%", readOnly: false))
+                                        @(Html.NeoMvcControls().NeoCombo("Secteur", RefDataUI.GetSelectList<VMSecteur_Activite>(), r => r.SEAC_CODE, col_md: 5, label_col_md: 2, box_col_md: 6, width: 170, unity: "%", readOnly: false))
+                                    </div>
+                                </div>
+                            </div>
+                        </div>);
+
+panelbar.Add().Text("Données de l'oeuvre")
+.Expanded(false)
+.Content(@<div>
+                            <div class="container-fluid">
+                                <div class="form-horizontal">
+                                    <div class="col-md-5">
+                                        @(Html.NeoMvcControls().NeoFieldBox("Metteur en scéne", r => r.RECV_METT, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+                                        @(Html.NeoMvcControls().NeoFieldBox("Réalisateur", r => r.RECV_REAL, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+                                        @(Html.NeoMvcControls().NeoFieldBox("Scénariste", r => r.RECV_SCEN, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+                                        @(Html.NeoMvcControls().NeoFieldBox("Dialoguiste", r => r.RECV_DIAL, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+                                        @(Html.NeoMvcControls().NeoCombo("Chaine", RefDataUI.GetSelectList<VMChaine>(), r => r.CHAI_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+                                    </div>
+                                    <div class="col-md-6">
+                                        @(Html.NeoMvcControls().NeoFieldBox("Auteur", r => r.RECV_AUTE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+                                        @(Html.NeoMvcControls().NeoFieldBox("Editeur", r => r.RECV_EDIT, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+                                        @(Html.NeoMvcControls().NeoFieldBox("Adaptateur", r => r.RECV_ADAP, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+                                        @(Html.NeoMvcControls().NeoFieldBox("Lieu", r => r.RECV_LIEU, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+                                    </div>
+                                </div>
+                            </div>
+                        </div>);
+
+                                    panelbar.Add().Text("Libellé complémentaire CV")
+                                    .Expanded(false)
+                                    .Content(@<div>
+                                        <div class="container-fluid">
+                                            <div class="form-horizontal">
+                                                @(Html.NeoMvcControls().NeoEditor("", r => r.RECV_COMM, col_md: 12, label_col_md: 4, box_col_md: 6, width: 98, unity: "%"))
+                                            </div>
+                                        </div>
+                                    </div>);
+
+                                    panelbar.Add().Text("! Opérations !")
+                                    .Expanded(false)
+                                    .Content(@<div>
+                                        <div class="container-fluid">
+                                            <div class="form-horizontal">
+                                                <div class="col-md-5">
+                                                    @(Html.NeoMvcControls().NeoFieldBox("Date dernière mise à jour web", r => r.RECV_DATE_WEB, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                                                    @(Html.NeoMvcControls().NeoFieldBox("Opérateur", r => r.RECV_OPER_CODE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                                                    @(Html.NeoMvcControls().NeoCheckBox("Repris", r => r.RECV_REPR_BOOL, col_md: 12, label_col_md: 4, box_col_md: 6, readOnly: true))
+                                                </div>
+                                                <div class="col-md-6">
+                                                    @(Html.NeoMvcControls().NeoFieldBox("Date dernière impression", r => r.RECV_DATE_IMPR, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                                                    @(Html.NeoMvcControls().NeoFieldBox("Date création", r => r.RECV_DATE_CREA, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                                                    @(Html.NeoMvcControls().NeoFieldBox("Date modification", r => r.RECV_DATE_MODI, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>);
+                                }))
+
+            </div>
+        </div>
+    </div>
+</div>

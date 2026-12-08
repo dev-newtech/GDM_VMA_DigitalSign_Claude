@@ -1,0 +1,32 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="viewCopyEcheance">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label">Nombre de copie</label>
+                    <input data-role="numerictextbox" data-value-update="keyup"
+                           required data-required-msg="Le nombre de copies est obligatoire"
+                           data-bind="value: nbCopy" max="20" min="1" data-format="n0">
+                </div>
+            </div>
+            <div class="col-md-12 checkbox-inline">
+                <div class="form-group">
+                    <input class="k-checkbox"
+                           data-val="true"
+                           id="partageMontant" name="partageMontant"
+                           data-bind="checked: partageMontant"
+                           type="checkbox">
+                    <label class="k-checkbox-label" for="partageMontant">Partage de montant</label>
+                    <input name="partageMontant" type="hidden">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="click: valider" class="k-button k-primary" tabindex="0">Valider</button>
+        <button data-bind="click: annuler" class="k-button k-default" tabindex="1">Annuler</button>
+    </div>
+</div>

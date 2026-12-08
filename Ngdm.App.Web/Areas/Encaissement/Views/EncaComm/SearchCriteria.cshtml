@@ -1,0 +1,44 @@
+﻿@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.ViewModels.Search;
+@using Ngdm.App.Core.RefData;
+@model VMSearchCritere
+
+<!-- Barre nav bootstrap Ecran Liste Enca -->
+<div class="container-fluid" id="divSearchCritereEncaComm">
+
+    <div class="form-horizontal">
+        @{
+            switch (Model.ListMode)
+            {
+                case EnumListMode.ListEncaCommTalent:
+                case EnumListMode.ListEncaCommOeuvre:
+                case EnumListMode.ListEncaCommContractant:
+
+                    @Html.NeoMvcControls().NeoCombo("De", ctrlName: "CritereMoisDebut_EncaComm", bindTo: RefDataUI.GetSelectList(EnumListType.Mois)
+                                 , expression: o => o.CritereMoisDebut, col_md: 2, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", dataBindAttr: "events:{change:refreshData}")
+
+                    @Html.NeoMvcControls().NeoCombo("à", ctrlName: "CritereMoisFin_EncaComm", bindTo: RefDataUI.GetSelectList(EnumListType.Mois)
+                                 , expression: o => o.CritereMoisFin, col_md: 2, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", dataBindAttr: "events:{change:refreshData}")
+
+
+                    @Html.NeoMvcControls().NeoNumericText("Année", m => m.CritereAnnee, inputName: "CritereAnnee_EncaComm", col_md: 2, label_col_md: 4
+                                 , box_col_md: 6, width: 80, unity: "%", numericFormat: "####", numericNDecimal: 0,
+                                 numericMinValue: 1900, numericMaxValue: 2099)
+
+
+                    @Html.NeoMvcControls().NeoButton(col_md: 1, btnAction: NeoButtonActions.OkSearch,
+                   width: 80, unity: "%", dataBindAttr: "events:{click:refreshData}")
+
+                    break;
+            }
+        }
+    </div>
+</div>
+
+<script type="text/javascript">
+    // Fabrication Objet MVVM client search  (JS)
+    let dataItem = @Html.Raw(Json.Encode(Model));
+    // Binding MVVM
+    viewModelContextSearch.bindViewModel_SearchCritereEncaComm('@Model.ListMode',dataItem);
+</script>

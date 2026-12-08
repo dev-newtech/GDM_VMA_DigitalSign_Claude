@@ -1,0 +1,1184 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="echeanceView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav col-md-4">
+                    <!--Titre (bandeau)-->
+                    <label class="control-label h5" data-bind="text: echeanceViewTitle" style="width:100%"></label>
+                </div>
+                <div class="nav navbar-btn pull-left">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="events: { click: factureTalentAction },
+                            visible:isBtnFactureTalentVisible,
+                            enabled:isBtnFactureEnabled">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Fact. Talent
+                    </button>
+                    <button btn-action-droit="10" style="width: 150px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: factureCommissionAction }
+                            visible:isBtnFactureCommVisible, enabled:isBtnFactureEnabled">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Fact. Commission
+                    </button>
+                    <!--SST 25/07/2017
+                        2.	Action « Affaire » et « Oeuvre » : Ne pas avoir ce bouton, expliquer à NBA -> trops d’aller
+                         – retour entre les écrans en plus il est bugué dans l’app VB6 -->
+                    @*<button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                                class="k-button"
+                                data-bind="events: { click: affaireAction },
+                                visible:isBtnAffaireVisible">
+                            <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Affaire
+                        </button>
+                        <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                                class="k-button"
+                                data-bind="events: { click: oeuvreAction }, visible:isBtnOeuvreVisible">
+                            <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Oeuvre
+                        </button>*@
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 90px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="events: { click: copyAction },visible:isBtnCopyVisible">
+                        <i class="fa fa-copy-o">&nbsp;&nbsp;</i> Copier
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="events: { click: beforeSave },
+                            enabled: isActionSaveCancelEnabled,
+                            visible:isBtnSaveVisible">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isActionSaveCancelEnabled,visible:isBtnCancelVisible">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                    @*MCA 19/04/2018 : vu avec sst : toujour fermer visible*@
+                    <button btn-action-droit="10" style="width: 90px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: close }">
+                        <i class="fa fa fa-close">&nbsp;&nbsp;</i> Fermer
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div data-role="tabstrip" data-bind="events: { select: onSelectTabStrip }">
+                <!--tabstrip Header-->
+                <ul>
+                    <li class="k-state-active">
+                        Echéances
+                    </li>
+                    <li data-bind="visible:isTabstrip_Commission_Talent_Visible">
+                        Info facture courante commission
+                    </li>
+                    <li data-bind="visible:isTabstrip_Commission_Talent_Visible">
+                        Info facture courante talent
+                    </li>
+                </ul>
+                <!--tabstrip Content-->
+                <!--tabstrip Echéances-->
+                <div>
+                    <div class="form-horizontal">
+                        <!-- Libellé-->
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="control-label col-md-2 neoRequiredFieldLabel">Libellé</label>
+                                <div class="col-md-9">
+                                    <textarea style="width:100%" class="k-textbox"
+                                              name="ECHE_LIBE"
+                                              maxlength="250"
+                                              required data-required-msg="Le libellé d'échéance est obligatoire"
+                                              data-bind="value: ECHE_LIBE,
+                                              enabled: isLibelleEnabled" rows="4" autocomplete="off"/>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Rang -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label class="control-label col-md-5">Rang</label>
+                                <div class="col-md-4">
+                                    <input type="text" style="width:100%" class="k-textbox input-disabled" disabled data-bind="value: ECHE_RANG" autocomplete="off"/>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Type d'échéance -->
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="control-label col-md-7 neoRequiredFieldLabel">Type d'échéance</label>
+                                <div class="col-md-3">
+                                    <select name="ECHE_TYPE" data-value-primitive="true" data-role="dropdownlist"
+                                            required data-required-msg="Le type d'échéance est obligatoire"
+                                            style="width:100%" data-option-label="..."
+                                            data-value-field="ItemCode" data-text-field="ItemCode"
+                                            data-bind="source: typeEcheanceDataSource, value: ECHE_TYPE,
+                                            enabled: isTypeEcheanceEnabled"></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-horizontal">
+                        <!-- Type de rémunération -->
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="control-label col-md-5  neoRequiredFieldLabel">Type de rémunération</label>
+                                <div class="col-md-5">
+                                    <!-- SST 29/06/2017
+                                    TRES IMPORTANT l'attribut name inutle pour le MVVM et le binding
+                                    MAIS ESSENTIEL POUR LE kendo Validation
+                                    Si on ne renseigne pas l'attribut name de l'input HTML
+                                    this.validator().validate() renvoie bien false si le champs obligatoire n'est pas saisi
+                                    mais this.validator().errors() reste vide ([])) -->
+                                    <select name="TYPE_REMU_CODE" data-value-primitive="true"
+                                            required data-required-msg="Le type de rémunération est obligatoire"
+                                            style="width:100%" data-role="dropdownlist"
+                                            data-value-field="TYPE_REMU_CODE" data-text-field="TYPE_REMU_LIBE"
+                                            data-bind="source: typeRemunerationDataSource,
+                                            value:  TYPE_REMU_CODE,
+                                            events: { change: typeRemunerationChanged},
+                                            enabled: isEditable"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Certaine -->
+                        <div class="col-md-1 checkbox-inline text-center">
+                            <div class="form-group">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="ECHE_DATE_STAT_CERT" name="ECHE_DATE_STAT_CERT"
+                                       data-bind="checked: ECHE_DATE_STAT_CERT"
+                                       type="checkbox">
+                                <label class="k-checkbox-label" for="ECHE_DATE_STAT_CERT">Certaine</label>
+                                <input name="ECHE_DATE_STAT_CERT" type="hidden">
+                            </div>
+                        </div>
+                        <!-- Date d'échéance-->
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label class="control-label col-md-6 neoRequiredFieldLabel">Date d'échéance</label>
+                                <div class="col-md-4">
+                                    <input data-role="datepicker"
+                                           name="ECHE_DATE" required data-required-msg="La date de l'échéance est obligatoire"
+                                           data-bind="value: ECHE_DATE,
+                                           enabled: isEditable"
+                                           style="width:150%;" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+                            <!-- Mode de commissionnement -->
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-7">Mode de commissionnement</label>
+                                    <div class="col-md-2">
+                                        <!-- SST 29/06/2017
+                                        TRES IMPORTANT l'attribut name inutle pour le MVVM et le binding
+                                        MAIS ESSENTIEL POUR LE kendo Validation
+                                        Si on ne renseigne pas l'attribut name de l'input HTML
+                                        this.validator().validate() renvoie bien false si le champs obligatoire n'est pas saisi
+                                        mais this.validator().errors() reste vide ([])) -->
+                                        <select name="ECHE_MODE_COMM" data-value-primitive="true"
+                                                required data-required-msg="Le mode de commissionnement est obligatoire"
+                                                style="width:160%" data-role="dropdownlist"
+                                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                data-bind="source: modeCommissionnementDataSource,
+                                                value: ECHE_MODE_COMM,
+                                                enabled: isEditable"></select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- % -->
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="control-label col-mxd-1">%</label>
+                                    <div class="col-md-7">
+                                        <input name="ECHE_SPLIT_TAUX"
+                                               data-role="numerictextbox"
+                                               data-max="100"
+                                               data-bind="value: ECHE_SPLIT_TAUX,
+                                               enabled: isEditable"
+                                               style="width:100%" autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Montant total échéance-->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Montant total échéance</label>
+                                    <div class="col-md-3">
+                                        <input name="ECHE_MONT"
+                                               data-role="numerictextbox"
+                                               data-bind="value: ECHE_MONT"
+                                               style="width:100%"
+                                               class="input-disabled"
+                                               disabled autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Certain -->
+                            <div class="col-md-2 checkbox-inline">
+                                <div class="form-group">
+                                    <input class="k-checkbox"
+                                           data-val="true"
+                                           id="ECHE_MONT_STAT_CERT" name="ECHE_MONT_STAT_CERT"
+                                           data-bind="checked: ECHE_MONT_STAT_CERT"
+                                           type="checkbox">
+                                    <label class="k-checkbox-label" for="ECHE_MONT_STAT_CERT">Certain</label>
+                                    <input name="ECHE_MONT_STAT_CERT" type="hidden">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+                            <!-- Comptable de la facture-->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Comptable de la facture</label>
+                                    <div class="col-md-5">
+                                        <select name="COMP_CODE" data-value-primitive="true"
+                                                required data-required-msg="Le comptable est obligatoire"
+                                                style="width:100%" data-role="dropdownlist"
+                                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                data-bind="source: comptableDataSource,
+                                            value:  COMP_CODE,
+                                            enabled: isEditable"></select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Agent Externe -->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Agent Externe</label>
+                                    <div class="col-md-5">
+                                        <select name="ECHE_AGEX_CODE" data-value-primitive="true"
+                                                style="width:100%" data-role="dropdownlist"
+                                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                data-bind="source: agentExterneDataSource, value:  ECHE_AGEX_CODE"
+                                                disabled></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+                            <!-- Agent Interne 1-->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Agent Interne 1</label>
+                                    <div class="col-md-5">
+                                        <select name="ECHE_AGIN_COD1" data-value-primitive="true" id="ECHE_AGIN_COD1"
+                                                style="width:100%" data-role="dropdownlist"
+                                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                data-bind="source: agentInterneDataSource, value:  ECHE_AGIN_COD1"
+                                                disabled></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Agent Interne 2-->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Agent Interne 2</label>
+                                    <div class="col-md-5">
+                                        <select name="ECHE_AGIN_COD2" data-value-primitive="true"
+                                                style="width:100%" data-role="dropdownlist"
+                                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                data-bind="source: agentInterneDataSource, value:  ECHE_AGIN_COD2"
+                                                disabled></select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Agent Interne 3 -->
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Agent Interne 3</label>
+                                    <div class="col-md-4">
+                                        <select name="ECHE_AGIN_COD3" data-value-primitive="true"
+                                                style="width:150%" data-role="dropdownlist"
+                                                data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                data-bind="source: agentInterneDataSource, value:  ECHE_AGIN_COD3"
+                                                disabled></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+                            <!-- Tiers Payeur -->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Tiers Payeur</label>
+                                    <div class="col-md-3">
+                                        <input class="k-textbox input-disabled"
+                                               data-bind="value:ECHE_TIER_PAYR"
+                                               id="ECHE_TIER_PAYR" name="ECHE_TIER_PAYR"
+                                               readonly="readonly" style="width:110%" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-1  text-center">
+                                        <button data-bind="events:{click:selectTiersPayeur},
+                                                enabled: isEditable,
+                                                css: { input-disabled : isNotEditable}"
+                                                style="width: 50px" type="button"
+                                                data-role="button" class="k-button" role="button" aria-disabled="false"
+                                                tabindex="0">
+                                            ...
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Ayant Droit -->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-5">Ayant Droit</label>
+                                    <div class="col-md-3">
+                                        <input class="k-textbox input-disabled"
+                                               data-bind="value:ECHE_TIER_PAYE,events:{change:tiersPayeChanged}"
+                                               id="ECHE_TIER_PAYE" name="ECHE_TIER_PAYE"
+                                               readonly="readonly" style="width:110%" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-1  text-center">
+                                        <button data-bind="events:{click:selectAyantDroit},
+                                                enabled: isEditable,
+                                                css: { input-disabled : isNotEditable}"
+                                                style="width: 50px" type="button"
+                                                data-role="button" class="k-button" role="button" aria-disabled="false"
+                                                tabindex="0">
+                                            ...
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+                            <!-- Tiers Payeur -->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <div class="col-md-6 pull-right">
+                                        <input class="k-textbox input-disabled"
+                                               data-bind="value:PAYEUR_NOM"
+                                               readonly="readonly" style="margin-left:10px;width:80%" autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Ayant Droit -->
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <div class="col-md-6 pull-right">
+                                        <input class="k-textbox input-disabled"
+                                               data-bind="value:AYANT_FULL_NAME"
+                                               id="AYANT_FULL_NAME" name="AYANT_FULL_NAME"
+                                               readonly="readonly" style="margin-left:10px;width:80%" autocomplete="off">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+                            <!------------------------------------------------------------------------------->
+                            <div class="col-md-5">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <h5 class="panel-title">Talent</h5>
+                                    </div>
+                                    <div class="panel-body">
+                                        <!--Montant brut-->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Montant brut</label>
+                                                <div class="col-md-4">
+                                                    <input name="ECHE_TALE_MONT"
+                                                           data-role="numerictextbox"
+                                                           data-bind="value: ECHE_TALE_MONT,
+                                                           events:{change: montantBrutChanged},
+                                                           enabled: isMontantBrutEnabled"
+                                                           style="width:100%" autocomplete="off">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--Cumul encaissement brut-->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Cumul encaissement brut</label>
+                                                <div class="col-md-4">
+                                                    <input name="ECHE_TALE_CUMU"
+                                                           data-role="numerictextbox"
+                                                           class="input-disabled"
+                                                           data-bind="value: ECHE_TALE_CUMU"
+                                                           style="width:100%"
+                                                           disabled autocomplete="off">
+                                                </div>
+                                                <div class="col-md-1">
+                                                    <button data-bind="events:{click:displayEncaissementTalent},
+                                                            enabled: isBtnCumulEncaissementBrutEnabled"
+                                                            style="width: 50px" type="button"
+                                                            data-role="button" class="k-button"
+                                                            role="button" aria-disabled="false"
+                                                            tabindex="0" >
+                                                        ...
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--Solde -->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Solde</label>
+                                                <div class="col-md-4">
+                                                    <input name="ECHE_TALE_SOLD"
+                                                           data-role="numerictextbox"
+                                                           class="input-disabled"
+                                                           data-bind="value: ECHE_TALE_SOLD"
+                                                           style="width:100%"
+                                                           disabled autocomplete="off">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--Facture/Appel d'échéance-->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Facture/Appel d'échéance</label>
+                                                <div class="col-md-4">
+                                                    <input class="k-textbox input-disabled"
+                                                           data-bind="value:ECHE_TALE_TYPE_FACT"
+                                                           id="ECHE_TALE_TYPE_FACT"
+                                                           name="ECHE_TALE_TYPE_FACT"
+                                                           style="width:100%"
+                                                           disabled autocomplete="off">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--Assujetti TVA-->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Assujetti TVA</label>
+                                                <div class="col-md-4 checkbox-inline">
+                                                    <input class="k-checkbox"
+                                                           data-val="true"
+                                                           name="ECHE_TALE_ASSU_TVA"
+                                                           data-bind="checked: ECHE_TALE_ASSU_TVA_BOOL,
+                                                           enabled: isEditable"
+                                                           type="checkbox">
+                                                    <label class="k-checkbox-label" for="ECHE_TALE_ASSU_TVA"></label>
+                                                    <input name="ECHE_TALE_ASSU_TVA" type="hidden">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <!--Code TVA-->
+                                            <div class="col-md-5">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-4">Code TVA</label>
+                                                    <div class="col-md-5">
+                                                        <select name="TTVA_CODE" data-value-primitive="true" id="TTVA_CODE"
+                                                                style="width:100%" data-role="dropdownlist"
+                                                                data-option-label="..."
+                                                                data-value-field="TTVA_CODE" data-text-field="TTVA_CODE"
+                                                                data-bind="source: talentCodeTVADataSource,
+                                                                value: TTVA_CODE,
+                                                                enabled:isTalentCodeTVAEnabled,
+                                                                events:{change:talentCodeTVAChanged}"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-5">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-4">Taux TVA</label>
+                                                    <div class="col-md-5">
+                                                        <input name="ECHE_TALE_TAUX_TVA" id="ECHE_TALE_TAUX_TVA"
+                                                               data-role="numerictextbox"
+                                                               data-bind="value: ECHE_TALE_TAUX_TVA"
+                                                               style="width:100%"
+                                                               class="input-disabled"
+                                                               disabled autocomplete="off">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--Relance-->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">Relance</label>
+                                                <div class="col-md-5">
+                                                    <select name="ECHE_TALE_RELA" data-value-primitive="true"
+                                                            required data-required-msg="Le statut de l'échéance talent est obligatoire"
+                                                            style="width:100%" data-role="dropdownlist"
+                                                            data-option-label=""
+                                                            data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                            data-bind="source: relanceDataSource,
+                                                            value:  ECHE_TALE_RELA,
+                                                            enabled: isRelanceEnabled,
+                                                            events:{select:relanceTalentSelected}"></select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!------------------------------------------------------------------------------->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            <div class="col-md-6">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <h5 class="panel-title">Commission</h5>
+                                    </div>
+                                    <div class="panel-body">
+                                        <!--Montant HT-->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">Montant HT</label>
+                                                <div class="col-md-5">
+                                                    <input name="ECHE_COMM_MONT"
+                                                           data-role="numerictextbox"
+                                                           data-bind="value: ECHE_COMM_MONT,
+                                                           enabled:isMontantHtEnabled,
+                                                           css: { input-disabled : isMontantHtNotEnabled},
+                                                           events:{change:MontantHtChanged}"
+                                                           style="width:100%" autocomplete="off">
+                                                </div>
+                                                <div class="col-md-1">
+                                                    <button data-bind="enabled:isMontantHtEnabled,
+                                                            css: { input-disabled : isMontantHtNotEnabled},
+                                                            events:{click:calculCommision}"
+                                                            style="width: 50px" type="button"
+                                                            data-role="button" class="k-button"
+                                                            role="button" aria-disabled="false"
+                                                            tabindex="0">
+                                                        ...
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--Cumul encaiss. HT-->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">Cumul encaiss. HT</label>
+                                                <div class="col-md-5">
+                                                    <input name="ECHE_COMM_CUMU"
+                                                           data-role="numerictextbox"
+                                                           data-bind="value: ECHE_COMM_CUMU"
+                                                           style="width:100%"
+                                                           class="input-disabled"
+                                                           disabled autocomplete="off">
+                                                </div>
+                                                <div class="col-md-1">
+                                                    <button data-bind="events:{click:displayEncaissementCommission},
+                                                            enabled: isBtnCumulEncaissHTEnabled"
+                                                            style="width: 50px" type="button"
+                                                            data-role="button" class="k-button" role="button" aria-disabled="false"
+                                                            tabindex="0">
+                                                        ...
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--Solde HT-->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">Solde HT</label>
+                                                <div class="col-md-5">
+                                                    <input name="ECHE_COMM_SOLD"
+                                                           data-role="numerictextbox"
+                                                           data-bind="value: ECHE_COMM_SOLD"
+                                                           style="width:100%"
+                                                           class="input-disabled"
+                                                           disabled autocomplete="off">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <!--Localisation Fiscale-->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-6">Localisation Fiscale</label>
+                                                    <div class="col-md-3">
+                                                        <input class="k-textbox input-disabled"
+                                                               data-bind="value:LOCA_FISC_CODE,events:{change:localisationFiscaleChanged}"
+                                                               name="LOCA_FISC_CODE"
+                                                               id="LOCA_FISC_CODE"
+                                                               readonly="readonly" style="width:100%" autocomplete="off">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!--Code TVA-->
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-4">Code TVA</label>
+                                                    <div class="col-md-5">
+                                                        <select name="TVA_CODE" data-value-primitive="true" id="TVA_CODE"
+                                                                required data-required-msg="Le code TVA commission est obligatoire"
+                                                                style="width:100%" data-role="dropdownlist"
+                                                                @*data-option-label="..."*@
+                                                                data-value-field="TVA_CODE" data-text-field="TVA_CODE"
+                                                                data-bind="source: commissionCodeTVADataSource,
+                                                                value: TVA_CODE,
+                                                                events:{change:commissionCodeTVAChanged},
+                                                                enabled: isCommissionCodeTVAEnabled"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <!--Taux TVA-->
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-6">Taux TVA</label>
+                                                    <div class="col-md-3">
+                                                        <input class="k-textbox input-disabled"
+                                                               data-bind="value:ECHE_COMM_TAUX_TVA"
+                                                               name="ECHE_COMM_TAUX_TVA"
+                                                               id="ECHE_COMM_TAUX_TVA"
+                                                               readonly="readonly" style="width:100%" autocomplete="off">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!--Mont.TVA-->
+                                            <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-4">Mont.TVA</label>
+                                                    <div class="col-md-5">
+                                                        <input class="k-textbox input-disabled"
+                                                               data-bind="value:ECHE_COMM_MONT_TVA"
+                                                               name="ECHE_COMM_MONT_TVA"
+                                                               id="ECHE_COMM_MONT_TVA"
+                                                               readonly="readonly" style="width:100%" autocomplete="off">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--Montant TTC-->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">Montant TTC</label>
+                                                <div class="col-md-5">
+                                                    <input name="ECHE_COMM_TTC"
+                                                           data-role="numerictextbox"
+                                                           data-bind="value: ECHE_COMM_TTC"
+                                                           id="ECHE_COMM_TTC"
+                                                           style="width:100%"
+                                                           class="input-disabled"
+                                                           disabled autocomplete="off">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--Relance-->
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-3">Relance</label>
+                                                <div class="col-md-5">
+                                                    <select name="ECHE_COMM_RELA" data-value-primitive="true"
+                                                            required data-required-msg="Le statut de l'échéance commission est obligatoire"
+                                                            style="width:100%" data-role="dropdownlist"
+                                                            data-option-label=""
+                                                            data-value-field="ItemCode" data-text-field="ItemLabel"
+                                                            data-bind="source: relanceDataSource,
+                                                            value:  ECHE_COMM_RELA,
+                                                            enabled: isRelanceEnabled,
+                                                            events:{select:relanceCommissionSelected}"></select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-horizontal">
+                        <!-- Champs techniques -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Opérateur</label>
+                                <div class="col-md-4">
+                                    <input class="k-textbox input-disabled" data-bind="value: ECHE_OPER_CODE"
+                                           style="width:100%" disabled />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Date création</label>
+                                <div class="col-md-5">
+                                    <input data-role="datepicker" data-bind="value: ECHE_DATE_CREA" disabled />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Date modification</label>
+                                <div class="col-md-5">
+                                    <input data-role="datepicker" data-bind="value: ECHE_DATE_MODI" disabled />
+                                </div>
+                            </div>
+                        </div>
+                        <!---Div de warning de rattachement aux clauses  -->
+                        <div class="col-md-3" data-bind="visible:dispayClausesWarning">
+                            <div class="alert alert-danger alert-dismissable">
+                                <span data-bind="text:hasClausesWarning" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!--tabstrip Info facture courante commission-->
+                <div>
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h5 class="panel-title">Facture / Commission</h5>
+                        </div>
+
+                        <div class="panel-body">
+                            <div class="form-horizontal">
+                                <!-- 1ere colonne -->
+                                <div class="col-md-3">
+                                    <!-- Rang -->
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Rang</label>
+                                        <div class="col-md-5">
+                                            <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: ECHE_FACO_RANG" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Type</label>
+                                        <div class="col-md-5">
+                                            <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: ECHE_FACO_STAT" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Numéro</label>
+                                        <div class="col-md-5">
+                                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: ECHE_FACO_NUME,enabled:isNumeroFACOEnabled" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Date de facture</label>
+                                        <div class="col-md-5">
+                                            <input data-role="datepicker" data-bind="value: ECHE_FACO_DATE_EDIT" disabled style="width:100%" />
+                                        </div>
+                                    </div>
+                                    <!-- ....   -->
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Montant HT</label>
+                                        <div class="col-md-5">
+                                            <input data-role="numerictextbox"
+                                                   data-format="n2" disabled
+                                                   data-bind="value: ECHE_COMM_MONT"
+                                                   style="width:100%;" autocomplete="off">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Loca.Fisc.Contract</label>
+                                        <div class="col-md-5">
+                                            <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: LOCA_FISC_CODE" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Taux TVA</label>
+                                        <div class="col-md-5">
+                                            <input data-role="numerictextbox"
+                                                   data-format="n2" disabled
+                                                   data-bind="value: ECHE_COMM_TAUX_TVA"
+                                                   style="width:100%;" autocomplete="off">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Code TVA</label>
+                                        <div class="col-md-5">
+                                            <input type="text" style="width:100%" class="k-textbox" disabled data-bind="value: TVA_CODE" autocomplete="off"/>
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Montant TVA</label>
+                                        <div class="col-md-5">
+                                            <input data-role="numerictextbox"
+                                                   data-format="n2" disabled
+                                                   data-bind="value: ECHE_COMM_MONT_TVA"
+                                                   style="width:100%;" autocomplete="off">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Montant TTC</label>
+                                        <div class="col-md-5">
+                                            <input data-role="numerictextbox"
+                                                   data-format="n2" disabled
+                                                   data-bind="value: ECHE_COMM_TTC"
+                                                   style="width:100%;" autocomplete="off">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Date d'exigibilie</label>
+                                        <div class="col-md-5">
+                                            <input data-role="datepicker" data-bind="value: ECHE_FACO_DATE_EXIG" disabled style="width:100%" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- 2eme colonne -->
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-1">Commentaire</label>
+                                        <div class="col-md-10">
+                                            <textarea name="Texte" rows="4" class="k-textbox"
+                                                      data-bind="value: ECHE_FACO_COMM,enabled:isEditable"
+                                                      maxlength="1000" style="width:100%" autocomplete="off"/>
+                                        </div>
+                                    </div>
+                                    <div class="form-horizontal">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Cumul encaissement HT</label>
+                                                <div class="col-md-4">
+                                                    <input data-role="numerictextbox"
+                                                           data-format="n2" disabled
+                                                           data-bind="value: ECHE_COMM_CUMU"
+                                                           style="width:100%;" autocomplete="off">
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Solde HT</label>
+                                                <div class="col-md-4">
+                                                    <input data-role="numerictextbox"
+                                                           data-format="n2" disabled
+                                                           data-bind="value: ECHE_COMM_SOLD"
+                                                           style="width:100%;" autocomplete="off">
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Mode réglement</label>
+                                                <div class="col-md-4">
+                                                    <input class="k-textbox"
+                                                           data-bind="value:ECHE_FACO_MODE_REGL,enabled:isEditable"
+                                                           style="width:100%" autocomplete="off">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Tiers Payeur</label>
+                                                <div class="col-md-4" id="SelectorContainerId">
+                                                    <input class="k-textbox input-disabled"
+                                                           disabled
+                                                           data-bind="value: ECHE_FACO_TIER_PAYR"
+                                                           style="width:100%" autocomplete="off">
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="col-md-3 col-md-offset-5">
+                                                    <input type="text" class="k-textbox input-disabled"
+                                                           disabled data-bind="value:PAYEUR_NOM"
+                                                           style="width:175%" autocomplete="off"/>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Comptable</label>
+                                                <div class="col-md-4">
+                                                    <input class="k-textbox input-disabled"
+                                                           disabled
+                                                           data-bind="value: COMP_CODE"
+                                                           style="width:100%">
+                                                </div>
+
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Date de comptabilisation</label>
+                                                <div class="col-md-4">
+                                                    <input data-role="datepicker" data-bind="value: ECHE_FACO_DATE_COMP" disabled style="width:100%" autocomplete="off"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Compte de vente</label>
+                                                <div class="col-md-4">
+                                                    <input data-role="numerictextbox"
+                                                           data-format="#" disabled
+                                                           data-bind="value: ECHE_FACO_COMP_VENT"
+                                                           style="width:100%;" autocomplete="off">
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Compte de TVA Coll</label>
+                                                <div class="col-md-4">
+                                                    <input data-role="numerictextbox"
+                                                           data-format="#" disabled
+                                                           data-bind="value: ECHE_FACO_COMP_TVA_COLL"
+                                                           style="width:100%;" autocomplete="off">
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Compte de TVA à payer</label>
+                                                <div class="col-md-4">
+                                                    <input data-role="numerictextbox"
+                                                           data-format="#" disabled
+                                                           data-bind="value: ECHE_FACO_COMP_TVA_PAYE"
+                                                           style="width:100%;" autocomplete="off">
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Date de rappel</label>
+                                                <div class="col-md-4">
+                                                    <input data-role="datepicker" disabled data-bind="value: ECHE_FACO_DATE_RAPP" style="width:100%"  />
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Nombre de rappel</label>
+                                                <div class="col-md-4">
+                                                    <input data-role="numerictextbox"
+                                                           data-format="#" disabled
+                                                           data-bind="value: ECHE_FACO_NOMB_RAPP"
+                                                           style="width:100%;"autocomplete="off">
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Mode de comptabilisation</label>
+                                                <div class="col-md-4">
+                                                    <input type="text" class="k-textbox" disabled
+                                                           data-bind="value: ECHE_FACO_MODE_COMP"
+                                                           style="width:100%;" autocomplete="off">
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="control-label col-md-5">Date de comptabilisation</label>
+                                                <div class="col-md-4">
+                                                    <input data-role="datepicker"
+                                                           disabled
+                                                           data-bind="value: ECHE_FACO_DATE_COMP" style="width:100%" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!--tabstrip Info facture courante talent-->
+                <div>
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h5 class="panel-title">Facture / Talent</h5>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-horizontal">
+                                <div class="col-md-12">
+                                    <!-- 1ere colonne -->
+                                    <div class="col-md-3">
+                                        <!-- Rang -->
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">Rang</label>
+                                            <div class="col-md-4">
+                                                <input type="text" style="width:100%" class="k-textbox"
+                                                       disabled data-bind="value: ECHE_FARE_RANG"
+                                                       name="FARE_RANG" autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                        <!-- Type -->
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">Type</label>
+                                            <div class="col-md-4">
+                                                <input type="text" style="width:100%" class="k-textbox"
+                                                       disabled data-bind="value: ECHE_FARE_STAT" autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                        <!-- Numéro -->
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">Numéro</label>
+                                            <div class="col-md-4">
+                                                <input type="text" style="width:100%" class="k-textbox"
+                                                       disabled data-bind="value: ECHE_FARE_NUME, enabled:isNumeroEnabled"
+                                                       name="FARE_NUME" autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">Montant HT</label>
+                                            <div class="col-md-4">
+                                                <input name="ECHE_TALE_MONT"
+                                                       data-role="numerictextbox"
+                                                       data-bind="value: ECHE_TALE_MONT"
+                                                       disabled autocomplete="off">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">Retenue à la source</label>
+                                            <div class="col-md-4">
+                                                <input name="ECHE_TALE_MONT"
+                                                       data-role="numerictextbox"
+                                                       data-bind="value: ECHE_FARE_RETE_SOUR"
+                                                       disabled autocomplete="off">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">CSG déductible</label>
+                                            <div class="col-md-4">
+                                                <input name="FARE_CSG_DEDU"
+                                                       data-role="numerictextbox"
+                                                       data-bind="value: ECHE_FARE_CSG_DEDU" disabled autocomplete="off">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">CSG non déductible</label>
+                                            <div class="col-md-4">
+                                                <input name="ECHE_FARE_CSG_NON_DEDU"
+                                                       data-role="numerictextbox"
+                                                       data-bind="value: ECHE_FARE_CSG_NON_DEDU" disabled autocomplete="off">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">RDS non déductible</label>
+                                            <div class="col-md-4">
+                                                <input name="FARE_RDS_NON_DEDU"
+                                                       data-role="numerictextbox"
+                                                       data-bind="value: ECHE_FARE_RDS_NON_DEDU" disabled autocomplete="off">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">Taux TVA</label>
+                                            <div class="col-md-4">
+                                                <input name="FARE_TVA_TAUX"
+                                                       data-role="numerictextbox"
+                                                       data-bind="value: ECHE_FARE_TVA_TAUX"
+                                                       disabled autocomplete="off">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">Code TVA</label>
+                                            <div class="col-md-4">
+                                                <input name="TTVA_CODE"
+                                                       data-role="numerictextbox"
+                                                       data-bind="value: TTVA_CODE"
+                                                       disabled autocomplete="off">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">Montant TVA</label>
+                                            <div class="col-md-4">
+                                                <input name="FARE_MONT_TVA"
+                                                       data-role="numerictextbox"
+                                                       data-bind="value: ECHE_FARE_MONT_TVA"
+                                                       disabled autocomplete="off">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-6">Montant TTC</label>
+                                            <div class="col-md-2">
+                                                <input name="ECHE_FARE_MONT_TTC" data-role="numerictextbox" data-bind="value: ECHE_FARE_MONT_TTC" disabled autocomplete="off">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- 2eme colonne -->
+                                    <div class="col-md-8">
+                                        <!-- Commentaire -->
+                                        <div class="form-group">
+                                            <label class="control-label col-md-2">Commentaire</label>
+                                            <div class="col-md-8">
+                                                <textarea style="width:100%" rows="4" class="k-textbox"
+                                                          data-bind="value: ECHE_FARE_COMM, enabled: isEditable" autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-2">Référence</label>
+                                            <div class="col-md-8">
+                                                <input type="text" style="width:100%" class="k-textbox"
+                                                       data-bind="value: ECHE_FARE_REFE"
+                                                       disabled autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-5">Date de facture</label>
+                                            <div class="col-md-5">
+                                                <input data-role="datepicker" data-bind="value: ECHE_FARE_DATE_EDIT" disabled />
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-5">Date d'exigibilite</label>
+                                            <div class="col-md-5">
+                                                <input data-role="datepicker" data-bind="value: ECHE_FARE_DATE_EXIG" disabled />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="control-label col-md-5">Mode réglement</label>
+                                            <div class="col-md-5">
+                                                <input type="text" class="k-textbox"
+                                                       data-bind="value: ECHE_FARE_MODE_REGL" disabled autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-5">Comptable</label>
+                                            <div class="col-md-5">
+                                                <input type="text" class="k-textbox" disabled
+                                                       data-bind="value: ECHE_FARE_COMP_CODE" autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-5">Monnaie</label>
+                                            <div class="col-md-5">
+                                                <input type="text" class="k-textbox"
+                                                       disabled data-bind="value: Monnaie"
+                                                       name="Monnaie" autocomplete="off"/>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-5">Date de rappel</label>
+                                            <div class="col-md-5">
+                                                <input data-role="datepicker" data-bind="value: ECHE_FARE_DATE_RAPP" disabled />
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-5">Nombre de rappel</label>
+                                            <div class="col-md-5">
+                                                <input name="ECHE_FARE_NOMB_RAPP"
+                                                       data-role="numerictextbox"
+                                                       data-min="0"
+                                                       data-bind="value: ECHE_FARE_NOMB_RAPP" disabled autocomplete="off">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

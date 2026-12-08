@@ -1,0 +1,333 @@
+﻿<div class="container-fluid" id="ModeleRecapRevenuList">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="row">
+                    <div class="form-group">
+                        <label class="control-label col-md-3 neoRequiredFieldLabel">Type de Rémunération</label>
+                        <div class="col-md-7">
+                            <select name="TYPE_REMU_LIBE" data-role="dropdownlist"
+                                    data-value-primitive="true"
+                                    required data-required-msg="Le type de rémunération est obligatoire."
+                                    data-value-field="TYPE_REMU_CODE" data-text-field="TYPE_REMU_LIBE"
+                                    data-bind="source: typeRemunListDataSource, value: TYPE_REMU_CODE,enabled: isEditable,
+                                    events : { change : onChangeTymeRemu}"
+                                    style="width:100%"></select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="form-horizontal">
+                <div class="k-toolbar k-grid-toolbar">
+                    <div class="pull-right">
+                        <button data-bind="enabled:isBtnGridToolbarEnabled" id="btnAjouterModelRecap" class="k-button" onclick="fnAjouterModelRecapRevenu()">
+                            <i class="fa fa-plus-circle">&nbsp;&nbsp;</i>Ajouter
+                        </button>
+                        <button data-bind="enabled:isBtnGridToolbarEnabled" id="btnModifierModelRecap" class="k-button" onclick="fnModifierModeleRecapRevenu()">
+                            <i class="fa fa-pencil">&nbsp;&nbsp;</i>Modifier
+                        </button>
+                        <button data-bind="enabled:isBtnGridToolbarEnabled" id="btnSupprimerModelRecap" class="k-button" onclick="fnSupprimerModeleRecapRevenu()">
+                            <i class="fa fa-trash">&nbsp;&nbsp;</i>Supprimer
+                        </button>
+                    </div>
+                </div>
+                <div id="GridModelRecapRevenu"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container-fluid collapse" id="ModeleRecapRevenuDetail">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4 data-bind="text:formTitle"></h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2 neoRequiredFieldLabel">Désignation du modèle :</label>
+                        <div class="col-md-7">
+                            <input name="MORE_NOM_MODE" type="text" style="width:100%" class="k-textbox"
+                                   required data-required-msg="Le modèle doit avoir un titre."
+                                   data-bind="value: MORE_NOM_MODE, enabled: isEditable" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Titre de la colonne 1:</label>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_1_1, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_1_2, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_1_3, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <button style="width: 120px" data-bind="click: onClickDetailModel,enabled: isEditable"
+                                    data-parameter="1" class="k-button">
+                                <i class="fa fa-bars">&nbsp;&nbsp;</i>  Détail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Titre de la colonne 2:</label>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_2_1, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_2_2, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_2_3, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <button style="width: 120px" data-bind="click: onClickDetailModel,enabled: isEditable"
+                                    data-parameter="2" class="k-button">
+                                <i class="fa fa-bars">&nbsp;&nbsp;</i>  Détail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Titre de la colonne 3:</label>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_3_1, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_3_2, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_3_3, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <button style="width: 120px" data-bind="click: onClickDetailModel,enabled: isEditable"
+                                    data-parameter="3" class="k-button">
+                                <i class="fa fa-bars">&nbsp;&nbsp;</i>  Détail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Titre de la colonne 4:</label>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_4_1, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_4_2, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_4_3, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <button style="width: 120px" data-bind="click: onClickDetailModel,enabled: isEditable"
+                                    data-parameter="4" class="k-button">
+                                <i class="fa fa-bars">&nbsp;&nbsp;</i>  Détail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Titre de la colonne 5:</label>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_5_1, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_5_2, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_5_3, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <button style="width: 120px" data-bind="click: onClickDetailModel,enabled: isEditable"
+                                    data-parameter="5" class="k-button">
+                                <i class="fa fa-bars">&nbsp;&nbsp;</i>  Détail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Titre de la colonne 6:</label>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_6_1, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_6_2, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_6_3, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <button style="width: 120px" data-bind="click: onClickDetailModel,enabled: isEditable"
+                                    data-parameter="6" class="k-button">
+                                <i class="fa fa-bars">&nbsp;&nbsp;</i>  Détail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Titre de la colonne 7:</label>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_7_1, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_7_2, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_7_3, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <button style="width: 120px" data-bind="click: onClickDetailModel,enabled: isEditable"
+                                    data-parameter="7" class="k-button">
+                                <i class="fa fa-bars">&nbsp;&nbsp;</i>  Détail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Titre de la colonne 8:</label>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_8_1, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_8_2, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_8_3, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <button style="width: 120px" data-bind="click: onClickDetailModel,enabled: isEditable"
+                                    data-parameter="8" class="k-button">
+                                <i class="fa fa-bars">&nbsp;&nbsp;</i>  Détail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Titre de la colonne 9:</label>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_9_1, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_9_2, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_9_3, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <button style="width: 120px" data-bind="click: onClickDetailModel,enabled: isEditable"
+                                    data-parameter="9" class="k-button">
+                                <i class="fa fa-bars">&nbsp;&nbsp;</i>  Détail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Titre de la colonne 10:</label>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_10_1, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_10_2, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <input type="text" style="width:100%" class="k-textbox" data-bind="value: MORE_TITR_10_3, enabled: isEditable" />
+                        </div>
+                        <div class="col-md-2">
+                            <button style="width: 120px" data-bind="click: onClickDetailModel,enabled: isEditable"
+                                    data-parameter="10" class="k-button">
+                                <i class="fa fa-bars">&nbsp;&nbsp;</i>  Détail
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <!-- Champs techniques -->
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-7">Opérateur :</label>
+                        <div class="col-md-4">
+                            <input class="k-textbox" data-bind="value: MORE_OPER_CODE"
+                                   style="width:100%" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">Date création :</label>
+                        <div class="col-md-7">
+                            <input data-role="datepicker" data-bind="value: MORE_DATE_CREA" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-4">Date modification :</label>
+                        <div class="col-md-7">
+                            <input data-role="datepicker" data-bind="value: MORE_DATE_MODI" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,128 @@
+﻿<div class="k-content" id="panelReportListContractants">
+
+    <div class="container-fluid">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5 class="panel-title">Sélection</h5>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="col-md-4">Type de contractant :</label>
+                            <div class="col-md-4">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="TYC_CODE" data-text-field="TYC_LIBE"
+                                        data-bind="source:contractantList, value: selectedTypeCont"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4">Code mauvais payeur :</label>
+                            <div class="col-md-3">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="QUAL_PAYE_CODE" data-text-field="QUAL_PAYE_LIBE"
+                                        data-bind="source: codePayeurListDataSource, value: selectedCodePayeur
+                     "></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4">Code de suppression :</label>
+                            <div class="col-md-3">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="SUPP_CODE" data-text-field="SUPP_LIBE"
+                                        data-bind="source: codeSuppList, value: selectedCodeSupp
+                     "></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4">Représentant légal :</label>
+                            <div class="col-md-3">
+                                <select data-role="dropdownlist" data-option-label="Tous"
+                                        data-value-field="ItemLabel" data-text-field="ItemLabel"
+                                        data-bind="source: repLegListDataSource, value: selectedRepLeg
+                     "></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h5 class="panel-title">Sélection</h5>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+
+                        <div class="form-group">
+
+                            <div class="col-md-4">
+                                <label class="control-label">Par nom/ raison sociale</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="NOM" id="NOM" class="k-radio" value="NOM" data-bind="checked: triCritere" />
+                                <label class="k-radio-label" for="NOM"></label>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="control-label">Ascendant</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="paramTriAscendant" id="ASC" class="k-radio" value="ASC" data-bind="checked: sensTri" />
+                                <label class="k-radio-label" for="ASC"></label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-4">
+                                <label class="control-label">Par Identifiant</label>
+                            </div>
+                            <div class="col-md-1">
+                                <input type="radio" name="paramTri" id="ID" class="k-radio" value="ID" data-bind="checked: triCritere" />
+                                <label class="k-radio-label" for="ID"></label>
+                            </div>
+
+                            <div class="col-md-2">
+                                <label class="control-label">Descendant</label>
+                            </div>
+
+                            <div class="col-md-1">
+                                <input type="radio" name="paramTriAscendant" id="DESC" class="k-radio" value="DESC" data-bind="checked: sensTri" />
+                                <label class="k-radio-label" for="DESC"></label>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <input class="k-checkbox"
+                                       data-val="true"
+                                       id="commCHB" name="commCHB"
+                                       data-bind="checked: paramComm"
+                                       type="checkbox" value="true">
+                                <label class="k-checkbox-label" for="commCHB">Commentaire</label>
+                                <input name="fraisCHB" type="hidden" value="false">
+                            </div>
+
+                        </div>
+
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+            <button type="button" class="k-button" tabindex="0" style="width:30%" onclick="bindReportLisContractantsViewModel();">Défaut</button>
+            <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+            <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+        </div>
+
+    </div>
+
+</div>
+

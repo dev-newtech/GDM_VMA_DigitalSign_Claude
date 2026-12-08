@@ -1,0 +1,186 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelBatchDeFacturation">
+    <!--Etape 1-->
+    <div class="panel panel-default" data-bind="visible:etape1">
+        <div class="panel-heading">
+            <h5 class="panel-title">Création des demandes de factures / appels d'échéances.</h5>
+        </div>
+        <div class="panel-body">
+            <h5>Sélection des échéances</h5>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Date d'échéance</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du </label>
+                            <input data-role="datepicker" data-bind="value: paramDateDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramDateFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Comptable</label>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <select name="paramComptable" data-value-primitive="true" data-option-label="Tous"
+                                    data-role="dropdownlist" style="margin-left:24px; width:80%"
+                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                    data-bind="source: comptableDataSource, value:  paramComptable"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Affaire</label>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <input class="k-textbox" data-bind="value: paramAFFA_LIBE" style="margin-left:24px; width:80%" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12 checkbox-inline">
+                    <div class="form-group">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="paramAFFA_SACD" name="paramAFFA_SACD"
+                               data-bind="checked: paramAFFA_SACD"
+                               type="checkbox">
+                        <label class="k-checkbox-label" for="paramAFFA_SACD">Uniquement les affaires de type SACD</label>
+                        <input name="paramAFFA_SACD" type="hidden">
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12 checkbox-inline">
+                    <div class="form-group">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="paramCPT_DEND_ECHE_NON_TRAIT" name="paramCPT_DEND_ECHE_NON_TRAIT"
+                               data-bind="checked: paramCPT_DEND_ECHE_NON_TRAIT"
+                               type="checkbox">
+                        <label class="k-checkbox-label" for="paramCPT_DEND_ECHE_NON_TRAIT">Comptes-rendus des échéances non traitées car incertaines</label>
+                        <input name="paramCPT_DEND_ECHE_NON_TRAIT" type="hidden">
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12 checkbox-inline">
+                    <div class="form-group">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="paramCPT_DEND_ECHE_FACT" name="paramCPT_DEND_ECHE_FACT"
+                               data-bind="checked: paramCPT_DEND_ECHE_FACT"
+                               type="checkbox"
+                               disabled>
+                        <label class="k-checkbox-label" for="paramCPT_DEND_ECHE_FACT">Comptes-rendus des échéances facturables mais non faites à cause d'une anomalie.</label>
+                        <input name="paramCPT_DEND_ECHE_FACT" type="hidden">
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12 checkbox-inline">
+                    <div class="form-group">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="paramCPT_DEND_ECHE_FACT_AVOI" name="paramCPT_DEND_ECHE_FACT_AVOI"
+                               data-bind="checked: paramCPT_DEND_ECHE_FACT_AVOI"
+                               type="checkbox"
+                               disabled>
+                        <label class="k-checkbox-label" for="paramCPT_DEND_ECHE_FACT_AVOI">Comptes-rendus des factures et avoirs bons à comptabiliser.</label>
+                        <input name="paramCPT_DEND_ECHE_FACT_AVOI" type="hidden">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Etape 2-->
+    <div class="panel panel-default" data-bind="visible:etape2">
+        <div class="panel-heading">
+            <h5 class="panel-title">Création / Edition Factures</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <label class="control-label" data-bind="text:TextPeriodeEcheance"></label>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <label class="control-label" data-bind="text:TextComptable"></label>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label" data-bind="text:TextAffaireTitle"></label>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="control-label">Nombre de copie</label>
+                            <input data-role="numerictextbox" data-value-update="keyup" data-bind="value: paramNbrCopie" min="1" data-format="#">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12" style="padding-top:15px;padding-bottom:15px">
+                    <div class="col-md-4 col-md-offset-1">
+                        <button data-bind="events:{click:btnToutAction}, enabled: btnToutIsEnabled" style="width: 100%;height:80px;" type="button"
+                                data-role="button" class="k-button" role="button" aria-disabled="false" tabindex="0">
+                            Tout
+                        </button>
+                    </div>
+                    <div class="col-md-4 col-md-offset-1">
+                        <button data-bind="events:{click:btnFactureEtAvoirCommAction}, enabled: btnFactureEtAvoirCommIsEnabled" style="width: 100%;height:80px;" type="button"
+                                data-role="button" class="k-button" role="button" aria-disabled="false" tabindex="0">
+                            Factures et Avoirs COMMISSSIONS
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4 col-md-offset-1">
+                        <button data-bind="events:{click:btnFactureEtAvoirTalAction}, enabled: btnFactureEtAvoirTalIsEnabled" style="width: 100%;height:80px;" type="button"
+                                data-role="button" class="k-button" role="button" aria-disabled="false" tabindex="0">
+                            Factures et Avoirs TALENT
+                        </button>
+                    </div>
+                    <div class="col-md-4 col-md-offset-1">
+                        <button data-bind="events:{click:btnAppEcheEtAnnulAppEcheTalAction}, enabled: btnAppEcheEtAnnulAppEcheTalIsEnabled" style="width: 100%;height:80px;" type="button"
+                                data-role="button" class="k-button" role="button" aria-disabled="false" tabindex="0">
+                            Appels d'Echéances et Annulations d'Appel d'Echéances TALENT
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="visible:etape1, events:{click: sendAndProcessCrystalReport}" class="k-button k-primary" tabindex="1" style="width:30%">Lancer</button>
+        <button data-bind="events:{click: annulerReport}, text:textBtnAnnuler" class="k-button k-default" tabindex="2" style="width:30%"></button>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+﻿@using Ngdm.RefData.ViewModels.Core
+@using Ngdm.App.Enums.Core;
+@using Ngdm.RefData.ViewModels;
+@using Ngdm.App.ViewModels;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Core.RefData;
+@model VMClause_Materiel
+    <div id="PopupclausesMAt">
+    <div class="container-fluid">
+        <div class="form-horizontal col-md-12">
+            <div class="col-md-12">
+                @(Html.NeoMvcControls().NeoFieldBox("Objet", m => m.CLMA_OBJE, col_md: 12, label_col_md: 1, box_col_md: 9, width: 100, unity: "%"))
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-5">
+                    @(Html.NeoMvcControls().NeoFieldBox("Date d'appel des matériels ", m => m.CLMA_DATE_APPE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%"))
+
+                </div>
+                <div class="col-md-5">
+                    @(Html.NeoMvcControls().NeoFieldBox("Date d'édition ", m => m.CLMA_DATE_EDIT, col_md: 12, label_col_md: 4, box_col_md: 6, width: 100, unity: "%", readOnly: true))
+                </div>
+            </div>
+
+            @(Html.NeoMvcControls().NeoEditor("Clause", m => m.CLMA_COMM, col_md: 12, label_col_md: 1, box_col_md: 7, width: 130, unity: "%", height: 129))
+        </div>
+    </div>
+    @************ FOOTER **********@
+
+    @(Html.NeoMvcControls().NGDMCtrlSupp(footerOperateurExp: m => m.CLMA_OPER_CODE, footerCreaDateExp: m => m.CLMA_DATE_CREA, footerModiDateExp: m => m.CLMA_DATE_MODI))
+
+    @******************************@
+</div>
+
+
+

@@ -1,0 +1,194 @@
+﻿{
+  "entities": [
+    {
+      "entityName": "Situation_Familiale",
+      "entityTitle": "Situations Familiales",
+      "idField": "STFM_ID",
+      "props": [
+        {
+          "name": "STFM_ID",
+          "title": "Code :",
+          "dataType": "Int",
+          "uiType": "textBox",
+          "width": "100%",
+          "editable": false,
+          "required": false
+        },
+        {
+          "name": "STFM_LIBE",
+          "title": "Libellé:",
+          "dataType": "string",
+          "uiType": "textBox",
+          "width": "100%",
+          "editable": true,
+          "required": true,
+          "RequiredMessage": "Le libellé est obligatoire!"
+        },
+        {
+          "name": "STFM_SUPP",
+          "title": "Supprimé (Oui/Non):",
+          "dataType": "bool",
+          "uiType": "checkBox",
+          "width": "100%",
+          "editable": true,
+          "required": false
+        },
+        {
+          "name": "STFM_SUPP_EFFE",
+          "title": "Date de suppression:",
+          "dataType": "date",
+          "uiType": "datePicker",
+          "width": "100%",
+          "editable": false,
+          "required": false
+        },
+        {
+          "name": "STFM_OPER_CODE",
+          "title": "Oprérateur:",
+          "dataType": "string",
+          "uiType": "textBox",
+          "width": "100%",
+          "editable": false,
+          "required": false
+        },
+        {
+          "name": "STFM_DATE_CREA",
+          "title": "Date de création:",
+          "dataType": "date",
+          "uiType": "datePicker",
+          "width": "100%",
+          "editable": false,
+          "required": false
+        },
+        {
+          "name": "STFM_DATE_MODI",
+          "title": "Date de Modification:",
+          "dataType": "date",
+          "uiType": "datePicker",
+          "width": "100%",
+          "editable": false,
+          "required": false
+        }
+      ],
+      "gridDataColumns": [
+        {
+          "field": "STFM_ID",
+          "title": "Code",
+          "width": 20,
+          "filterable": {
+            "extra": false,
+            "operators": {
+              "string": {
+                "contains": "Contains"
+              }
+            },
+            "messages": {
+              "info": "Id:"
+            }
+          }
+        },
+        {
+          "field": "STFM_LIBE",
+          "title": "Type",
+          "width": 100,
+          "filterable": false
+        },
+        {
+          "field": "STFM_SUPP",
+          "title": "Supp",
+          "width": 40,
+          "filterable": false
+        }
+      ]
+    },
+
+    {
+      "entityName": "Remuneration_Metier",
+      "entityTitle": "Rémunarations par métier",
+      "idField": "REMU_METI_ID",
+      "props": [
+        {
+          "name": "METI_CODE",
+          "title": "Métier:",
+          "dataType": "string",
+          "uiType": "dropdownlist",
+          "width": "100%",
+          "editable": true,
+          "dataValueField": "METI_CODE",
+          "dataTextField": "METI_LIBE",
+          "dataTable": "Metier",
+          "required": true,
+          "RequiredMessage": "Le libellé est obligatoire!"
+        },
+        {
+          "name": "TYPE_REMU_CODE",
+          "title": "Type de rémunération :",
+          "dataType": "string",
+          "uiType": "dropdownlist",
+          "width": "100%",
+          "editable": true,
+          "dataValueField": "TYPE_REMU_CODE",
+          "dataTextField": "TYPE_REMU_LIBE",
+          "dataTable": "Type_Remuneration",
+          "required": true,
+          "RequiredMessage": "Type de rémunération obligatoire!"
+        },
+        {
+          "name": "REMU_METI_OPER_CODE",
+          "title": "Oprérateur:",
+          "dataType": "string",
+          "uiType": "textBox",
+          "width": "100%",
+          "editable": false,
+          "required": false
+        },
+        {
+          "name": "REMU_METI_DATE_CREA",
+          "title": "Date de création:",
+          "dataType": "date",
+          "uiType": "datePicker",
+          "width": "100%",
+          "editable": false,
+          "required": false
+        }
+      ],
+
+
+      "gridDataColumns": [
+        {
+          "field": "METI_CODE",
+          "title": "Code métier",
+          "width": 20,
+          "filterable": {
+            "extra": false,
+            "operators": {
+              "string": {
+                "contains": "Contains"
+              }
+            },
+            "messages": {
+              "info": "Code:"
+            }
+          }
+        },
+        {
+          "field": "TYPE_REMU_CODE",
+          "title": "Code rému.",
+          "width": 20,
+          "filterable": {
+            "extra": false,
+            "operators": {
+              "string": {
+                "contains": "Contains"
+              }
+            },
+            "messages": {
+              "info": "Id:"
+            }
+          }
+        }
+      ]
+    }
+
+  ]
+}

@@ -1,0 +1,22 @@
+﻿CREATE TABLE [dbo].[Document_Archive_Acte_Notorite] (
+    [SOCI_CODE]       VARCHAR (3)   NOT NULL,
+    [TALE_ARCH_ID]    NUMERIC (11)  NOT NULL,
+    [DOSS_RANG]       NUMERIC (18)  NOT NULL,
+    [DOSS_TYPE]       VARCHAR (4)   NOT NULL,
+    [DOAR_ID]         NUMERIC (18)  IDENTITY (1, 1) NOT NULL,
+    [TYDA_CODE]       VARCHAR (4)   NULL,
+    [DOAR_DESC]       VARCHAR (200) NULL,
+    [DOAR_COMM]       TEXT          NULL,
+    [DOAR_DATE_CLASS] DATETIME      NULL,
+    [DOAR_NUME_STAT]  CHAR (1)      NULL,
+    [DOAR_DATE_NUME]  DATETIME      NULL,
+    [DOAR_DATE_DOCU]  DATETIME      NULL,
+    [DOAR_OPER_CODE]  VARCHAR (3)   NULL,
+    [DOAR_REPR]       CHAR (1)      NULL,
+    [DOAR_NBRE_EXEM]  INT           NULL,
+    [DOAR_DATE_CREA]  DATETIME      NULL,
+    [DOAR_DATE_MODI]  DATETIME      NULL,
+    [DOAR_TS]         ROWVERSION    NULL,
+    CONSTRAINT [PK_Document_Archive_Acte_Notorite] PRIMARY KEY NONCLUSTERED ([TALE_ARCH_ID] ASC, [DOSS_RANG] ASC, [DOSS_TYPE] ASC, [DOAR_ID] ASC) WITH (FILLFACTOR = 90)
+);
+

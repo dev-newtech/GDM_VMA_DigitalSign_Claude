@@ -1,0 +1,278 @@
+﻿@using Ngdm.App.ViewModels
+@model VMSortiesCineAccueil
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    VMSortiesCineAccueil liste = Model ?? new VMSortiesCineAccueil();
+    bool sortiesErreur = ViewBag.SortiesErreur ?? false;
+    // Affiches visibles le mercredi à partir de 13h, ou tout le temps si l'opérateur a coché « Affichage permanent »
+    bool affichesPermanentes = ViewBag.AffichesPermanentes ?? false;
+    bool affichesMercredi = ViewBag.AffichesMercredi ?? false;
+    string affichesNomCookie = ViewBag.AffichesNomCookie ?? "GdmAffichesCinePermanent_";
+    bool affichesVisibles = affichesPermanentes || affichesMercredi;
+    System.Globalization.CultureInfo fr = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
+    // Disposition selon le nombre de films :
+    // 1 -> 1 colonne ; 2 -> 2 colonnes ; 3 -> 3 colonnes ; 4 -> 2 x 2 ; 5-6 -> 3 colonnes x 2 lignes ;
+    // plus de 6 -> carrousel de pages de 6 (3 x 2).
+    const int filmsParPage = 6;
+    int nbFilms = liste.Films.Count;
+    int nbPages = (nbFilms + filmsParPage - 1) / filmsParPage;
+    string disposition;
+    switch (nbFilms)
+    {
+        case 1: disposition = "sc-col1 sc-grand"; break;
+        case 2: disposition = "sc-col2 sc-grand"; break;
+        case 4: disposition = "sc-col2"; break;
+        default: disposition = "sc-col3"; break;
+    }
+}
+
+@helper CarteFilm(VMSortieCineAccueil film)
+{
+    bool dejaSorti = film.DateSortie.HasValue && film.DateSortie.Value.Date < DateTime.Today;
+    <div class="sc-film">
+        @if (!string.IsNullOrEmpty(film.AfficheUrl))
+        {
+            <img class="sc-affiche" src="@film.AfficheUrl" alt="Affiche du film @film.Titre" />
+        }
+        else
+        {
+            <div class="sc-affiche sc-sans-affiche">@film.Titre</div>
+        }
+        <div class="sc-infos">
+            <h3 class="sc-titre">@film.Titre</h3>
+            @if (!string.IsNullOrWhiteSpace(film.Realisateur))
+            {
+                <div class="sc-real">de @film.Realisateur</div>
+            }
+            @if (film.DateSortie.HasValue)
+            {
+                <div>
+                    <span class="sc-label">@(dejaSorti ? "Sorti le" : "Sortie le")</span>
+                    <span class="sc-date">@film.DateSortie.Value.ToString("dd/MM/yyyy")</span>
+                    @if (dejaSorti)
+                    {
+                        <span class="sc-badge sc-passe">En salle</span>
+                    }
+                    else if (film.DateSortie.Value.Date <= DateTime.Today.AddDays(7))
+                    {
+                        <span class="sc-badge">Cette semaine</span>
+                    }
+                </div>
+            }
+            else if (!string.IsNullOrWhiteSpace(film.DateSortieTexte))
+            {
+                <div><span class="sc-label">Sortie le</span> <span class="sc-date">@film.DateSortieTexte</span></div>
+            }
+            @if (!string.IsNullOrWhiteSpace(film.Producteur))
+            {
+                <div><span class="sc-label">Produit par</span> @film.Producteur</div>
+            }
+            @if (film.Talents.Count > 0)
+            {
+                <div class="sc-label">Avec :</div>
+                <div class="sc-talents">
+                    @foreach (VMSortieCineTalent talent in film.Talents)
+                    {
+                        <span class="sc-talent">@talent.Nom</span>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@if (nbFilms == 0)
+{
+    // Aucun film : rien n'est affiché. La raison est seulement écrite en commentaire HTML (code source de la page).
+    string raison = sortiesErreur ? "erreur de chargement, voir le journal du site"
+        : liste.DossierRacineIntrouvable ? "dossier introuvable ou illisible : " + (liste.DossierRacine ?? "clé TmpPathHtmlSortieCine absente")
+        : !liste.DateListe.HasValue ? "aucun sous-dossier daté AAAAMMJJ dans " + liste.DossierRacine
+        : "aucun film ne concerne la société dans la liste du " + liste.DateListe.Value.ToString("dd/MM/yyyy");
+    @Html.Raw("<!-- Sorties cinéma non affichées : " + raison.Replace("--", "-") + " -->")
+}
+else
+{
+<style>
+    /* Page d'accueil : sorties cinéma.
+       1 film : 1 colonne ; 2 : 2 colonnes ; 3 : 3 colonnes ; 4 : 2 x 2 ; 5-6 : 3 colonnes x 2 lignes ;
+       plus de 6 : carrousel automatique de pages de 6 (3 x 2), navigation par les ronds. */
+    /* Version sombre « salle de cinéma » : fond anthracite, cartes plus claires, accent ambre */
+    .accueil-sorties {
+        --sc-salle: #0f1318; --sc-carte: #181e26; --sc-bord: #27303b; --sc-bord-survol: #3a4655;
+        --sc-texte: #eef1f4; --sc-doux: #9aa6b3; --sc-ambre: #f0b445; --sc-ambre-fond: rgba(240, 180, 69, .14);
+        --sc-puce: #232b35; --sc-puce-texte: #d6dde5;
+        padding: 28px 24px 40px; background: var(--sc-salle); color: var(--sc-texte);
+        min-height: calc(100vh - 160px);
+    }
+    .accueil-sorties h2 { margin: 0 0 4px; font-size: 26px; font-weight: 700; color: var(--sc-texte); }
+    .accueil-sorties h2::after { content: ""; display: block; width: 48px; height: 3px; background: var(--sc-ambre); border-radius: 2px; margin-top: 8px; }
+    .accueil-sorties .sc-periode { margin: 0 0 22px; color: var(--sc-doux); }
+    .accueil-sorties .sc-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .accueil-sorties .sc-grille.sc-col1 { grid-template-columns: minmax(0, 1fr); }
+    .accueil-sorties .sc-grille.sc-col2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .accueil-sorties .sc-grille.sc-col3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .accueil-sorties .sc-page[hidden] { display: none; }
+    .accueil-sorties .sc-film { display: flex; gap: 18px; background: var(--sc-carte); border: 1px solid var(--sc-bord); border-radius: 8px; padding: 14px; transition: border-color .2s; }
+    .accueil-sorties .sc-film:hover { border-color: var(--sc-bord-survol); }
+    .accueil-sorties .sc-affiche { flex: 0 0 160px; width: 160px; height: 240px; border-radius: 4px; object-fit: cover; background: var(--sc-puce); box-shadow: 0 8px 24px rgba(0, 0, 0, .55); }
+    .accueil-sorties .sc-sans-affiche { display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; color: var(--sc-texte); font-weight: 600; border: 1px solid var(--sc-bord); }
+    .accueil-sorties .sc-infos { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+    .accueil-sorties .sc-titre { margin: 0; font-size: 18px; font-weight: 600; color: var(--sc-texte); }
+    .accueil-sorties .sc-real { color: var(--sc-doux); }
+    .accueil-sorties .sc-date { font-weight: 700; color: var(--sc-ambre); }
+    .accueil-sorties .sc-badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; background: var(--sc-ambre-fond); color: var(--sc-ambre); }
+    .accueil-sorties .sc-badge.sc-passe { background: #26303b; color: var(--sc-doux); }
+    .accueil-sorties .sc-badge.sc-verifier { background: rgba(240, 98, 86, .16); color: #f28b82; margin-left: 0; }
+    .accueil-sorties .sc-label { color: var(--sc-doux); }
+    .accueil-sorties .sc-talents { display: flex; flex-wrap: wrap; gap: 5px; }
+    .accueil-sorties .sc-talent { padding: 2px 9px; border-radius: 10px; background: var(--sc-puce); color: var(--sc-puce-texte); font-size: 12px; }
+
+    /* 1 ou 2 films : chaque film occupe une moitié d'écran, affiche agrandie */
+    .accueil-sorties .sc-grand .sc-film { padding: 20px; gap: 24px; }
+    .accueil-sorties .sc-grand .sc-affiche { flex-basis: 260px; width: 260px; height: 390px; }
+    .accueil-sorties .sc-grand .sc-titre { font-size: 24px; }
+    .accueil-sorties .sc-grand .sc-infos { font-size: 15px; gap: 10px; }
+    /* 1 seul film : affiche encore plus grande */
+    .accueil-sorties .sc-col1.sc-grand .sc-affiche { flex-basis: 300px; width: 300px; height: 450px; }
+    .accueil-sorties .sc-col1.sc-grand .sc-titre { font-size: 28px; }
+
+    /* 3 colonnes : cartes plus compactes */
+    .accueil-sorties .sc-col3 .sc-film { padding: 12px; gap: 14px; }
+    .accueil-sorties .sc-col3 .sc-affiche { flex-basis: 130px; width: 130px; height: 195px; }
+    .accueil-sorties .sc-col3 .sc-titre { font-size: 16px; }
+
+    /* Carrousel : un rond par page sous les films, cliquable */
+    .accueil-sorties .sc-points { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+    .accueil-sorties .sc-points button { width: 14px; height: 14px; padding: 0; border-radius: 50%; background: var(--sc-bord-survol); border: 0; cursor: pointer; }
+    .accueil-sorties .sc-points button:hover { background: var(--sc-doux); }
+    .accueil-sorties .sc-points button[aria-current="true"] { background: var(--sc-ambre); }
+    .accueil-sorties .sc-points button:focus-visible { outline: 2px solid var(--sc-ambre); outline-offset: 2px; }
+
+    /* Écrans moyens : 3 colonnes ramenées à 2 ; écrans étroits : 1 colonne */
+    @@media (max-width: 1200px) {
+        .accueil-sorties .sc-grille.sc-col3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @@media (max-width: 900px) {
+        .accueil-sorties .sc-grille, .accueil-sorties .sc-grille.sc-col2, .accueil-sorties .sc-grille.sc-col3 { grid-template-columns: minmax(0, 1fr); }
+        .accueil-sorties .sc-grand .sc-affiche, .accueil-sorties .sc-col1.sc-grand .sc-affiche { flex-basis: 160px; width: 160px; height: 240px; }
+    }
+    /* Option « Affichage permanent », en haut à droite, lisible sur fond clair (affiches masquées) ou sombre */
+    .sc-accueil .sc-option { display: flex; justify-content: flex-end; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px 24px 0; color: #5f6b7a; }
+    .sc-accueil .sc-option label { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-weight: 600; color: #1b2430; cursor: pointer; }
+    .sc-accueil .sc-option input { margin: 0; width: 16px; height: 16px; cursor: pointer; }
+    .sc-accueil.sc-visible { background: #0f1318; }
+    .sc-accueil.sc-visible .sc-option { color: #9aa6b3; }
+    .sc-accueil.sc-visible .sc-option label { color: #eef1f4; }
+    .sc-accueil.sc-visible .sc-option-info { display: none; }
+    .sc-accueil .accueil-sorties[hidden] { display: none; }
+
+    @@media (max-width: 480px) {
+        .accueil-sorties .sc-affiche, .accueil-sorties .sc-grand .sc-affiche { flex-basis: 110px; width: 110px; height: 165px; }
+    }
+</style>
+@* Fond sombre sur toute la zone sous le menu, seulement quand les affiches sont visibles : ce bloc est dans
+   #content-inner, que la navigation GDM remplace en ouvrant un autre écran, ce qui retire cette règle. *@
+<style id="scFondSombre" media="@(affichesVisibles ? "all" : "not all")">
+    body, #content, #content-inner { background: #0f1318; }
+</style>
+
+<div class="col-md-12 sc-accueil @(affichesVisibles ? "sc-visible" : "")" id="scAccueil"
+     data-mercredi="@(affichesMercredi ? "1" : "0")" data-cookie="@affichesNomCookie">
+<div class="sc-option">
+    <span class="sc-option-info">Les sorties cinéma s'affichent le mercredi à partir de 13h.</span>
+    <label><input type="checkbox" id="scAffichagePermanent" @(affichesPermanentes ? "checked" : "") /> Affichage permanent des affiches cinéma</label>
+</div>
+<div class="col-md-12 accueil-sorties" @(affichesVisibles ? "" : "hidden")>
+    <h2>Sorties cinéma de nos talents</h2>
+    @if (liste.DateListe.HasValue)
+    {
+        <p class="sc-periode">Liste du @liste.DateListe.Value.ToString("dddd d MMMM yyyy", fr)</p>
+    }
+
+    @if (nbFilms <= filmsParPage)
+    {
+        <div class="sc-grille @disposition">
+            @foreach (VMSortieCineAccueil film in liste.Films)
+            {
+                @CarteFilm(film)
+            }
+        </div>
+    }
+    else
+    {
+        <div class="sc-carrousel" id="scCarrousel" aria-roledescription="carrousel" aria-label="Sorties cinéma de nos talents">
+            @for (int page = 0; page < nbPages; page++)
+            {
+                <div class="sc-grille sc-col3 sc-page" data-page="@page" aria-label="Page @(page + 1) sur @nbPages" @(page > 0 ? "hidden" : "")>
+                    @foreach (VMSortieCineAccueil film in liste.Films.Skip(page * filmsParPage).Take(filmsParPage))
+                    {
+                        @CarteFilm(film)
+                    }
+                </div>
+            }
+            <div class="sc-nav sc-points">
+                @for (int page = 0; page < nbPages; page++)
+                {
+                    <button type="button" data-page="@page" aria-label="Afficher la page @(page + 1) sur @nbPages" aria-current="@(page == 0 ? "true" : "false")"></button>
+                }
+            </div>
+        </div>
+        <script>
+            // Carrousel : défilement automatique d'une page de 6 films toutes les 8 secondes.
+            // Un clic sur un rond affiche la page choisie, puis le défilement reprend à partir d'elle.
+            (function () {
+                var carrousel = document.getElementById("scCarrousel");
+                if (!carrousel) { return; }
+                var pages = carrousel.querySelectorAll(".sc-page");
+                var points = carrousel.querySelectorAll(".sc-points button");
+                var delaiMs = 8000;
+                var courante = 0;
+                var minuterie = null;
+
+                function afficher(index) {
+                    courante = (index + pages.length) % pages.length;
+                    for (var i = 0; i < pages.length; i++) {
+                        pages[i].hidden = (i !== courante);
+                        points[i].setAttribute("aria-current", i === courante ? "true" : "false");
+                    }
+                }
+                function relancer() {
+                    if (minuterie !== null) { clearInterval(minuterie); }
+                    minuterie = setInterval(function () { afficher(courante + 1); }, delaiMs);
+                }
+
+                for (var p = 0; p < points.length; p++) {
+                    points[p].addEventListener("click", function () {
+                        afficher(parseInt(this.getAttribute("data-page"), 10));
+                        relancer();
+                    });
+                }
+                relancer();
+            })();
+        </script>
+    }
+</div>
+</div>
+<script>
+    // Coche « Affichage permanent » : retenue un an dans un cookie propre à l'opérateur.
+    // Décochée, les affiches restent visibles seulement le mercredi à partir de 13h.
+    (function () {
+        var zone = document.getElementById("scAccueil");
+        var coche = document.getElementById("scAffichagePermanent");
+        if (!zone || !coche) { return; }
+        var section = zone.querySelector(".accueil-sorties");
+        var fond = document.getElementById("scFondSombre");
+        var mercredi = zone.getAttribute("data-mercredi") === "1";
+        coche.addEventListener("change", function () {
+            var expiration = new Date();
+            expiration.setFullYear(expiration.getFullYear() + 1);
+            document.cookie = zone.getAttribute("data-cookie") + "=" + (coche.checked ? "1" : "0")
+                + "; expires=" + expiration.toUTCString() + "; path=/";
+            var visible = coche.checked || mercredi;
+            section.hidden = !visible;
+            zone.classList.toggle("sc-visible", visible);
+            if (fond) { fond.media = visible ? "all" : "not all"; }
+        });
+    })();
+</script>
+}

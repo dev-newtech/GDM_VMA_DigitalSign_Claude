@@ -1,0 +1,98 @@
+﻿<div class="k-content" id="panelReportStatistiquePortefeuille">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Selection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="form-group">
+                    <label class="control-label col-md-5">Mois souhaité</label>
+                    <div class="control-label col-md-2">
+                        <input data-role="numerictextbox"
+                               data-format="#"
+                               data-min="1"
+                               data-max="12"
+                               data-bind="value: paramMois"
+                               style="width:100%;">
+                    </div>
+                    <div class="control-label col-md-1">
+                        <h4><label> / </label></h4>
+                    </div>
+                    <div class="control-label col-md-2">
+                        <input data-role="numerictextbox"
+                               data-format="#"
+                               data-min="1990"
+                               data-max="9999999"
+                               data-bind="value: paramAnnee"
+                               style="width:100%;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-5">Société(s) voulue(s)</label>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <div class="col-md-4 col-md-offset-1">
+                                <label class="control-label">Toutes</label>
+                            </div>
+                            <div class="control-label col-md-1 col-md-offset-2">
+                                <input type="radio" name="Societe_Toutes" id="Societe_Toutes" class="k-radio" value="Toutes" data-bind="checked: paramSociete" />
+                                <label class="k-radio-label" for="Societe_Toutes"></label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-4 col-md-offset-1">
+                                <label class="control-label">Uniquement</label>
+                            </div>
+                            <div class="control-label col-md-1 col-md-offset-2">
+                                <input type="radio" name="Societe_Uniquement" id="Societe_Uniquement" class="k-radio" value="Uniquement" data-bind="checked: paramSociete" />
+                                <label class="k-radio-label" for="Societe_Uniquement"></label>
+                            </div>
+                            <div class="col-md-1 col-md-offset-1">
+                                <select data-role="dropdownlist"
+                                        style="width:100px"
+                                        data-value-primitive="true"
+                                        data-value-field="SOCI_CODE" data-text-field="SOCI_LIBE"
+                                        data-bind="source: societeDataSource, value: paramSocieteCode,enabled:isSpecificSociete"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-5">Sans les affaires terminées</label>
+                    <div class="col-md-1 control-label">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="Affirecheck" name="Affirecheck"
+                               data-bind="checked: paramAffaireCheck"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="Affirecheck"></label>
+                        <input name="Affirecheck" type="hidden" value="false">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-5">Sans les échéances abandonnées</label>
+                    <div class="col-md-1 control-label">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="echeAbond" name="echeAbond"
+                               data-bind="checked: paramEcheanceAbandonnees"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="echeAbond"></label>
+                        <input name="echeAbond" type="hidden" value="false">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button k-default" tabindex="0" style="width:30%" onclick="bindReportStatistiquePortefeuille();">Défaut</button>
+        <button data-bind="events:{click: displayReportCrystal}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+
+</div>
+

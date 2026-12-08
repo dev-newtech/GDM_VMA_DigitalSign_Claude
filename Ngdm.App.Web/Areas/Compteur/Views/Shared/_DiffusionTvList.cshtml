@@ -1,0 +1,498 @@
+﻿@*
+    Compteurs > Diff. TV : liste des diffusions TV enregistrées par le batch (table DIFFUSION_TV)
+    pour une date de traitement (aujourd'hui par défaut), avec un bouton qui ouvre le fichier HTML du batch.
+    Même habillage que la liste des talents. La grille est créée au premier affichage de l'onglet (dtvAfficher).
+*@
+<style>
+    .dtv-cas-aide { margin: 0 0 10px; color: #475467; }
+    #dtvCasGrille .dtv-cas-coche { width: 15px; height: 15px; cursor: pointer; }
+    .dtv-design .k-grid { border: 1px solid #e3e8ee; border-radius: 8px; overflow: hidden; background: #fff; }
+    .dtv-design .k-grid-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e3e8ee; }
+    .dtv-design .dtv-titre { font-size: 20px; font-weight: 700; color: #1b2430; }
+    .dtv-design .dtv-compte { color: #5f6b7a; }
+    .dtv-design .dtv-criteres { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dtv-design .dtv-criteres label { margin: 0; font-weight: 600; color: #1b2430; white-space: nowrap; }
+    .dtv-design .dtv-criteres label.dtv-tout { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; font-weight: normal; cursor: pointer; }
+    .dtv-design .dtv-criteres label.dtv-tout input { margin: 0; width: 15px; height: 15px; }
+    .dtv-design .dtv-boutons { display: flex; gap: 6px; flex-wrap: wrap; }
+    .dtv-design .k-grid-toolbar .k-button { border: 1px solid #e3e8ee; background: #fff; color: #1b2430; border-radius: 6px; padding: 5px 12px; box-shadow: none; }
+    .dtv-design .k-grid-toolbar .k-button:hover { background: #f2f6fb; }
+    .dtv-design .k-grid-toolbar .k-button.dtv-principal { background: #2f6db0; border-color: #2f6db0; color: #fff; }
+    .dtv-design .k-grid-toolbar .k-button.dtv-principal:hover { background: #285e98; }
+    .dtv-design .k-grid-toolbar .k-button[disabled],
+    .dtv-design .k-grid-toolbar .k-button[disabled]:hover { opacity: .5; cursor: not-allowed; }
+
+    .dtv-design .dtv-barre { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: #f8fafc; border-bottom: 1px solid #e3e8ee; }
+    .dtv-design .dtv-recherche { flex: 1 1 280px; display: flex; align-items: center; gap: 8px; margin: 0; background: #fff; border: 1px solid #e3e8ee; border-radius: 6px; padding: 0 10px; font-weight: normal; color: #5f6b7a; }
+    .dtv-design .dtv-recherche input { flex: 1; min-width: 0; border: 0; padding: 7px 0; background: transparent; color: #1b2430; outline: none; }
+    .dtv-design .dtv-recherche:focus-within { border-color: #2f6db0; box-shadow: 0 0 0 2px rgba(47, 109, 176, .15); }
+
+    .dtv-design .k-grid-header th.k-header { background: #fff; color: #5f6b7a; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; border-color: #e3e8ee; }
+    .dtv-design .k-grid-header th.k-header .k-link { color: inherit; }
+    .dtv-design .k-grid-content td { padding: 8px 12px; border-color: #e3e8ee; color: #1b2430; background: #fff; }
+    .dtv-design .k-grid-content tr.k-alt td { background: #fff; }
+    .dtv-design .k-grid-content tr:hover td { background: #f2f6fb; }
+    .dtv-design .k-grid-content tr.k-state-selected,
+    .dtv-design .k-grid-content tr.k-state-selected td { background: #e8f0fa !important; color: #1b2430 !important; }
+    .dtv-design .k-grid,
+    .dtv-design .k-grid-content { height: auto !important; }
+    .dtv-design .k-grid-norecords { padding: 24px; color: #5f6b7a; }
+
+    .dtv-design .dtv-id { display: inline-block; min-width: 30px; background: #e8f0fa; color: #1c4a80; border-radius: 4px; font-size: 11px; font-weight: 700; padding: 4px 6px; }
+    .dtv-design .dtv-statut { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #eef0f3; color: #5f6b7a; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .dtv-design .dtv-statut-COMPTE { background: #e3f4ea; color: #1e7b4f; }
+    .dtv-design .dtv-statut-A_VALIDER { background: #fdf1dc; color: #9a5b00; }
+    .dtv-design .dtv-statut-ERREUR { background: #fde7e7; color: #b42318; }
+    .dtv-design .dtv-statut-NON_RETENU { background: #eef0f3; color: #5f6b7a; }
+    .dtv-design .k-grid-toolbar .k-button.dtv-arreter { background: #b42318; border-color: #b42318; color: #fff; }
+    .dtv-design .k-grid-toolbar .k-button.dtv-arreter:hover { background: #962013; }
+
+    .dtv-design .dtv-col-coche { text-align: center; }
+    .dtv-design .dtv-col-coche input { width: 16px; height: 16px; margin: 0; cursor: pointer; vertical-align: middle; }
+
+    .dtv-design .k-pager-wrap { background: #fff; border-top: 1px solid #e3e8ee; padding: 8px 12px; color: #5f6b7a; }
+    .dtv-design .k-pager-numbers .k-state-selected { background: #2f6db0; border-color: #2f6db0; color: #fff; border-radius: 6px; }
+    .dtv-design .k-pager-numbers .k-link { border-radius: 6px; }
+</style>
+
+<div class="col-md-12 dtv-design" id="diffusionTvList">
+    <div id="GridDiffusionTv"></div>
+</div>
+
+<script>
+    // Les lignes ERREUR ne sont envoyées par le serveur qu'à l'opérateur hyperviseur (ServiceCompteurs.ListeDiffusionsTv)
+    var DTV_STATUTS = { COMPTE: "Compté", DEJA_COMPTE: "Déjà compté", A_VALIDER: "À valider", NON_RETENU: "Non retenue", ERREUR: "Erreur" };
+
+    // Pastille de statut (texte encodé)
+    function dtvStatut(v) {
+        if (!v) { return ""; }
+        var code = kendo.htmlEncode(v);
+        return "<span class=\"dtv-statut dtv-statut-" + code + "\">" + kendo.htmlEncode(DTV_STATUTS[v] || v) + "</span>";
+    }
+    function dtvId(v) {
+        return v ? "<span class=\"dtv-id\">" + kendo.htmlEncode(v) + "</span>" : "";
+    }
+    function dtvTexte(v) {
+        return v ? kendo.htmlEncode(v) : "";
+    }
+
+    // Date de traitement choisie, au format aaaa-mm-jj attendu par l'API
+    function dtvDateChoisie() {
+        var picker = $("#dtvDate").data("kendoDatePicker");
+        var d = (picker && picker.value()) || new Date();
+        return kendo.toString(d, "yyyy-MM-dd");
+    }
+    // Date fin de traitement (vide par défaut) : si renseignée, toutes les dates de traitement de l'intervalle
+    function dtvDateFinChoisie() {
+        var picker = $("#dtvDateFin").data("kendoDatePicker");
+        var d = picker && picker.value();
+        return d ? kendo.toString(d, "yyyy-MM-dd") : null;
+    }
+    // Date début modifiée : la date fin est vidée (et ne peut pas être avant la date début)
+    function dtvDebutChange() {
+        var debut = $("#dtvDate").data("kendoDatePicker");
+        var fin = $("#dtvDateFin").data("kendoDatePicker");
+        if (fin) {
+            fin.value(null);
+            fin.min((debut && debut.value()) || new Date(1900, 0, 1));
+        }
+        dtvRecharger();
+    }
+
+    // Ouvre le fichier HTML produit par le batch pour la date choisie (même recherche que l'ancien popup Diff. TV)
+    function dtvOuvrirHtml() {
+        var picker = $("#dtvDate").data("kendoDatePicker");
+        var d = (picker && picker.value()) || new Date();
+        $.post({
+            url: urlWebApiCompteurBaseUrl + "/ChercherDiffusionTV",
+            data: "=" + kendo.toString(d, "dd_MM_yyyy"),
+            success: function (response) {
+                if (!response) {
+                    generateWithModal("Aucun fichier de diffusion TV pour cette date n'est disponible !", "warning");
+                } else {
+                    window.open('DiffTv/' + response + '.html', '_blank');
+                }
+            }
+        });
+    }
+
+    // Cases à cocher (1re colonne), seulement sur les lignes « À valider » et « Non retenue » (les seules qu'on peut valider) :
+    // DITV_ID des lignes cochées, conservés en changeant de page ou de filtre, remis à zéro quand la date change.
+    var dtvCochees = {};
+    function dtvCase(id, statut) {
+        if (statut !== "A_VALIDER" && statut !== "NON_RETENU") { return ""; }
+        return "<input type=\"checkbox\" class=\"dtv-coche\" data-id=\"" + kendo.htmlEncode(id) + "\"" + (dtvCochees[id] ? " checked" : "") + " aria-label=\"Cocher la diffusion\" />";
+    }
+    // Liste des DITV_ID cochés
+    function dtvLignesCochees() {
+        return Object.keys(dtvCochees).map(Number);
+    }
+    // Case « tout cocher » de l'en-tête : cochée si toutes les lignes de la page le sont
+    function dtvMajCaseEntete() {
+        var cases = $("#GridDiffusionTv .k-grid-content .dtv-coche");
+        var cochees = cases.filter(":checked").length;
+        var entete = $("#dtvToutCocher");
+        entete.prop("disabled", cases.length === 0);   // aucune ligne « À valider » ou « Non retenue » sur la page
+        entete.prop("checked", cases.length > 0 && cochees === cases.length);
+        entete.prop("indeterminate", cochees > 0 && cochees < cases.length);
+        // « Intégrer la sélection » actif seulement s'il y a au moins une ligne cochée (toutes pages confondues)
+        $("#dtvValider").prop("disabled", dtvLignesCochees().length === 0);
+    }
+
+    // Bouton « Intégrer la sélection » : crée les comptages des diffusions cochées au statut « À valider » ou « Non retenue »
+    // (ServiceCompteurs.ValiderDiffusionsTv). Seules ces lignes ont une case ; le serveur ignore aussi les autres statuts.
+    function dtvValider() {
+        var ids = dtvLignesCochees();
+        if (ids.length === 0) {
+            generateWithModal("Cochez au moins une diffusion à intégrer.", "warning");
+            return;
+        }
+        var aValider = ids.length;   // seules les lignes « À valider » et « Non retenue » ont une case
+        generateWithModalWithTwoButton("Intégrer " + aValider + " diffusion" + (aValider > 1 ? "s" : "") + " (« À valider » / « Non retenue ») ? Un comptage sera créé pour chacune.", "information", function (choix) {
+            if (choix !== "Ok") { return; }
+            ShowSpinner();
+            $.ajax({
+                url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_Valider",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(ids),
+                success: function (r) {
+                    HideSpinner();
+                    var lignes = [];
+                    if (r.Validees) { lignes.push(r.Validees + " diffusion" + (r.Validees > 1 ? "s validées" : " validée")); }
+                    if (r.DejaComptees) { lignes.push(r.DejaComptees + " déjà comptée" + (r.DejaComptees > 1 ? "s" : "") + " (aucun comptage ajouté)"); }
+                    if (r.Ignorees) { lignes.push(r.Ignorees + " ignorée" + (r.Ignorees > 1 ? "s" : "") + " (ni « À valider » ni « Non retenue »)"); }
+                    if (r.Erreurs && r.Erreurs.length) {
+                        lignes.push("Erreurs :<br>" + r.Erreurs.map(kendo.htmlEncode).join("<br>"));
+                    }
+                    generateWithModal(lignes.join("<br>") || "Rien à intégrer.", r.Erreurs && r.Erreurs.length ? "error" : "success");
+                    dtvRecharger();
+                },
+                error: function () {
+                    HideSpinner();
+                    generateWithModal("La validation a échoué.", "error");
+                }
+            });
+        });
+    }
+
+    // Popup « Cas des non retenues » (même popup pour Diff. TV et Relance diff. TV) : tous les cas de non-retenue,
+    // case « Éliminé » enregistrée tout de suite (table DIFFUSION_TV_CAS_ELIMINE, deux sociétés). Un cas éliminé n'est plus tracé
+    // par le batch (diffusion rejetée comme avant) et ses lignes « Non retenue » sont masquées des deux listes.
+    var dtvCasModifie = false;
+    function dtvCasOuvrir() {
+        var fenetre = $("#dtvCasFenetre").data("kendoWindow");
+        if (!fenetre) {
+            $("body").append('<div id="dtvCasFenetre" class="dtv-design"><p class="dtv-cas-aide">Cochez un cas pour l’éliminer : les diffusions dans ce cas sont rejetées comme avant '
+                + '(plus de ligne « Non retenue ») et les lignes déjà enregistrées sont masquées dans Diff. TV et Relance diff. TV. '
+                + 'Décochez pour rétablir le cas.</p><div id="dtvCasGrille"></div></div>');
+            $("#dtvCasGrille").kendoGrid({
+                dataSource: {
+                    transport: { read: { url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_CasNonRetenus", dataType: "json", cache: false } },
+                    schema: { model: { id: "Code", fields: { Elimine: { type: "boolean" }, NbOfficiel: { type: "number" }, NbTemp: { type: "number" } } } }
+                },
+                columns: [
+                    { field: "Elimine", title: "Éliminé", width: 80, attributes: { style: "text-align:center" }, headerAttributes: { style: "text-align:center" },
+                      template: function (d) { return "<input type=\"checkbox\" class=\"dtv-cas-coche\" data-code=\"" + kendo.htmlEncode(d.Code) + "\"" + (d.Elimine ? " checked" : "") + " aria-label=\"Éliminer ce cas\" />"; } },
+                    { field: "Libelle", title: "Cas de non-retenue" },
+                    { field: "NbOfficiel", title: "Lignes Diff. TV", width: 120, attributes: { style: "text-align:right" } },
+                    { field: "NbTemp", title: "Lignes Temp", width: 110, attributes: { style: "text-align:right" } }
+                ]
+            });
+            $("#dtvCasGrille").on("change", ".dtv-cas-coche", function () {
+                var caseCas = this, code = $(this).data("code"), elimine = this.checked;
+                $.post({
+                    url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_EliminerCasNonRetenu?code=" + encodeURIComponent(code) + "&elimine=" + elimine,
+                    success: function (erreur) {
+                        if (erreur) { caseCas.checked = !elimine; generateWithModal(kendo.htmlEncode(erreur), "error"); }
+                        else { dtvCasModifie = true; }
+                    },
+                    error: function () { caseCas.checked = !elimine; generateWithModal("L'enregistrement du cas a échoué.", "error"); }
+                });
+            });
+            fenetre = $("#dtvCasFenetre").kendoWindow({
+                title: "Cas des non retenues",
+                width: 820,
+                modal: true,
+                visible: false,
+                close: function () {
+                    // Listes actualisées si un cas a été éliminé ou rétabli
+                    if (!dtvCasModifie) { return; }
+                    dtvCasModifie = false;
+                    if ($("#GridDiffusionTv").data("kendoGrid")) { dtvRecharger(); }
+                    if (typeof dtrRecharger === "function" && $("#GridDiffusionTvRelance").data("kendoGrid")) { dtrRecharger(); }
+                }
+            }).data("kendoWindow");
+        } else {
+            $("#dtvCasGrille").data("kendoGrid").dataSource.read();
+        }
+        fenetre.center().open();
+    }
+
+    // Case « Afficher tout » : toutes les diffusions de la table, toutes dates de traitement (cochée par défaut)
+    function dtvToutAfficher() {
+        return $("#dtvTout").is(":checked");
+    }
+
+    // Bouton « Intégrer tout » / « Arrêter le batch » (hyperviseur) : intégration de l'historique dans la liste officielle.
+    // Tous les zips du dossier Traités, du plus récent au plus ancien, sans téléchargement, sans comptage ni mail ;
+    // après un arrêt, le batch reprend à la date qui était en cours.
+    var dtvEnCours = false;
+    var dtvSuivi = null;
+    function dtvMajBouton(enCours) {
+        dtvEnCours = enCours;
+        $("#dtvRelancer")
+            .toggleClass("dtv-arreter", enCours)
+            .html(enCours ? '<span class="fa fa-stop"></span> Arrêter le batch' : '<span class="fa fa-refresh"></span> Intégrer tout');
+        clearInterval(dtvSuivi);
+        dtvSuivi = enCours ? setInterval(dtvVerifierEnCours, 10000) : null;
+    }
+    // Pendant l'intégration (« Actualiser » la liste pour voir l'avancement) ; à la fin, le bouton revient à « Intégrer tout »
+    function dtvVerifierEnCours() {
+        $.get({
+            url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_IntegrationEnCours",
+            cache: false,
+            success: function (enCours) {
+                if (enCours && !dtvEnCours) { dtvMajBouton(true); }
+                else if (!enCours && dtvEnCours) { dtvMajBouton(false); dtvRecharger(); }
+            }
+        });
+    }
+    function dtvBoutonRelancer() {
+        if (dtvEnCours) { dtvArreter(); } else { dtvRelancer(false); }
+    }
+    // Efface la recherche rapide et les filtres de colonnes (bouton « Effacer les filtres », et au lancement d'« Intégrer tout »)
+    function dtvEffacerFiltres() {
+        $("#dtvRecherche").val("");
+        var grille = $("#GridDiffusionTv").data("kendoGrid");
+        if (grille) { grille.dataSource.filter([]); }
+    }
+
+    function dtvRelancer(recommencer) {
+        var texte = recommencer
+            ? "Recommencer l'intégration depuis le zip le plus récent ?<br>Toutes les dates seront retraitées."
+            : "Intégrer dans la liste tous les fichiers déjà traités (dossier Traités), du plus récent au plus ancien ?<br>"
+              + "Aucun téléchargement, aucun comptage ni mail : seules les lignes de la liste sont écrites.<br>"
+              + "Si le batch est arrêté, il reprendra à la date qui était en cours.";
+        generateWithModalWithTwoButton(texte, "information", function (choix) {
+            if (choix !== "Ok") { return; }
+            dtvEffacerFiltres();   // « Intégrer tout » : toujours sans filtre, pour voir toutes les lignes intégrées
+            ShowSpinner();
+            $.post({
+                url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_Integrer?recommencer=" + !!recommencer,
+                success: function (r) {
+                    HideSpinner();
+                    if (r && r.ToutIntegre) {
+                        generateWithModalWithTwoButton(kendo.htmlEncode(r.Message) + "<br><br>Recommencer depuis le zip le plus récent ?", "information", function (c) {
+                            if (c === "Ok") { dtvRelancer(true); }
+                        });
+                        return;
+                    }
+                    if (r && r.Lancee) { dtvMajBouton(true); }
+                    generateWithModal(kendo.htmlEncode((r && r.Message) || "Intégration lancée."), r && r.Lancee ? "success" : "warning");
+                },
+                error: function () {
+                    HideSpinner();
+                    generateWithModal("Le lancement du batch a échoué.", "error");
+                }
+            });
+        });
+    }
+    function dtvArreter() {
+        generateWithModalWithTwoButton("Arrêter le batch en cours ?<br>Au prochain lancement, il reprendra à la date qui était en cours.", "information", function (choix) {
+            if (choix !== "Ok") { return; }
+            ShowSpinner();
+            $.post({
+                url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_ArreterIntegration",
+                success: function (r) {
+                    HideSpinner();
+                    dtvMajBouton(!!(r && r.Lancee));
+                    generateWithModal(kendo.htmlEncode((r && r.Message) || "Batch arrêté."), r && r.Lancee ? "warning" : "success");
+                    dtvRecharger();
+                },
+                error: function () {
+                    HideSpinner();
+                    generateWithModal("L'arrêt du batch a échoué.", "error");
+                }
+            });
+        });
+    }
+
+    function dtvRecharger() {
+        var grille = $("#GridDiffusionTv").data("kendoGrid");
+        dtvCochees = {};
+        if (grille) {
+            var tout = dtvToutAfficher();
+            var picker = $("#dtvDate").data("kendoDatePicker");
+            if (picker) { picker.enable(!tout); }
+            var pickerFin = $("#dtvDateFin").data("kendoDatePicker");
+            if (pickerFin) { pickerFin.enable(!tout); }
+            // Colonne « Traitement » (date de traitement) utile quand plusieurs dates sont affichées (tout ou intervalle)
+            if (tout || dtvDateFinChoisie()) { grille.showColumn("DITV_DATE_TRAIT"); } else { grille.hideColumn("DITV_DATE_TRAIT"); }
+            grille.dataSource.read();
+        }
+    }
+
+    // Appelée à chaque affichage de l'onglet Diff. TV (DisplayData_Compteur) : crée la grille la première fois
+    function dtvAfficher() {
+        if ($("#GridDiffusionTv").data("kendoGrid")) {
+            return;
+        }
+        var minuterie = null;
+
+        $("#GridDiffusionTv").kendoGrid({
+            dataSource: new kendo.data.DataSource({
+                transport: {
+                    read: {
+                        url: urlWebApiCompteurBaseUrl + "/DiffusionsTv_Read",
+                        type: "GET",
+                        dataType: "json",
+                        data: function () { return { dateTraitement: dtvDateChoisie(), dateFin: dtvDateFinChoisie(), tous: dtvToutAfficher() }; }
+                    }
+                },
+                schema: {
+                    model: {
+                        id: "DITV_ID",
+                        fields: {
+                            DITV_ID: { type: "number" },
+                            DITV_DATE_TRAIT: { type: "date" },
+                            DITV_DATE_DIFF: { type: "date" },
+                            OEUV_ID: { type: "number" },
+                            CPTR_ID: { type: "number" }
+                        }
+                    }
+                },
+                pageSize: 15
+            }),
+            autoBind: false,
+            toolbar: [{ template: "<span></span>" }],
+            sortable: true,
+            selectable: "row",
+            scrollable: true,
+            resizable: true,
+            filterable: { extra: false, operators: { string: { contains: "Contient", eq: "Égal à" } } },
+            pageable: { pageSizes: false, messages: { display: "{0} - {1} sur {2} diffusions", empty: "" } },
+            noRecords: { template: "#= dtvToutAfficher() ? 'Aucune diffusion TV enregistrée.' : 'Aucune diffusion TV pour cette date. Le batch n’a peut-être pas encore tourné.' #" },
+            excel: { fileName: "Diffusions_TV.xlsx", allPages: true, filterable: true },
+            columns: [
+                {
+                    title: "", width: 44, sortable: false, filterable: false,
+                    headerTemplate: "<input type='checkbox' id='dtvToutCocher' aria-label='Cocher toutes les diffusions à valider ou non retenues de la page' />",
+                    template: "#= dtvCase(data.DITV_ID, data.DITV_STATUT) #",
+                    headerAttributes: { "class": "dtv-col-coche" },
+                    attributes: { "class": "dtv-col-coche" }
+                },
+                { field: "DITV_DATE_TRAIT", title: "Traitement", width: 110, format: "{0:dd/MM/yyyy}", filterable: false, hidden: true },
+                { field: "DITV_DATE_DIFF", title: "Diffusion", width: 140, format: "{0:dd/MM/yyyy HH:mm}", filterable: false },
+                { field: "DITV_CHAINE", title: "Chaîne", width: 140 },
+                { field: "DITV_TITRE", title: "Titre Plurimedia", width: 230, template: "#= dtvTexte(data.DITV_TITRE) #" },
+                { field: "DITV_TYPE_PROG", title: "Type", width: 120 },
+                { field: "DITV_SAISON", title: "Saison", width: 80, filterable: false },
+                { field: "DITV_EPISODE", title: "Ép.", width: 70, filterable: false },
+                { field: "OEUV_ID", title: "Œuvre", width: 90, template: "#= dtvId(data.OEUV_ID) #", filterable: false },
+                { field: "DITV_OEUV_TITRE", title: "Titre GDM", width: 230, template: "#= dtvTexte(data.DITV_OEUV_TITRE) #" },
+                { field: "CPTR_ID", title: "Compteur", width: 100, template: "#= dtvId(data.CPTR_ID) #", filterable: false },
+                {
+                    field: "DITV_STATUT", title: "Statut", width: 130, template: "#= dtvStatut(data.DITV_STATUT) #",
+                    filterable: { ui: function (el) { el.kendoDropDownList({ dataSource: Object.keys(DTV_STATUTS).map(function (k) { return { v: k, t: DTV_STATUTS[k] }; }), dataValueField: "v", dataTextField: "t", optionLabel: "--" }); } }
+                },
+                // Commentaire : cause d'une diffusion à valider ou non retenue, message d'erreur (hyperviseur)
+                { field: "DITV_MESSAGE", title: "Commentaire", width: 380, template: "#= dtvTexte(data.DITV_MESSAGE) #", filterable: false },
+                { field: "DITV_MODE", title: "Mode", width: 90 },
+                { field: "DITV_AFFAIRES", title: "Affaires", width: 300, template: "#= dtvTexte(data.DITV_AFFAIRES) #" },
+                { field: "DITV_CLEEMI", title: "Code CLEEMI", width: 130 }
+            ],
+            dataBound: function () {
+                var total = this.dataSource.total();
+                $("#dtvCompte").text(total + " diffusion" + (total > 1 ? "s" : ""));
+                dtvMajCaseEntete();
+            }
+        });
+
+        var grille = $("#GridDiffusionTv").data("kendoGrid");
+        var barreOutils = grille.wrapper.find(".k-grid-toolbar").empty();
+        barreOutils.append(
+            '<span class="dtv-titre">Diffusions TV</span><span class="dtv-compte" id="dtvCompte"></span>' +
+            '<div class="dtv-criteres"><label for="dtvDate">Date début traitement</label><input id="dtvDate" style="width: 150px" />' +
+            '<label for="dtvDateFin" style="margin-left: 12px">Date fin traitement</label><input id="dtvDateFin" style="width: 150px" />' +
+            '<label class="dtv-tout" for="dtvTout"><input type="checkbox" id="dtvTout" checked /> Afficher tout</label></div>' +
+            '<div class="dtv-boutons">' +
+            '<button type="button" class="k-button dtv-principal" id="dtvValider" disabled><span class="fa fa-check"></span> Intégrer la sélection</button>' +
+            (typeof dtvHyperviseur !== "undefined" && dtvHyperviseur
+                ? '<button type="button" class="k-button" id="dtvRelancer"><span class="fa fa-refresh"></span> Intégrer tout</button>' : '') +
+            '<button type="button" class="k-button" id="dtvCas"><span class="fa fa-ban"></span> Cas des non retenues</button>' +
+            '<button type="button" class="k-button" id="dtvHtml"><span class="fa fa-file-code-o"></span> Fichier HTML</button>' +
+            '<button type="button" class="k-button" id="dtvExcel"><span class="fa fa-file-excel-o"></span> Export Excel</button>' +
+            '<button type="button" class="k-button" id="dtvEffacer"><span class="fa fa-eraser"></span> Effacer les filtres</button>' +
+            '</div>');
+        barreOutils.after(
+            '<div class="dtv-barre">' +
+            '<label class="dtv-recherche" for="dtvRecherche"><span class="fa fa-search" aria-hidden="true"></span>' +
+            '<input type="search" id="dtvRecherche" placeholder="Recherche rapide : titre, œuvre, chaîne ou affaire…" autocomplete="off" aria-label="Recherche rapide de diffusions"></label>' +
+            '</div>');
+
+        $("#dtvDate").kendoDatePicker({
+            value: new Date(),
+            format: "dd/MM/yyyy",
+            change: dtvDebutChange
+        });
+        $("#dtvDateFin").kendoDatePicker({
+            value: null,
+            min: new Date(),
+            format: "dd/MM/yyyy",
+            change: dtvRecharger
+        });
+        $("#dtvTout").on("change", dtvRecharger);
+        $("#dtvHtml").on("click", dtvOuvrirHtml);
+        $("#dtvCas").on("click", dtvCasOuvrir);
+        $("#dtvValider").on("click", dtvValider);
+        if ($("#dtvRelancer").length) {
+            $("#dtvRelancer").on("click", dtvBoutonRelancer);
+            dtvVerifierEnCours();   // intégration lancée avant l'ouverture de la page : bouton « Arrêter le batch »
+        }
+        $("#dtvExcel").on("click", function () { grille.saveAsExcel(); });
+        // Cocher / décocher une ligne, ou toute la page depuis l'en-tête
+        grille.wrapper.on("change", ".dtv-coche", function () {
+            var id = $(this).data("id");
+            if (this.checked) { dtvCochees[id] = true; } else { delete dtvCochees[id]; }
+            dtvMajCaseEntete();
+        });
+        grille.wrapper.on("change", "#dtvToutCocher", function () {
+            var coche = this.checked;
+            grille.wrapper.find(".k-grid-content .dtv-coche").each(function () {
+                this.checked = coche;
+                var id = $(this).data("id");
+                if (coche) { dtvCochees[id] = true; } else { delete dtvCochees[id]; }
+            });
+            dtvMajCaseEntete();
+        });
+
+        $("#dtvEffacer").on("click", dtvEffacerFiltres);
+
+        // Recherche rapide sur les colonnes texte principales (filtrage dans la page chargée)
+        $("#dtvRecherche").on("input", function () {
+            var texte = $.trim(this.value);
+            clearTimeout(minuterie);
+            minuterie = setTimeout(function () {
+                if (!texte) { grille.dataSource.filter([]); return; }
+                grille.dataSource.filter({
+                    logic: "or",
+                    filters: ["DITV_TITRE", "DITV_OEUV_TITRE", "DITV_CHAINE", "DITV_AFFAIRES", "DITV_MESSAGE"].map(function (c) {
+                        return { field: c, operator: "contains", value: texte };
+                    })
+                });
+            }, 300);
+        });
+
+        // Pagination à la taille de l'écran : calculée dès que la liste affiche des lignes
+        // (la première lecture peut être vide : date sans diffusion, onglet masqué), puis au redimensionnement de la fenêtre
+        var tailleCalculee = false;
+        grille.bind("dataBound", function () {
+            if (!tailleCalculee && typeof pageSizeSelonEcran === "function" && grille.tbody.children("tr:visible").length > 0) {
+                tailleCalculee = true;
+                setTimeout(function () { pageSizeSelonEcran("diffusionTvList"); }, 0);
+            }
+        });
+        dtvRecharger();   // « Afficher tout » coché par défaut : colonne « Traitement » affichée, puis lecture
+    }
+</script>

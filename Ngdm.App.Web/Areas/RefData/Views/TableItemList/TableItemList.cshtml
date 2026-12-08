@@ -1,0 +1,137 @@
+﻿@using Ngdm.RefData.ViewModels.Core;
+@using Ngdm.RefData.ViewModels;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Extensions.Utils;
+
+@model VMTableWrapper
+
+@Scripts.Render("~/Scripts/Areas/RefData/RefData.js")
+
+<script type="text/javascript">
+    var paramTableName = '@Model.TableName';
+
+</script>
+<div class="container">
+    <div class="row">
+        @{  //le titre est passé dans le model
+            //string POPUP_TITLE = @ViewBag.listTitle;
+            int popupHeigthFormule = 33 * Model.NbElements + 48;
+        }
+        @(Html.NeoMvcControls().NeoGridPopup<VMTableItem>(sortWith: o => o.LibelleMain, dataSource: Model.Items,
+        pageSize: 15, gridHeight: 620, popupWidth: 670, popupHeigth: popupHeigthFormule, popupTitle: Model.Table_Title,
+         readDataJsFunction: "GetTableName", gridSortable: true, gridFiltrable: true,
+        actions: new NeoButtonActions[] { NeoButtonActions.Ajouter, NeoButtonActions.Imprimer })
+        .Columns(columns =>
+        {
+            // Id --> Ne pas mettre car la colonen IS est gérée dans le contrôle NeoGridPopup
+            //columns.Bound(p => p.id).Groupable(false).Hidden().Filterable(false);
+
+
+            columns.Bound(p => p.SocieteMain).Groupable(false).Hidden().Filterable(false);
+
+            // tableName hidden utilisé pour le post Save
+            columns.Bound(p => p.TableName).Groupable(false).Hidden().Filterable(false);
+
+            // ColMain Code / Libelle
+            columns.Bound(item => item.CodeMain).Title("Code").Width(8)
+            .ClientTemplate(NeoGridUtils.ClientTemplate_ID("CodeMain"))
+                .Filterable(filter =>
+                {
+                    filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                    .Messages(messages => messages.Info("Code à rechercher :").Filter("Appliquer").Clear("Annuler"));
+                });
+            columns.Bound(item => item.LibelleMain).Title("Libellé").Width(10)
+                .Filterable(filter =>
+                {
+                    filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                    .Messages(messages => messages.Info("Libellé à rechercher :").Filter("Appliquer").Clear("Annuler"));
+                });
+            // ColDictionnary  / CodeRef
+            foreach (VMColumnDesc columnDescCodeRef in Model.CodeRefColumnDesc.Where(c => c.IsVisibleList))
+            {
+                columns.Template(c => { })
+                .ClientTemplate(string.Format("#:CodeRefValues['{0}']#", columnDescCodeRef.ModelAttri))
+                .Title(columnDescCodeRef.Title).Width(10);
+
+            }
+
+            // ColDictionnary  / Boolean
+            foreach (VMColumnDesc columnDescBool in Model.BooleanToStringColumnDesc.Where(c => c.IsVisibleList))
+            {
+                columns.Template(c => { })
+                .ClientTemplate(string.Format("#:BooleanToStringValues['{0}']#", columnDescBool.ModelAttri))
+                .Title(columnDescBool.Title).Width(4).HtmlAttributes(new { @class = "text-center" });
+            }
+
+            // ColDictionnary  / Libelle
+            foreach (VMColumnDesc columnDescLibelle in Model.LibelleColumnDesc.Where(c => c.IsVisibleList))
+            {
+                columns.Template(c => { })
+                .ClientTemplate(string.Format("#:LibelleValues['{0}']#", columnDescLibelle.ModelAttri))
+                .Title(columnDescLibelle.Title).Width(5);
+
+            }
+            // ColDictionnary  / Numeric
+            foreach (VMColumnDesc columnDescNumeric in Model.NumericColumnDesc.Where(c => c.IsVisibleList))
+            {
+                columns.Template(c => { })
+                .ClientTemplate(string.Format("#:NumericValues['{0}']#", columnDescNumeric.ModelAttri))
+                .Title(columnDescNumeric.Title).Width(7);
+
+            }
+            // ColDictionnary  / Date
+            foreach (VMColumnDesc columnDescDate in Model.DateColumnDesc.Where(c => c.IsVisibleList))
+            {
+                columns.Template(c => { })
+       // template: "#= kendo.toString(kendo.parseDate(DateOfBirth, 'yyyy-MM-dd'), 'MM/dd/yyyy') #"
+       //.ClientTemplate("#:Kendo.Format("+ string.Format("#:DateValues['{0:dd/MM/yyyy}']#", columnDescDate.ModelAttri)+"#)")
+       //.ClientTemplate("#:kendo.toString(" + string.Format("#:DateValues['{0}']#", columnDescDate.ModelAttri)+ ",'dd/MM/yyyy')#")
+       //.ClientTemplate("#:kendo.toString(kendo.parseDate(" + string.Format("#:DateValues['{0}']#", columnDescDate.ModelAttri) + ",'dd/MM/yyyy'), 'dd/MM/yyyy')#")
+       .ClientTemplate(string.Format("#:DateValues['{0}']#", columnDescDate.ModelAttri))
+      //.ClientTemplate("#:kendo.Format(#:DateValues['{0:dd/MM/yyyy}']#, columnDescDate.ModelAttri )#")
+
+      .Title(columnDescDate.Title).Width(3);
+            }
+            // ColDictionnary  / RadioBtn
+            foreach (VMColumnDesc columnDescRadioBtn in Model.BooleanRadioToStringColumnDesc.Where(c => c.IsVisibleList))
+            {
+                columns.Template(c => { })
+                .ClientTemplate(string.Format("#:BooleanRadioToStringValues['{0}']#", columnDescRadioBtn.ModelAttri))
+                .Title(columnDescRadioBtn.Title).Width(3);
+            }
+            //test qui sert à l'affichage ou non de la case à coché supp et la date
+            if (@ViewBag.ExisteSupp != null)
+            {
+                // ColMain Colonnes technique
+                columns.Bound(item => item.IsDeletedStr).Title("Supp").Width(3).Filterable(false).HtmlAttributes(new { @class = "text-center" });
+                columns.Bound(item => item.DeleteDate).Format("{0:dd/MM/yyyy}").Title("Date d'effet").Width(7).Filterable(false).HtmlAttributes(new { @class = "text-center" });
+            }
+           //columns.Bound(item => item.UpdateUser).Title("Opérateur").Width(10).Filterable(false).HtmlAttributes(new { @class = "text-center" });
+            
+            columns.Command(command => command.Edit().Text(" ")).Width(5).Title("Modifier").HtmlAttributes(new { @class = "text-center" });
+            columns.Command(command => command.Destroy().Text(" ")).Width(5).Title("Supprimer").HtmlAttributes(new { @class = "text-center" });
+        }).DataSource(dataSource => dataSource.Ajax().Model(model =>
+        {
+            model.Field(p => p.CodeRefValues).DefaultValue(Model.CodeRefValues_Default);
+            model.Field(p => p.LibelleValues).DefaultValue(Model.LibelleValues_Default);
+            model.Field(p => p.NumericValues).DefaultValue(Model.NumericValues_Default);
+
+            model.Field(p => p.BooleanValues).DefaultValue(Model.BooleanValues_Default);
+            model.Field(p => p.BooleanToStringValues).DefaultValue(Model.BooleanToString_Default);
+
+            model.Field(p => p.DateValues).DefaultValue(Model.DateValues_Default);
+
+            model.Field(p => p.TableName).DefaultValue(Model.TableName);
+            model.Field(p => p.UpdateUser).DefaultValue(ViewBag.CurrentUserLogin);
+            model.Field(p => p.CreateDate).DefaultValue(DateTime.Now);
+            model.Field(p => p.UpdateDate).DefaultValue(DateTime.Now);
+            model.Field(p => p.RadioBtnValues).DefaultValue(Model.RadioBtnValues_Default);
+            model.Field(p => p.BooleanRadioToStringValues).DefaultValue(Model.BooleanRadioToString_Default);
+
+        }))
+
+
+        )
+    </div>
+</div>

@@ -1,0 +1,50 @@
+﻿@model Ngdm.App.ViewModels.VMHerite
+
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+<div class="col-md-12">
+    <h3 id="listTitle"></h3>
+    @(Html.NeoMvcControls().NeoGridPopup<VMHerite>
+        (sortWith: null,
+        pageSize: ((NavigationContext)ViewBag.NavCtx).GridPageSize, popupWidth: 900, popupHeigth: 350, popupTitle: "Ayant droit",
+        gridSortable: false, gridFiltrable: false, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction
+        //MCA : 15/02/2018 : http://nbconseil-helpdesk.com/cockpit/tickets/edit/179
+        , listMode: ((EnumListMode)ViewBag.ListMode)
+        , actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+        .Columns(columns =>
+        {
+            columns.Bound(p => p.AYAN_ID).Sortable(true).Title("ID").Width(50);
+            columns.Bound(p => p.Ayant_droit.CIVI_CODE).Title("Civ.").Width(40);
+            columns.Bound(p => p.Ayant_droit.AYAN_NOM).Title("Nom").Width(120);
+            columns.Bound(p => p.Ayant_droit.AYAN_PREN).Title("Prénom").Width(120);
+            columns.Bound(p => p.Ayant_droit.AYAN_TVA).Title("TVA").Width(30).HtmlAttributes(new { @class = "text-center" });
+            columns.Bound(p => p.HERI_POUR).Title("%").Width(50);
+            columns.Bound(p => p.HERI_SUPP).Title("Opér.").Width(30).HtmlAttributes(new { @class = "text-center" });
+            columns.Bound(p => p.HERI_ID).Title("ID Hérité").Width(50);
+
+            columns.Command(command => command.Edit().Text(" ")).Width(40).Title("Modifier").HtmlAttributes(new { @class = "text-center" }).Visible(((NavigationContext)ViewBag.NavCtx).AllowGridPopupEditDestroyCommand);
+            columns.Command(command => command.Destroy().Text(" ")).Width(40).Title("Supp.").HtmlAttributes(new { @class = "text-center" }).Visible(((NavigationContext)ViewBag.NavCtx).AllowGridPopupEditDestroyCommand);
+
+        })
+       .DataSource(dataSource => dataSource
+          .Ajax()
+          .Model(model =>
+          {
+              model.Id(p => p.HERI_ID);
+              model.Field(p => p.AYAN_ID).DefaultValue(null);
+              model.Field(p => p.Ayant_droit).DefaultValue(new VMAyant_droit());
+              model.Field(p => p.TALE_ID).DefaultValue(ViewBag.CurrentTalentId);
+              model.Field(p => p.HERI_OPER_CODE).DefaultValue(ViewBag.CurrentUserLogin);
+              model.Field(p => p.HERI_DATE_CREA).DefaultValue(DateTime.Now);
+              model.Field(p => p.HERI_DATE_MODI).DefaultValue(DateTime.Now);
+          })
+      )
+
+    )
+</div>
+
+

@@ -1,0 +1,86 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMModele_Contrat
+<div class="container-fluid">
+    <div class="row space-15">
+        
+        @{
+            switch ((EnumListMode)ViewBag.ListMode)
+            {
+                case EnumListMode.ListModeleContratAffaire:
+                case EnumListMode.ListModeleContratMandat :
+                    break;
+                default:
+                    Html.RenderAction("SearchCriteria", "ModeleContrat", new { listMode = ViewBag.ListMode });
+                    break;
+            }
+        }
+
+        @(Html.NeoMvcControls().NeoGrid<VMModele_Contrat, string>(sortWith: a => a.MOCO_NOM,
+        readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    gridHeight: 300,
+    listMode: ((EnumListMode)ViewBag.ListMode),
+    gridSortable: true,
+    gridFiltrable: true,
+    gridPageable: false,
+    pageSize: 10,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+                      .Columns(columns =>
+                      {
+                          if ((EnumListMode)ViewBag.ListMode != EnumListMode.ListModeleContrat)
+                          {
+                              columns.Bound(p => p.MOCO_IS_SELECTED).ClientTemplate("<input type='checkbox' id='modelCheckBox' mocoID='#= MOCO_ID #' onclick='modeleContratCheck(event)' /><span class='pull-right label label-success' />")
+                                                        .Title("Ordre").Width(50).Filterable(false);
+                          }
+
+                          columns.Bound(p => p.MOCO_ID).Title("Id").Width(30)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("MOCO_ID"))
+                            .Filterable(filter =>
+                            {
+                                filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                .Messages(messages => messages.Info("Id :").Filter("Appliquer").Clear("Annuler"));
+                            });
+
+                          columns.Bound(p => p.MOCO_NOM).Title("Modele").Width(200)
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                              .Messages(messages => messages.Info("Modele :").Filter("Appliquer").Clear("Annuler"));
+                          });
+
+                          columns.Bound(p => p.METI_CODE).Title("Metier").Width(80)
+                        .Filterable(filter =>
+                        {
+                            filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                            .Messages(messages => messages.Info("Métier :").Filter("Appliquer").Clear("Annuler"));
+                        });
+
+                          columns.Bound(p => p.SEAC_CODE).Title("Secteur").Width(80)
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                              .Messages(messages => messages.Info("Métier :").Filter("Appliquer").Clear("Annuler"));
+                          });
+
+                      })
+                        .Events(e => e.Change("SelectModeleContrat"))
+
+        )
+
+    </div>
+    <div class="row space-15 collapse" id="modeleContratDetail">
+        @{
+            Html.RenderPartial("ModeleContrat");
+        }
+    </div>
+
+</div>
+
+
+
+

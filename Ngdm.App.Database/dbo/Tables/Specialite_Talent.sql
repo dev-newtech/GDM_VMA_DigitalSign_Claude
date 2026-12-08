@@ -1,0 +1,16 @@
+﻿CREATE TABLE [dbo].[Specialite_Talent] (
+    [SPTA_ID]        NUMERIC (18) IDENTITY (1, 1) NOT NULL,
+    [TALE_ID]        NUMERIC (11) NOT NULL,
+    [SPEC_CODE]      VARCHAR (3)  NOT NULL,
+    [SPTA_RANG]      CHAR (10)    NULL,
+    [SPTA_LIST]      CHAR (1)     NULL,
+    [SOCI_CODE]      VARCHAR (3)  NOT NULL,
+    [SPTA_OPER_CODE] VARCHAR (3)  NULL,
+    [SPTA_DATE_CREA] DATETIME     NULL,
+    [SPTA_DATE_MODI] DATETIME     NULL,
+    [SPTA_TS]        ROWVERSION   NULL,
+    CONSTRAINT [PK_Specialite_Talent] PRIMARY KEY NONCLUSTERED ([TALE_ID] ASC, [SPEC_CODE] ASC, [SOCI_CODE] ASC) WITH (FILLFACTOR = 90),
+    CONSTRAINT [FK_Specialite_Talent_Specialite] FOREIGN KEY ([SPEC_CODE]) REFERENCES [dbo].[Specialite] ([SPEC_CODE]),
+    CONSTRAINT [FK_Specialite_Talent_Talent] FOREIGN KEY ([TALE_ID], [SOCI_CODE]) REFERENCES [dbo].[Talent] ([TALE_ID], [SOCI_CODE])
+);
+

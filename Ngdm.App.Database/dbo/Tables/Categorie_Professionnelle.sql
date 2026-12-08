@@ -1,0 +1,13 @@
+﻿CREATE TABLE [dbo].[Categorie_Professionnelle] (
+    [CAPR_CODE]      VARCHAR (3)  NOT NULL,
+    [CAPR_LIBE]      VARCHAR (30) NULL,
+    [CAPR_OPER_CODE] VARCHAR (3)  NULL,
+    [CAPR_DATE_CREA] DATETIME     NULL,
+    [CAPR_DATE_MODI] DATETIME     NULL,
+    [CAPR_TS]        ROWVERSION   NULL,
+    [CAPR_ID]        INT          IDENTITY (1, 1) NOT NULL,
+    CONSTRAINT [PK_Categorie_Professionnelle] PRIMARY KEY NONCLUSTERED ([CAPR_CODE] ASC) WITH (FILLFACTOR = 90)
+);
+
+
+

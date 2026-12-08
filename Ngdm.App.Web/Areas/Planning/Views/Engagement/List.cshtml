@@ -1,0 +1,25 @@
+﻿@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Kendo.Mvc.UI;
+
+@(Html.NeoMvcControls().NeoSubGridEditable<VMDetail_Planning>(readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction
+    , gridAutoBind: false)
+        .Columns(columns =>
+        {
+            columns.Bound(p => p.DETP_ID).Visible(false);
+            columns.Bound(p => p.PLAN_ID).Visible(false);
+            columns.Bound(p => p.ENGA_RANG).Visible(false);
+            columns.Bound(p => p.ENGA_LIBE).Title("Libellé de l'engagement").Width(200);
+            columns.ForeignKey(p => p.EngaMonth, RefDataUI.GetSelectList(EnumListType.Mois)).Title("Mois").Width(80);
+            columns.Bound(p => p.EngaYear).Title("Année").Width(60).EditorTemplateName("InputYear");
+            columns.Bound(p => p.ENGA_PLAG).Title("Plage de dates").Width(160);
+            columns.Bound(p => p.ENGA_LIEU).Title("Lieu").Width(100);
+            columns.ForeignKey(p => p.NAPL_CODE, RefDataUI.GetSelectList<VMNature_Planning>()).Title("Catégorie").Width(80);
+            columns.Command(command => command.Edit().Text(" ")).Width(120).Title("Modifier").HtmlAttributes(new { @class = "text-center" });
+            columns.Command(command => command.Destroy().Text(" ")).Width(80).Title("Supp.").HtmlAttributes(new { @class = "text-center" });
+        })
+)

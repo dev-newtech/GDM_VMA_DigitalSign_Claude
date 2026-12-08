@@ -1,0 +1,17 @@
+﻿CREATE TABLE [dbo].[Sous_Type_Compteur] (
+    [STCO_CODE]      VARCHAR (3)  NOT NULL,
+    [TYCT_CODE]      VARCHAR (3)  NULL,
+    [STCO_LIBE]      VARCHAR (30) NULL,
+    [STCO_SUPP]      VARCHAR (1)  NULL,
+    [STCO_DATE_SUPP] DATETIME     NULL,
+    [STCO_OPER_CODE] VARCHAR (3)  NULL,
+    [STCO_DATE_CREA] DATETIME     NULL,
+    [STCO_DATE_MODI] DATETIME     NULL,
+    [STCO_TS]        ROWVERSION   NULL,
+    [STCO_ID]        INT          IDENTITY (1, 1) NOT NULL,
+    CONSTRAINT [PK_Sous_Type_Compteur] PRIMARY KEY NONCLUSTERED ([STCO_CODE] ASC) WITH (FILLFACTOR = 90),
+    CONSTRAINT [FK_Sous_Type_Compteur_Type_Compteur] FOREIGN KEY ([TYCT_CODE]) REFERENCES [dbo].[Type_Compteur] ([TYCT_CODE])
+);
+
+
+

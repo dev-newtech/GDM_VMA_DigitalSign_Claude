@@ -1,0 +1,36 @@
+﻿@model Ngdm.App.ViewModels.VMSociete
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+
+
+<div class="container-fluid">
+    <div class="form-horizontal"> 
+        <div class="col-md-3">
+            @(Html.TextBoxFor(m => m.SOCI_CODE, new { @class = "hidden" })) @* champ principal ne s'enregitre pas paerce qu'il est read only pour cela je rajoute ce champ Important pour savoir si modif ou ajout  *@
+            @(Html.TextBoxFor(m => m.SOCI_ID, new { @class = "hidden" })) @* Important pour savoir si modif ou ajout  *@
+            @(Html.NeoMvcControls().NeoFieldBox("Code", m => m.SOCI_CODE, col_md: 12, label_col_md: 6, box_col_md: 2, width: 60, readOnly: Model.SOCI_ID != 0))
+            @(Html.NeoMvcControls().NeoCombo("Rép. talent", RefDataUI.GetSelectList<VMRepertoire>(), model => model.SOCI_REPE_TALE, col_md: 12, label_col_md: 6, box_col_md: 2))
+        </div>
+        <div class="col-md-3">
+            @(Html.NeoMvcControls().NeoFieldBox("Libellé", m => m.SOCI_LIBE, col_md: 12, label_col_md: 4, box_col_md: 4))
+            @(Html.NeoMvcControls().NeoCombo("Rép. ayant-droit", RefDataUI.GetSelectList<VMRepertoire>(), model => model.SOCI_REPE_AYAN, col_md: 12, label_col_md: 4, box_col_md: 4))
+        </div>
+        <div class="col-md-5">
+            @(Html.NeoMvcControls().NeoFieldBox("Code compta.", m => m.SOCI_CODE_COMP, col_md: 12, label_col_md: 5, box_col_md: 4))
+            @(Html.NeoMvcControls().NeoFieldBox("Val. Talent Archive", m => m.SOCI_INIT_ARCH, col_md: 12, label_col_md: 5, box_col_md: 4, width: 100))
+        </div>
+    </div>
+
+    <div class="form-horizontal">
+        <div class="col-md-5">
+            @(Html.NeoMvcControls().NeoCheckBox("Gestion de montants signés", m => m.SOCI_MONT_SIGN_BOOL, col_md: 12, label_col_md: 7, box_col_md: 1))
+            @(Html.NeoMvcControls().NeoCheckBox("Autoriser l'envoi de chèques aux banques talent", m => m.SOCI_CHQ_BQ_TALE_BOOL, col_md: 12, label_col_md: 7, box_col_md: 1))
+        </div>
+        <div class="col-md-6">
+            @(Html.NeoMvcControls().NeoRadioBox("Comptabilisation des factures sur", "Engagement", "Encaissement", m => m.SOCI_MODE,
+            positiveValue: "G", negativeValue: "T", col_md: 12, label_col_md: 6, box_col_md: 4))
+            @(Html.NeoMvcControls().NeoFieldBox("Valeur d'initialisation du compteur talent", m => m.SOCI_INIT_TALE, col_md: 12, label_col_md: 6, box_col_md: 4))
+        </div>
+    </div>
+</div>

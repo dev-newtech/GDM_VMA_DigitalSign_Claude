@@ -1,0 +1,103 @@
+﻿@{
+    Layout = "~/Views/Shared/TabAreas.cshtml";
+}
+
+@section  sidebarMenus{
+    <ul area="Oeuvre">
+        <li><a href="#TabOeuvreListe"><i class="fa fa-list"></i><span class="menu-text">Liste</span></a></li>
+        <li><a href="#TabOeuvreTalents"><i class="fa fa-id-card"></i><span class="menu-text">Talents</span></a></li>
+        <li><a href="#TabOeuvreAffairesMg"><i class="fa fa-window-restore"></i><span class="menu-text">Affaires MG</span></a></li>
+        <li><a href="#TabOeuvreAffairesPrc"><i class="fa fa-percent"></i><span class="menu-text">Affaires %</span></a></li>
+        <li><a href="#TabOeuvreEcheances"><i class="fa fa-hourglass-start"></i><span class="menu-text">Echéances</span></a></li>
+        <li><a href="#TabOeuvrePlanning"><i class="fa fa-calendar"></i><span class="menu-text">Planning</span></a></li>
+        <li><a href="#TabOeuvreDistinctions"><i class="fa fa-random"></i><span class="menu-text">Distinctions</span></a></li>
+        <li><a href="#TabOeuvreCompteurs"><i class="fa fa-calculator"></i><span class="menu-text">Compteurs</span></a></li>
+        <li><a href="#TabOeuvreEncaComm"><i class="fa fa-gg-circle"></i><span class="menu-text">Enca. comm.</span></a></li>
+        <li><a href="#TabOeuvreEncaTalent"><i class="fa fa-eur"></i><span class="menu-text">Enca. Talent</span></a></li>
+        <li><a onclick="navigationContext.loadUrlPopupMvvm(urlMvvmViewsAreaBaseUrl + '/RechecheResultatSortiCineDiffTV.html', 'PopupResultatCine', null, 'Sortie ciné.', 450, 150)"><i class="fa fa-film"></i><span class="menu-text">Sortie ciné.</span></a></li>
+    </ul>
+}
+@section  mainContent {
+    <div class="tab-content" id="TabOeuvreListe">
+        <div class="col-md-12" id="oeuvreList">
+            @{
+                Html.RenderAction("List", "Oeuvre");
+            }
+        </div>
+        <div class="col-md-12">
+            <div id="oeuvreDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+
+
+    <div class="tab-content" id="TabOeuvreTalents">
+        @*<div class="col-md-12" id="talentList">
+        </div>
+        <div class="col-md-12">
+            <div id="talentDetails" class="col-md-12">
+            </div>
+        </div>*@
+    </div>
+    <div class="tab-content" id="TabOeuvreAffairesMg">
+        <div class="col-md-12" id="affaireMgList">
+        </div>
+        <div class="col-md-12">
+            <div id="affaireMgDetails" class="col-md-12">
+
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabOeuvreAffairesPrc">
+        <div class="col-md-12" id="affairePrcList">
+        </div>
+        <div class="col-md-12">
+            <div id="affairePrcDetails" class="col-md-12">
+
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabOeuvreEcheances">
+        <div class="col-md-12" id="echeanceList">
+        </div>
+        <div class="col-md-12">
+            <div id="echeanceDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabOeuvrePlanning">
+
+    </div>
+    <div class="tab-content" id="TabOeuvreDistinctions">
+
+    </div>
+    <div class="tab-content" id="TabOeuvreCompteurs">
+        <div class="col-md-12" id="compteurList">
+
+        </div>
+    </div>
+    <div class="tab-content" id="TabOeuvreEncaComm">
+        <div class="col-md-12" id="oeuvreEncaCommList">
+        </div>
+        <div class="col-md-12">
+            <div id="oeuvreEncaCommDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabOeuvreEncaTalent">
+        <div class="col-md-12" id="oeuvreEncaTalentList">
+        </div>
+        <div class="col-md-12">
+            <div id="oeuvreEncaTalentDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+
+
+}
+
+
+
+
+
+

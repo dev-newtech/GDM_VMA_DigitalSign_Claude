@@ -1,0 +1,23 @@
+﻿<div id="PreviewDetailItemDiv">
+    <div id="detailTalentItem" class="col-md-12 collapse">
+        @{
+            Html.RenderAction("TalentView", "Talent", new { area = "Talent" });
+        }
+    </div>
+
+    <div id="detailOeuvreItem">
+
+    </div>
+
+    <div id="detailContractantItem" class="col-md-12 collapse ">
+        @{
+            Html.RenderAction("ContractantView", "Contractant", new { area = "Contractant" });
+        }
+    </div>
+
+    <div id="detailAffaireItem" class="col-md-12 collapse">
+        @{
+            Html.RenderAction("AffaireView", "Affaire", new { area = "Affaire" });
+        }
+    </div>
+</div>

@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Ngdm.RefData.Entities.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ColumnDesc">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Id_Table" Type="int" Nullable="false" />
+          <Property Name="ModelAttri" Type="varchar(max)" />
+          <Property Name="ViewModelAttri" Type="varchar(max)" />
+          <Property Name="RefEntities" Type="varchar(max)" />
+          <Property Name="Title" Type="varchar(max)" />
+          <Property Name="IsVisibleList" Type="bit" />
+          <Property Name="IsVisibleDetail" Type="bit" />
+        </EntityType>
+        <EntityType Name="TableDesc">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TableName" Type="varchar" MaxLength="100" />
+          <Property Name="Table_Title" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <Association Name="FK_ColumnDesc_TableDesc">
+          <End Role="TableDesc" Type="Self.TableDesc" Multiplicity="1" />
+          <End Role="ColumnDesc" Type="Self.ColumnDesc" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TableDesc">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ColumnDesc">
+              <PropertyRef Name="Id_Table" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="NgdmRefDataEntitiesStoreContainer">
+          <EntitySet Name="ColumnDesc" EntityType="Self.ColumnDesc" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TableDesc" EntityType="Self.TableDesc" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_ColumnDesc_TableDesc" Association="Self.FK_ColumnDesc_TableDesc">
+            <End Role="TableDesc" EntitySet="TableDesc" />
+            <End Role="ColumnDesc" EntitySet="ColumnDesc" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Ngdm.RefData.Entities" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="EFDbRefDataContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ColumnDesc" EntityType="Ngdm.RefData.Entities.ColumnDesc" />
+          <EntitySet Name="TableDesc" EntityType="Ngdm.RefData.Entities.TableDesc" />
+          <AssociationSet Name="FK_ColumnDesc_TableDesc" Association="Ngdm.RefData.Entities.FK_ColumnDesc_TableDesc">
+            <End Role="TableDesc" EntitySet="TableDesc" />
+            <End Role="ColumnDesc" EntitySet="ColumnDesc" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ColumnDesc">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Id_Table" Type="Int32" Nullable="false" />
+          <Property Name="ModelAttri" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ViewModelAttri" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="RefEntities" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Title" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="IsVisibleList" Type="Boolean" />
+          <Property Name="IsVisibleDetail" Type="Boolean" />
+          <NavigationProperty Name="TableDesc" Relationship="Ngdm.RefData.Entities.FK_ColumnDesc_TableDesc" FromRole="ColumnDesc" ToRole="TableDesc" />
+        </EntityType>
+        <EntityType Name="TableDesc">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TableName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Table_Title" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ColumnDesc" Relationship="Ngdm.RefData.Entities.FK_ColumnDesc_TableDesc" FromRole="TableDesc" ToRole="ColumnDesc" />
+        </EntityType>
+        <Association Name="FK_ColumnDesc_TableDesc">
+          <End Type="Ngdm.RefData.Entities.TableDesc" Role="TableDesc" Multiplicity="1" />
+          <End Type="Ngdm.RefData.Entities.ColumnDesc" Role="ColumnDesc" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TableDesc">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ColumnDesc">
+              <PropertyRef Name="Id_Table" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="NgdmRefDataEntitiesStoreContainer" CdmEntityContainer="EFDbRefDataContext">
+          <EntitySetMapping Name="ColumnDesc">
+            <EntityTypeMapping TypeName="Ngdm.RefData.Entities.ColumnDesc">
+              <MappingFragment StoreEntitySet="ColumnDesc">
+                <ScalarProperty Name="IsVisibleDetail" ColumnName="IsVisibleDetail" />
+                <ScalarProperty Name="IsVisibleList" ColumnName="IsVisibleList" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="RefEntities" ColumnName="RefEntities" />
+                <ScalarProperty Name="ViewModelAttri" ColumnName="ViewModelAttri" />
+                <ScalarProperty Name="ModelAttri" ColumnName="ModelAttri" />
+                <ScalarProperty Name="Id_Table" ColumnName="Id_Table" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TableDesc">
+            <EntityTypeMapping TypeName="Ngdm.RefData.Entities.TableDesc">
+              <MappingFragment StoreEntitySet="TableDesc">
+                <ScalarProperty Name="Table_Title" ColumnName="Table_Title" />
+                <ScalarProperty Name="TableName" ColumnName="TableName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Aucun" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

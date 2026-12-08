@@ -1,0 +1,23 @@
+﻿<div class="k-content" id="panelSampleListView">
+    <div class="form-horizontal">
+        <div class="col-md-8">
+        </div>
+        <div class="col-md-4">
+            <div data-role="listview"
+                 data-template="template-preview-multi"
+                 data-bind="source: listItem,events:{change:setItem}"
+                 style="height: 700px; overflow: auto"></div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-tmpl" id="template-preview-multi">
+    <div class="k-widget">
+        <dl>
+            <dt>Document ID</dt>
+            <dd>#:ItemCode#</dd>
+            <dt>Document Title</dt>
+            <dd>#:ItemLabel#</dd>
+        </dl>
+    </div>
+</script>

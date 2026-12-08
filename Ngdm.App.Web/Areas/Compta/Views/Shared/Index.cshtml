@@ -1,0 +1,16 @@
+﻿@using Ngdm.App.Enums.Core;
+
+
+@section  mainContent {
+
+    <div id="MvtFondListe">
+
+        @*MvtFondListe *@
+        <div class="col-md-12">
+            @{
+                Html.RenderAction("List", "MvtFond");
+            }
+        </div>
+    </div>
+}
+

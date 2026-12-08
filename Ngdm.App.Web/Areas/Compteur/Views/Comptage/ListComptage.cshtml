@@ -1,0 +1,101 @@
+﻿@model Ngdm.App.ViewModels.VMComptage
+@using Ngdm.App.Extensions.Utils;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.Enums.Core;
+
+<div class="container-fluid">
+    <div class="container-fluid" id="comptageList">
+
+        @(Html.NeoMvcControls().NeoGrid<VMComptage, DateTime?>(null,
+    readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction, idName: "CMPT_RANG"
+    , actions: ((NavigationContext)ViewBag.NavCtx).BtnActions
+    , listMode: ((EnumListMode)ViewBag.ListMode)
+    , pageSize: 5, gridHeight: 400
+    , gridSortable: true
+    , gridFiltrable: true
+    //MCA 15/02/2018 : obligatoire car en cas de modif
+    // on a besoin de retourner vers la ligne modifié
+    // refreshGridWithArgs dont l'algorithme necessite le gridPagebale de true
+    // car il en a besoin dans le  calcule...
+    , gridPageable: false
+  , serverOperations: false // pour paginer, trier, filtrer plus vite
+    )
+
+                      // appelant
+                      .Columns(columns =>
+                      {
+                          #region Colonnes_Comptage
+                          /*
+                                  N°|<Date|<Entrées
+                                  |<Passages|<Résultat
+                                  |<Chaîne TV|<Commentaire
+
+                                  CMPT_RANG, CMPT_DATE, CMPT_ENTR,
+                                  CMPT_PASS_MONT_CESS, CMPT_BENE
+                                  CHAI_LIBELLE, CMPT_COMM
+                        */
+                          #endregion
+                          columns.Bound(c => c.CMPT_RANG).Title("N°").Width(40).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("CMPT_RANG")).Hidden(true);
+
+                          columns.Bound(c => c.CMPT_DATE).Title("Date").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("CMPT_DATE"));
+
+
+                          columns.Bound(c => c.CMPT_ENTR).Title("Entrées").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("CMPT_ENTR"));
+
+                          columns.Bound(c => c.CMPT_PASS_MONT_CESS).Title("Passages").Width(120).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("CMPT_PASS_MONT_CESS"));
+
+                          columns.Bound(c => c.CMPT_BENE).Title("Résultat").Width(120).Filterable(false)
+                            .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("CMPT_BENE"));
+
+                          columns.Bound(c => c.CHAI_LIBELLE).Title("Chaîne TV").Width(80).Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                              .Messages(messages => messages.Info("Chaîne TV :").Filter("Appliquer").Clear("Annuler"));
+                          });
+
+                          columns.Bound(c => c.CMPT_COMM).Title("Commentaire").Width(200).Filterable(false);
+
+
+                      })
+                      /*
+                           AFA, SST et MCA le 11/08/2017
+                           Correction bug important du selector des comptages sur un décompte
+                           la liste est vide
+                           */
+                      .AutoBind(true) // AutoBind = false permet de ne pas faire le read Ajax dés que la liste
+                                      // se dessine car on ne connaît pas encore le compteur
+                                      // pour pouvoir afficher ses comptages
+                      .Events(e => e.Change("SelectComptage"))
+                      .DataSource(dataSource => dataSource
+                      .Ajax()
+                      .Aggregates(aggregates =>
+                      {
+                          aggregates.Add(p => p.CMPT_RANG).Max();
+                      }))
+                      .Excel(excel => excel
+                   .FileName("Liste_Compte.xlsx")
+                   .Filterable(true)
+                   .AllPages(true)
+                   // Ce proxy url ne sera jamais appelé sur Chrome, car : 
+                   // Used in browsers that don't support saving files
+                   // from JavaScript. Mais il faut le garder
+                   .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
+                    )
+        )
+
+
+    </div>
+    <div class="collapse" id="comptageDetail">
+        @{
+            Html.RenderPartial("Comptage");
+        }
+    </div>
+</div>
+

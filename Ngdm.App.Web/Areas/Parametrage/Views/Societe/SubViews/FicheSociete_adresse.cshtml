@@ -1,0 +1,25 @@
+﻿@model Ngdm.App.ViewModels.VMSociete
+@using Ngdm.App.Extensions;
+
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-6">
+            @(Html.NeoMvcControls().NeoFieldBox("Adresse", m => m.SOCI_ADRE_LIG1, col_md: 12, label_col_md: 2, box_col_md: 7, width: 400))
+            @(Html.NeoMvcControls().NeoFieldBox(" ", m => m.SOCI_ADRE_LIG2, col_md: 12, label_col_md: 2, box_col_md: 7, width: 400))
+            @(Html.NeoMvcControls().NeoFieldBox(" ", m => m.SOCI_ADRE_LIG3, col_md: 12, label_col_md: 2, box_col_md: 7, width: 400))
+        </div>
+        <div class="col-md-5">
+            <div class="row">
+                @(Html.NeoMvcControls().NeoFieldBox("CP, Ville", m => m.SOCI_ADRE_CP, width: 60, col_md: 4, label_col_md: 5, box_col_md: 3))
+                @(Html.NeoMvcControls().NeoFieldBox("", m => m.SOCI_ADRE_VILL, width: 300, col_md: 5))
+            </div>
+            <div class="row">
+                @(Html.NeoMvcControls().NeoFieldBox("Tél", m => m.SOCI_ADRE_TELE, col_md: 5, label_col_md:4, box_col_md: 5))
+            </div>
+            <div class="row">
+                @(Html.NeoMvcControls().NeoFieldBox("Fax", m => m.SOCI_ADRE_FAX, col_md: 5, label_col_md: 4, box_col_md:5))
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,73 @@
+﻿@model Ngdm.App.ViewModels.VMPlanning
+
+@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Kendo.Mvc.UI;
+<div class="col-md-12" id="agentPlanningList">
+    <div class="row">
+        @{
+            Html.RenderAction("SearchCriteria", "Planning", new { listMode = ViewBag.ListMode });
+        }
+    </div>
+    <div class="row">
+        @(Html.NeoMvcControls().NeoGridPopup<VMPlanning>
+        (sortWith: null,
+        pageSize: ((NavigationContext)ViewBag.NavCtx).GridPageSize, gridHeight: 350
+        , popupWidth: 1000, popupHeigth: 435, popupTitle: "Planning",
+        gridSortable: false, gridFiltrable: false
+        , listMode: ((EnumListMode)ViewBag.ListMode)
+        , readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+        actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+        .Columns(columns =>
+        {
+            columns.Bound(p => p.PLAN_ID).Sortable(false).Hidden(true);
+            columns.Bound(p => p.TYPL_CODE).Sortable(false).Hidden(true);
+            // Colonne Talent visible uniquement dans liste des plannings d'une oeuvre
+            columns.Bound(p => p.TALE_FULL_NAME).Title("Talent").Width(260).Hidden((EnumListMode)ViewBag.ListMode != EnumListMode.ListPlanningOeuvre && (EnumListMode)ViewBag.ListMode != EnumListMode.ListPlanningAgent)
+            .ClientFooterTemplate("<div class=\"neoTextBlue text-right\">Sélectionner un planning</div>");
+            columns.Bound(p => p.ENGA_LIBE).Title("Libellé").Width(300)
+            .ClientFooterTemplate("<div class=\"neoTextBlue text-left\">pour visualiser ses engagements en bas de l'écran</div>");
+            columns.Bound(p => p.ENGA_MONTH_YEAR).Title("MM/AA").Width(100);
+            columns.Bound(p => p.ENGA_PLAG).Title("Plage").Width(100);
+            columns.Bound(p => p.ENGA_LIEU).Title("Lieu").Width(100);
+            // Titre planning non visible dans liste des planings d'une oeuvre
+            columns.Bound(p => p.PLAN_TITR).Title("Titre").Width(150).Hidden((EnumListMode)ViewBag.ListMode == EnumListMode.ListPlanningOeuvre);
+            columns.Bound(p => p.PLAN_PROD).Title("Producteur").Width(150);
+            columns.Bound(p => p.PLAN_REAL).Title("Réalisateur").Width(150);
+            columns.Bound(p => p.CATE_OEUV_CODE).Title("Cat.").Width(100);
+            columns.Bound(p => p.ACTI_CODE).Title("Act.").Width(100);
+            columns.Bound(p => p.PLAN_AUTE).Title("Auteur").Width(150);
+            columns.Bound(p => p.PLAN_OPER_CODE).Title("Opér.").Width(50);
+            columns.Bound(p => p.CHAI_CODE).Title("Ch. Tv").Width(150);
+            columns.Bound(p => p.PLAN_DATE_SORT).Title("Date sortie").Format("{0:dd/MM/yyyy}").Width(100);
+            columns.Command(command => command.Edit().Text(" ")).Width(100).Title("Modifier").HtmlAttributes(new { @class = "text-center" });
+            columns.Command(command => command.Custom("DeleteCustom")
+            .Text("<span class=\"k-icon k-i-close\"></i>").Click("deletePlanning")).Title("Supp.").Width(40).HtmlAttributes(new { @class = "text-center" });
+        })
+       .DataSource(dataSource => dataSource
+          .Ajax()
+          .Model(model =>
+          {
+              model.Field(p => p.TALE_ID).DefaultValue(ViewBag.ItemId);
+              model.Field(p => p.PLAN_OPER_CODE).DefaultValue(ViewBag.CurrentUserLogin);
+              model.Field(p => p.PLAN_DATE_CREA).DefaultValue(DateTime.Now);
+              model.Field(p => p.PLAN_DATE_MODI).DefaultValue(DateTime.Now);
+          })
+      )
+      .AutoBind((EnumListMode)ViewBag.ListMode != EnumListMode.ListPlanningAgent)
+      // Cet évènement permet de charger la liste des engagement en bas.
+      // Il ets implémenteé dans planning.js
+      .Events(e => e.Change("OnSelectPlanning"))
+        )
+
+    </div>
+    <div class="row" id="engagementList" style="display:none;margin-top:20px">
+        @{
+            Html.RenderAction("List", "Engagement", new { Area = "Planning", listMode = EnumListMode.ListEngagementPlanning});
+        }
+    </div>
+</div>

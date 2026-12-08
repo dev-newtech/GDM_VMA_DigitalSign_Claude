@@ -1,0 +1,105 @@
+﻿<div class="container-fluid" id="ModeleRevenuDetailView">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="k-toolbar k-grid-toolbar">
+                    <div class="pull-right">
+
+                        <button class="k-button" id="btnAjouterDetailModel" onclick="fnAjouterModelRecapDetail()"><i class="fa fa-plus-circle">&nbsp;&nbsp;</i>Ajouter</button>
+                        <button class="k-button" id="btnModifierDetailModel" onclick="fnModifierModeleRecapDetail()"><i class="fa fa-pencil">&nbsp;&nbsp;</i>Modifier</button>
+                        <button class="k-button" id="btnSupprimerDetailModel" onclick="fnSupprimerModeleRecapDetail()"><i class="fa fa-trash">&nbsp;&nbsp;</i>Supprimer</button>
+                        <button class="k-button" onclick="fnFermerModeleRecapDetail()"><i class="fa fa-close">&nbsp;&nbsp;</i>Fermer</button>
+
+                    </div>
+                </div>
+                <div id="GridRecapRevenuDetail"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container-fluid collapse" id="RecapModeleRevenuRubrique">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4 data-bind="text:formTitle"></h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-10">
+                    <div class="form-group">
+                        <label class="control-label col-md-1">Classe :</label>
+                        <div class="col-md-2">
+                            <select name="CLAS_CODE" id="dropdownlistClasse" data-role="dropdownlist"
+                                    data-value-primitive="true"
+                                    data-option-label="..."
+                                    required data-required-msg="Classe (zone obligatoire)"
+                                    data-value-field="CLAS_CODE" data-text-field="CLAS_CODE"
+                                    data-bind="source: ClasseModelRecapListDataSource, value: CLAS_CODE,enabled: isEditable,
+                                    events : { change : onChangeClasseModelRecap}"
+                                    style="width:100%"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" style="width:100%" class="k-textbox"
+                                   data-bind="value: CLAS_LIBE" disabled />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-10">
+                    <div class="form-group">
+                        <label class="control-label col-md-1">Rubrique: </label>
+                        <div class="col-md-2">
+                            <select name="RUBR_CODE" id="dropdownlistRubrique" data-role="dropdownlist"
+                                    data-value-primitive="true"
+                                    data-option-label="..."
+                                    data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                    data-bind="source: RubriqueModelListDataSource, value: RUBR_CODE,enabled: isEditable,
+                                    events : { change : onChangeRubriqueModelRecap}"
+                                    style="width:100%"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" style="width:100%" class="k-textbox"
+                                   data-bind="value: RUBR_LIBE" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-10">
+                    <div class="form-group">
+                        <label class="control-label col-md-1 ">Sens du cumul: </label>
+                        <div class="col-md-2">
+                            <select name="DEMO_SENS" data-role="dropdownlist"
+                                    required data-required-msg="Sens du cumul (zone obligatoire)"
+                                    data-value-primitive="true"
+                                    data-bind="source: SensCumulListDataSource, value: DEMO_SENS,enabled: isEditable"
+                                    style="width:100%"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

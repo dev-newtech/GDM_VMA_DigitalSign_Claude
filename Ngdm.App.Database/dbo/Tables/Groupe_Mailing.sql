@@ -1,0 +1,7 @@
+﻿CREATE TABLE [dbo].[Groupe_Mailing] (
+    [GROUP_ID]  INT          IDENTITY (1, 1) NOT NULL,
+    [GROUP_NOM] VARCHAR (50) NOT NULL,
+    [SOCI_CODE] VARCHAR (5)  NULL,
+    CONSTRAINT [PK_Goupe_Mailing] PRIMARY KEY CLUSTERED ([GROUP_ID] ASC)
+);
+

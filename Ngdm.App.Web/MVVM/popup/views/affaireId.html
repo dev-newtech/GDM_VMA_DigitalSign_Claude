@@ -1,0 +1,28 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelAffaireId">
+    <ul class="fieldlist">
+        <li>
+            <h5>Année:</h5>
+            <input data-role="numerictextbox" data-value-update="keyup" data-bind="value: annee" max="2099" min="1900" data-format="####">
+        </li>
+        <li>
+            <h5>Mois:</h5>
+            <select data-role="dropdownlist" data-option-label="..."
+                    data-value-primitive="true"
+                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                    data-bind="source: moisListDataSource, value: mois"></select>
+        </li>
+        <li>
+            <h5>Numéro:</h5>
+            <input data-role="numerictextbox" data-bind="value: numero" min="0" max="99999" data-format="#####">
+
+        </li>
+    </ul>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="click: save, enabled : isValidateEnabled" class="k-button k-primary" tabindex="0">Valider</button>
+        <button data-bind="click: close" class="k-button k-default" tabindex="1">Annuler</button>
+    </div>
+</div>

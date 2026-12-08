@@ -1,0 +1,18 @@
+﻿@model Ngdm.App.ViewModels.VMSociete
+
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+
+<div class="container-fluid" id="divSocietesRecep">
+    <div class="form-horizontal">
+        @(Html.NeoMvcControls().NeoCombo("List des sociétés disponibles", ViewData["refDataSocietesRecep"] as IEnumerable<VMSociete>, m => m.SOCI_CODE, col_md: 12, textFieldSuffix: "SOCI_CODE_LIBE"))
+        <div class="collapse navbar-collapse">
+            <div class="nav navbar-btn text-center">
+                <!-- Bouton Ok -->
+                @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Ok, drawParent: false)
+                <!-- Bouton Annuler -->
+                @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Annuler, drawParent: false)
+            </div>
+        </div>
+    </div>
+</div>

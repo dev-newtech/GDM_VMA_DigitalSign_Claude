@@ -1,0 +1,18 @@
+﻿
+<div class="alert alert-danger">
+    <p><b>Modification en ligne</b></p>
+    <p>
+        Contrairement à l’ancienne GDM, l’application GDM Web s’exécute dans un navigateur.
+        Ceci implique une contrainte de sécurité empêchant d’ouvrir le document en modification directe sur le réseau.
+        Le fichier qui va s’ouvrir est donc une copie téléchargée par votre navigateur sous C:\Users\[user]\Downloads .
+        Pour le modifier, merci de l’enregistrer dans vos documents de travail, le modifier en local puis de le resoumettre de nouveau.
+    </p>
+    <p><b>Lancement direct de Word</b></p>
+    <p>Pour afficher directement le document dans Word, dans le ruban de téléchargement de Google Chrome merci d’effectuer ce paramétrage une seule fois :</p>
+    <p><img src="~/Images/chromeOpenWordSettings.png" height="180" width="500" align="middle" /></p>
+
+   
+</div>
+<input type="checkbox" id="NotShowMsgAgain"  value="isPopupWarningPreviewDocNotVisible">
+<label for="NotShowMsgAgain">Ne plus Afficher ce message ?</label>
+<button onclick="fnClosePopupWarningShowDoc()" class="k-button k-primary pull-right">OK</button>

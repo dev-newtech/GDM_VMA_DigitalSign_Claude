@@ -1,0 +1,142 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMMvt_fond
+<div class="container-fluid" id="MvtFondList">
+    <div class="col-md-12">
+        @{
+            Html.RenderAction("SearchCriteria", "MvtFond", new { listMode = ViewBag.ListMode });
+        }
+        @(Html.NeoMvcControls().NeoGrid<VMMvt_fond, decimal>(sortWith: a => a.MVTF_NUME_OPER, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    idName: "MVTF_NUME_OPER",
+    gridHeight: 400,
+    listMode: ((EnumListMode)ViewBag.ListMode),
+    gridSortable: true,
+    gridFiltrable: true,
+    pageSize: 10,
+    gridPageable: false,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+                      .Columns(columns =>
+                      {
+                          //"^Type|^Numéro|^Date|^Nature|>Montant|<Libellé1|Libellé2|<N° pièce|" _
+
+                          columns.Bound(p => p.TYMO_CODE).Title("Type").Width(50).Filterable(false);
+
+                          columns.Bound(p => p.MVTF_NUME_OPER).Title("Numéro").Width(110)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("MVTF_NUME_OPER"))
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                              .Messages(messages => messages.Info("Numéro :").Filter("Appliquer").Clear("Annuler"));
+                          });
+                          columns.Bound(p => p.MVTF_DATE_OPER).Title("Date").Width(90).Filterable(false)
+                      .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MVTF_DATE_OPER"));
+
+                          columns.Bound(p => p.MVTF_NATU).Title("Nature").Width(70).Filterable(false);
+                          // .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("MVTF_NATU"));
+                          columns.Bound(p => p.MVTF_MONT).Title("Montant").Width(90).Filterable(false)
+                 .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("MVTF_MONT"))
+                 .ClientFooterTemplate("<div class=\"neoTextRedSummary text-right\">#= kendo.toString(data.MVTF_MONT.sum, 'C') #</div>").Filterable(false); 
+
+                          columns.Bound(p => p.MVTF_SOLD).Title("Solde").Width(90).Filterable(false)
+                 .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("MVTF_SOLD"));
+                          columns.Bound(p => p.MVTF_LIBE_OPE1).Title("Libellé1").Width(120).Filterable(false);
+                          columns.Bound(p => p.MVTF_LIBE_OPE2).Title("Libellé2").Width(120).Filterable(false);
+                          columns.Bound(p => p.MVTF_NUME_PIEC).Title("N° pièce").Width(70).Filterable(false)
+                           .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("MVTF_NUME_PIEC"));
+                          // & "<Compte|<Banque|<Localisation|^Place|<Tiré|<N° chq|^Date chq|" _
+                          columns.Bound(p => p.MVTF_COMP_BANQ).Title("Compte").Width(70).Filterable(false);
+                          columns.Bound(p => p.MVTF_NOM_BANQ).Title("Banque").Width(90).Filterable(false);
+                          columns.Bound(p => p.MVTF_VILL_BANQ).Title("Localisation").Width(70).Filterable(false);
+
+                          columns.Bound(p => p.MVTF_PLAC_BANQ).Title("Place").Width(70).Filterable(false);
+                          columns.Bound(p => p.MVTF_REFE_TIRE).Title("Tiré").Width(100).Filterable(false);
+
+                          columns.Bound(p => p.MVTF_NUME_CHQ).Title("N° chq").Width(70).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("MVTF_NUME_CHQ"));
+
+                          columns.Bound(p => p.MVTF_DATE_CHQ).Title("Date chq").Width(90).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MVTF_DATE_CHQ"));
+
+                          // & "^Comptab.|^Date|^Remise|^Date|^Revers.|^Date|^Sens|^CHA|^Auxi|^Journal|" _
+
+                          columns.Bound(p => p.MVTF_ETAT_CPTA).Title("Comptab").Width(70)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("MVTF_ETAT_CPTA"))
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                              .Messages(messages => messages.Info("O/N :").Filter("Appliquer").Clear("Annuler"));
+                          });
+                          columns.Bound(p => p.MVTF_ETAT_CPTA_DATE).Title("Date").Width(90).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MVTF_ETAT_CPTA_DATE"));
+
+                          columns.Bound(p => p.MVTF_ETAT_REMI).Title("Remise").Width(70).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("MVTF_ETAT_REMI"));
+                          columns.Bound(p => p.MVTF_ETAT_REMI_DATE).Title("Date").Width(90).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MVTF_ETAT_REMI_DATE"));
+
+                          columns.Bound(p => p.MVTF_ETAT_REVE).Title("Revers.").Width(70).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("MVTF_ETAT_REVE"));
+                          columns.Bound(p => p.MVTF_ETAT_REVE_DATE).Title("Date").Width(90).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MVTF_ETAT_REVE_DATE"));
+
+                          columns.Bound(p => p.MVTF_SENS).Title("Sens").Width(70).Filterable(false);
+                          columns.Bound(p => p.MVTF_CHA).Title("CHA").Width(100).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("MVTF_CHA"));
+                          columns.Bound(p => p.MVTF_AUXI).Title("Auxi").Width(70).Filterable(false)
+                         .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("MVTF_AUXI"));
+
+                          columns.Bound(p => p.JNAL_CODE).Title("Journal").Width(70)
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                              .Messages(messages => messages.Info("Code Journal :").Filter("Appliquer").Clear("Annuler"));
+                          });
+                          // & "<Compte Géné.|^Sté|^Operateur|^Création|^Modif.|^Comptable|^Imprimé|^Date"
+                          columns.Bound(p => p.COUT_GENE).Title("Compte Géné.").Width(70).Filterable(false);
+                          columns.Bound(p => p.SOCI_CODE).Title("Sté").Width(40).Filterable(false);
+                          columns.Bound(p => p.MVTF_OPER_CODE).Title("Operateur").Width(70).Filterable(false);
+                          columns.Bound(p => p.MVTF_DATE_CREA).Title("Création").Width(90).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MVTF_DATE_CREA"));
+
+                          columns.Bound(p => p.MVTF_DATE_MODI).Title("Modif").Width(90).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MVTF_DATE_MODI"));
+
+                          columns.Bound(p => p.COMP_CODE).Title("Comptable").Width(70).Filterable(false);
+
+                          columns.Bound(p => p.MVTF_ETAT_IMPR).Title("Imprimé").Width(70).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("MVTF_ETAT_IMPR"));
+
+                          columns.Bound(p => p.MVTF_ETAT_IMPR_DATE).Title("Date").Width(90).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MVTF_ETAT_IMPR_DATE"));
+
+                      })
+                      .DataSource(dataSource => dataSource
+                      .Ajax() .Aggregates(aggregates =>
+                      {
+                          aggregates.Add(p => p.MVTF_MONT).Sum();}))
+                      .Events(e => e.Change("SelectMvtFond"))
+    .Excel(excel => excel
+    .FileName("Liste_MvtFonds.xlsx")
+    .Filterable(true)
+    .AllPages(true)
+    // Ce proxy url ne sera jamais appelé sur Chrome, car :
+    // Used in browsers that don't support saving files
+    // from JavaScript. Mais il faut le garder
+    .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
+    )
+    )
+
+</div>
+
+</div>
+
+<div class="col-md-12 collapse" id="MvtFondDetail">
+    @{
+        Html.RenderPartial("MvtFond");
+    }
+</div>

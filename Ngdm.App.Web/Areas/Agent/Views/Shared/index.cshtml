@@ -1,0 +1,82 @@
+﻿
+@{
+    Layout = "~/Views/Shared/TabAreas.cshtml";
+}
+
+@section  sidebarMenus{
+    <ul area="Agent">
+        <li><a href="#TabAgentListe"><i class="fa fa-list"></i><span class="menu-text">Liste</span></a></li>
+        <li><a href="#TabAgentTalent"><i class="fa fa-window-restore"></i><span class="menu-text">Talents</span></a></li>
+        <li><a href="#TabAgentAffaires"><i class="fa fa-window-restore"></i><span class="menu-text">Affaires</span></a></li>
+        <li><a href="#TabAgentOeuvres"><i class="fa fa-film"></i><span class="menu-text">Oeuvres</span></a></li>
+        <li><a href="#TabAgentPlannings"><i class="fa fa-calendar"></i><span class="menu-text">Planning</span></a></li>
+        <li><a href="#TabAgentResumes"><i class="fa fa-info"></i><span class="menu-text">Résumés</span></a></li>
+        <li><a href="#TabAgentListe" onclick="fnShowDialogReport('listStatistiqueAgent',1,null,450,470)"><i class="fa fa-info"></i><span class="menu-text">Statistiques</span></a></li>
+
+
+    </ul>
+
+}
+
+@section  mainContent {
+    <div class="tab-content" id="TabAgentListe">
+        <div class="col-md-12">
+            @{
+                Html.RenderAction("List", "Agent");
+            }
+        </div>
+    </div>
+
+    <div class="tab-content" id="TabAgentTalent">
+        @*<div class="col-md-12" id="talentList">
+        </div>
+
+        <div class="col-md-12" id="talentDetails">
+        </div>*@
+    </div>
+    <div class="tab-content" id="TabAgentAffaires">
+        @*<div class="col-md-12" id="affaireList">
+        </div>
+        <div class="col-md-12">
+            <div id="affaireDetails" class="col-md-12">
+
+            </div>
+        </div>*@
+    </div>
+
+
+    <div class="tab-content" id="TabAgentOeuvres">
+        <div class="col-md-12" id="oeuvreList">
+        </div>
+        <div class="col-md-12">
+            <div id="oeuvreDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabAgentPlannings">
+        <div class="col-md-12" id="agentPlanningList">
+        </div>
+        <div class="col-md-12">
+            <div id="engagementList" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabAgentResumes">
+        @*<div class="col-md-12" id="contratList">
+        </div>*@
+        <div class="col-md-12">
+            <div id="agentResumeDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+    <div class="tab-content" id="TabAgentStatistiques">
+        <div class="col-md-12" id="agentStatistiqueList">
+        </div>
+        <div class="col-md-12">
+            <div id="agentStatistiqueDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+
+}
+

@@ -1,0 +1,46 @@
+﻿@using Kendo.Mvc.UI;
+<div class="container-fluid">
+    <div class="form-horizontal" id="TalentCvReference">
+        @(Html.Kendo().TabStrip()
+            .Name("ReferenceCvTabstrip")
+             .Events(e => e.Select("onSelectTabReferevenceCV"))
+            .Animation(animation =>
+                animation.Open(effect =>
+                    effect.Fade(FadeDirection.In)))
+            .Items(tabstrip =>
+            {
+            tabstrip.Add().Text("Liste")
+              .Selected(true)
+              .Content(@<text>
+                <div id="divTalentCVList">
+                    @Html.Partial("List")
+                </div>
+            </text>);
+
+
+tabstrip.Add().Text("Paramétrage")
+.Content(@<text>
+                <div id="divTalentCVParametrage">
+                    @Html.Partial("Parametrage")
+                </div>
+</text>);
+tabstrip.Add().Text("Paramétrage Avancé")
+.Content(@<text>
+                <div id="divTalentCVParametrageAvance">
+                    @Html.Partial("Parametrage Avance")
+                </div>
+</text>);
+            })
+
+        )
+    </div>
+
+
+    <style>
+        #TalentCvReference .k-tabstrip > ul > li.k-item {
+            width: 300px;
+            color: black;
+            font-size: 14px;
+        }
+    </style>
+</div>

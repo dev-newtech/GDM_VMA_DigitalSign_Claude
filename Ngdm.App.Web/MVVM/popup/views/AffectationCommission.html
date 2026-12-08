@@ -1,0 +1,369 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="affectationCommissionView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <h4 data-bind="text:formTitleTalent1"></h4>
+                        </div>
+                        <div class="form-group">
+                            <h4 data-bind="text:formTitleTalent2"></h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 110px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="events: { click: beforeSaveComm }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 95px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                    <button btn-action-droit="10" style="width: 90px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: fermerComm }">
+                        <i class="fa fa fa-window-close">&nbsp;&nbsp;</i> Fermer
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label col-md-6">Facture</label>
+                            </div>
+                            <div class="col-md-5">
+                                <input class="k-textbox" disabled data-bind="value: FACT_NUME"
+                                       style="width:100%" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label col-md-6">Solde.HT</label>
+                            </div>
+                            <div class="col-md-5">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                       disabled
+                                       data-bind="value: ECHE_COMM_SOLD"
+                                       style="width:100%;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label col-md-6">HT.payé</label>
+                            </div>
+                            <div class="col-md-5">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                       disabled
+                                       data-bind="value: HTPaye"
+                                       style="width:100%;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label col-md-6">Solde.HT</label>
+                            </div>
+                            <div class="col-md-5">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                       disabled
+                                       data-bind="value: soldeHT"
+                                       style="width:100%;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label col-md-6">Montant.HT</label>
+                            </div>
+
+                            <div class="col-md-5">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                       disabled
+                                       data-bind="value: ECHE_COMM_MONT"
+                                       style="width:100%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!---------------------------------------------->
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-1">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <th>Solde dû</th>
+                                    <th>En cours d'encaissement</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>HT</td>
+                                    <td>Montant Hors Taxe</td>
+
+                                    <td>
+                                        <input data-role="numerictextbox"
+                                               disabled
+                                               data-format="n2"
+                                               data-bind="value: ECHE_COMM_SOLD"
+                                               style="width:100%;">
+                                    </td>
+
+
+                                    <td>
+                                        <input data-role="numerictextbox"
+                                               disabled
+                                               data-format="n2"
+                                               data-bind="value: ENCA_HT"
+                                               style="width:100%;">
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td>TVA</td>
+                                    <td>Montant de la TVA</td>
+
+                                    <td>
+                                        <input data-role="numerictextbox"
+                                               disabled
+                                               data-format="n2"
+                                               data-bind="value: soldeDuTVA"
+                                               style="width:100%;">
+                                    </td>
+
+                                    <td>
+                                        <input data-role="numerictextbox"
+                                               disabled
+                                               data-format="n2"
+                                               data-bind="value: ENCA_TVA"
+                                               style="width:100%;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>TTC</td>
+                                    <td>Montant Toutes les Taxes Comprises</td>
+                                    <td>
+                                        <input data-role="numerictextbox"
+                                               disabled
+                                               data-format="n2"
+                                               data-bind="value: soldeDuTTC"
+                                               style="width:100%;">
+                                    </td>
+                                    <td>
+                                        <input name="ENCA_TTC" data-role="numerictextbox"
+                                                required data-required-msg="Le Montant TTC  est obligatoire"
+                                               data-format="n2"
+                                               data-bind="value: ENCA_TTC ,events:{change : miseAjourMontant},enabled:isEditable"
+                                               style="width:100%;">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-2">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th> Restant dus</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <input data-role="numerictextbox"
+                                               disabled
+                                               data-format="n2"
+                                               data-bind="value: restDuHT"
+                                               style="width:100%;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input data-role="numerictextbox"
+                                               disabled
+                                               data-format="n2"
+                                               data-bind="value: restDuTVA"
+                                               style="width:100%;">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <input data-role="numerictextbox"
+                                               disabled
+                                               data-format="n2"
+                                               data-bind="value: restDuTTC"
+                                               style="width:100%;">
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!------------------------------------------------->
+                <div class="col-md-12">
+                    <div class="col-md-6" data-bind="visible:isNatureAnnulation">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h6 class="panel-title">Solde automatique de l'échéance par OD</h6>
+                            </div>
+                            <div class="panel-body">
+                                <div class="col-md-12">
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Solde TTC échéance</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox" disabled data-bind="value: soldeOD"
+                                                   style="width:100%" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Cochez pour solder</label>
+                                        <div class="col-md-1 pull-left">
+                                            <input class="k-checkbox"
+                                                   data-val="true"
+                                                   id="pourSolder" name="pourSolder"
+                                                   data-bind="checked: solder_BOOL,enabled:isEditable"
+                                                   type="checkbox" value="true">
+                                            <label class="k-checkbox-label" for="pourSolder"></label>
+                                            <input name="pourSolder" type="hidden" value="false">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Choisissez le compte</label>
+                                        <div class="col-md-6">
+                                            <select data-role="dropdownlist" data-option-label="..."
+                                                    data-value-primitive="true"
+                                                    data-value-field="COUT_GENE" data-text-field="COUT_GENE"
+                                                    data-bind="source: compteGeneListCommDataSource, value: ENCA_COMP_GENE,enabled:isEditable"
+                                                    style="width:100%"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="panel panel-default">
+                            <div class="panel-body">
+                                <div class="col-md-12">
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Talent</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox" disabled data-bind="value: TALENT_FULL_NAME"
+                                                   style="width:120%" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Contractant</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox" disabled data-bind="value: CONT_NOM"
+                                                   style="width:120%" />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Ayant droit</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox" disabled data-bind="value: AYANT_FULL_NAME"
+                                                   style="width:120%" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Tiers payeur</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox" disabled data-bind="value: PAYEUR_NOM"
+                                                   style="width:120%" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-9">
+                                            <label for="Texte">Commentaire</label>
+                                            <textarea name="Texte" rows="2" class="k-textbox"
+                                                      data-bind="value: ENCA_LIBE,enabled:isEditable"
+                                                      maxlength="100" style="width:115%" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-horizontal">
+                        <div class="col-md-2">
+                            <label class="control-label col-md-6">Montant Mvt</label>
+                            <div class="col-md-4">
+                                <input data-role="numerictextbox"
+                                       disabled
+                                       data-format="n2"
+                                       data-bind="value: MVTF_MONT"
+                                       style="width:140%;">
+
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label col-md-3">Sens</label>
+                            <div class="col-md-6">
+                                <input class="k-textbox"
+                                       disabled
+                                       data-bind="value: ENCA_SENS"
+                                       style="width:50%" />
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label col-md-3">Signe</label>
+                            <div class="col-md-6">
+                                <input class="k-textbox"
+                                       disabled
+                                       data-bind="value: ENCA_SIGN"
+                                       style="width:50%" />
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label col-md-3">Net</label>
+                            <div class="col-md-5">
+                                <input name="ENCA_NET" data-role="numerictextbox"
+                                       data-format="n2"
+                                       disabled
+                                       data-bind="value: ENCA_NET"
+                                       style="width:120%;">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label col-md-4">Reste Mvt</label>
+                            <div class="col-md-5">
+                                <input data-role="numerictextbox"
+                                       disabled
+                                       data-format="n2"
+                                       data-bind="value: ResteMvt"
+                                       style="width:120%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

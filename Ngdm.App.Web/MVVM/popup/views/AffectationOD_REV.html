@@ -1,0 +1,313 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="affectationOD_RevView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <h4 data-bind="text:formTitleTalent1"></h4>
+                        </div>
+                        <div class="form-group">
+                            <h4 data-bind="text:formTitleTalent2"></h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 110px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="events: { click: beforeSaveODRev }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 95px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                    <button btn-action-droit="10" style="width: 90px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }">
+                        <i class="fa fa fa-window-close">&nbsp;&nbsp;</i> Fermer
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+
+                        <div class="col-md-3">
+                            <label class="control-label col-md-6">Sens</label>
+                            <div class="col-md-4">
+                                <input class="k-textbox"
+                                       disabled
+                                       data-bind="value: MVTF_REV_SENS_fn"
+                                       style="width:50%" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Compte générale</label>
+                                    <div class="col-md-4">
+                                        <select name="MVTF_REV_COUT_GENE" data-role="dropdownlist"
+                                                required data-required-msg="Le Compte générale est obligatoire"
+                                                data-value-primitive="true"
+                                                data-value-field="COUT_GENE" data-text-field="COUT_GENE"
+                                                data-bind="source: compteGeneRevListDataSource, value: MVTF_REV_COUT_GENE,events:{change:compteGeneRevChanged},enabled: isEditable" style="width:150%"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <div class="col-md-10">
+                                        <input id="COUT_LIBEREV1" class="k-textbox" disabled data-bind="value: COUT_LIBE"
+                                               style="width:100%" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label class="control-label col-md-6">Auxiliaire </label>
+                                <div class="col-md-4" id="SelectorContainerId">
+                                    <input class="k-textbox input-disabled"
+                                           required data-required-msg="Le Compte auxiliaire est obligatoire"
+                                           data-bind="value: MVTF_REV_AUXI,events: { change: getAuxiliareAfterSelection}"
+                                           style="width:100%">
+                                </div>
+                                <div class="col-md-1">
+                                    <button data-bind="events:{click:selectAuxiliaire},enabled: isCompteGeneraleSelected"
+                                            style="width: 37px"
+                                            type="button"
+                                            data-role="button" class="k-button" role="button"
+                                            tabindex="0">
+                                        ...
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!--AYANT_FULL_NAME-->
+                        <div class="col-md-3">
+                            <input type="text" class="k-textbox input-disabled"
+                                   disabled data-bind="value:MVTF_REV_AUXI_NOM"
+                                   style="width:100%" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label col-md-6">Commentaire</label>
+                            <div class="col-md-4">
+                                <textarea name="Texte" rows="4" class="k-textbox"
+                                          data-bind="value: MVTF_REV_COMM, enabled: isEditable"
+                                          maxlength="100" style="width:400%" />
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-md-offset-2">
+                            <label class="control-label col-md-6">Consigne</label>
+                            <div class="col-md-4">
+                                <textarea name="Texte" rows="4" class="k-textbox"
+                                          disabled
+                                          data-bind="value: ConsigneRev"
+                                          maxlength="100" style="width:400%" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <label class="control-label col-md-6">Mode Paiement (C/V/E)</label>
+                            <div class="col-md-4">
+                                <input name="MVTF_REV_MODE_REGL" class="k-textbox"
+                                       required data-required-msg="Le mode paiement est obligatoire"
+                                       data-bind="value: MVTF_REV_MODE_REGL, enabled: isEditable"
+                                       maxlength="1"
+                                       style="width:50%" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label col-md-6">Numéro(chéque)</label>
+                            <div class="col-md-4">
+                                <input data-role="numerictextbox"
+                                       data-format="#"
+                                       min="0"
+                                       max="9999999999"
+                                       data-bind="value: MVTF_REV_NUME_CHQ,enabled: isModePaieCheque"
+                                       style="width:190%;">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="control-label col-md-6">Nom Banque</label>
+                            <div class="col-md-4">
+                                <input class="k-textbox"
+                                       data-bind="value: MVTF_REV_NOM_BANQ,enabled:isModePaieVir"
+                                       maxlength="30"
+                                       style="width:260%" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-2">Domiciliation bancaire (Virement)</label>
+                        <div class="col-md-1">
+                            <label class="col-md-7 pull-left">Banque</label>
+                            <div class="col-md-7">
+                                <input data-role="numerictextbox"
+                                       data-format="0000#"
+                                       data-decimals="0"
+                                       min="0"
+                                       max="99999"
+                                       data-bind="value: banque_Num,enabled: isModePaieVir"
+                                       style="width:190%;">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="col-md-7 pull-left">Guichet</label>
+                            <div class="col-md-7">
+                                <input data-role="numerictextbox"
+                                       data-format="0000#"
+                                       data-decimals="0"
+                                       min="0"
+                                       max="99999"
+                                       data-bind="value: guichet_Num,enabled: isModePaieVir"
+                                       style="width:120%;">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="col-md-7 pull-left">Compte</label>
+                            <div class="col-md-7">
+                                <input class="k-textbox"
+                                       maxlength="11"
+                                       data-bind="value: cpte_Num,enabled: isModePaieVir"
+                                       style="width:200%" />
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="col-md-7 pull-left">clé</label>
+                            <div class="col-md-7">
+                                <input data-role="numerictextbox"
+                                       data-format="0#"
+                                       data-decimals="0"
+                                       min="0"
+                                       max="99"
+                                       data-bind="value: cle_Num,enabled: isModePaieVir"
+                                       style="width:100%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <label class="control-label col-md-2">IBAN</label>
+                    <div class="form-group">
+                        <div class="col-md-1">
+                            <input class="k-textbox"
+                                   data-bind="value: iban1, enabled: isEditable"
+                                   maxlength="4"
+                                   style="width:100%" />
+                        </div>
+                        <div class="col-md-1">
+                            <input class="k-textbox"
+                                   data-bind="value: iban2, enabled: isEditable"
+                                   maxlength="4"
+                                   style="width:100%" />
+                        </div>
+                        <div class="col-md-1">
+                            <input class="k-textbox"
+                                   data-bind="value: iban3, enabled: isEditable"
+                                   maxlength="4"
+                                   style="width:100%" />
+                        </div>
+                        <div class="col-md-1">
+                            <input class="k-textbox"
+                                   data-bind="value: iban4, enabled: isEditable"
+                                   maxlength="4"
+                                   style="width:100%" />
+                        </div>
+                        <div class="col-md-1">
+                            <input class="k-textbox"
+                                   data-bind="value: iban5, enabled: isEditable"
+                                   maxlength="4"
+                                   style="width:100%" />
+                        </div>
+                        <div class="col-md-1">
+                            <input class="k-textbox"
+                                   data-bind="value: iban6, enabled: isEditable"
+                                   maxlength="4"
+                                   style="width:100%" />
+                        </div>
+                        <div class="col-md-1">
+                            <input class="k-textbox"
+                                   data-bind="value: iban7, enabled: isEditable"
+                                   maxlength="3"
+                                   style="width:100%" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <label class="control-label col-md-1 col-md-offset-1">BIC</label>
+                    <div class="col-md-3">
+                        <input class="k-textbox"
+                               data-bind="value: MVTF_REV_BIC, enabled: isEditable"
+                               maxlength="15"
+                               style="width:100%" />
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <label class="control-label col-md-1 col-md-offset-1">Ordre de virement étranger</label>
+                    <div class="col-md-3">
+                        <textarea name="Texte" rows="2" class="k-textbox"
+                                  data-bind="value: MVTF_REV_VIRT,enabled:isModePaieEspece"
+                                  maxlength="100" style="width:100%" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label col-md-7">Date de valeur compensée (virements)</label>
+                            <div class="col-md-4">
+                                <input data-role="datepicker" data-bind="value: MVTF_REV_DATE_VALE, enabled: isEditable" style="width:70%" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <label class="control-label col-md-1 col-md-offset-1">Signataires (virements)</label>
+
+                    <div class="col-md-3">
+                        <input class="k-textbox"
+                               data-bind="value: MVTF_REV_SIG1, enabled: isEditable"
+                               maxlength="20"
+                               style="width:100%" />
+                    </div>
+                    <div class="col-md-4">
+                        <input class="k-textbox"
+                               data-bind="value: MVTF_REV_SIG2, enabled: isEditable"
+                               maxlength="20"
+                               style="width:100%" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

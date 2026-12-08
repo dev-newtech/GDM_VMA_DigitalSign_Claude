@@ -1,0 +1,29 @@
+﻿@using Ngdm.App.Enums.Core;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.ViewModels.Search;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.Enums.Business;
+@using System.Collections.Generic;
+
+
+@model VMSearchCritere
+
+<!-- Barre nav bootstrap Ecran Liste -->
+<div class="container-fluid" id="divSearchCritereModeleContrat">
+    <div class="form-horizontal">
+        <div class="col-md-6">
+            @(Html.NeoMvcControls().NeoCombo("Type de modèle :", ctrlName: "CritereFiltre_" + Model.ListMode.ToString(),
+              bindTo: RefDataUI.GetSelectList(EnumListType.TypeContrat), expression: o => o.CritereFiltre,
+              dataBindAttr: "events:{change:refreshData}",
+              col_md: 12, label_col_md: 3, box_col_md: 6, width: 120))
+
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    // Fabrication Objet MVVM client search  (JS)
+    let dataItem = @Html.Raw(Json.Encode(Model));
+    // Binding MVVM
+    viewModelContextSearch.bindViewModel_SearchCritereModeleContrat('@Model.ListMode',dataItem);
+</script>

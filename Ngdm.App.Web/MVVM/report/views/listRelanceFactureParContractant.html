@@ -1,0 +1,270 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportRelanceFactureParContractant">
+    <div data-role="tabstrip" data-bind="events: { select: onSelectTabStrip }">
+        <!--tabstrip Header-->
+        <ul>
+            <!--
+            <li>
+                Relance Facture - Téléphone
+            </li>
+            -->
+            <li class="k-state-active">
+                Relance Contratctant - Courrier
+            </li>
+        </ul>
+        <!--tabstrip Content-->
+        <!--Relance Facture - Téléphone-->
+        <!--
+        <div style="padding-bottom:88px;">
+            <div class="form-horizontal">
+                <div class="col-md-11">
+                    <div class="col-md-6">
+                        <input type="radio"
+                               name="RelanceFactureTelephone_TypeFacture"
+                               id="TAL"
+                               class="k-radio"
+                               value="TAL"
+                               data-bind="checked: paramtypeFacture, events: { change: numeroOrTypeFactureChanged} " />
+                        <label class="k-radio-label" for="TAL">Facture Talent</label>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <input type="radio"
+                                   name="RelanceFactureTelephone_TypeFacture"
+                                   id="COM"
+                                   class="k-radio"
+                                   value="COM"
+                                   data-bind="checked: paramtypeFacture, events: { change: numeroOrTypeFactureChanged} " />
+                            <label class="k-radio-label" for="COM">Facture Commission</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-11">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">N° Facture</label>
+                        <div class="col-md-5">
+                            <input data-role="numerictextbox"
+                                   data-min="0"
+                                   data-format="#"
+                                   data-decimals="0"
+                                   name="Num_Facture"
+                                   data-bind="value: paramNumFacture, events: { change: numeroOrTypeFactureChanged}"
+                                   style="width:100%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-11">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Talent</label>
+                        <div class="col-md-5">
+                            <input type="text"
+                                   name="Talent"
+                                   id="TALENT_FULL_NAME"
+                                   class="k-textbox input-disabled"
+                                   data-bind="value: paramTaleFullName" readonly="readonly"
+                                   style="width:100%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-11">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Contractant</label>
+                        <div class="col-md-5">
+                            <input type="text"
+                                   name="Contractant"
+                                   id="CONTRACTANT_NOM"
+                                   class="k-textbox input-disabled"
+                                   data-bind="value: paramContractantFullName" readonly="readonly"
+                                   style="width:100%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        -->
+        <!--Relance Contratctant - Courrier-->
+        <div>
+            <div class="form-horizontal">
+                <div class="col-md-11">
+                    <div class="col-md-6">
+                        <input type="radio"
+                               name="RelanceContratctantCourrier_TypeRelance"
+                               id="TAL"
+                               class="k-radio"
+                               value="TAL"
+                               data-bind="checked: paramtypeFacture" />
+                        <label class="k-radio-label" for="TAL">Rémunération Talent</label>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <input type="radio"
+                                   name="RelanceContratctantCourrier_TypeRelance"
+                                   id="COM"
+                                   class="k-radio"
+                                   value="COM"
+                                   data-bind="checked: paramtypeFacture" />
+                            <label class="k-radio-label" for="COM">Commission</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-11">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Contractant</label>
+                        <div class="col-md-7">
+                            <input data-role="autocomplete"
+                                   data-placeholder="Saisir le nom du contractant"
+                                   data-value-primitive="false"
+                                   data-text-field="ItemLabel"
+                                   data-bind="value: selectedContractant,
+                              source: ContractantDataSource" style="width:100%" />
+                        </div>
+                        <!--<div class="col-md-3" id="SelectorContractantContainerId">
+                            <input class="k-textbox input-disabled" data-bind="value:CONT_ID" id="CONT_ID" name="CONT_ID"
+                                   readonly="readonly" style="width:100%">
+                        </div>-->
+                        <!--<div class="col-md-1">
+                            <button data-bind="events:{click:selectContractant}" style="width: 40px" type="button"
+                                    data-role="button" class="k-button" role="button" aria-disabled="false"
+                                    tabindex="0">
+                                ...
+                            </button>
+                        </div>
+
+                        <div class="col-md-6 col-md-offset-4" id="SelectorContractantContainerText">
+                            <input class="k-textbox input-disabled" data-bind="value:CONT_NOM"
+                                   readonly="readonly" style="width:100%">
+                        </div>-->
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="form-horizontal">
+                <div class="col-md-11">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Oeuvre</label>
+                        <div class="col-md-7">
+                            <input data-role="autocomplete"
+                                   data-placeholder="Saisir le titre de l'oeuvre"
+                                   data-value-primitive="false"
+                                   data-text-field="ItemLabel"
+                                   data-bind="value: selectedOeuvre,
+                              source: OeuvreDataSource" style="width:100%" />
+                        </div>
+                         <!--<div class="col-md-3" id="SelectorContainerId">
+                            <input class="k-textbox input-disabled" data-bind="value:OEUV_ID" id="OEUV_ID" name="OEUV_ID"
+                                   readonly="readonly" style="width:100%">
+                        </div>
+                        <div class="col-md-1">
+                            <button data-bind="events:{click:selectOeuvre}" style="width: 40px" type="button"
+                                    data-role="button" class="k-button" role="button" aria-disabled="false"
+                                    tabindex="0">
+                                ...
+                            </button>
+                        </div>-->
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-11">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Affaire</label>
+                        <div class="col-md-3">
+                            <input class="k-textbox input-disabled"
+                                   data-bind="value:AFFA_ID" id="AFFA_ID" name="AFFA_ID"
+                                   readonly="readonly" style="width:100%">
+                        </div>
+                        <div class="col-md-1">
+                            <button data-bind="enabled:isFiltreAffaireEnabled, events:{click:selectAffaireWithoutLab}" style="width: 40px" type="button"
+                                    data-role="button" class="k-button" role="button" aria-disabled="false"
+                                    tabindex="0">
+                                ...
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-11">
+                    <div class="form-group">
+                        <label class="control-label">Date début</label>
+                        <input data-role="datepicker" data-bind="value: paramDateDebut" />
+
+                        <label class="control-label" style="padding-left: 15px;">Date fin</label>
+                        <input data-role="datepicker" data-bind="value: paramDateFin" />
+                    </div>
+                    <div class="form-group">
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+
+
+
+    <!--Commun dans les deux Tabstrips-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label" style="margin-bottom:8px;">Commentaire</label>
+                </div>
+            </div>
+            <div class="col-md-2 checkbox-inline" data-bind="visible: isAvecLogoVisible">
+                <div class="form-group">
+                    <input class="k-checkbox"
+                           data-val="true"
+                           id="paramAvecLogo" name="paramAvecLogo"
+                           data-bind="checked: paramAvecLogo"
+                           type="checkbox">
+                    <label class="k-checkbox-label" for="paramAvecLogo">Avec Logo</label>
+                    <input name="paramAvecLogo" type="hidden">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="form-group">
+                <textarea name="Commentaire"
+                          class="k-textbox"
+                          data-bind="value: paramCommentaire"
+                          style="width:95%; height:50px;" maxlength="5000" />
+            </div>
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <div class="col-md-3 checkbox-inline" style="padding-top: 12px;" data-bind="invisible: isToolbarFirstItemButton">
+            <div class="form-group">
+                <input class="k-checkbox"
+                       data-val="true"
+                       id="paramRecevoirMail" name="paramRecevoirMail"
+                       data-bind="checked: paramRecevoirMail"
+                       type="checkbox">
+                <label class="k-checkbox-label" for="paramRecevoirMail">Recevoir mail</label>
+                <input name="paramRecevoirMail" type="hidden">
+            </div>
+        </div>
+        <!--<button data-bind="visible: isToolbarFirstItemButton, events:{click: supprimer}" class="k-button k-primary" tabindex="1" style="width:30%">Supprimer</button>-->
+        <button data-bind="events:{click: effectuerRelance}" class="k-button k-primary" tabindex="1" style="width:30%">Relance</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Fermer</button>
+    </div>
+</div>

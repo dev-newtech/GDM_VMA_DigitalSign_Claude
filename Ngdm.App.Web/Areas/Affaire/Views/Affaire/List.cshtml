@@ -1,0 +1,288 @@
+﻿@model Ngdm.App.ViewModels.VMAffaire
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Extensions.Utils;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@{
+    // Écran Affaires : nombre d'affaires par page selon la hauteur de l'écran, sans défilement vertical.
+    // Seulement dans le mode principal : les sous-listes et fenêtres de sélection gardent leurs 1000 lignes.
+    bool pageSizeSelonEcranActif = (EnumListMode)ViewBag.ListMode == EnumListMode.ListAffaire;
+}
+@if (pageSizeSelonEcranActif)
+{
+    <style>
+        /* Liste des affaires : la hauteur de la grille s'ajuste aux lignes affichées (pageSizeSelonEcran, gridMethods.js) */
+        #affaireList .k-grid,
+        #affaireList .k-grid-content { height: auto !important; }
+
+        /* Nouveau design de la liste des affaires (écran principal uniquement), même habillage que les autres listes.
+           Toutes les colonnes, tous les filtres et tous les boutons de GDM sont conservés, ainsi que les pastilles GDM
+           (ID, CD, montants, œuvre). Pas d'overflow: hidden sur la grille : le menu « Outils » (menu Kendo, ouvert sous
+           le bouton dans la barre d'outils) doit pouvoir déborder. Le bouton et son menu gardent leur style GDM. */
+        .af-design .k-grid { border: 1px solid #e3e8ee; border-radius: 8px; background: #fff; }
+
+        /* Barre d'outils : titre, nombre d'affaires, boutons GDM */
+        .af-design .k-grid-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e3e8ee; border-radius: 8px 8px 0 0; }
+        .af-design .af-titre { font-size: 20px; font-weight: 700; color: #1b2430; }
+        .af-design .af-compte { color: #5f6b7a; }
+        .af-design .k-grid-toolbar > .pull-right { float: none; margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .af-design .k-grid-toolbar .k-button { border: 1px solid #e3e8ee; background: #fff; color: #1b2430; border-radius: 6px; padding: 5px 12px; box-shadow: none; }
+        .af-design .k-grid-toolbar .k-button:hover { background: #f2f6fb; }
+        .af-design .k-grid-toolbar .k-button[btn-action-id="Ajouter"] { background: #2f6db0; border-color: #2f6db0; color: #fff; }
+        .af-design .k-grid-toolbar .k-button[btn-action-id="Ajouter"]:hover { background: #285e98; }
+
+        /* Recherche rapide et filtres actifs */
+        .af-design .af-barre { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: #f8fafc; border-bottom: 1px solid #e3e8ee; }
+        .af-design .af-recherche { flex: 1 1 280px; display: flex; align-items: center; gap: 8px; margin: 0; background: #fff; border: 1px solid #e3e8ee; border-radius: 6px; padding: 0 10px; font-weight: normal; color: #5f6b7a; }
+        .af-design .af-recherche input { flex: 1; min-width: 0; border: 0; padding: 7px 0; background: transparent; color: #1b2430; outline: none; }
+        .af-design .af-recherche:focus-within { border-color: #2f6db0; box-shadow: 0 0 0 2px rgba(47, 109, 176, .15); }
+        .af-design .af-filtres { display: flex; gap: 6px; flex-wrap: wrap; }
+        .af-design .af-filtre { display: inline-flex; align-items: center; gap: 4px; background: #e8f0fa; color: #1c4a80; border: 1px solid #2f6db0; border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 13px; }
+        .af-design .af-filtre button { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0 6px; font-size: 13px; }
+
+        /* En-têtes de colonnes */
+        .af-design .k-grid-header th.k-header { background: #fff; color: #5f6b7a; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; border-color: #e3e8ee; }
+        .af-design .k-grid-header th.k-header .k-link { color: inherit; }
+        .af-design .k-grid-header .k-grid-filter { border-radius: 4px; }
+        .af-design .k-grid-header .k-grid-filter.k-state-active { background: #2f6db0; }
+        .af-design .k-grid-header .k-grid-filter.k-state-active .k-icon { filter: brightness(0) invert(1); }
+
+        /* Lignes : survol, sélection en bleu clair (au lieu de l'orange), colonne ID figée */
+        .af-design .k-grid-content td { padding: 8px 12px; border-color: #e3e8ee; color: #1b2430; background: #fff; }
+        .af-design .k-grid-content tr.k-alt td { background: #fff; }
+        .af-design .k-grid-content tr:hover td { background: #f2f6fb; }
+        .af-design .k-grid-content tr.k-state-selected { background: #e8f0fa !important; color: #1b2430; }
+        .af-design .k-grid-content tr.k-state-selected td { background: #e8f0fa !important; color: #1b2430 !important; }
+        .af-design .k-grid-header th:first-child,
+        .af-design .k-grid-content td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 #e3e8ee; }
+        .af-design .k-grid-content tr.k-state-selected td:first-child { box-shadow: inset 3px 0 0 #2f6db0, 1px 0 0 #e3e8ee; }
+
+        /* Pagination */
+        .af-design .k-pager-wrap { background: #fff; border-top: 1px solid #e3e8ee; padding: 8px 12px; color: #5f6b7a; border-radius: 0 0 8px 8px; }
+        .af-design .k-pager-numbers .k-state-selected { background: #2f6db0; border-color: #2f6db0; color: #fff; border-radius: 6px; }
+        .af-design .k-pager-numbers .k-link { border-radius: 6px; }
+    </style>
+}
+<div class="col-md-12 @(pageSizeSelonEcranActif ? "af-design" : "")" id="affaireList">
+    @{
+        Html.RenderAction("SearchCriteria", "Affaire", new { listMode = ViewBag.ListMode });
+    }
+
+    @(Html.NeoMvcControls().NeoGrid<VMAffaire, decimal>(sortWith:null, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions
+    , listMode: ((EnumListMode)ViewBag.ListMode)
+    , pageSize: pageSizeSelonEcranActif ? 15 : 1000
+    , gridHeight: 470
+     , gridSortable: true, gridFiltrable: true)
+                      .Columns(columns =>
+                      {
+                          columns.Bound(p => p.AFFA_ID).Sortable(true).Title("ID").Width(100)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("AFFA_ID"))
+                            .Filterable(filter =>
+                            {
+                                filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                .Messages(messages => messages.Info("Code Affaire :").Filter("Appliquer").Clear("Annuler"));
+                            });
+
+                          columns.Bound(p => p.CATE_OEUV_CODE).Title("catég.").Width(50)
+                              .Filterable(filter =>
+                            {
+                                filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                                .Messages(messages => messages.Info("catég.").Filter("Appliquer").Clear("Annuler"));
+                            });
+
+
+                          columns.Bound(p => p.AFFA_PROL).Title("P").Width(30).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("AFFA_PROL"));
+
+                          columns.Bound(p => p.AFFA_LIBE).Title("Désignation").Width(150)
+                          .Filterable(filter =>
+                            {
+                                filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")
+                                                                                      .IsEqualTo("Egal")
+                                                                                      .StartsWith("Commencer par")))
+                                .Messages(messages => messages.Info("Libellé Affaire :").Filter("Appliquer").Clear("Annuler"));
+                            });
+
+                          columns.Bound(p => p.AFFA_TALE_NOM).Title("Talent").Width(150)
+                          .Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")
+                                                                                    .IsEqualTo("Egal")
+                                                                                    .StartsWith("Commencer par")))
+
+                              .Messages(messages => messages.Info("Talent :").Filter("Appliquer").Clear("Annuler"));
+                          });
+                          columns.Bound(p => p.ACTI_CODE).Title("Acti.").Width(70).Filterable(filter =>
+                            {
+                                filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                .Messages(messages => messages.Info("Code Activité :").Filter("Appliquer").Clear("Annuler"));
+                            });
+
+                          columns.Bound(p => p.METI_CODE).Title("Métier").Width(70).Filterable(filter =>
+                            {
+                                filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                .Messages(messages => messages.Info("Code Métier :").Filter("Appliquer").Clear("Annuler"));
+                            });
+
+                          columns.Bound(p => p.AFFA_CONT_NOM).Title("Contract.").Width(150).Filterable(filter =>
+                          {
+                              filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                              .Messages(messages => messages.Info("Contractant :").Filter("Appliquer").Clear("Annuler"));
+                          });
+                          columns.Bound(p => p.AFFA_AGIN_ORIG_COD1).Title("Agt1 ").Width(50).Filterable(false);
+
+                          columns.Bound(p => p.AFFA_TYPE_CLOT).Title("Termin. ").Width(100).Filterable(false)
+                          .HtmlAttributes(new { @class = "text-center" });
+
+                          columns.Bound(p => p.AFFA_COMM_MODE).Title("MC ").Width(40).Filterable(false)
+                          .HtmlAttributes(new { @class = "text-center" });
+
+                          columns.Bound(p => p.AFFA_CLAU_PCTG).Title("Cl. %").Width(50).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("AFFA_CLAU_PCTG"));
+
+                          columns.Bound(p => p.AFFA_PREV_DEVI).Title("Mt Est.").Width(100).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("AFFA_PREV_GLOB"));
+
+                          columns.Bound(p => p.AFFA_TALE_DCD).Title("DCD.").Width(50).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("AFFA_TALE_DCD"));
+
+                          columns.Bound(p => p.AFFA_AGIN_ORIG_COD2).Title("Agt2 ").Width(50).Filterable(false);
+
+                          columns.Bound(p => p.AFFA_AGIN_ORIG_COD3).Title("Agt3 ").Width(50).Filterable(false);
+
+                          columns.Bound(p => p.AFFA_AGEX_ORIG_CODE).Title("Agt Ext.  ").Width(100).Filterable(false);
+
+                          columns.Bound(p => p.OEUV_ID).Title("Oeuvre").Width(100)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_FK("OEUV_ID"))
+                           .Filterable(filter =>
+                            {
+                                filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                                .Messages(messages => messages.Info("Oeuvre").Filter("Appliquer").Clear("Annuler"));
+                            });
+
+                          columns.Bound(p => p.MONN_CODE).Title("Devise").Width(100).Filterable(false)
+                          .HtmlAttributes(new { @class = "text-center" });
+
+                          columns.Bound(p => p.AFFA_PREV_DEVI).Title("Mt Glob.").Width(100).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_PRICE("AFFA_PREV_DEVI"));
+
+                          columns.Bound(p => p.AFFA_DATE_CREA).Title("Créa.").Width(100).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("AFFA_DATE_CREA"));
+
+                          columns.Bound(p => p.ASSI_CODE).Title("Assist.").Width(50).Filterable(false);
+
+                          columns.Bound(p => p.COMP_CODE).Title("Cpta.").Width(50).Filterable(false);
+
+                          columns.Bound(p => p.AFFA_DATE_MODI).Title("Modif").Width(100).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("AFFA_DATE_MODI"));
+
+                          columns.Bound(p => p.SOCI_CODE).Title("Soc.").Width(50).Filterable(false);
+                      }).Excel(excel => excel
+                 .FileName("Liste_Affaire.xlsx")
+                 .Filterable(true)
+                 .AllPages(true)
+                 // Ce proxy url ne sera jamais appelé sur Chrome, car :
+                 // Used in browsers that don't support saving files
+                 // from JavaScript. Mais il faut le garder
+                 .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
+                    ).Events(e => e.Change("SelectAffaire"))
+    )
+</div>
+<div class="col-md-12" id="txtNoData" style="background-color:red;color: white;text-align:center; font-weight:bold;display:none">
+    Affaire non trouvée
+</div>
+
+@{
+    if (((EnumListMode)ViewBag.ListMode) != EnumListMode.Selector_AffaireOrigAffaire)
+    {
+
+        <div class="col-md-12">
+            <div id="affaireDetails" class="col-md-12 collapse">
+                @{
+                    Html.RenderAction("AffaireView", "Affaire");
+                }
+            </div>
+        </div>
+    }
+}
+
+@if (pageSizeSelonEcranActif)
+{
+    <script>
+        $(function () {
+            // Recherche rapide, filtres actifs et nombre d'affaires au-dessus de la grille (nouveau design).
+            // Les filtres restent à un seul niveau (pas de groupe imbriqué) : le serveur lit le filtre de désignation
+            // avec GetFilterByFieldName, qui ne parcourt qu'un niveau.
+            var grille = $("#affaireList .k-grid").data("kendoGrid");
+            if (grille) {
+                var barreOutils = grille.wrapper.find(".k-grid-toolbar");
+                barreOutils.prepend('<span class="af-titre">Affaires</span><span class="af-compte" id="afCompte"></span>');
+                barreOutils.after(
+                    '<div class="af-barre">' +
+                    '<label class="af-recherche" for="afRecherche"><span class="fa fa-search" aria-hidden="true"></span>' +
+                    '<input type="search" id="afRecherche" placeholder="Recherche rapide : désignation ou ID…" autocomplete="off" aria-label="Recherche rapide d\'affaires"></label>' +
+                    '<div class="af-filtres" id="afFiltres" aria-live="polite"></div>' +
+                    '</div>');
+
+                var OPERATEURS = { contains: "contient", startswith: "commence par", eq: "=", neq: "différent de" };
+                var champRecherche = null;   // AFFA_LIBE (texte) ou AFFA_ID (nombre)
+                var minuterie = null;
+
+                function filtresPlats(f, liste) {
+                    if (!f) { return liste; }
+                    if (f.filters) { for (var i = 0; i < f.filters.length; i++) { filtresPlats(f.filters[i], liste); } }
+                    else if (f.field) { liste.push(f); }
+                    return liste;
+                }
+                function appliquer(filtres) {
+                    grille.dataSource.filter(filtres.length ? { logic: "and", filters: filtres } : []);
+                }
+                function sansChamp(champ) {
+                    return filtresPlats(grille.dataSource.filter(), []).filter(function (f) { return f.field !== champ; });
+                }
+                function titreColonne(champ) {
+                    var col = grille.columns.filter(function (c) { return c.field === champ; })[0];
+                    return col && col.title ? $.trim(col.title) : champ;
+                }
+
+                $("#afRecherche").on("input", function () {
+                    var texte = $.trim(this.value);
+                    clearTimeout(minuterie);
+                    minuterie = setTimeout(function () {
+                        var filtres = champRecherche ? sansChamp(champRecherche) : filtresPlats(grille.dataSource.filter(), []);
+                        champRecherche = null;
+                        if (texte) {
+                            // Un nombre cherche dans l'ID (comme le filtre de la colonne ID), sinon dans la désignation
+                            champRecherche = /^\d+$/.test(texte) ? "AFFA_ID" : "AFFA_LIBE";
+                            filtres = filtres.filter(function (f) { return f.field !== champRecherche; });
+                            filtres.push({ field: champRecherche, operator: champRecherche === "AFFA_ID" ? "startswith" : "contains", value: texte });
+                        }
+                        appliquer(filtres);
+                    }, 400);
+                });
+
+                function rendreFiltres() {
+                    var zone = $("#afFiltres").empty();
+                    $.each(filtresPlats(grille.dataSource.filter(), []), function (i, f) {
+                        var puce = $('<span class="af-filtre"></span>').text(titreColonne(f.field) + " " + (OPERATEURS[f.operator] || f.operator) + " « " + f.value + " »");
+                        var retirer = $('<button type="button">✕</button>').attr("aria-label", "Retirer le filtre " + titreColonne(f.field));
+                        retirer.on("click", function () {
+                            if (f.field === champRecherche) { champRecherche = null; $("#afRecherche").val(""); }
+                            appliquer(sansChamp(f.field));
+                        });
+                        zone.append(puce.append(retirer));
+                    });
+                    var total = grille.dataSource.total();
+                    $("#afCompte").text(total + " affaire" + (total > 1 ? "s" : ""));
+                }
+                grille.bind("dataBound", rendreFiltres);
+                rendreFiltres();
+            }
+
+            // Nombre d'affaires par page selon la hauteur de l'écran (fonction commune de gridMethods.js)
+            pageSizeSelonEcran("affaireList");
+        });
+    </script>
+}

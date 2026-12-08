@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>Ngdm.App.Database</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{ed70e369-14af-4f46-9362-9ac304fb6298}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql120DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>Ngdm.App.Database</RootNamespace>
+    <AssemblyName>Ngdm.App.Database</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Recette|AnyCPU' ">
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Prod|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Recette|x64' ">
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Prod|x64' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="Security\" />
+    <Folder Include="dbo\Functions\" />
+    <Folder Include="dbo\Stored Procedures\" />
+    <Folder Include="SchemaCompare" />
+    <Folder Include="Sql PROD" />
+    <Folder Include="sql VMA" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\Yeux.sql" />
+    <Build Include="dbo\Tables\Type_remuneration.sql" />
+    <Build Include="dbo\Tables\Type_Planning.sql" />
+    <Build Include="dbo\Tables\Type_Mvt_fond.sql" />
+    <Build Include="dbo\Tables\Type_Mvt.sql" />
+    <Build Include="dbo\Tables\Type_Mandat.sql" />
+    <Build Include="dbo\Tables\Type_journal.sql" />
+    <Build Include="dbo\Tables\Type_Dossier.sql" />
+    <Build Include="dbo\Tables\Type_Document_Mandat.sql" />
+    <Build Include="dbo\Tables\Type_Document_Financement_Oeuvre.sql" />
+    <Build Include="dbo\Tables\Type_Document_Decompte.sql" />
+    <Build Include="dbo\Tables\Type_Date_Reference.sql" />
+    <Build Include="dbo\Tables\Type_Contrat_Financement_Oeuvre.sql" />
+    <Build Include="dbo\Tables\Type_Contrat.sql" />
+    <Build Include="dbo\Tables\Type_Compteur.sql" />
+    <Build Include="dbo\Tables\Type_Compte.sql" />
+    <Build Include="dbo\Tables\Type_adresse.sql" />
+    <Build Include="dbo\Tables\TVA_Talent_Compteur.sql" />
+    <Build Include="dbo\Tables\TVA_Talent.sql" />
+    <Build Include="dbo\Tables\TVA_defaut.sql" />
+    <Build Include="dbo\Tables\TVA_AD_Compteur.sql" />
+    <Build Include="dbo\Tables\TVA.sql" />
+    <Build Include="dbo\Tables\Texte_Lettre.sql" />
+    <Build Include="dbo\Tables\Texte_Categorie.sql" />
+    <Build Include="dbo\Tables\Tampon_Edition.sql" />
+    <Build Include="dbo\Tables\Talent_Archive.sql" />
+    <Build Include="dbo\Tables\Talent.sql" />
+    <Build Include="dbo\Tables\Statut_Talent.sql" />
+    <Build Include="dbo\Tables\Statut_Contrat.sql" />
+    <Build Include="dbo\Tables\Statut_Clause.sql" />
+    <Build Include="dbo\Tables\Sport.sql" />
+    <Build Include="dbo\Tables\Specialite_Talent.sql" />
+    <Build Include="dbo\Tables\Specialite.sql" />
+    <Build Include="dbo\Tables\Sous_Type_Compteur.sql" />
+    <Build Include="dbo\Tables\Solde_compte_courant_temp.sql" />
+    <Build Include="dbo\Tables\Solde_compte_courant.sql" />
+    <Build Include="dbo\Tables\Societe.sql" />
+    <Build Include="dbo\Tables\Situation_Familiale.sql" />
+    <Build Include="dbo\Tables\Secteur_Activite.sql" />
+    <Build Include="dbo\Tables\Scenario.sql" />
+    <Build Include="dbo\Tables\Rubriques_Modele.sql" />
+    <Build Include="dbo\Tables\Rubrique.sql" />
+    <Build Include="dbo\Tables\Representant_Societe.sql" />
+    <Build Include="dbo\Tables\Repertoire.sql" />
+    <Build Include="dbo\Tables\Remuneration_Metier.sql" />
+    <Build Include="dbo\Tables\Reference_CV.sql" />
+    <Build Include="dbo\Tables\Rang_Facture_talent.sql" />
+    <Build Include="dbo\Tables\Rang_Facture_Commission.sql" />
+    <Build Include="dbo\Tables\Rang_echeance.sql" />
+    <Build Include="dbo\Tables\Rang_Dossier.sql" />
+    <Build Include="dbo\Tables\Rang_Decompte.sql" />
+    <Build Include="dbo\Tables\Qualite_Payeur.sql" />
+    <Build Include="dbo\Tables\Pratique.sql" />
+    <Build Include="dbo\Tables\Planning.sql" />
+    <Build Include="dbo\Tables\Periodicite_Appel.sql" />
+    <Build Include="dbo\Tables\Pays.sql" />
+    <Build Include="dbo\Tables\Parle.sql" />
+    <Build Include="dbo\Tables\parametres_systeme.sql" />
+    <Build Include="dbo\Tables\Operateur.sql" />
+    <Build Include="dbo\Tables\Oeuvres_Plurimedia_Series.sql" />
+    <Build Include="dbo\Tables\Oeuvres_Plurimedia_captation.sql" />
+    <Build Include="dbo\Tables\Oeuvres_Plurimedia.sql" />
+    <Build Include="dbo\Tables\Oeuvre.sql" />
+    <Build Include="dbo\Tables\Nature_Planning.sql" />
+    <Build Include="dbo\Tables\Nationalite.sql" />
+    <Build Include="dbo\Tables\Mvt_fond.sql" />
+    <Build Include="dbo\Tables\Mutex_Fact.sql" />
+    <Build Include="dbo\Tables\Mutex_Ecriture_003.sql" />
+    <Build Include="dbo\Tables\Mutex_Ecriture_002.sql" />
+    <Build Include="dbo\Tables\Mutex_Ecriture_001.sql" />
+    <Build Include="dbo\Tables\Mutex_Ecriture.sql" />
+    <Build Include="dbo\Tables\Mutex_Compta.sql" />
+    <Build Include="dbo\Tables\Mot_Supp.sql" />
+    <Build Include="dbo\Tables\Monnaie.sql" />
+    <Build Include="dbo\Tables\Modele_recap_revenu.sql" />
+    <Build Include="dbo\Tables\Modele_Contrat.sql" />
+    <Build Include="dbo\Tables\Modele.sql" />
+    <Build Include="dbo\Tables\Metier.sql" />
+    <Build Include="dbo\Tables\Mandat.sql" />
+    <Build Include="dbo\Tables\Localisation_fiscale.sql" />
+    <Build Include="dbo\Tables\Langue.sql" />
+    <Build Include="dbo\Tables\Journal.sql" />
+    <Build Include="dbo\Tables\Incident.sql" />
+    <Build Include="dbo\Tables\Idx_Oeuvre.sql" />
+    <Build Include="dbo\Tables\Idx_Contractant.sql" />
+    <Build Include="dbo\Tables\Idx_Annuaire.sql" />
+    <Build Include="dbo\Tables\Idx_Adresse.sql" />
+    <Build Include="dbo\Tables\Ident_Talent_Archive.sql" />
+    <Build Include="dbo\Tables\Ident_Talent.sql" />
+    <Build Include="dbo\Tables\Ident_Oeuvre.sql" />
+    <Build Include="dbo\Tables\Ident_Mvtf.sql" />
+    <Build Include="dbo\Tables\Ident_Facture.sql" />
+    <Build Include="dbo\Tables\Ident_Ecriture.sql" />
+    <Build Include="dbo\Tables\Ident_Contractant.sql" />
+    <Build Include="dbo\Tables\Ident_Bordereau.sql" />
+    <Build Include="dbo\Tables\Ident_AyantDroit.sql" />
+    <Build Include="dbo\Tables\Ident_Affaire.sql" />
+    <Build Include="dbo\Tables\Historique_Transfere.sql" />
+    <Build Include="dbo\Tables\Historique_Titre.sql" />
+    <Build Include="dbo\Tables\Historique_Producteur.sql" />
+    <Build Include="dbo\Tables\Historique_Contractant_Affaire.sql" />
+    <Build Include="dbo\Tables\Historique_Bordereau.sql" />
+    <Build Include="dbo\Tables\Historique_Agent_Affaire.sql" />
+    <Build Include="dbo\Tables\Histo_Lettre_Relance.sql" />
+    <Build Include="dbo\Tables\Herite.sql" />
+    <Build Include="dbo\Tables\Groupe_Mailing.sql" />
+    <Build Include="dbo\Tables\Facture_Remuneration.sql" />
+    <Build Include="dbo\Tables\Facture_Commission.sql" />
+    <Build Include="dbo\Tables\Exception.sql" />
+    <Build Include="dbo\Tables\Entreprise.sql" />
+    <Build Include="dbo\Tables\Ecriture.sql" />
+    <Build Include="dbo\Tables\Echeance.sql" />
+    <Build Include="dbo\Tables\Dossier_Archive_Oeuvre.sql" />
+    <Build Include="dbo\Tables\Dossier_Archive.sql" />
+    <Build Include="dbo\Tables\Document_Archive_Mandat.sql" />
+    <Build Include="dbo\Tables\Document_Archive_Financement.sql" />
+    <Build Include="dbo\Tables\Document_Archive_Decompte.sql" />
+    <Build Include="dbo\Tables\Document_Archive_Acte_Notorite.sql" />
+    <Build Include="dbo\Tables\Document_Archive.sql" />
+    <Build Include="dbo\Tables\Distributeur.sql" />
+    <Build Include="dbo\Tables\Distinction.sql" />
+    <Build Include="dbo\Tables\Detail_Planning.sql" />
+    <Build Include="dbo\Tables\Detail_modele.sql" />
+    <Build Include="dbo\Tables\DETAIL_GROUP_MAILING.sql" />
+    <Build Include="dbo\Tables\Decompte.sql" />
+    <Build Include="dbo\Tables\Cumul_affaire_stat_temp.sql" />
+    <Build Include="dbo\Tables\Cumul_affaire_stat.sql" />
+    <Build Include="dbo\Tables\Cumul_affaire_payeur_temp.sql" />
+    <Build Include="dbo\Tables\Cumul_affaire_payeur.sql" />
+    <Build Include="dbo\Tables\Cumul_affaire_paye_temp.sql" />
+    <Build Include="dbo\Tables\Cumul_affaire_paye.sql" />
+    <Build Include="dbo\Tables\Coursier.sql" />
+    <Build Include="dbo\Tables\Courses.sql" />
+    <Build Include="dbo\Tables\Contrat.sql" />
+    <Build Include="dbo\Tables\Contractant.sql" />
+    <Build Include="dbo\Tables\Contact_presse.sql" />
+    <Build Include="dbo\Tables\Contact_juridique.sql" />
+    <Build Include="dbo\Tables\Contact_compta.sql" />
+    <Build Include="dbo\Tables\Compteur.sql" />
+    <Build Include="dbo\Tables\Compte_utilisable.sql" />
+    <Build Include="dbo\Tables\Comptage.sql" />
+    <Build Include="dbo\Tables\DIFFUSION_TV.sql" />
+    <Build Include="dbo\Tables\DIFFUSION_TV_TEMP.sql" />
+    <Build Include="dbo\Tables\DIFFUSION_TV_CAS_ELIMINE.sql" />
+    <Build Include="dbo\Tables\Cle_Adresse.sql" />
+    <Build Include="dbo\Tables\Clause_Materiel.sql" />
+    <Build Include="dbo\Tables\Clause.sql" />
+    <Build Include="dbo\Tables\Classeur.sql" />
+    <Build Include="dbo\Tables\Classe.sql" />
+    <Build Include="dbo\Tables\Civilite.sql" />
+    <Build Include="dbo\Tables\Cheveux.sql" />
+    <Build Include="dbo\Tables\CHARGES_SOCIALES.sql" />
+    <Build Include="dbo\Tables\Chapitre.sql" />
+    <Build Include="dbo\Tables\Chaine.sql" />
+    <Build Include="dbo\Tables\Categorie_Professionnelle.sql" />
+    <Build Include="dbo\Tables\Categorie_Oeuvre.sql" />
+    <Build Include="dbo\Tables\Carton_Mandat.sql" />
+    <Build Include="dbo\Tables\Carton.sql" />
+    <Build Include="dbo\Tables\Bordereau.sql" />
+    <Build Include="dbo\Tables\Boite_Mandat.sql" />
+    <Build Include="dbo\Tables\Boite.sql" />
+    <Build Include="dbo\Tables\Ayant_droit.sql" />
+    <Build Include="dbo\Tables\Assistante.sql" />
+    <Build Include="dbo\Tables\Armoire_Mandat.sql" />
+    <Build Include="dbo\Tables\Armoire.sql" />
+    <Build Include="dbo\Tables\Agent.sql" />
+    <Build Include="dbo\Tables\Affectation.sql" />
+    <Build Include="dbo\Tables\Affaire.sql" />
+    <Build Include="dbo\Tables\Adresse.sql" />
+    <Build Include="dbo\Tables\Activite_Talent.sql" />
+    <Build Include="dbo\Tables\Activite.sql" />
+    <Build Include="dbo\Tables\ACCESS_SOCIETE.sql" />
+    <Build Include="Security\operateur.sql" />
+    <Build Include="dbo\Stored Procedures\PS_GENERATE_COL_DESC.sql" />
+    <Build Include="dbo\Tables\Dossier_Archive_Financement.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_REFDATA_2COL.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LISTOEUVRE.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LISTAGENT.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_HEADER.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_REFDATA_5COL.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_REFDATA_4COL.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_REFDATA_3COL.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_REFDATA_8COL.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_REFDATA_7COL.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_REFDATA_6COL.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_REFDATA_11COL.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LISTAFFAIRE.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LISTTalentTrans.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LISTTALENTPARSPEC.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LIST_CONTRACTANTS.sql" />
+    <Build Include="dbo\Functions\FN_ElimineAccentSQL.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_MANDAT_SANS.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LISTTALENTPARAGENT.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LISTTALENT_SIMPLIFIE.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LISTTALENT_NON_SIMPLIFIE.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LIST_MANDAT_AVEC.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LISTAYANT_DROIT_NON_SUPP.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LIST_AYANT_DROIT_DETAIL.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LIST_CADENCIER.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LIST_AFFAIRE_POURCENTAGES_SANS_CLAUSES_POUECENTAGES.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_DECOMPTE_AMAJ.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_CLAUSE_SANS_DECOMPTE.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LETTRE_DU_COMPTEUR.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_DECOMPTE_NON_FAC.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_REMU_SUPP_PAR_OEUVRE.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_REMU_SUPP_PAR_CONTRACTANT.sql" />
+    <Build Include="dbo\Functions\FN_SERIAL_VALUES.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_List_COMPTEUR_SANS_COMPTE_RECENT.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_REMU_SUPP_PAR_TALENT.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_FICHE_COMPTABLE_ECHEANCE_COMMISSION.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_FICHE_COMPTABLE_ENCAISSEMENT_COMMISSION.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_FICHE_COMPTABLE_ECHEANCE_TALENT.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_FICHE_COMPTABLE_ENCAISSEMENT_TALENT.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_CLAUSE_MAT.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_AFFA_TERM_NON_VALIDE.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_NOTE_DROIT_AUTEUR.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_FACTURE_TALENT.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_LIST_ANNIVERSAIRE.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_RESUME_TALENT.sql" />
+    <Build Include="dbo\Tables\SQL_EDITION_STATISTIQUE_AGENT.sql" />
+    <Build Include="dbo\Tables\Mutex.sql" />
+    <Build Include="dbo\Stored Procedures\PS_REPORT_RESUME.sql" />
+    <None Include="Sql PROD\PROD_ALL_CKECKS_COMPTA.sql" />
+    <None Include="Sql PROD\DIFFUSION_TV_CREATE.sql" />
+    <None Include="Sql PROD\DIFFUSION_TV_TEMP_CREATE.sql" />
+    <None Include="Sql PROD\DIFFUSION_TV_CAS_ELIMINE_CREATE.sql" />
+    <Build Include="dbo\Stored Procedures\PS_SET_OLD_GDM_RANG.sql" />
+    <None Include="Sql PROD\FACT_CORRECTION_20180628.sql" />
+    <Build Include="dbo\Tables\Reference_CV_Tri_Secteur.sql" />
+    <Build Include="dbo\Tables\Reference_CV_Tri_Chapitre.sql" />
+    <Build Include="dbo\Tables\Reference_CV_Tri_CategOeuv.sql" />
+    <Build Include="dbo\Stored Procedures\PS_DELETE_TALENT.sql" />
+    <Build Include="dbo\Stored Procedures\PS_DELETE_OEUVRE.sql" />
+    <Build Include="dbo\Stored Procedures\PS_DELETE_CONTRACTANT.sql" />
+    <Build Include="dbo\Stored Procedures\PS_DELETE_AFFAIRE.sql" />
+    <Build Include="dbo\Stored Procedures\PS_DELETE_COMPTEUR.sql" />
+    <Build Include="dbo\Stored Procedures\PS_INIT_TRI_CV.sql" />
+    <Build Include="dbo\Tables\TalentDocument.sql" />
+    <Build Include="dbo\Tables\EmailTrafic.sql" />
+    <Build Include="dbo\Tables\Talent_CV_Synchro.sql" />
+    <Build Include="dbo\Stored Procedures\ps_validationCompta.sql" />
+    <Build Include="Sql PROD\FICHE_735_CORRECTION_20190302.sql" />
+    <Build Include="Sql PROD\ECHE_TALE_SOLF_AFFECT.sql" />
+    <Build Include="dbo\Tables\Reference_CV_Tri_Secteur_Chapitre.sql" />
+    <Build Include="Sql PROD\202001_Type_Doc_Talents.sql" />
+    <Build Include="dbo\Tables\Type_Talent_Document.sql" />
+    <Build Include="sql VMA\PROD_SERVEUR_VMA_Update.publish.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SchemaCompare\SqlSchema_TFS_DEV.scmp" />
+    <None Include="SchemaCompare\SqlSchema_TFS_RECETTE.scmp" />
+    <None Include="SchemaCompare\SqlSchema_TFS_PROD.scmp" />
+    <None Include="Sql PROD\FACT_CORRECTION_20180627.sql" />
+    <None Include="Sql PROD\TRI_CV.sql" />
+    <None Include="Sql PROD\ECHE_TVA.sql" />
+    <None Include="Sql PROD\CALCUL_TVA_TALEN.sql" />
+    <None Include="Sql PROD\Check_VDC_Destinations.sql" />
+  </ItemGroup>
+</Project>

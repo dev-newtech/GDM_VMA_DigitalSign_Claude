@@ -1,0 +1,73 @@
+﻿<div id="panelOeuvrePlurimedia">
+    <div class="alert alert-info" role="alert">
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    Titre Oeuvre:
+                </label>
+                <div class="col-md-7">
+                    <input id="OeuvreAutcomplete" data-role="autocomplete"
+                           data-placeholder="Choisissez une oeuvre"
+                           data-value-primitive="false"
+                           data-text-field="OEUV_TITR"
+                           data-bind="value: SelectedOeuvre,
+                           source: ListOeuvreDataSource"
+                           style="width: 100%;" />
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    Categorie Oeuvre:
+                </label>
+                <div class="col-md-7">
+                    <input name="COUT_LIBE" class="k-textbox"
+                           data-bind="value:SelectedOeuvre.CATE_OEUV_CODE"
+                           style="width:100%" disabled />
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    Réalisateur:
+                </label>
+                <div class="col-md-7">
+                    <input name="COUT_LIBE" class="k-textbox"
+                           data-bind="value:SelectedOeuvre.OEUV_REAL"
+                           style="width:100%" disabled />
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    Actuel Id Plurimédia:
+                </label>
+                <div class="col-md-7">
+                    <input name="COUT_LIBE" class="k-textbox"
+                           data-bind="value:SelectedOeuvre.Plurimedia_Id"
+                           style="width:100%" disabled />
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group">
+                <label class="control-label col-md-4">
+                    Nouveau Id Plurimédia:
+                </label>
+                <div class="col-md-7">
+                    <input name="COUT_LIBE" class="k-textbox"
+                           data-bind="value:newIdPlurimedia, enabled:isNewIdPlurEnabled"
+                           style="width:100%" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="click: close" class="k-button k-default" tabindex="1">Annuler</button>
+        <button data-bind="click: save" class="k-button k-primary" tabindex="0">Valider</button>
+    </div>
+</div>
+

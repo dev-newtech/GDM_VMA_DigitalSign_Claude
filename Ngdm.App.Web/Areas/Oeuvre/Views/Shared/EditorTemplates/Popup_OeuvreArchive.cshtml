@@ -1,0 +1,37 @@
+﻿@model Ngdm.App.ViewModels.VMDocument_Archive_Financement
+@using Ngdm.App.Enums.Constants;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-5">
+            @(Html.NeoMvcControls().NeoCombo("Choisissez le classeur", RefDataUI.GetSelectList<VMClasseur>(c => c.CLASS_TYPE == CST_Archives.STI_ARCHIVE_FINANCEMENT_CODE)
+            , m => m.DOAR_CLASS_ID, col_md: 12))
+
+            @(Html.NeoMvcControls().NeoFieldBox("Date classement", m => m.DOAR_DATE_CLASS, col_md: 12, label_col_md: 4, box_col_md: 6,
+            width: 100, unity: "%"))
+        </div>
+        <div class="col-md-6">
+            @(Html.NeoMvcControls().NeoCombo("Type de document", RefDataUI.GetSelectList<VMType_Document_Financement_Oeuvre>(), m => m.TYDF_CODE, col_md: 12
+            , dataBindAttr: " disabled:noClasseur"))
+            @(Html.NeoMvcControls().NeoCombo("Type de contrat", RefDataUI.GetSelectList<VMType_Contrat_Financement_Oeuvre>()
+            , m => m.TYCF_CODE, col_md: 12, hasActionChange: false,
+             dataBindAttr: " visible:isTypeCop"))
+        </div>
+    </div>
+    <div class="form-horizontal">
+        @(Html.NeoMvcControls().NeoFieldBox("Date du document", m => m.DOAR_DATE_DOCU,
+        col_md: 12, width: 30, label_col_md: 2, box_col_md: 8,
+        unity: "%", dataBindAttr: " disabled:noClasseur"))
+        @(Html.NeoMvcControls().NeoFieldBox("Description", m => m.DOAR_DESC, col_md: 12, width: 100,
+        label_col_md: 2, box_col_md: 9, unity: "%"
+        , dataBindAttr: " disabled:noClasseur"))
+        @(Html.NeoMvcControls().NeoEditor("Commentaire", m => m.DOAR_COMM, col_md: 12,
+        width: 100, label_col_md: 2, box_col_md: 9, unity: "%",
+        dataBindAttr: " disabled:noClasseur"))
+    </div>
+</div>

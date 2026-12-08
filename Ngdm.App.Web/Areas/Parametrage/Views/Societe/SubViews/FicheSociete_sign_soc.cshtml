@@ -1,0 +1,19 @@
+﻿@model Ngdm.App.ViewModels.VMSociete
+@using Ngdm.App.Extensions;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Core.RefData;
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-5">
+            @(Html.NeoMvcControls().NeoFieldBox("Capital", m => m.SOCI_CAPI, col_md: 12,label_col_md:3, width: 400))
+            @(Html.NeoMvcControls().NeoFieldBox("Lieu RCS", m => m.SOCI_LIEU_RCS, col_md: 12, label_col_md: 3, width: 400))
+            @(Html.NeoMvcControls().NeoFieldBox("SIREN", m => m.SOCI_SIRE, col_md: 12, label_col_md: 3, width: 400))
+        </div>
+        <div class="col-md-6">
+            @(Html.NeoMvcControls().NeoCombo("Type Société", RefDataUI.GetSelectList<VMCivilite>(), m => m.SOCI_CIVI_CODE, col_md: 12))
+            @(Html.NeoMvcControls().NeoCombo("Qualité", RefDataUI.GetSelectList<VMCivilite>(), m => m.SOCI_REPR_CIVI_CODE, col_md: 12))
+            @(Html.NeoMvcControls().NeoCombo("Représentant", RefDataUI.GetSelectList<VMRepresentant_Societe>(), m => m.SOCI_REPR, col_md: 12))
+        </div>
+    </div>
+</div>

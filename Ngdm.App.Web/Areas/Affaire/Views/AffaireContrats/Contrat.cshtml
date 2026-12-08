@@ -1,0 +1,268 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="ContratDetailView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    @*<h4 data-bind="text:formTitle"></h4>*@
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Entête du contrat</h6>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Type document</label>
+                                    <div class="col-md-6">
+                                        @*<select name="COTY_CODE" data-role="dropdownlist"
+                                                data-value-primitive="true"
+                                                required data-required-msg="Le type de contrat est obligatoire"
+                                                data-value-field="COTY_CODE" data-text-field="COTY_LIBE"
+                                                data-bind="source: typeContratListDataSource, value: COTY_CODE,enabled:IsNewContrat,events:{change:typeDocContratChanged,select:typeContratSelected}"
+                                                style="width:100%"></select>*@
+
+                                        <select id="TypeDocumentCombo" name="COTY_CODE" data-role="combobox"
+                                                data-value-primitive="true"
+                                                required data-required-msg="Le type de contrat est obligatoire"
+                                                data-value-field="COTY_CODE" data-text-field="COTY_LIBE"
+                                                data-bind="source: typeContratListDataSource, value: COTY_CODE, 
+                                                enabled:IsNewContrat,events:{change:typeDocContratChanged}"
+                                                style="width:100%"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-horizontal">
+                        <div class="col-md-8">
+                            <div class="form-group" data-bind="visible:isTypeContratResume">
+                                <label class="control-label col-md-2">Modéle </label>
+                                <div class="col-md-6" id="SelectorContainerId">
+                                    <input name="MOCO_NOM" class="k-textbox input-disabled"
+                                           data-bind="enabled: isEditable,value:MOCO_NOM" id="MOCO_NOM"
+                                           readonly="readonly" style="width:100%" />
+                                </div>
+                                <div class="col-md-1">
+                                    <button data-bind="enabled: isModeleContratEnabled ,events:{click:selectModele}"
+                                            style="width: 37px" type="button"
+                                            data-role="button" class="k-button" role="button"
+                                            tabindex="0">
+                                        ...
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group" data-bind="visible:isTypeContratResume">
+
+                                <label class="control-label col-md-2">Nom du fichier</label>
+                                <div class="col-md-6">
+                                    <input type="text" style="width:120%" class="k-textbox" disabled data-bind="value: COTR_NOM_FICH" />
+                                </div>
+
+                            </div>
+                            @*binding manquant*@
+                            <div class="form-group" data-bind="visible:isTypeContratResume">
+                                <label class="control-label col-md-2">Fichier local </label>
+                                <div class="col-md-6">
+                                    <input class="k-textbox" data-bind="value:cheminFichierLocal" disabled
+                                           style="width:100%" />
+                                </div>
+                                <div class="col-md-1">
+                                    <input name="filesContrat" id="filesContrat" type="file" />
+                                </div>
+                            </div>
+                            <div class="form-group" data-bind="visible:isTypeContratResume">
+                                <label class="control-label col-md-2">Descriptif</label>
+                                <div class="col-md-6">
+                                    <input type="text" style="width:100%" class="k-textbox"  data-bind="enabled: isEditable,value: COTR_DESC" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-2">Commentaire</label>
+                                <div class="col-md-8">
+                                    <textarea name="Texte" rows="4" class="k-textbox"
+                                              @*required validationMessage="Le commentaire est obligatoire"*@
+                                              data-bind="enabled: isEditable,value: COTR_COMM"
+                                              maxlength="500" style="width:180%" autocomplete="off"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4" data-bind="visible:isTypeContratResume">
+                            <div class="form-group">
+                                <label class="text-right col-md-5">Rédaction</label>
+                                <div class="col-md-1 text-center">
+                                    <input id="REDA_INTERNE" class="k-radio" type="radio" value="Interne"
+                                           data-bind="checked: COTR_REDA, enabled: isEditable,events:{change:redactionChanged}" />
+                                    <label class="k-radio-label" for="REDA_INTERNE"></label>
+                                </div>
+                                <label class="text-right col-md-1">Interne</label>
+                                <div class="col-md-1 text-right">
+                                    <input id="REDA_EXTERNE" class="k-radio" type="radio" value="Externe"
+                                           data-bind="checked: COTR_REDA, enabled: isEditable,events:{change:redactionChanged}" />
+                                    <label class="k-radio-label" for="REDA_EXTERNE"></label>
+                                </div>
+                                <label class="text-right col-md-1">Externe</label>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-5">Date du retour signé</label>
+                                <div class="col-md-5">
+                                    <input name="COTR_DATE_RETO" data-role="datepicker"
+                                           @*required validationMessage="La date de classement est obligatoire"*@
+                                           data-bind="value: COTR_DATE_RETO,enabled:isEditable"
+                                           style="width:90%;" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-5">Date du document</label>
+                                <div class="col-md-5">
+                                    <input name="COTR_DATE_DOCU" data-role="datepicker"
+                                           @*required validationMessage="La date du document est obligatoire"*@
+                                           data-bind="value: COTR_DATE_DOCU,enabled:isEditable"
+                                           style="width:90%;" />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-5">Statut </label>
+                                <div class="col-md-5">
+                                    <select name="STCL_CODE" data-value-primitive="true"
+                                            style="width:90%" data-role="dropdownlist"
+                                            data-value-field="STTU_CODE" data-text-field="STTU_LIBE"
+                                            data-bind="source: statutDataSource, value: STTU_CODE,enabled:isEditable"></select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-horizontal">
+                            <div class="col-md-5 col-md-offset-1" data-bind="visible:isTypeContratResume">
+                                <div class="form-group">
+                                    <div class="col-md-offset-1">
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading">
+                                                <h6 class="panel-title">Classé</h6>
+                                            </div>
+                                            <div class="panel-body">
+                                                <div class="form-horizontal">
+                                                    <div class="form-group">
+                                                        <label class="control-label col-md-2 text-right">Oui</label>
+                                                        <div class="control-label col-md-1 text-center">
+                                                            <input id="classOUI" class="k-radio" type="radio" value="true"
+                                                                   data-bind="checked: isCOTRClasser" disabled />
+                                                            <label class="k-radio-label" for="classOUI"></label>
+                                                        </div>
+
+                                                        <label class="control-label text-right col-md-2">Non</label>
+                                                        <div class="control-label col-md-1 text-center">
+                                                            <input id="classNON" class="k-radio" type="radio" value="false"
+                                                                   data-bind="checked: isCOTRClasser" disabled />
+                                                            <label class="k-radio-label" for="classNON"></label>
+                                                        </div>
+                                                        <label class="control-label col-md-2 text-right"> Le </label>
+                                                        <div class="col-md-4">
+                                                            <input name="COTR_DATE_CLAS" data-role="datepicker"
+                                                                   @*required validationMessage="La date de classement est obligatoire"*@
+                                                                   data-bind="value: COTR_DATE_CLAS" disabled
+                                                                   style="width:100%;" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                            <div class="col-md-5" data-bind="visible:isTypeContratResume">
+                                <div class="form-group">
+                                    <div class="col-md-offset-1">
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading">
+                                                <h6 class="panel-title">Numérisé</h6>
+                                            </div>
+                                            <div class="panel-body">
+                                                <div class="form-horizontal">
+                                                    <div class="form-group">
+                                                        <label class="control-label col-md-2 text-right">Oui</label>
+                                                        <div class="control-label col-md-1 text-center">
+                                                            <input id="NumeOUI" class="k-radio" type="radio" value="true"
+                                                                   data-bind="checked: isCOTRNumeriser" disabled />
+                                                            <label class="k-radio-label" for="NumeOUI"></label>
+                                                        </div>
+
+                                                        <label class="control-label text-right col-md-2">Non</label>
+                                                        <div class="control-label col-md-1 text-center">
+                                                            <input id="NumeNON" class="k-radio" type="radio" value="false"
+                                                                   data-bind="checked: isCOTRNumeriser" disabled />
+                                                            <label class="k-radio-label" for="NumeNON"></label>
+                                                        </div>
+                                                        <label class="control-label col-md-2 text-right"> Le </label>
+                                                        <div class="col-md-4">
+                                                            <input name="COTR_DATE_NUME" data-role="datepicker"
+                                                                   @*required validationMessage="La date de classement est obligatoire"*@
+                                                                   data-bind="value: COTR_DATE_NUME" disabled
+                                                                   style="width:100%;" />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+                            <!-- Champs techniques -->
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Opérateur</label>
+                                    <div class="col-md-4">
+                                        <input class="k-textbox" data-bind="value: COTR_OPER_CODE"
+                                               style="width:100%" disabled autocomplete="off"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Date création</label>
+                                    <div class="col-md-4">
+                                        <input data-role="datepicker" data-bind="value: COTR_DATE_CREA" style="width: 100%;" disabled autocomplete="off"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Date modification</label>
+                                    <div class="col-md-6">
+                                        <input data-role="datepicker" data-bind="value: COTR_DATE_MODI" style="width: 100%;" disabled autocomplete="off"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .k-upload-status, .k-upload-status-total {
+        display: none !important;
+    }
+
+    .k-clear-selected, .k-upload-selected {
+        display: none !important;
+    }
+</style>

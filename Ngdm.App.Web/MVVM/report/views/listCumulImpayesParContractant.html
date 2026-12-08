@@ -1,0 +1,146 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportListCumulImpayesParContractant">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Filtres</h5>
+        </div>
+        <div class="panel-body">
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input type="radio" name="typeDateEcheance" id="VALEUR_UNIQUE" class="k-radio" value="VALEUR_UNIQUE" data-bind="checked: typeDateEcheance" />
+                            <label class="k-radio-label" for="VALEUR_UNIQUE">Au</label>
+                            <input data-role="datepicker" data-bind="value: paramDateFinValeurUnique, disabled:isDateEcheanceInterval " />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4" style="margin-top: -15px;">
+                        <label class="control-label">Date d'écheance</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <input type="radio" name="typeDateEcheance" id="INTERVAL" class="k-radio" value="INTERVAL" data-bind="checked: typeDateEcheance" />
+                            <label class="k-radio-label" for="INTERVAL">Du</label>
+                            <input data-role="datepicker" data-bind="value: paramDateDebutInterval, enabled:isDateEcheanceInterval" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramDateFinInterval, enabled:isDateEcheanceInterval" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Contractant</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label" style="margin-left: 18px;">Du</label>
+                            <input type="text" name="ContractantDebut" class="k-textbox" data-bind="value: paramContractantDebut" style="margin-left: -5px;" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Au </label>
+                            <input type="text" name="ContractantFin" class="k-textbox" data-bind="value: paramContractantFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Tri</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="CONTRACTANT_ALPHA" class="k-radio" value="CONTRACTANT_ALPHA" data-bind="checked: paramTri" checked />
+                            <label class="k-radio-label" for="CONTRACTANT_ALPHA">1 - Contractant alpha ( de A à Z )</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="CROISSANT_SUR_REMUNERATION_TALENT" class="k-radio" value="CROISSANT_SUR_REMUNERATION_TALENT" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="CROISSANT_SUR_REMUNERATION_TALENT">2 - Croissant sur rémunération Talent</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="DECROISSANT_SUR_REMUNERATION_TALENT" class="k-radio" value="DECROISSANT_SUR_REMUNERATION_TALENT" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="DECROISSANT_SUR_REMUNERATION_TALENT">3 - Décroissant sur rémunération Talent</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="CROISSANT_SUR_COMMISSION" class="k-radio" value="CROISSANT_SUR_COMMISSION" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="CROISSANT_SUR_COMMISSION">4 - Croissant sur commissions</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="DECROISSANT_SUR_COMMISSION" class="k-radio" value="DECROISSANT_SUR_COMMISSION" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="DECROISSANT_SUR_COMMISSION">5 - Décroissant sur commissions</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-7 col-md-offset-3">
+                        <div class="form-group">
+                            <input type="radio" name="paramTri" id="NUMERO_DE_COMPTE_CONTRACTANT" class="k-radio" value="NUMERO_DE_COMPTE_CONTRACTANT" data-bind="checked: paramTri" />
+                            <label class="k-radio-label" for="NUMERO_DE_COMPTE_CONTRACTANT">6 - Numéro de compte contractant</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:30%" onclick="bindReportListCumulImpayesParContractantViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReportCrystal}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+</div>

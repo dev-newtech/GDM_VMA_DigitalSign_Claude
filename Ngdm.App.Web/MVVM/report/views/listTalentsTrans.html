@@ -1,0 +1,57 @@
+﻿
+<div class="k-content" id="panelReportLisTalentsTrans">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <div class="col-md-6">
+                    <div class="col-md-5" style="padding-left:0px;">
+                        <label class="control-label">Période</label>
+                    </div>
+                    <div class="col-md-6">
+                        <input id="paramDateDebut" data-role="datepicker" data-bind="value: paramDateDebut" />
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">Au</label>
+                        <div class="col-md-6">
+                            <input data-role="datepicker" data-bind="value: paramDateFin" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="col-md-5" style="padding-left:0px;">
+                        <label class="control-label">Société d'origine</label>
+                    </div>
+                    <div class="col-md-6">
+                        <select data-role="dropdownlist" data-option-label="Toutes"
+                                data-value-field="SOCI_CODE" data-text-field="SOCI_CODE"
+                                data-bind="source: societeListDataSource, value: selectedSociOrigine"></select>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="form-group">
+                        <div class="col-md-1" style="padding-left:40px;padding-right:10px;">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="mandatCHB" name="mandatCHB"
+                                   data-bind="checked: paramAvecMandat"
+                                   type="checkbox" value="true">
+                            <label class="k-checkbox-label" for="mandatCHB"></label>
+                            <input name="mandatCHB" type="hidden" value="false">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="control-label">Avec mandat</label>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="0">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="1">Annuler</button>
+    </div>
+</div>
+

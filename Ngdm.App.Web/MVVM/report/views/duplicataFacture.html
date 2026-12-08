@@ -1,0 +1,122 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportDuplicataFacture">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Duplicata Facture</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-6">
+                        <input type="radio"
+                               name="paramtypeFacture"
+                               id="TAL"
+                               class="k-radio"
+                               value="TAL"
+                               data-bind="checked: paramtypeFacture, events: { change: numeroOrTypeFactureChanged} " />
+                        <label class="k-radio-label" for="TAL">Facture Talent</label>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <input type="radio"
+                                   name="paramtypeFacture"
+                                   id="COM"
+                                   class="k-radio"
+                                   value="COM"
+                                   data-bind="checked: paramtypeFacture, events: { change: numeroOrTypeFactureChanged} " />
+                            <label class="k-radio-label" for="COM">Facture Commission</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">N° Facture</label>
+                        <div class="col-md-6">
+                            <input data-role="numerictextbox"
+                                   data-min="0"
+                                   data-format="#"
+                                   data-decimals="0"
+                                   name="Num_Facture"
+                                   data-bind="value: paramNumFacture, events: { change: numeroOrTypeFactureChanged}"
+                                   validationMessage="Numero de facture non valide"
+                                   required
+                                   style="width:100%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Talent</label>
+                        <div class="col-md-6">
+                            <input type="text"
+                                   name="Talent"
+                                   id="TALENT_FULL_NAME"
+                                   class="k-textbox input-disabled"
+                                   data-bind="value: paramTaleFullName" readonly="readonly" 
+                                   style="width:100%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Contractant</label>
+                        <div class="col-md-6">
+                            <input type="text"
+                                   name="Contractant"
+                                   id="CONTRACTANT_NOM"
+                                   class="k-textbox input-disabled"
+                                   data-bind="value: paramContractantFullName" readonly="readonly" 
+                                   style="width:100%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label" style="margin-bottom:8px;">Commentaire</label>
+                        </div>
+                    </div>
+                    <div class="col-md-2 checkbox-inline" data-bind="visible: isAvecLogoVisible">
+                        <div class="form-group">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="paramAvecLogo" name="paramAvecLogo"
+                                   data-bind="checked: paramAvecLogo"
+                                   type="checkbox">
+                            <label class="k-checkbox-label" for="paramAvecLogo">Avec Logo</label>
+                            <input name="paramAvecLogo" type="hidden">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <textarea name="Commentaire"
+                                  class="k-textbox input-disabled"
+                                  data-bind="value: paramCommentaire"
+                                  readonly="readonly"
+                                  style="width:95%; height:50px;" maxlength="5000" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="events:{click: processReportCrystal}" class="k-button k-primary" tabindex="1" style="width:40%">Duplicata</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:40%">Fermer</button>
+    </div>
+</div>

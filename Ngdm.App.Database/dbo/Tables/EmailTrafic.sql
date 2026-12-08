@@ -1,0 +1,25 @@
+﻿CREATE TABLE [dbo].[EmailTrafic] (
+    [mailId]                   INT            IDENTITY (1, 1) NOT NULL,
+    [mailDate]                 DATETIME       DEFAULT (getdate()) NOT NULL,
+    [mailTo]                   VARCHAR (1024) NOT NULL,
+    [mailServer]               VARCHAR (50)   NOT NULL,
+    [mailTcpPort]              INT            NOT NULL,
+    [mailUseSsl]               BIT            DEFAULT ((0)) NOT NULL,
+    [mailGdmWebHost]           VARCHAR (50)   NOT NULL,
+    [mailFromAddress]          VARCHAR (1024) NOT NULL,
+    [mailFromDisplayName]      VARCHAR (1024) NOT NULL,
+    [mailCc]                   VARCHAR (1024) NOT NULL,
+    [mailBcc]                  VARCHAR (1024) NOT NULL,
+    [mailSubject]              VARCHAR (1024) NOT NULL,
+    [mailSubjectEncoding]      VARCHAR (250)  NOT NULL,
+    [mailBody]                 VARCHAR (1024) NOT NULL,
+    [mailBodyEncoding]         VARCHAR (250)  NOT NULL,
+    [mailBodyTransferEncoding] VARCHAR (250)  NOT NULL,
+    [mailAttachments]          VARCHAR (1024) NOT NULL,
+    [mailSuccess]              BIT            DEFAULT ((0)) NOT NULL,
+    [mailCanceled]             BIT            DEFAULT ((0)) NOT NULL,
+    [mailSmtpError]            VARCHAR (MAX)  NULL,
+    [mailDotNetException]      VARCHAR (MAX)  NULL,
+    PRIMARY KEY CLUSTERED ([mailId] ASC)
+);
+

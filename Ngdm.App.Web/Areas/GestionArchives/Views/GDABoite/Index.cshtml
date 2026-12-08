@@ -1,0 +1,27 @@
+﻿@using Ngdm.App.Core.Navigation;
+
+@{
+    Layout = "~/Views/Shared/TabAreas.cshtml";
+}
+
+@section  sidebarMenus{
+    <ul area="GestionArchives_Boite">
+        <li><a href="#TabGDABoiteList"><i class="fa fa-list"></i><span class="menu-text">Liste</span></a></li>
+        <li><a href="#TabGDABoiteMandat"><i class="fa fa-newspaper-o"></i><span class="menu-text">Boîte Mandat</span></a></li>
+    </ul>
+
+}
+
+@section  mainContent {
+    <div class="tab-content" id="TabGDABoiteList">
+        <div class="col-md-12" id="boiteList">
+            @{
+                Html.RenderAction("List", "GDABoite");
+            }
+        </div>
+    </div>
+    <div class="tab-content" id="TabGDABoiteMandat">
+        <div class="col-md-12" id="boiteMandatList">
+        </div>
+    </div>
+}

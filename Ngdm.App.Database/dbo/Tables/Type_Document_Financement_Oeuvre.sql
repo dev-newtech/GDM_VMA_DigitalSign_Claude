@@ -1,0 +1,10 @@
+﻿CREATE TABLE [dbo].[Type_Document_Financement_Oeuvre] (
+    [TYDF_CODE]      VARCHAR (3)  NOT NULL,
+    [TYDF_LIBE]      VARCHAR (50) NULL,
+    [TYDF_DATE_CREA] DATETIME     NULL,
+    [TYDF_DATE_MODI] DATETIME     NULL,
+    [TYDF_OPER_CODE] VARCHAR (3)  NULL,
+    [TYDF_TS]        ROWVERSION   NULL,
+    CONSTRAINT [PK_Type_Document_Financement_Oeuvre] PRIMARY KEY CLUSTERED ([TYDF_CODE] ASC) WITH (FILLFACTOR = 90)
+);
+

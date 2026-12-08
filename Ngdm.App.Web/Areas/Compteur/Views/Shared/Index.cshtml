@@ -1,0 +1,76 @@
+﻿@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Kendo.Mvc.UI;
+@{
+    Layout = "~/Views/Shared/TabAreas.cshtml";
+    // Bouton « Intégrer tout » de la liste Diff. TV réservé à l'opérateur hyperviseur (contrôlé aussi côté serveur)
+    var principalCompteur = User as Ngdm.App.Core.Security.NeoPrincipal;
+    bool estHyperviseur = principalCompteur != null && principalCompteur.User != null && principalCompteur.User.IsHyperviseur;
+}
+
+@section  sidebarMenus{
+    <ul area="Compteur">
+        <li><a href="#TabCompteurListe"><i class="fa fa-list"></i><span class="menu-text">Liste</span></a></li>
+        <li><a href="#TabCompteurClauses"><i class="fa fa-percent"></i><span class="menu-text">Clauses %</span></a></li>
+        @* Diff. TV : liste des diffusions du jour (table DIFFUSION_TV) au lieu du popup de choix de date *@
+        <li><a href="#TabCompteurDiffTV"><i class="fa fa-film"></i><span class="menu-text">Diff. TV</span></a></li>
+        @* Relance du batch Diffusions TV dans la table temporaire DIFFUSION_TV_TEMP (visible par tous) *@
+        <li><a href="#TabCompteurDiffTVRelance"><i class="fa fa-refresh"></i><span class="menu-text">Relance diff. TV</span></a></li>
+    </ul>
+}
+@section  mainContent {
+    <div class="tab-content" id="TabCompteurListe">
+        <div class="col-md-12" id="compteurList">
+            @{
+                Html.RenderAction("List", "Compteur", new
+                {
+                    Area = "Compteur",
+                    listMode = EnumListMode.ListCompteur
+                });
+            }
+        </div>
+        <div class="col-md-12 collapse" id="compteurDetailList">
+            @{
+                Html.RenderAction("List", "CompteurDetail", new
+                {
+                    Area = "Compteur",
+                    listMode = EnumListMode.ListCompteurDetail
+                });
+            }
+        </div>
+        <div class="col-md-12 collapse" id="compteurComptes">
+            @{
+                Html.RenderAction("List", "Comptage", new
+                {
+                    Area = "Compteur"
+                });
+            }
+        </div>
+    </div>
+
+    <div class="tab-content" id="TabCompteurClauses">
+        <div class="col-md-12" id="clauseCompteurList">
+        </div>
+    </div>
+
+    <div class="tab-content" id="TabCompteurDiffTV">
+        @* Bouton « Intégrer tout » (intégration de l'historique) de la liste Diff. TV : hyperviseur seulement *@
+        <script>var dtvHyperviseur = @(estHyperviseur ? "true" : "false");</script>
+        @Html.Partial("_DiffusionTvList")
+    </div>
+
+    <div class="tab-content" id="TabCompteurDiffTVRelance">
+        @Html.Partial("_DiffusionTvRelance")
+    </div>
+
+}
+
+
+
+
+
+

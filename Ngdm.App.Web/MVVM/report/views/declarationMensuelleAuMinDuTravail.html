@@ -1,0 +1,59 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportDeclarationMensuelleAuMinDuTravail">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Sélection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="control-label">Mois voulu</label>
+                            <input data-role="numerictextbox" data-value-update="keyup" data-bind="value: paramMois" max="12" min="1" data-format="#" style="width:30%">
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group">
+                            <label class="control-label">Année voulue</label>
+                            <input data-role="numerictextbox" data-value-update="keyup" data-bind="value: paramAnnee" data-format="#"  style="width:40%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group checkbox-inline">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="paramEditionOfficielle" name="paramEditionOfficielle"
+                               data-bind="checked: paramEditionOfficielle"
+                               type="checkbox">
+                        <label class="k-checkbox-label" for="paramEditionOfficielle">édition officielle</label>
+                        <input name="paramEditionOfficielle" type="hidden">
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group checkbox-inline">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="paramAvecEtatDeRecup" name="paramAvecEtatDeRecup"
+                               data-bind="checked: paramAvecEtatDeRecup"
+                               type="checkbox">
+                        <label class="k-checkbox-label" for="paramAvecEtatDeRecup">avec l'état de récapitulation par catégories professionnelles</label>
+                        <input name="paramAvecEtatDeRecup" type="hidden">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button" tabindex="0" style="width:30%" onclick="bindReportDeclarationMensuelleAuMinDuTravailViewModel();">Défaut</button>
+        <button data-bind="events:{click: displayReportCrystal}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+</div>

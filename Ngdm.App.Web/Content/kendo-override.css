@@ -1,0 +1,404 @@
+﻿/*ellipsis text instead of wrapping inside grid cell*/
+.k-grid td {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+/*fnSetTooltipOnEllepsis */
+[role="tooltip"] {
+    visibility: hidden;
+}
+
+/*  couleur de fond des lignes grid kendo en hover (survol de souris)  
+    eviter le bleu foncé #3379b5 par défaut de Kendo  car 
+    sur les row des subgrid editable inline le texte "Mettre à jour / Annuler" est 
+    trés peu lisible (vert sur bleu foncé)
+*/
+.k-grid td.k-state-selected:hover, .k-grid tr.k-state-selected:hover td {
+    background-color: #89b4d8;
+}
+
+/*disable Window scrollbars with CSS*/
+.k-window div.k-window-content {
+    overflow: hidden;
+}
+
+/* la largeur par défaut de la popup edit est 400px, on veut plus d'espace */
+.k-edit-form-container {
+    width: 100% !important;
+}
+
+/* SUR LES FORMULAIRES  : Override des span de validation message, on ne les affiche plus
+    car on utilise le div noty en haut de l'écran  partout dans l'application
+     */
+span.k-widget.k-tooltip.k-tooltip-validation.k-invalid-msg.field-validation-error {
+    display: none !important;
+}
+
+/* SUR LES POPUP  : Override des span de validation message, on ne les affiche plus
+    car on utilise le div noty en haut de l'écran  partout dans l'application
+     */
+div.k-widget.k-tooltip.k-tooltip-validation.k-invalid-msg.field-validation-error {
+    display: none !important;
+}
+
+
+/* Override text des input de siaie : Noir au lieu de blanc */
+.k-input, input.k-textbox, textarea.k-textbox, input.k-textbox:hover, textarea.k-textbox:hover, .k-textbox > input, .k-multiselect-wrap {
+    color: #000 !important;
+}
+
+
+.k-textbox > input, .k-autocomplete .k-input, .k-picker-wrap .k-input, .k-numeric-wrap .k-input, .k-combobox .k-dropdown-wrap .k-input, .k-selectbox .k-input {
+    height: 27px !important;
+}
+
+
+/* override de la largeur des boutons de colonens d'actions Edit et Delete */
+.k-grid tbody .k-button, .k-ie8 .k-grid tbody button.k-button {
+    min-width: 44px !important;
+}
+
+/* Override bordure des input de saisie */
+.k-textbox, .k-autocomplete, .k-dropdown-wrap, .k-picker-wrap, .k-numeric-wrap {
+    /*border: 1.2px solid #5C5C5C !important;*/
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+/*
+-moz-box-shadow: 0 2px 4px #bbb inset !important;
+    -webkit-box-shadow: 0 2px 4px #BBB inset !important;
+    box-shadow: 0 2px 4px #BBB inset !important;
+    -moz-border-radius: 3px !important;
+    -webkit-border-radius: 3px !important;
+    border-radius: 3px !important;*/
+/* Réduire haueur de  l'entonnoir du filtre de colonne de grid  */
+span.k-filtercell span.k-dropdown-wrap {
+    height: 22px !important;
+    width: 80% !important;
+}
+/* Réduire haueur de  l'entonnoir du filtre texte de colonne dands l'entête de la grid kendo  */
+tr.k-filter-row span.k-filtercell .k-dropdown-wrap .k-select {
+    line-height: 1em !important;
+    min-height: 1em !important;
+}
+/* Réduire haueur de  l'icone calandar du filtre par date de colonne dans l'entête de la grid kendo  */
+tr.k-filter-row span.k-filtercell .k-picker-wrap .k-select {
+    line-height: 1em !important;
+    min-height: 1em !important;
+}
+
+/* Réduire haueur de  l'icone supressiond de filtre  de colonne dans l'entête de la grid kendo  */
+tr.k-filter-row span.k-filtercell .k-button {
+    line-height: 1em !important;
+    min-height: 1em !important;
+}
+
+tr.k-filter-row span.k-filtercell .k-filter {
+    background-position: -32px -78px !important;
+}
+
+tr.k-filter-row span.k-filtercell .k-i-calendar {
+    background-position: -32px -174px !important;
+}
+
+div#editList div.k-grid-content {
+    height: 660px !important;
+}
+
+.k-grid td {
+    line-height: 1.2em !important; /* Réduire hauteur des lignes dans les listes*/
+}
+
+.k-grid tbody td > .k-grid-delete {
+    line-height: 0.7em !important; /* Réduire hauteur du boouton delete dans les listes*/
+}
+
+.k-grid tbody td > .k-grid-edit {
+    line-height: 0.7em !important; /* Réduire hauteur du boouton modifier dans les listes*/
+}
+
+/* Cacher la combobox de sélection des opérateurs sur le menu filtre de colonne de grid
+    car on aplique par défault le seul filtre "commence par".
+*/
+.k-filter-help-text + .k-dropdown {
+    display: none !important;
+}
+
+form[title='Titre Compteur :'] .k-filter-help-text + .k-dropdown {
+    display: block !important;
+}
+form[title='Libellé Affaire :'] .k-filter-help-text + .k-dropdown {
+    display: block !important;
+}
+form[title='Talent :'] .k-filter-help-text + .k-dropdown {
+    display: block !important;
+}
+form[title='Titre :'] .k-filter-help-text + .k-dropdown {
+    display: block !important;
+}
+
+
+tr.k-filter-row span.k-filtercell span.k-autocomplete input.k-input,
+tr.k-filter-row span.k-filtercell span.k-picker-wrap input.k-input
+/* Réduire hauteur du texte filtre de colonne dans les listes*/ {
+    height: 20px !important;
+    padding: 0 !important;
+}
+
+tr.k-filter-row span.k-filtercell .k-picker-wrap {
+    height: 22px !important;
+}
+
+tr.k-state-selected > td {
+     background-color:sandybrown !important;
+    
+   /* background-color: #CDCDCD;*/
+    /*font-weight:bold !important;*/
+    /*color: #000 !important;*/
+}
+
+
+.k-grid tbody tr:hover {
+    background: #E2E2E2;
+}
+
+td[role='gridcell'] {
+    color: #000 !important;
+}
+
+th.k-header {
+    font-weight: bold !important;
+    /*color: #000 !important;*/
+}
+
+/* Centrer Vert. label des radio Kend*/
+.k-radio-label {
+    padding-top: 2px !important;
+}
+
+
+/*  Style des boutons edit / delete dans les grid (uniquement sur les lignes et pas le header 
+    pour ne pas avoi des data rows avec une grande hauteur 
+*/
+div.k-widget.k-grid.k-editable tbody .k-button.k-state-active:hover,
+div.k-widget.k-grid.k-editable tbody .k-button:active:hover {
+    /* color: #333; 
+    border-color: transparent;
+    background-color: transparent;
+    padding: 0;
+        */
+}
+
+
+div.k-widget.k-grid.k-editable tbody .k-button,
+div.k-widget.k-grid.k-editable tbody .k-button.k-state-focused,
+div.k-widget.k-grid.k-editable tbody .k-button:focus,
+div.k-widget.k-grid.k-editable tbody .k-button.k-state-focused,
+div.k-widget.k-grid.k-editable tbody .k-button:focus:active:not(.k-state-disabled):not([disabled]),
+div.k-widget.k-grid.k-editable tbody .k-button:focus:not(.k-state-disabled):not([disabled]),
+div.k-widget.k-grid.k-editable tbody .k-state-focused {
+    border-style: none;
+    border-width: 0px;
+    border-color: transparent;
+    -webkit-appearance: none;
+    background-color: transparent;
+    padding: 0;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+}
+
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-edit.k-state-focused > span.k-icon,
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-edit:hover:active:not(.k-state-disabled):not([disabled]) > span.k-icon,
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-edit:hover:not(.k-state-disabled):not([disabled]) > span.k-icon,
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-edit.k-state-focused > span.k-icon {
+        color: green;
+    }
+
+    /* couleur commande column delete kendo Sttandard dan sles grid popup et editable */
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-delete.k-state-focused > span.k-icon,
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-delete:hover:active:not(.k-state-disabled):not([disabled]) > span.k-icon,
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-delete:hover:not(.k-state-disabled):not([disabled]) > span.k-icon,
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-delete.k-state-focused > span.k-icon {
+        color: red;
+    }
+
+    /* couleur commande column delete kendo DeleteCustom dans les grid popup et editable 
+    Exemple : Dans la grid Planning
+*/
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-DeleteCustom.k-state-focused > span.k-icon,
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-DeleteCustom:hover:active:not(.k-state-disabled):not([disabled]) > span.k-icon,
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-DeleteCustom:hover:not(.k-state-disabled):not([disabled]) > span.k-icon,
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-DeleteCustom.k-state-focused > span.k-icon {
+        color: red;
+    }
+
+
+    /* Dans les grid popup et editable, changer l'icône par défaut de la
+    commande  columns.Command(command => command.Edit() */
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-edit span.k-i-edit:before {
+        content: "\e10b";
+    }
+
+    /* Dans les grid popup et editable, changer l'icône par défaut de la
+    commande  columns.Command(command => command.Destroy() */
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-delete span.k-i-close:before,
+    div.k-widget.k-grid.k-editable tbody .k-button.k-grid-DeleteCustom span.k-i-close:before {
+        /*content: "\e11b";*/ /* Ne plus mettre la croix X*/
+        content: "\e10c;"; /* mais l'icône fa-trash  */
+    }
+
+/* Dans les grid editable, le text Mettre à jour en vert */
+div.k-widget.k-grid.k-editable tbody a.k-button.k-button-icontext.k-primary.k-grid-update,
+div.k-widget.k-grid.k-editable tbody a.k-button.k-button-icontext.k-primary.k-grid-update > span.k-icon.k-i-check {
+    color: green;
+}
+
+/* Dans les grid editable, le text annuler à jour en rouge */
+div.k-widget.k-grid.k-editable tbody a.k-button.k-button-icontext.k-grid-cancel,
+div.k-widget.k-grid.k-editable tbody a.k-button.k-button-icontext.k-grid-cancel > span.k-icon.k-i-cancel {
+    color: red;
+}
+
+/* colonne des id (1ère de la liste) */
+div.k-grid-content tbody tr td span.label {
+    padding: .2em .8em .2em;
+    font-size: 90%;
+    font-weight: bold;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-radius: .25em;
+}
+
+div.k-grid-content tbody tr td span.badge {
+    font-size: 90%;
+}
+
+#divKendoWindow li, #divDialog li {
+    /*padding-bottom: 1em;*/
+    list-style: none;
+}
+
+.btn-menu-container li {
+    /*padding-bottom: 1em;*/
+    list-style: none;
+}
+
+/* gérer les styles de layout normal et stretched des boutons d'actions dans les fenêtres popup
+    affichées dans le container divKendoWindow */
+
+#divKendoWindow .k-window-buttongroup.k-window-button-layout-stretched {
+    margin-top: 10px;
+    width: 100%;
+    text-align: center;
+}
+
+    #divKendoWindow .k-window-buttongroup.k-window-button-layout-stretched .k-button {
+        display: inline-block;
+        width: 40%;
+        padding: .75em 0 .75em 0;
+        border-radius: 4px;
+        border-width: 1px 1px 1px 1px;
+    }
+
+    #divKendoWindow .k-window-buttongroup.k-window-button-layout-stretched .k-button {
+        margin-left: .5em;
+    }
+
+#divKendoWindow .k-window-buttongroup.k-window-button-layout-normal {
+    width: auto;
+    margin: 0;
+    padding: 1em;
+    text-align: right;
+}
+
+    #divKendoWindow .k-window-buttongroup.k-window-button-layout-normal .k-button {
+        margin-left: .5em;
+    }
+
+        #divKendoWindow .k-window-buttongroup.k-window-button-layout-normal .k-button:first-child {
+            margin-left: 0;
+        }
+
+        #divKendoWindow .k-window-buttongroup.k-window-button-layout-normal .k-button:first-child {
+            margin-right: 0;
+        }
+
+/* Centrer les entêtes de colonnes dans les Grid */
+.k-grid-header th.k-header > .k-link {
+    text-align: center;
+}
+
+/* Metre en bleu le filtre sur les colonnes s'il est appliqué  
+    c'est pus lisible que le gris clair (par défaut de kendo) 
+*/
+.k-grid-filter.k-state-active {
+    background-color: #5d9cec;
+}
+
+    .k-grid-filter.k-state-active .k-icon {
+        color: #FFF;
+    }
+/* lasse signed number pour pouvoir saisir un "+" dans la zone numérique */
+
+.k-signed-number {
+    border-radius: 4px;
+    height: 27px !important;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.075);
+    padding: .167em 0;
+    margin: 0;
+    text-indent: .8em;
+    border: 0;
+    line-height: 1.94em;
+    vertical-align: top;
+    width: 100%;
+    font-size: 100%;
+    -webkit-appearance: none;
+    color: #000 !important;
+    background-color: #fff;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+    box-sizing: content-box;
+    border-width: 1px;
+    border-style: solid;
+    /*padding: 0 1.9em 0 0;*/
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+    white-space: nowrap;
+    border-color: #ccc;
+}
+
+
+/*  control upload START */
+
+html .k-upload {
+    position: relative;
+    width: 38px;
+    
+    margin-left: 5px;
+    background-color : #76abd9;
+    
+}
+
+.k-upload .k-upload-button {
+    min-width: 38px !important;
+    background-color : transparent;
+    color : #FFF !important;
+    border : 0;
+}
+
+.k-upload .k-upload-button:hover {
+    background-color : #76abd9  !important;
+}
+
+.k-upload-status, .k-upload-status-total {
+    display: none !important;
+    
+}
+
+.k-clear-selected, .k-upload-selected {
+    display: none !important;
+}
+
+/*  control upload END  */

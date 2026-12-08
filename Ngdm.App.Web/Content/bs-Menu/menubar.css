@@ -1,0 +1,119 @@
+﻿
+/* Style de menu bootsrap noir (fonctionnalités annexes ) */
+/* personaliser la navbar de type inverse de bootstrap   */
+
+#menu-bar .navbar {
+    min-height:24px !important;
+    margin-bottom: 0px !important;
+    border: 1px solid transparent;
+}
+#menu-bar .navbar-nav > li > a, .navbar-brand {
+    padding-top:4px !important; 
+    padding-bottom:0 !important;
+    height: 24px;
+}
+
+#menu-bar .navbar-collapse, #menu-bar .container-fluid{
+    padding-right: 0px !important;
+    padding-left: 0px !important;
+}
+
+#secondary-bar .navbar-brand > i  {
+    font-size: 18px;
+}
+#secondary-bar .navbar-brand > span  {
+    font-size: 12px;
+    vertical-align:top;
+}
+
+#menu-bar .dropdown-submenu {
+  position: relative;
+}
+#menu-bar .dropdown-submenu > .dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+}
+#menu-bar .dropdown-submenu:hover > .dropdown-menu {
+  display: block;
+}
+#menu-bar .dropdown-submenu:hover > a:after {
+  border-left-color: #fff;
+}
+#menu-bar .dropdown-submenu.pull-left {
+  float: none;
+}
+#menu-bar .dropdown-submenu.pull-left > .dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+}
+
+
+#menu-bar .dropdown-menu .divider {
+    height: 1px;
+    margin: 2px 0;
+    overflow: hidden;
+    background-color: #e5e5e5;
+}
+
+
+#menu-bar .dropdown-menu {
+    min-width: 100px;
+    padding: 5px 0;
+    margin: 2px 0 0;
+    font-size: 12px;
+    background-color: #222;
+}
+    #menu-bar .dropdown-menu > li > a {
+        display: block;
+        padding: 3px 20px;
+        clear: both;
+        font-weight: normal;
+        line-height: 1.42857143;
+        color: #FFF;
+        white-space: nowrap;
+    }
+
+    /* reduire l'espacement entre les menus si c'est des menus de niveau 2, car sinon on n'a pas d'espace*/
+    #menu-bar .dropdown-submenu > .dropdown-menu > li > a {
+        display: block;
+        padding: 2px 20px;
+        clear: both;
+        font-weight: normal;
+        line-height: 1;
+        color: #FFF;
+        white-space: nowrap;
+    }
+
+  #menu-bar   .dropdown-menu > li > a:hover,
+  #menu-bar .dropdown-menu > li > a:focus {
+  color: #FFF;
+  text-decoration: none;
+  background-color: #8d8d90;
+}
+
+
+#menu-bar li.navbar-menu {
+  text-decoration: none;
+  padding: 4px 0px 0px 4px !important;
+}
+
+#menu-bar li.navbar-menu > a#navbar-menu-link {
+  padding-top: 1px !important;
+ padding-bottom: 3px !important;
+  color: #FFF;
+  text-decoration: none;
+  /*font-weight:bold;*/
+  text-align:center;
+  height:15px;
+  width:40px;
+}
+    
+#menu-bar li.navbar-menu > a#navbar-menu-link:hover {
+  color: #000;
+  background-color: #e5e5e5;
+}
+
+
+    

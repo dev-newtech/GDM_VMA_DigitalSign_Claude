@@ -1,0 +1,148 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportAffaTermineNonValide">
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Sélection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+
+
+
+                <div class="form-group">
+                    <div class="col-md-2">
+                        <label class="control-label">Période</label>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="control-label">Du</label>
+                        <input data-role="datepicker" data-bind="value: paramDateDebut" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="control-label">Au</label>
+                        <input data-role="datepicker" data-bind="value: paramDateFin" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="sansEch" name="sansEch"
+                               data-bind="checked: paramSansEch,disabled:isAucuneEchDisabled"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="sansEch">Sans aucune échéance</label>
+                        <input name="sansEch" type="hidden" value="false">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-4" style="width:200px;padding-top:8px;">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="sansEchDepuis" name="sansEchDepuis"
+                               data-bind="checked: paramSansEchDepuis,disabled:isSansEchDepuisDisabled"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="sansEchDepuis">Sans échéance depuis le</label>
+                        <input name="sansEchDepuis" type="hidden" value="false">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" data-role="datepicker" data-bind="value:paramDateSansEchDepuis,enabled:paramSansEchDepuis" data-parse-formats="dd/MM/yyyy" />
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-4" style="width:200px;padding-top:8px;">
+
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="sansSaisieOp" name="sansSaisieOp"
+                               data-bind="checked: paramSansSaisieOp,disabled:paramAffaTaleDecede"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="sansSaisieOp">Sans saisie opérateur depuis le</label>
+                        <input name="sansSaisieOp" type="hidden" value="false">
+                    </div>
+                    <div class="col-md-3">
+                        <input data-role="datepicker" data-bind="value: paramDateSansSaisieOpDepuis,enabled:paramSansSaisieOp" />
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top:10px;">
+                    <div class="col-md-12">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="taleDecede" name="taleDecede"
+                               data-bind="checked: paramAffaTaleDecede,disabled:isTalDcdDisabled,events:{click:changed}"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="taleDecede">Affaires concernants un talent décédé</label>
+                        <input name="taleDecede" type="hidden" value="false">
+                    </div>
+
+                    <div class="col-md-6 col-md-offset-1">
+                        <input type="radio" name="AffaTous" id="AffaTous" class="k-radio" value="AffaTous" data-bind="checked: paramAffaCriteria,enabled:paramAffaTaleDecede" />
+                        <label class="k-radio-label" for="AffaTous">Toutes les affaires</label>
+                    </div>
+                    <div class="col-md-6 col-md-offset-1">
+                        <input type="radio" name="AffaSansEch" id="AffaSansEch" class="k-radio" value="AffaSansEch" data-bind="checked: paramAffaCriteria,enabled:paramAffaTaleDecede" />
+                        <label class="k-radio-label" for="AffaSansEch">Affaires sans échéances</label>
+                    </div>
+                    <div class="col-md-6 col-md-offset-1">
+                        <input type="radio" name="AffaEchNonFact" id="AffaEchNonFact" class="k-radio" value="AffaEchNonFact" data-bind="checked: paramAffaCriteria,enabled:paramAffaTaleDecede" />
+                        <label class="k-radio-label" for="AffaEchNonFact">Affaires avec échéances non facturées</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Options</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="form-group">
+                    <div class="col-md-7">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="triAgent" name="triAgent"
+                               data-bind="checked: paramTriAgent,disabled:paramAffaTaleDecede"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="triAgent">Tri majeur sur l'agent</label>
+                        <input name="triAgent" type="hidden" value="false">
+                    </div>
+                    <div class="col-md-7">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="triComptable" name="triComptable"
+                               data-bind="checked: paramTriComptable,disabled:paramAffaTaleDecede"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="triComptable">Tri majeur sur le comptable</label>
+                        <input name="triComptable" type="hidden" value="false">
+                    </div>
+                    <div class="col-md-7">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="triTalentDecede" name="triTalentDecede"
+                               data-bind="checked: paramTriTalentDecede,enabled:paramAffaTaleDecede"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="triTalentDecede">Tri majeur sur le talent décédé</label>
+                        <input name="triTalentDecede" type="hidden" value="false">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button k-default" tabindex="0" style="width:30%" onclick="bindReportAffaTermineNonValideViewModel();">Défaut</button>
+        <button data-bind="events:{click: processReport}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+
+    </div>
+</div>
+

@@ -1,0 +1,175 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="AffectationMultipleDetail">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <h4 data-bind="text:formTitle"></h4>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="events: { click: beforeSave }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="col-md-12">
+                <div class="form-horizontal">
+                    <div class="col-md-7">
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Type d'affectation</label>
+                            <div class="col-md-5">
+                                <select name="ENCA_TYPE" data-role="dropdownlist" data-option-label="..."
+                                         required data-required-msg="Le Type d'affectation est obligatoire"
+                                        data-value-primitive="true"
+                                        data-value-field="ItemCode" data-text-field="ItemLabel"
+                                        data-bind="source: affectationTypeListDataSource, value: ENCA_TYPE ,enabled: typeAffectaEnabled"></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-horizontal">
+                    <div class="col-md-7">
+                        <div class="form-group">
+                            <div class="col-md-3 control-label">
+                                <label>Mode de Selection</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-7">
+                    <div class="form-horizontal">
+                        <div class="col-md-7 col-md-offset-2">
+                            <div class="form-group">
+                                <div class="col-md-7">
+                                    <input type="radio" id="NumFact" class="k-radio" value="fact" data-bind="checked: modeSelection,enabled: radioModeSelectionEnabled" />
+                                    <label class="k-radio-label" for="NumFact">Par numéro de facture</label>
+                                    @*<label>Par numéro de facture</label>*@
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="col-md-7" id="SelectorContainerId">
+                                        <input class="k-textbox"
+                                               data-bind="value:FACT_NUME,enabled: numFactEnabled" id="FACT_NUME"
+                                               style="width:110%" autocomplete="off">
+                                    </div>
+                                    <div class="col-md-1">
+                                        <button data-bind="events:{click:selectEcheanceFactureAffecMulti},enabled: numFactEnabled" style="width: 37px" type="button"
+                                                data-role="button" class="k-button" role="button"
+                                                tabindex="0">
+                                            ...
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-7 col-md-offset-2">
+                            <div class="form-group">
+                                <div class="col-md-10">
+                                    <input type="radio" id="EcheAffaire" class="k-radio" value="Affaire" data-bind="checked: modeSelection,enabled: radioModeSelectionEnabled" />
+                                    <label class="k-radio-label" for="EcheAffaire">Sur liste d'échéances échues non soldées d'une affaire</label>
+
+                                </div>
+                                <div class="col-md-1" data-bind="visible:isEcheAffaire">
+                                    <button data-bind="events:{click:selectEcheanceParAffaire}" style="width: 37px"
+                                            type="button"
+                                            data-role="button" class="k-button" role="button"
+                                            tabindex="0">
+                                        ...
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-7 col-md-offset-2">
+                            <div class="form-group">
+                                <div class="col-md-10">
+                                    <input type="radio" id="EcheTalent" class="k-radio" value="Talent" data-bind="checked: modeSelection,enabled: radioModeSelectionEnabled" />
+                                    <label class="k-radio-label" for="EcheTalent">Sur liste d'échéances échues non soldées d'un talent</label>
+                                </div>
+                                <div class="col-md-1" data-bind="visible:isEcheTalent">
+                                    <button data-bind="events:{click:selectEcheanceParTalent}" style="width: 37px"
+                                            type="button"
+                                            data-role="button" class="k-button" role="button"
+                                            tabindex="0">
+                                        ...
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-7 col-md-offset-2">
+                            <div class="form-group">
+                                <div class="col-md-10">
+                                    <input type="radio" id="EcheContractant" class="k-radio" value="Contractant" data-bind="checked: modeSelection,enabled: radioModeSelectionEnabled" />
+                                    <label class="k-radio-label" for="EcheContractant">Sur liste d'échéances échues non soldées d'un contractant</label>
+                                </div>
+                                <div class="col-md-1" data-bind="visible:isEcheContractant">
+                                    <button data-bind="events:{click:selectEcheanceParContractant}" style="width: 37px"
+                                            type="button"
+                                            data-role="button" class="k-button" role="button"
+                                            tabindex="0">
+                                        ...
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="col-md-9">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label class="col-md-3 control-label">N° Affaire</label>
+                                <div class="col-md-5">
+                                    <input type="text" class="k-textbox input-disabled"
+                                           disabled data-bind="value:AFFA_ID"
+                                           style="width:120%" autocomplete="off"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label class="col-md-3 control-label">Rang éché</label>
+                                <div class="col-md-2">
+                                    <input type="text" class="k-textbox input-disabled"
+                                           disabled data-bind="value:ECHE_RANG"
+                                           style="width:100%" autocomplete="off"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8 col-md-offset-4">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <input type="text" class="k-textbox input-disabled"
+                                       disabled data-bind="value:TALENT_FULL_NAME"
+                                       style="width:100%" autocomplete="off"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8 col-md-offset-4">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <input type="text" class="k-textbox input-disabled"
+                                       disabled data-bind="value:CONT_NOM"
+                                       style="width:100%" autocomplete="off"/>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

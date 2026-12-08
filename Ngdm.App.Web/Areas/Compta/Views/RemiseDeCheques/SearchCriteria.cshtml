@@ -1,0 +1,37 @@
+﻿@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.ViewModels.Search;
+@using Ngdm.App.Core.RefData;
+@model VMSearchCritere
+
+<!-- Barre nav bootstrap Ecran Liste Oeuvre -->
+<div class="container-fluid" id="divSearchCritereRemiseDeCheques">
+    <div class="form-group col-md-offset-5">
+        <div class="form-group">
+            <div class="form-horizontal">
+                <div class="col-md-4 col-md-offset-3">
+
+                    @Html.NeoMvcControls().NeoNumericText("Année", m => m.CritereAnnee, inputName: "CritereAnnee_RemiseDeCheques", col_md: 12, label_col_md: 3, box_col_md:7
+     , width: 80, unity: "%", numericFormat: "####", numericNDecimal: 0, numericMinValue: 1900, numericMaxValue: 2099)
+                </div>
+                <div class="col-md-4">
+                    @Html.NeoMvcControls().NeoCombo("Mois", ctrlName: "CritereMois_RemiseDeCheques", bindTo: RefDataUI.GetSelectList(EnumListType.Mois), expression: o => o.CritereMois
+                     , col_md:10, label_col_md: 3, box_col_md: 9, width: 100, unity: "%", dataBindAttr: "events:{change:changeCritereMois}")
+                </div>
+                <div class="col-md-1">
+                    <div class="form-group">
+                        <div class="text-right">
+                            @Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.Ok, drawParent: false, width: 120, unity: "%", dataBindAttr: "events:{click:refreshData}")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    // Fabrication Objet MVVM client search  (JS)
+    let dataItem = @Html.Raw(Json.Encode(Model));
+    // Binding MVVM
+    viewModelContextSearch.bindViewModel_SearchCritereRemiseDeCheques('@Model.ListMode',dataItem);
+</script>

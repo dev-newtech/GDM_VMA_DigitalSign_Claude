@@ -1,0 +1,84 @@
+﻿<div class="k-content" id="panelReportStatistiqueChiffrePeriodique">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Selection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="form-group">
+                    <div class="control-label col-md-1">
+                        <input type="radio" name="ChiffreQuotidien" id="ChiffreQuotidien" class="k-radio" value="quotidien" data-bind="checked: paramChiffreQuotidienMensuel" />
+                        <label class="k-radio-label" for="ChiffreQuotidien"></label>
+                    </div>
+                    <label class="control-label col-md-3">Chiffre quotidien</label>
+                    <div class="control-label col-md-2">
+                        <input data-role="datepicker" data-bind="value: paramDateChoisie ,enabled:isChiffreQuotidien" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="control-label col-md-1">
+                        <input type="radio" name="ChiffreMensuel" id="ChiffreMensuel" class="k-radio" value="mensuel" data-bind="checked: paramChiffreQuotidienMensuel" />
+                        <label class="k-radio-label" for="ChiffreMensuel"></label>
+                    </div>
+                    <label class="control-label col-md-3">Chiffre mensuel</label>
+                    <div class="control-label col-md-2">
+                        <input data-role="numerictextbox"
+                               data-format="#"
+                               data-min="1"
+                               data-max="12"
+                               data-bind="value: paramMois,enabled:isChiffreMensuel"
+                               style="width:100%;">
+                    </div>
+                    <div class="control-label col-md-1">
+                        <h4><label> / </label></h4>
+                    </div>
+                    <div class="control-label col-md-2">
+                        <input data-role="numerictextbox"
+                               data-format="#"
+                               data-min="1990"
+                               data-max="9999"
+                               data-bind="value: paramAnnee,enabled:isChiffreMensuel"
+                               style="width:100%;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-1 control-label">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="AvecDetailSecteurACTIcheck" name="AvecDetailSecteurACTIcheck"
+                               data-bind="checked: paramAvecDetailSecteurACTI"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="AvecDetailSecteurACTIcheck"></label>
+                        <input name="AvecDetailSecteurACTIcheck" type="hidden" value="true">
+                    </div>
+                    <label class="control-label col-md-5">Avec le détail des secteurs d'activité</label>
+                  
+                </div>
+                <div class="form-group">
+                    <div class="col-md-1 control-label">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="Facturation" name="Facturation"
+                               data-bind="checked: paramFacturation"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="Facturation"></label>
+                        <input name="Facturation" type="hidden" value="true">
+                    </div>
+                    <label class="control-label col-md-2">Facturation</label>
+                  
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button type="button" class="k-button k-default" tabindex="0" style="width:30%" onclick="bindReportStatistiqueChiffrePeriodique();">Défaut</button>
+        <button data-bind="events:{click: displayReportCrystal}" class="k-button k-primary" tabindex="1" style="width:30%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:30%">Annuler</button>
+    </div>
+
+</div>
+

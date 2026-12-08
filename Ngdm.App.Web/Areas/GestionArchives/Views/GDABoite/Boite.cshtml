@@ -1,0 +1,137 @@
+﻿<div class="panel panel-primary" id="BoiteView" style="margin-top:20px">
+    <div class="panel-heading">
+        <div class="collapse navbar-collapse">
+            <div class="nav navbar-nav">
+                <h4 data-bind="text:formTitle"></h4>
+            </div>
+            <div class="nav navbar-btn pull-right">
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: beforeSave }, enabled: isEditable">
+                    <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                    <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">N° Boite</label>
+                        <div class="col-md-5">
+                            <input class="k-textbox" data-bind="value: BOIT_CODE,enabled:isEditable"
+                                   style="width:100%" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date de mise en carton</label>
+                        <div class="col-md-6">
+                            <input data-role="datepicker"
+                                   data-bind="value: BOIT_DATE_CART,enabled:isEditable"
+                                   style="width:100%" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Opérateur</label>
+                        <div class="col-md-4">
+                            <input class="k-textbox" data-bind="value: BOIT_OPER_CODE"
+                                   style="width:100%" disabled />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="text-right col-md-5 neoBlue">Carton</label>
+                        <div class="col-md-5">
+                            <select name="CART_CODE" data-value-primitive="true" data-option-label="..."
+                                    style="width:100%" data-role="dropdownlist"
+                                    required data-required-msg="La civilité est obligatoire"
+                                    data-value-field="CART_CODE" data-text-field="CART_CODE"
+                                    data-bind="source: CartonDataSource, value: CART_CODE,enabled:isEditable"></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <div class="col-md-6 col-md-offset-6">
+                            <input type="text" class="k-textbox"
+                                   data-bind="value: CART_LIEU_STOC" disabled style="width:100%" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date création</label>
+                        <div class="col-md-6">
+                            <input data-role="datepicker" data-bind="value: BOIT_DATE_CREA" disabled style="width:70%" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Commentaire</label>
+                        <div class="col-md-7">
+                            <textarea name="Texte" rows="4" class="k-textbox" data-bind="value: BOIT_COMM, enabled: isEditable"
+                                      maxlength="500" style="width:235%" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-md-offset-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date modif</label>
+                        <div class="col-md-4">
+                            <input data-role="datepicker" data-bind="value: BOIT_DATE_MODI" disabled style="width:110%" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-5">Opérateur</label>
+                        <div class="col-md-5">
+                            <input class="k-textbox" data-bind="value: BOIT_OPER_CODE"
+                                   style="width:100%" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date création</label>
+                        <div class="col-md-6">
+                            <input data-role="datepicker" data-bind="value: BOIT_DATE_CREA" disabled style="width:100%" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="control-label col-md-6">Date modif</label>
+                        <div class="col-md-4">
+                            <input data-role="datepicker" data-bind="value: BOIT_DATE_MODI" disabled style="width:110%" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+

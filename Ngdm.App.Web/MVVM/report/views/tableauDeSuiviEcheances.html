@@ -1,0 +1,99 @@
+﻿<!-- Des exemples plus détaillés sont dans :
+    http://demos.telerik.com/kendo-ui/mvvm/widgets
+    -->
+<div class="k-content" id="panelReportTableauDeSuiviEcheances">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title">Sélection</h5>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Date début / fin</label>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Du</label>
+                            <input data-role="datepicker" data-bind="value: paramDateDebut" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label"> Au </label>
+                            <input data-role="datepicker" data-bind="value: paramDateFin" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Agent</label>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <select data-role="dropdownlist" data-value-primitive="true"
+                                    style="width:110%;margin-left: 22px;"
+                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                    data-bind="source: agentDataSource, value: paramAgent"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Métier</label>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <select name="Metier" data-value-primitive="true"
+                                    data-role="dropdownlist" style="width:110%;margin-left: 22px;"
+                                    data-value-field="METI_CODE" data-text-field="METI_LIBE"
+                                    data-bind="source: metierDataSource, value: paramMetier"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Type échéance</label>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <select name="TypeEchéance" data-value-primitive="true"
+                                    data-role="dropdownlist" style="width:110%;margin-left: 22px;"
+                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                    data-bind="source: typeEcheanceDataSource, value: paramTypeEcheance"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <label class="control-label">Talent</label>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <select name="Talent" data-value-primitive="true"
+                                    data-role="dropdownlist" style="width:110%;margin-left: 22px;"
+                                    data-value-field="ItemCode" data-text-field="ItemLabel"
+                                    data-bind="source: listTalentDataSource, value: paramTalent"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <button data-bind="events:{click: displayReportCrystal}" class="k-button k-primary" tabindex="1" style="width:45%">Valider</button>
+        <button data-bind="events:{click: annulerReport}" class="k-button k-default" tabindex="2" style="width:45%">Annuler</button>
+    </div>
+</div>

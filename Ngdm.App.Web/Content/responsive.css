@@ -1,0 +1,285 @@
+﻿@media only screen and (max-width: 767px) {
+    #secondary-header-nav-menu > div > div#divHPref,
+    #secondary-header-nav-menu > div > div#divHService,
+    #secondary-header-nav-menu > div > div#divHSubs,
+    #secondary-header-nav-menu > div > div#divWelcome {
+        display: none;
+    }
+
+    #footer.layout-nav-text #footer-text {
+        text-align: center;
+        font-size: 11px;
+        float: none;
+        width: 100%;
+    }
+
+    .hidden-xs {
+        display: none !important;
+    }
+
+    #secondary-bar .searchform {
+        margin-left: 0;
+    }
+
+    #headerCollaborative .container {
+        padding: 0;
+    }
+
+    /*#headerCollaborative #header-user {
+		display: none !important;
+	}*/
+
+    #headerCollaborative #header-message ul {
+        right: -243px;
+        width: 320px;
+    }
+
+    #headerCollaborative #header-notification ul {
+        right: -192px;
+        width: 320px;
+    }
+
+    #headerCollaborative #header-all-users ul {
+        right: -145px;
+        width: 320px;
+    }
+
+    #headerCollaborative .nav > li,
+    #headerCollaborative .nav > li > a {
+        display: inline-block;
+    }
+
+    #headerCollaborative .navbar-nav {
+        padding: 0;
+        margin: 0;
+    }
+
+        #headerCollaborative .navbar-nav .open .dropdown-menu {
+            position: absolute;
+        }
+
+
+    /* Les zones de texte sur les téléphone (petite largeur <= 767) doivent occuper le maximum de la largeur possible 95% */
+    .editformFull input.k-textbox {
+        width: 95% !important;
+    }
+
+
+    /* Les zones de texte (entête ou bandeau de recherche) sur les téléphone (petite largeur <= 767) doivent avoir 40% de la largeur possible */
+    #headerEdit input.k-textbox, #headerEdit .k-datepicker {
+        width: 41% !important;
+    }
+
+
+    /* Les combobox (formulaire à une 1 seule colonne) sur les téléphone (petite largeur <= 767)  doivent avoir 80% de la largeur possible */
+    .editformFull span.k-combobox {
+        width: 80% !important;
+    }
+
+    /* Largeur de zone de saisie dans les colonnes de filtre sur les téléphone (petite largeur <= 767)   doivent avoir 100% de la largeur possible */
+    span.k-filtercell {
+        width: 175px !important;
+    }
+
+
+
+    /* La popup editor sur les téléphone (petite largeur <= 767)  doivent avoir 95% de la largeur possible */
+    .k-window {
+        width: 95% !important;
+    }
+
+        /* Les zones de texte dans les popup editor sur les téléphone (petite largeur <= 767) doivent avoir 95% de la largeur possible */
+        .k-window input.k-textbox, .k-window .k-autocomplete {
+            width: 95% !important;
+        }
+    /* Les combobox (formulaire à une 1 seule colonne) sur les téléphone (petite largeur <= 767)  doivent avoir 80% de la largeur possible */
+    ..k-window span.k-combobox {
+        width: 80% !important;
+    }
+}
+
+@media only screen and (max-width: 530px) {
+
+    #headerCollaborative li {
+        font-size: 11px !important;
+    }
+}
+
+@media only screen and (max-width: 1199px) {
+
+    #secondary-header-nav-menu > div > div#divHSubs {
+        display: none;
+    }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1025px) {
+    #navbar .menu-text {
+        display: inline-block;
+        height: 14px;
+        line-height: 16px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 48px;
+    }
+
+
+
+    /* sur phone qd le menu de la sidebar est long il ne doit pas revenir à la ligne donc prévoir une police plus petite dans ce cas*/
+    #sidebar .menu-text {
+        font-size: 11px !important;
+    }
+
+    /* Les zones de texte (formulaire à une 1 seule colonne) sur les medium device (largeur moyenne) doivent avoir 50% de la largeur possible */
+    .editformFull input.k-textbox {
+        width: 60% !important;
+    }
+
+    /* Les zones de texte (entête ou bandeau de recherche) sur les medium device (largeur moyenne) doivent avoir 50% de la largeur possible */
+    #headerEdit input.k-textbox {
+        width: 40% !important;
+    }
+
+    /* Les combobox (formulaire à une 1 seule colonne) sur les medium device (largeur moyenne) doivent avoir 60% de la largeur possible */
+    .editformFull span.k-combobox {
+        width: 40% !important;
+    }
+
+    /* Les combobox (f (entête ou bandeau de recherche) sur les medium device (largeur moyenne) doivent avoir 50% de la largeur possible */
+    #headerEdit span.k-combobox {
+        width: 40% !important;
+    }
+
+    /* Largeur de zone de saisie dans les colonnes de filtre sur les medium device (largeur moyenne) doivent avoir 70% de la largeur possible */
+    span.k-filtercell {
+        width: 70% !important;
+    }
+
+    /* La popup editor sur les medium device (largeur moyenne) doivent avoir 50% de la largeur possible */
+    .k-window {
+        width: 50% !important;
+    }
+
+        /* Les zones de texte dans les popup editor sur les medium device (largeur moyenne) doivent avoir 95% de la largeur possible */
+        .k-window input.k-textbox, .k-window .k-autocomplete {
+            width: 80% !important;
+        }
+
+        /* Les combobox dans les popup editor sur les medium device (largeur moyenne) doivent avoir 80% de la largeur possible */
+        .k-window span.k-combobox {
+            width: 60% !important;
+        }
+}
+
+@media only screen and (max-width: 1199px) {
+    #secondary-nav {
+        display: none;
+    }
+    /* Pas de mot de passe oublié ni créer compte depuis phone ni IPAD*/
+    #page-inner-mobile #useraccount {
+        display: none;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    #precontent-inner-mobile form {
+        width: 75%;
+        margin: 25px auto;
+    }
+
+
+    /* sur phone qd le menu de la sidebar est long il ne doit pas revenir à la ligne donc prévoir une police plus petite dans ce cas*/
+    #sidebar .menu-text {
+        font-size: 11px !important;
+    }
+
+
+    /* sur phone il faut police assez grande sur les champs de formulaire  */
+    #page-inner-mobile form > section > p {
+        font-size: 16px !important;
+    }
+
+    /* sur phone, adpater affichage du bouton "Se connecter" */
+    #page-inner-mobile form > section > button {
+        font-size: 18px !important;
+        width: 80% !important;
+        margin-top: 25px;
+        margin-right: 10%;
+        margin-left: 10%;
+    }
+
+    #footer {
+        color: white;
+        z-index: 2;
+        width: 100%;
+        height: 15px;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+    }
+
+    #footer-inner {
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+
+    /* override de la largeur des boutons de colonens d'actions Edit et Delete sur téléphone */
+    .k-grid tbody .k-button, .k-ie8 .k-grid tbody button.k-button {
+        min-width: 16px !important;
+    }
+
+    /* Réduire le padding pour les bouton Edit et Delete dans les liste  padding: 0.4em 0.6em; */
+    .k-grid td[ct='ed'], .k-grid td[ct='rm'] {
+        padding: 0.2em 0em !important;
+    }
+
+    @media only screen and (min-width: 768px) and (max-width: 1199px) {
+
+        #precontent-inner-mobile form {
+            width: 60%;
+            margin: 100px auto;
+        }
+        /* sur tablette il faut police grande sur les champs de formulaire  */
+        #page-inner-mobile form > section > p {
+            font-size: 18px !important;
+        }
+
+        /* sur phone, adpater affichage du bouton "Se connecter" */
+        #page-inner-mobile form > section > button {
+            font-size: 20px !important;
+            width: 65% !important;
+            margin-top: 30px;
+            margin-right: 12%;
+            margin-left: 12%;
+        }
+
+        #page-inner-mobile input[name='UserName'] {
+            width: 87% !important;
+        }
+    }
+
+
+
+    #pageMobile {
+        background-color: #135a90;
+        position: relative;
+        height: 100%;
+    }
+
+    #LogoNeosante {
+        text-align: center;
+    }
+
+        #LogoNeosante img {
+            display: inline !important;
+        }
+
+    #precontent.precontent-mobile {
+        margin-top: 0 !important;
+        z-index: 0 !important;
+    }
+
+
+    #header-mobile > #header-inner {
+        background-position: 0;
+    }
+}

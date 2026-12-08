@@ -1,0 +1,56 @@
+﻿@model Ngdm.App.ViewModels.VMOperateur
+@using Kendo.Mvc.UI;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Constants;
+@using Ngdm.App.Extensions.Utils;
+
+@Scripts.Render("~/Scripts/Areas/Parametrage/Operateur.js")
+
+<div class="container">
+    <div class="row">
+        <h3>Liste des opérateurs</h3>
+        @(Html.NeoMvcControls().NeoGridPopup<VMOperateur>(sortWith: o => o.OPER_NOM,
+pageSize: 15, popupWidth: 1100, popupHeigth: 360, popupTitle: "Opérateur", gridSortable: true, gridFiltrable: true)
+.Columns(columns =>
+{
+    // ID
+    columns.Bound(p => p.OPER_ID).Groupable(false).Hidden().Filterable(false);
+    columns.Bound(p => p.OPER_CODE).Title("Code").Width(7)
+    .ClientTemplate(NeoGridUtils.ClientTemplate_ID("OPER_CODE"))
+    .Filterable(filter =>
+    {
+        filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+        .Messages(messages => messages.Info("Code opérateur à rechercher :").Filter("Appliquer").Clear("Annuler"));
+    });
+    columns.Bound(p => p.OPER_NOM).Title("Nom").Width(18)
+     .Filterable(filter =>
+     {
+         filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+         .Messages(messages => messages.Info("Nom d'opérateur à rechercher :").Filter("Appliquer").Clear("Annuler"));
+     });
+    columns.Bound(p => p.OPER_PREN).Title("Prénom").Width(15)
+    .Filterable(filter =>
+     {
+         filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+         .Messages(messages => messages.Info("Prénom d'opérateur à rechercher :").Filter("Appliquer").Clear("Annuler"));
+     });
+    columns.Bound(p => p.IsUserWeb).Title("WebUser").Width(7).Filterable(false);
+    columns.Bound(p => p.OPER_TYPE).Title("Type").Width(7).Filterable(false);
+    columns.Bound(p => p.OPER_DROI_STE).Title("Droit Société").Width(10).Filterable(false);
+    columns.Bound(p => p.OPER_DROI_CLAS).Title("Droit Domaine").Width(25).Filterable(false);
+
+    columns.Command(command => command.Edit().Text(" ")).Width(7).Title("Modifier").HtmlAttributes(new { @class = "text-center" });
+    columns.Command(command => command.Destroy().Text(" ")).Width(7).Title("Supp.").HtmlAttributes(new { @class = "text-center" });
+    columns.Command(command => command.Custom("SetPassword").Text("<i class=\"fa fa-unlock-alt\"></i>").Click("setWebPassword").HtmlAttributes(new { @class = "text-center" }))
+    .Title("Password").Width(7);
+})
+    .DataSource(dataSource => dataSource.Ajax().Model(model =>
+    {
+        model.Field(p => p.IsUserWeb).DefaultValue(true);
+        model.Field(p => p.OPER_STATUT).DefaultValue(CST_Operateurs.STI_OPERATEUR_STATUT_ACTIF);
+    }))
+        )
+    </div>
+
+</div>

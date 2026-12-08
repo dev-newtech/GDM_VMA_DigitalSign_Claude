@@ -1,0 +1,48 @@
+﻿@model Ngdm.App.ViewModels.VMAffaire
+
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@{
+    ViewBag.Title = "AffaireEngagement";
+}
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h6 class="panel-title">Déclaration d'engagement</h6>
+            </div>
+            <div class="panel-body">
+                <!-- Ce champs caché est important car l'action read de la liste des engagement va
+                    récupérer' l'id du planning de l'affaire dedans -->
+                @Html.NeoMvcControls().NeoFieldBoxHidden("ID Planning", m => m.AFFA_PLAN_ID, col_md: 4)
+                <div class="col-md-4">
+                    @(Html.NeoMvcControls().NeoCombo("Categorie professionnelle", RefDataUI.GetSelectList<VMCategorie_Professionnelle>(), m => m.CAPR_CODE, col_md: 12, label_col_md: 6, box_col_md: 4, width: 100, unity: "%",
+            dataBindAttr: "enabled:isDeclarationEnabled"))
+
+                    @(Html.NeoMvcControls().NeoFieldBox("Mois de déclaration(mm aaaa)", m => m.AFFA_PLAN_DECL, col_md: 12, label_col_md: 6, box_col_md: 4, width: 100, unity: "%",
+            dataBindAttr: "enabled:isDeclarationEnabled"))
+
+
+                    @*@(Html.NeoMvcControls().NeoCheckBox("Prise en compte", m => m.AFFA_PLAN_PRIS_CPTE_BOOL, col_md: 4, label_col_md: 3, box_col_md: 6,
+                        dataBindAttr: "enabled:isDeclarationEnabled"))*@
+
+                </div>
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoFieldBox("Traité le", m => m.AFFA_PLAN_TRAI, col_md: 12, label_col_md: 3, box_col_md: 2, width: 100, unity: "%", readOnly: true,
+            dataBindAttr: "enabled:isDeclarationEnabled"))
+
+                    @(Html.NeoMvcControls().NeoEditor("Commentaire", m => m.AFFA_PLAN_COMM, col_md: 12, label_col_md: 3, box_col_md: 8, width: 100, unity: "%", height: 50,
+            dataBindAttr: "enabled:isCommentEngagementEnabled"))
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    @{
+        Html.RenderAction("List", "Engagement", new { Area = "Planning", listMode = EnumListMode.ListEngagementAffaire });
+    }
+</div>

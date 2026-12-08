@@ -1,0 +1,42 @@
+﻿@{
+    Layout = "~/Views/Shared/TabAreas.cshtml";
+}
+
+@section  sidebarMenus{
+    <ul area="Echeance">
+        <li><a href="#TabEcheanceProduction"><i class="fa fa-calendar"></i><span class="menu-text">Prod. période</span></a></li>
+        <li><a href="#TabEcheanceRetard"><i class="fa fa-hourglass-end"></i><span class="menu-text">Retard éché.</span></a></li>
+    </ul>
+}
+@section  mainContent {
+    <div class="tab-content" id="TabEcheanceProduction">
+        <div class="col-md-12" id="echeanceProductionList">
+            @{
+                Html.RenderAction("List", "Echeance");//, new { listMode = "ListEcheanceEncaisses" });
+            }
+        </div>
+        <div class="col-md-12">
+            <div id="echeanceProductionDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+
+
+    <div class="tab-content" id="TabEcheanceRetard">
+        <div class="col-md-12" id="echeanceRetardList">
+        </div>
+        <div class="col-md-12">
+            <div id="echeanceRetardDetails" class="col-md-12">
+            </div>
+        </div>
+    </div>
+
+
+
+}
+
+
+
+
+
+

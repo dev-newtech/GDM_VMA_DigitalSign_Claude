@@ -1,0 +1,60 @@
+﻿@using Ngdm.App.Enums.Business;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+<div class="col-md-12" id="mandatList">
+    @(Html.NeoMvcControls().NeoGrid<VMMandat, decimal>(sortWith: a => a.MAND_ID
+, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions,
+    pageSize: ((NavigationContext)ViewBag.NavCtx).GridPageSize
+    , gridHeight: 300
+    , listMode: ((EnumListMode)ViewBag.ListMode)
+    , gridSortable: true, gridFiltrable: true)
+                      .Columns(columns =>
+                      {
+                          columns.Bound(p => p.MAND_ID).Hidden(true)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("MAND_ID"));
+                          columns.Bound(p => p.SOCIETE_CODE).Sortable(true).Title("Orig.").Width(80).Filterable(false);
+                          columns.Bound(p => p.STATUT).Title("MA/AV").Width(100).Filterable(false);
+                          columns.Bound(p => p.METI_CODE).Title("Métier").Width(80);
+                          columns.Bound(p => p.ACTI_CODE).Title("Activite").Width(80);
+                          columns.Bound(p => p.TYMA_CODE).Title("Typ.").Width(60).Filterable(false);
+                          columns.Bound(p => p.MAND_DATE_DEBU).Title("Début").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MAND_DATE_DEBU"));
+                          columns.Bound(p => p.MAND_DATE_FIN).Title("Fin").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MAND_DATE_FIN"));
+                          columns.Bound(p => p.MAND_DATE_TRAN).Title("TrMdt").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MAND_DATE_TRAN"));
+                          columns.Bound(p => p.MAND_DURE_INIT).Title("Dur.init").Width(60).Filterable(false);
+                          columns.Bound(p => p.MAND_PREA_1).Title("Dur.préa.").Width(60).Filterable(false);
+                          columns.Bound(p => p.MAND_TACI_RECO).Title("Rec.").Width(50).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("MAND_TACI_RECO"));
+                          columns.Bound(p => p.MAND_DURE_TACI).Title("Dur.rec.").Width(60).Filterable(false);
+                          columns.Bound(p => p.MAND_DATE_RESI).Title("Résil.").Width(80).Filterable(false)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("MAND_DATE_RESI"));
+                          columns.Bound(p => p.MAND_COMP_SOCI).Title("Sociétair").Width(70).Filterable(false);
+                      }).Excel(excel => excel
+                    //.FileName("Liste_Mandat_Talent.xlsx")
+                    .Filterable(true)
+                    .AllPages(true)
+                    // Ce proxy url ne sera jamais appelé sur Chrome, car :
+                    // Used in browsers that don't support saving files
+                    // from JavaScript. Mais il faut le garder
+                    .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
+                    )
+            .Events(e => e.Change("fnSelectMandatTalent"))
+
+    )
+
+    <div class="col-md-12 collapse" id="TalentMandatDetail">
+        @{
+            Html.RenderPartial("MandatDetail");
+        }
+    </div>
+</div>
+<div id="divOpenWordSetting" class="collapse">
+    @Html.Partial("~/Views/Shared/Popoup_Warning_Preview_Doc.cshtml")
+</div>

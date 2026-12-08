@@ -1,0 +1,86 @@
+﻿@model Ngdm.App.ViewModels.VMAffaire
+
+@using Ngdm.App.Extensions;
+@using Kendo.Mvc.UI;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using System.Linq.Expressions;
+@using Ngdm.App.Enums.Core;
+
+
+<div class="container-fluid">
+
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h6 class="panel-title">Information fiche affaire</h6>
+        </div>
+        <div class="panel-body">
+            <div class="col-md-12">
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoFieldBox("Date de contrat", m => m.AFFA_DATE_CONT, col_md: 12, label_col_md: 3, box_col_md: 3, width: 85, unity: "%"))
+
+                </div>
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoFieldBox("Durée", m => m.AFFA_DURE, col_md: 8, label_col_md: 4, box_col_md: 4, width: 85, unity: "%"))
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoFieldBox("Date de début prévu ", m => m.AFFA_DEBU_PREV, col_md: 12, label_col_md: 3, box_col_md: 3, width: 85, unity: "%"))
+
+                </div>
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoFieldBox("Date de début réel", m => m.AFFA_DEBU_REEL, col_md: 8, label_col_md: 4, box_col_md: 4, width: 85, unity: "%"))
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoFieldBox("Date de fin prévu ", m => m.AFFA_FIN_PREV, col_md: 12, label_col_md: 3, box_col_md: 3, width: 85, unity: "%"))
+
+                </div>
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoFieldBox("Date de fin réelle ", m => m.AFFA_FIN_REEL, col_md: 8, label_col_md: 4, box_col_md: 4, width: 85, unity: "%"))
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoFieldBox("Nom comptable ", m => m.AFFA_COMP_CONT, col_md: 12, label_col_md: 3, box_col_md: 3, width: 85, unity: "%"))
+
+                </div>
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoFieldBox("Tél. ", m => m.AFFA_COMP_TELE, col_md: 8, label_col_md: 4, box_col_md: 4, width: 85, unity: "%"))
+                </div>
+            </div>
+
+            
+                @(Html.NeoMvcControls().NeoEditor("Commentaire Contractant", m => m.AFFA_COMM_CONT, col_md: 12, label_col_md: 2, box_col_md: 8, width: 125, unity: "%", height: 70))
+          
+          
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoEditor("Commentaire fiche affaire  ", m => m.AFFA_COMM_COMP, col_md: 12, label_col_md: 4, box_col_md: 6, width: 125, unity: "%", height: 70))
+                </div>
+                <div class="col-md-6">
+                    @(Html.NeoMvcControls().NeoEditor("Mémo compta", m => m.AFFA_COMM_COMP_2, col_md: 12, label_col_md: 2, box_col_md: 8, width: 125, unity: "%", height: 70))
+                </div>
+           @*//http://nbconseil-helpdesk.com/cockpit/tickets/edit/396*@
+            @*<div class="col-md-9">
+                <div class="form-group">
+                    <label class="col-md-4 control-label">Contractant tiers payeur SACD (géneration automatique des échéances)</label>
+                    <div class="col-md-3">
+                        <input class="k-textbox input-disabled" disabled data-bind="value:AFFA_CONT_SACD" style="width:100%">
+                    </div>
+                    <div class="col-md-1">
+                        <button data-bind="events:{click:selectContractantSACD}, enabled:isContSACDEnabled"
+                                style="width: 40px" type="button" data-role="button" class="k-button"
+                                role="button" aria-disabled="false" tabindex="0">
+                            ...
+                        </button>
+                    </div>
+                    <div class="col-md-5 col-md-offset-4">
+                        <input class="k-textbox input-disabled" disabled data-bind="value:AFFA_CONT_SACD_NOM" style="width:100%" />
+                    </div>
+                </div>
+            </div>*@
+        </div>
+    </div>
+</div>

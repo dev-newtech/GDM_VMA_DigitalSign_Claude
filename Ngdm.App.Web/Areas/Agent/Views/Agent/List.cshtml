@@ -1,0 +1,188 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMAgent
+@{
+    // Écran Agents (mode principal ListAgent) : nouveau design et 7 agents par page, sans défilement vertical.
+    // Les autres usages de la liste gardent leur affichage.
+    bool design = (EnumListMode)ViewBag.ListMode == EnumListMode.ListAgent;
+    // Les gabarits appellent des fonctions JavaScript définies avant la grille (aucune condition dans le gabarit Kendo).
+    Func<string, string> tplTexte = champ => "#: agTexte(data." + champ + ") #";
+    Func<string, string> tplCode = champ => "#= agCode(data." + champ + ") #";
+}
+@if (design)
+{
+    <style>
+        #agentList .k-grid,
+        #agentList .k-grid-content { height: auto !important; }
+
+        /* Nouveau design de la liste des agents (écran principal uniquement), même habillage que les autres listes.
+           Toutes les colonnes, tous les filtres et tous les boutons de GDM sont conservés ; le code agent garde sa
+           pastille GDM. */
+        .ag-design .k-grid { border: 1px solid #e3e8ee; border-radius: 8px; overflow: hidden; background: #fff; }
+
+        /* Barre d'outils : titre, nombre d'agents, boutons GDM */
+        .ag-design .k-grid-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e3e8ee; }
+        .ag-design .ag-compte { color: #5f6b7a; order: 1; }
+        .ag-design .k-grid-toolbar > .pull-right { order: 2; float: none; margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .ag-design .k-grid-toolbar .k-button { border: 1px solid #e3e8ee; background: #fff; color: #1b2430; border-radius: 6px; padding: 5px 12px; box-shadow: none; }
+        .ag-design .k-grid-toolbar .k-button:hover { background: #f2f6fb; }
+        .ag-design .k-grid-toolbar .k-button[btn-action-id="Ajouter"] { background: #2f6db0; border-color: #2f6db0; color: #fff; }
+        .ag-design .k-grid-toolbar .k-button[btn-action-id="Ajouter"]:hover { background: #285e98; }
+
+        /* Filtres actifs (bandeau masqué quand aucun filtre n'est posé) */
+        .ag-design .ag-barre { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: #f8fafc; border-bottom: 1px solid #e3e8ee; }
+        .ag-design .ag-barre[hidden] { display: none; }
+        .ag-design .ag-filtres { display: flex; gap: 6px; flex-wrap: wrap; }
+        .ag-design .ag-filtre { display: inline-flex; align-items: center; gap: 4px; background: #e8f0fa; color: #1c4a80; border: 1px solid #2f6db0; border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 13px; }
+        .ag-design .ag-filtre button { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 0 6px; font-size: 13px; }
+
+        /* En-têtes de colonnes */
+        .ag-design .k-grid-header th.k-header { background: #fff; color: #5f6b7a; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; border-color: #e3e8ee; }
+        .ag-design .k-grid-header th.k-header .k-link { color: inherit; }
+        .ag-design .k-grid-header .k-grid-filter { border-radius: 4px; }
+        .ag-design .k-grid-header .k-grid-filter.k-state-active { background: #2f6db0; }
+        .ag-design .k-grid-header .k-grid-filter.k-state-active .k-icon { filter: brightness(0) invert(1); }
+
+        /* Lignes : survol, sélection en bleu clair avec liseré */
+        .ag-design .k-grid-content td { padding: 8px 12px; border-color: #e3e8ee; color: #1b2430; background: #fff; }
+        .ag-design .k-grid-content tr.k-alt td { background: #fff; }
+        .ag-design .k-grid-content tr:hover td { background: #f2f6fb; }
+        .ag-design .k-grid-content tr.k-state-selected { background: #e8f0fa !important; color: #1b2430; }
+        .ag-design .k-grid-content tr.k-state-selected td { background: #e8f0fa !important; color: #1b2430 !important; }
+        .ag-design .k-grid-content tr.k-state-selected td:first-child { box-shadow: inset 3px 0 0 #2f6db0; }
+
+        /* Contenu des cellules : Type et Assist en badges, Suppr en pastille (O en rouge) */
+        .ag-design td .pull-right { float: none !important; }
+        .ag-design .ag-code { display: inline-block; min-width: 30px; background: #e8f0fa; color: #1c4a80; border-radius: 4px; font-size: 11px; font-weight: 700; padding: 4px 6px; text-align: center; }
+        .ag-design .k-grid-content tr.k-state-selected .ag-code { background: #cfe0f5; }
+        .ag-design td .label-purple { background: #fdecea !important; color: #b42318 !important; border-radius: 999px; }
+        .ag-design td .label-danger { background: #eef0f3 !important; color: #6b7280 !important; border-radius: 999px; }
+
+        /* Pagination */
+        .ag-design .k-pager-wrap { background: #fff; border-top: 1px solid #e3e8ee; padding: 8px 12px; color: #5f6b7a; }
+        .ag-design .k-pager-numbers .k-state-selected { background: #2f6db0; border-color: #2f6db0; color: #fff; border-radius: 6px; }
+        .ag-design .k-pager-numbers .k-link { border-radius: 6px; }
+    </style>
+}
+<script>
+    // Affichage des cellules de la liste des agents (gabarits de colonnes). Le texte est toujours encodé.
+    function agTexte(v) { return v === null || v === undefined ? "" : v; }
+    function agCode(v) { return v ? "<span class=\"ag-code\">" + kendo.htmlEncode(v) + "</span>" : ""; }
+</script>
+
+<div class="container-fluid">
+    <div id="agentList" class="@(design ? "ag-design" : "")">
+        @(Html.NeoMvcControls().NeoGrid<VMAgent, string>(sortWith: a => a.AGEN_CODE, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+    idName: "AGEN_CODE",
+    gridHeight: 406, pageSize: design ? 7 : 12,
+    listMode: ((EnumListMode)ViewBag.ListMode),
+    gridSortable: true, gridFiltrable: true,
+    actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+                      .Columns(columns =>
+                      {
+                          columns.Bound(p => p.AGEN_CODE).Sortable(true).Title("Code").Width(100)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_ID("AGEN_CODE"))
+                         .Filterable(filter =>
+                         {
+                             filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+                             .Messages(messages => messages.Info("Code Agent :").Filter("Appliquer").Clear("Annuler"));
+                         });
+                          columns.Bound(p => p.AGEN_TYPE).Title("Type").Width(design ? 70 : 50).Filterable(false)
+                          .ClientTemplate(design ? tplCode("AGEN_TYPE") : tplTexte("AGEN_TYPE"));
+
+                          columns.Bound(p => p.CIVI_CODE).Title("Civilité").Width(100).Filterable(false);
+
+                          columns.Bound(p => p.AGEN_NOM).Title("Nom").Width(320)
+                           .Filterable(filter =>
+                           {
+                               filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                               .Messages(messages => messages.Info("Nom :").Filter("Appliquer").Clear("Annuler"));
+                           });
+
+                          columns.Bound(p => p.AGEN_PREN).Title("Prénom").Width(320).Filterable(false);
+
+                          columns.Bound(p => p.ASSI_CODE).Title("Assist").Width(80).Filterable(false)
+                          .ClientTemplate(design ? tplCode("ASSI_CODE") : tplTexte("ASSI_CODE"));
+
+                          columns.Bound(p => p.AGEN_SUPP).Title("Suppr").Width(50)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("AGEN_SUPP"));
+
+                          columns.Bound(p => p.AGEN_SUPP_EFFE).Title("DateSuppr").Width(80)
+                          .ClientTemplate(NeoGridUtils.ClientTemplate_DATE("AGEN_SUPP_EFFE"));
+
+                      }).Events(e => e.Change("SelectAgent"))
+                         .Excel(excel => excel
+                    .FileName("Liste_Agent.xlsx")
+                    .Filterable(true)
+                    .AllPages(true)
+                    // Ce proxy url ne sera jamais appelé sur Chrome, car : 
+                    // Used in browsers that don't support saving files
+                    // from JavaScript. Mais il faut le garder
+                    .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
+                    )
+        )
+
+
+    </div>
+    <div class="col-md-12" id="txtNoData" style="background-color:red;color: white;text-align:center; font-weight:bold;display:none">
+        Agent non trouvé
+    </div>
+    <div class="collapse" id="agentDetail">
+        @{
+            Html.RenderPartial("Agent");
+        }
+    </div>
+</div>
+
+@if (design)
+{
+    <script>
+        $(function () {
+            // Filtres actifs en pastilles et nombre d'agents au-dessus de la grille (nouveau design).
+            // Pas de recherche rapide sur cet écran ; le titre « AGENTS : Liste » est celui de GDM.
+            var grille = $("#agentList .k-grid").data("kendoGrid");
+            if (grille) {
+                var barreOutils = grille.wrapper.find(".k-grid-toolbar");
+                barreOutils.prepend('<span class="ag-compte" id="agCompte"></span>');
+                barreOutils.after('<div class="ag-barre" id="agBarre" hidden><div class="ag-filtres" id="agFiltres" aria-live="polite"></div></div>');
+
+                var OPERATEURS = { contains: "contient", startswith: "commence par", eq: "=", neq: "différent de" };
+
+                function filtresPlats(f, liste) {
+                    if (!f) { return liste; }
+                    if (f.filters) { for (var i = 0; i < f.filters.length; i++) { filtresPlats(f.filters[i], liste); } }
+                    else if (f.field) { liste.push(f); }
+                    return liste;
+                }
+                function titreColonne(champ) {
+                    var col = grille.columns.filter(function (c) { return c.field === champ; })[0];
+                    return col && col.title ? $.trim(col.title) : champ;
+                }
+
+                function rendreFiltres() {
+                    var filtres = filtresPlats(grille.dataSource.filter(), []);
+                    var zone = $("#agFiltres").empty();
+                    $.each(filtres, function (i, f) {
+                        var puce = $('<span class="ag-filtre"></span>').text(titreColonne(f.field) + " " + (OPERATEURS[f.operator] || f.operator) + " « " + f.value + " »");
+                        var retirer = $('<button type="button">✕</button>').attr("aria-label", "Retirer le filtre " + titreColonne(f.field));
+                        retirer.on("click", function () {
+                            var reste = filtresPlats(grille.dataSource.filter(), []).filter(function (x) { return x.field !== f.field; });
+                            grille.dataSource.filter(reste.length ? { logic: "and", filters: reste } : []);
+                        });
+                        zone.append(puce.append(retirer));
+                    });
+                    $("#agBarre").prop("hidden", filtres.length === 0);
+                    var total = grille.dataSource.total();
+                    $("#agCompte").text(total + " agent" + (total > 1 ? "s" : ""));
+                }
+                grille.bind("dataBound", rendreFiltres);
+                rendreFiltres();
+            }
+        });
+    </script>
+}

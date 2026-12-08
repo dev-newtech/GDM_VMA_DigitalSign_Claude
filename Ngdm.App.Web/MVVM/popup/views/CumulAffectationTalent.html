@@ -1,0 +1,95 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="cumulAffectationTalentView">
+        <div class="panel-heading text-center">
+            <h6 class="panel-title">Cumul d'une rubrique sur plusieurs échéances</h6>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-4">
+                            <label class="control-label col-md-6">Affaire</label>
+                        </div>
+                        <div class="col-md-5">
+                            <input class="k-textbox" disabled data-bind="value: AFFA_LIBE"
+                                   style="width:116%" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-4">
+                            <label class="control-label col-md-6">Rubrique </label>
+                        </div>
+                        <div class="col-md-5">
+                            <input class="k-textbox" disabled data-bind="value: rubCodeLibeREt"
+                                   style="width:116%" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-4">
+                            <label class="control-label col-md-6">Toutes.les.échéances</label>
+                        </div>
+                        <div class="col-md-1 text-right control-label">
+                            <input class="k-checkbox"
+                                   data-val="true"
+                                   id="toutesEhceances" name="toutesEhceances"
+                                   data-bind="checked: toutesEhceances_BOOL"
+                                   type="checkbox" value="true">
+                            <label class="k-checkbox-label" for="toutesEhceances"></label>
+                            <input name="toutesEhceances" type="hidden" value="false">
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-4">
+                            <label class="control-label col-md-6">De.l'échéance </label>
+                        </div>
+                        <div class="col-md-2">
+                            <input data-role="numerictextbox"
+                                   data-format="n0"
+                                   data-min="0"
+                                   data-max="999"
+                                   data-bind="value: echeDeb,disabled:toutesEhceances_BOOL"
+                                   style="width:100%;">
+                        </div>
+                        <div class="col-md-1">
+                            <label class="control-label col-md-6">à </label>
+                        </div>
+                        <div class="col-md-2">
+                            <input data-role="numerictextbox"
+                                   data-format="n0"
+                                   data-min="0"
+                                   data-max="999"
+                                   data-bind="value: echeFin,disabled:toutesEhceances_BOOL"
+                                   style="width:100%;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-5 col-md-offset-4">
+                            <button data-bind="click: btnCumulPopup" class="btn btn-primary" tabindex="0" style="width:120%">Cumul</button>
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-4">
+                            <label class="control-label col-md-6">Totale</label>
+                        </div>
+                        <div class="col-md-3">
+                            <input data-role="numerictextbox"
+                                   data-format="n2"
+                                   disabled
+                                   data-bind="value: totale"
+                                   style="width:100%;">
+                        </div>
+                        <div class="col-md-3">
+                            <button data-bind="click: btnReprendre" class="btn btn-success" tabindex="0" style="width:75%">Reprendre</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

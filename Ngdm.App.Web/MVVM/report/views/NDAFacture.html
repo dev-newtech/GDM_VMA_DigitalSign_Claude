@@ -1,0 +1,596 @@
+﻿<div class="k-content" id="panelReportNDAFacture">
+    <!--NOTE DE DROIT D'AUTEUR-->
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h5 class="panel-title text-center">NOTE DE DROIT D'AUTEUR</h5>
+            <h4 class="panel-title text-center" data-bind="text:NumFact"></h4>
+        </div>
+    </div>
+
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="col-md-2 control-label">N°BDC</label>
+                    <input type="text" name="Nume_Cmd" class="k-textbox"
+                           data-bind="value: Nume_Cmd" maxlength="50" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label">TAUX</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label">ASSIETTE</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label">MONTANT</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Montant HT Brut-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11"><strong>Montant HT Brut</strong></label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stripe"></div>
+            </div>
+            <div class="col-md-2 col-md-offset-1">
+                <div class="stripe col-md-offset-1"></div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntBrutHT"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--tva1-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">TVA1</label>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="TauxTVA1"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: TauxTVA1,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="AssietteTVA1"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: AssietteTVA1,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntTVA1"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--tva2-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">TVA2</label>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="TauxTVA2"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: TauxTVA2,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="AssietteTVA2"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: AssietteTVA2,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntTVA2"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Montant TTC-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11"><strong>Montant TTC</strong></label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stripe"></div>
+            </div>
+            <div class="col-md-2 col-md-offset-1">
+                <div class="stripe col-md-offset-1"></div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntTTC"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--NBA:le 22/01/2019 fiche 702 nouvelle regle Ursaf Agessa ajout deux chagres AVD et AVP
+        AVD-->
+    <div class="form-horizontal" data-bind="visible: TauxAVDEnabled">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">Assurance vieillesse déplafonnée</label>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="TauxAVD"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: TauxAVD,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="AssietteAVD"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: AssietteAVD,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntAVD"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--NBA:le 22/01/2019 fiche 702 nouvelle regle Ursaf Agessa ajout deux chagres AVD et AVP
+    AVP-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+
+
+
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">Assurance vieillesse plafonnée</label>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="TauxAVP"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="enabled: TauxAVPEnabled, value: TauxAVP,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="AssietteAVP"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="enabled: TauxAVPEnabled, value: AssietteAVP,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <!--NBA  le 10/03/2019 fiche 744 AVP Modifiable-->
+                    <div class="col-md-6">
+                        <input name="MntAVP"
+                               data-role="numerictextbox"
+                               data-bind="enabled: TauxAVPEnabled, value: MntAVP,events: { change: calculNDA}"
+                               style="width:100%;">
+                    </div>
+                    <!--<label class="control-label" data-bind="text:MntAVP"></label>-->
+                </div>
+            </div>
+            <div class="col-md-10 alert alert-warning fade in" data-bind="invisible: TauxAVPEnabled">
+                <button class="close" data-dismiss="alert">
+                    ×
+                </button>
+                <i class="fa-fw fa fa-warning"></i>
+                <strong>Attention :</strong> AVP non appliquée : Montant global DA
+                du talent <strong data-format="n2" data-bind="text: TotalTalentDroitAuteur"></strong> € a dépassé le plafond de <strong class="text-danger">41 136 €</strong> bruts.
+            </div>
+        </div>
+    </div>
+
+    <!--Cotisation formation professionnelle-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">Cotisation formation professionnelle</label>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="TauxCotFormationProf"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: TauxCotFormationProf,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="AssietteCotFormationProf"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: AssietteCotFormationProf,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntCotFormationProf"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--CSG déductible-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">CSG déductible</label>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="TauxCSGDeductible"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: TauxCSGDeductible,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="AssietteCSGDeductible"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: AssietteCSGDeductible,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntCSGDeductible"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--CSG non déduc.-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">CSG non déduc.</label>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="TauxCSGNonDeductible"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: TauxCSGNonDeductible,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="AssietteCSGNonDeductible"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: AssietteCSGNonDeductible,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntCSGNonDeductible"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--RDS non déduc.-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">RDS non déduc.</label>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="TauxRDSNonDeductible"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: TauxRDSNonDeductible,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="AssietteRDSNonDeductible"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: AssietteRDSNonDeductible,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntRDSNonDeductible"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--RACD-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">RACD</label>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="TauxRACD"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: TauxRACD,events: { change: tauxRACDChanged}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="AssietteRACD"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: AssietteRACD,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntRACD"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--RAPP-->
+    <div class="form-horizontal" data-bind="visible: TauxRAAPVisible">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">RAPP</label>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="TauxRAAP"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: TauxRAAP,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <div class="col-md-4">
+                        <input name="AssietteRAAP"
+                               data-role="numerictextbox"
+                               data-min="0"
+                               data-bind="value: AssietteRAAP,events: { change: calculNDA}">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntRAAP"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Montant NET-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11"><strong>Montant NET</strong></label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stripe"></div>
+            </div>
+            <div class="col-md-2 col-md-offset-1">
+                <div class="stripe col-md-offset-1"></div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntNet"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Acompte versé-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">Acompte versé</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stripe"></div>
+            </div>
+            <div class="col-md-2 col-md-offset-1">
+                <div class="stripe col-md-offset-1"></div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <div class="col-md-6">
+                        <input name="MntAcompteVerse"
+                               data-role="numerictextbox"
+                               data-bind="value: MntAcompteVerse,events: { change: calculNDA}"
+                               style="width:100%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Montant NET à payer-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11"><strong>Montant NET à payer</strong></label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stripe"></div>
+            </div>
+            <div class="col-md-2 col-md-offset-1">
+                <div class="stripe col-md-offset-1"></div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntNetPaye"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Montant NET IMPOSSABLE-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11"><strong>Montant NET IMPOSSABLE</strong></label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stripe"></div>
+            </div>
+            <div class="col-md-2 col-md-offset-1">
+                <div class="stripe col-md-offset-1"></div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntNetImpossable"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Part patronale Agessa-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">Part patronale Agessa</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stripe"></div>
+            </div>
+            <div class="col-md-2 col-md-offset-1">
+                <div class="stripe col-md-offset-1"></div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntAgessaPartPatronal"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Part patronale RACD (=0 si RACD<>6)-->
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="control-label col-md-11">Part patronale RACD (=0 si RACD<>6)</label>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="stripe"></div>
+            </div>
+            <div class="col-md-2 col-md-offset-1">
+                <div class="stripe col-md-offset-1"></div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="control-label" data-bind="text:MntRACDPartPatronal"></label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="k-window-buttongroup k-window-button-layout-stretched" role="toolbar">
+        <div class="col-md-3">
+            <label class="col-md-2 control-label">Tva (Oui/Non)</label>
+            <input type="checkbox" name="FlagTVA"
+                   data-bind="checked: FlagTVA,events: { change: calculNDA}" />
+        </div>
+        <!--<button data-bind="events:{click: processReport}" style="width:30%" class="k-button k-primary" tabindex="0">Valider</button>-->
+        <button data-bind="events:{click: processReportCrystal}" style="width:30%" class="k-button k-primary" tabindex="0">Valider</button>
+        <button data-bind="events:{click: closeNda}" style="width:30%" class="k-button k-default" tabindex="1">Annuler</button>
+    </div>
+</div>

@@ -1,0 +1,198 @@
+﻿<div class="form-horizontal">
+    <div class="col-md-12">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label col-md-3">Index </label>
+                <div class="col-md-4">
+                    <input class="k-textbox" data-bind="value: DOSS_ARCHIVE.DOSS_RANG" disabled
+                           style="width:50%" />
+                </div>
+            </div>
+
+
+
+
+            <div class="form-group">
+                <label class="control-label col-md-3">Rangé/Archivé</label>
+                <div class="col-md-7 radio-inline">
+                    <div class="form-group">
+                        <label class="text-right col-md-2">Rangé</label>
+                        <div class="col-md-2 text-center">
+                            <input id="rangemMan" class="k-radio" type="radio" value="RANGE"
+                                   data-bind="checked: DOSS_ARCHIVE.DOSS_RANG_ARCH_STAT" disabled />
+                            <label class="k-radio-label" for="rangemMan"></label>
+                        </div>
+
+                        <label class="text-right col-md-2">Archivé</label>
+                        <div class="col-md-1 text-center">
+                            <input id="archiveMan" class="k-radio" type="radio" value="ARCHIVE"
+                                   data-bind="checked: DOSS_ARCHIVE.DOSS_RANG_ARCH_STAT" disabled />
+                            <label class="k-radio-label" for="archiveMan"></label>
+                        </div>
+                        <label class="text-right col-md-2">En cours</label>
+                        <div class="col-md-1 text-center">
+                            <input id="enCours" class="k-radio" type="radio" value="ENCOURS"
+                                   data-bind="checked: DOSS_ARCHIVE.DOSS_RANG_ARCH_STAT" disabled />
+                            <label class="k-radio-label" for="enCours"></label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-md-12">
+
+        <div class="col-md-5">
+
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Rangement</h6>
+                </div>
+                <div class="panel-body">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Armoire</label>
+                            <div class="col-md-7">
+                                <input class="k-textbox"
+                                       data-bind="value: DOSS_ARCHIVE.DOSS_RANG_ARMO" disabled
+                                       style="width:80%" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Date de rangement</label>
+                            <div class="col-md-7">
+                                <input name="DOSS_RANG_DATE" data-role="datepicker"
+                                       data-bind="value: DOSS_ARCHIVE.DOSS_RANG_DATE" disabled
+                                       style="width:80%;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Date du dernier mouv</label>
+                            <div class="col-md-7">
+                                <input name="DOSS_ARCH_DATE_MOUV" data-role="datepicker"
+                                       data-bind="value: DOSS_ARCHIVE.DOSS_RANG_DATE_MOUV" disabled
+                                       style="width:80%;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Dernier mouv</label>
+                            <div class="col-md-7">
+                                <textarea name="Texte" rows="3" class="k-textbox"
+                                          data-bind="value: DOSS_ARCHIVE.DOSS_RANG_MOUV" disabled
+                                          maxlength="500" style="width:80%" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group" data-bind="visible:isCommentsVisible">
+                <label class="control-label col-md-3">Commentaires :</label>
+                <div class="col-md-7">
+                    <textarea name="Texte" rows="6" class="k-textbox"
+                              data-bind="value: DOSS_ARCHIVE.AllComments" disabled
+                              maxlength="500" style="width:100%" />
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-offset-4">
+                    <button style="width: 250px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: previewArchiveFolder }, enabled: isBtnArchiveEnabled">
+                        <i class="fa fa-archive" data-bind="text:previewArchiveBtnTitre"></i> 
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-5">
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <h6 class="panel-title">Archivage</h6>
+                </div>
+                <div class="panel-body">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Boite</label>
+                            <div class="col-md-7">
+                                <input class="k-textbox" data-bind="value: DOSS_ARCHIVE.BOIT_CODE" disabled
+                                       style="width:80%" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Date d'archivage</label>
+                            <div class="col-md-7">
+                                <input name="DOSS_ARCH_DATE" data-role="datepicker"
+                                       data-bind="value: DOSS_ARCHIVE.DOSS_ARCH_DATE" disabled
+                                       style="width:80%;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Date du dernier mouv</label>
+                            <div class="col-md-7">
+                                <input name="DOSS_ARCH_DATE_MOUV" data-role="datepicker"
+                                       data-bind="value: DOSS_ARCHIVE.DOSS_ARCH_DATE_MOUVe" disabled
+                                       style="width:80%;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Dernier mouv</label>
+                            <div class="col-md-7">
+                                <textarea name="Texte" rows="4" class="k-textbox"
+                                          data-bind="value: DOSS_ARCHIVE.DOSS_ARCH_MOUV" disabled
+                                          maxlength="500" style="width:80%" />
+                            </div>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Carton</label>
+                            <div class="col-md-7">
+                                <input class="k-textbox" data-bind="value: DOSS_ARCHIVE.CART_CODE" disabled
+                                       style="width:80%" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Date de mise en carton</label>
+                            <div class="col-md-7">
+                                <input name="DOSS_ARCH_DATE" data-role="datepicker"
+                                       data-bind="value: DOSS_ARCHIVE.BoiteArchive.BOIT_DATE_CART" disabled
+                                       style="width:80%;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Lieu du stok. du carton</label>
+                            <div class="col-md-7">
+                                <input class="k-textbox"  data-bind="value: DOSS_ARCHIVE.CartonArchive.CART_LIEU_STOC" disabled
+                                       style="width:80%;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Date de stockage</label>
+                            <div class="col-md-7">
+                                <input name="DOSS_ARCH_DATE" data-role="datepicker"
+                                       data-bind="value: DOSS_ARCHIVE.CartonArchive.CART_DATE_STOC" disabled
+                                       style="width:80%;" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Commentaire :</label>
+                            <div class="col-md-7">
+                                <textarea name="Texte" rows="4" class="k-textbox"
+                                          data-bind="value: DOSS_ARCHIVE.CartonArchive.CART_COMM" 
+                                          maxlength="500" style="width:80%" />
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

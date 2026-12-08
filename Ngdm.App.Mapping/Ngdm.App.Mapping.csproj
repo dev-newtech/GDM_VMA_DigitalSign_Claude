@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4796A9C3-A310-4EF0-A90A-3144AB2B40EE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Ngdm.App.Mapping</RootNamespace>
+    <AssemblyName>Ngdm.App.Mapping</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Recette|AnyCPU'">
+    <OutputPath>bin\Recette\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Prod|AnyCPU'">
+    <OutputPath>bin\Prod\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Recette|x64'">
+    <OutputPath>bin\x64\Recette\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Prod|x64'">
+    <OutputPath>bin\x64\Prod\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutoMapper, Version=5.2.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\packages\AutoMapper.5.2.0\lib\net45\AutoMapper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AreaConfig\AutoMapperContratConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperAffaireConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperGDAConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperAgentConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperAssistantConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperAutresObjetsConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperClauseConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperComptaConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperCompteurConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperContractantConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperEncaissementConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperEcheanceConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperMandatConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperArchiveConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperOeuvreConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperParametrageConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperRefDataConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperReportsConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperSecurityConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperStatConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperPlanningConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperTalentConfig.cs" />
+    <Compile Include="AreaConfig\AutoMapperToolsConfig.cs" />
+    <Compile Include="RefDataParamConfig\AutoMapperRefDataParamConfig.cs" />
+    <Compile Include="Base\NeoAutoMapperConfig.cs" />
+    <Compile Include="MappingRefDataContext.cs" />
+    <Compile Include="MappingContext.cs" />
+    <Compile Include="MappingTools.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ngdm.App.Entities\Ngdm.App.Entities.csproj">
+      <Project>{6651ec7b-cf9b-4e95-b822-ac0a01303676}</Project>
+      <Name>Ngdm.App.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Ngdm.App.Extensions\Ngdm.App.Extensions.csproj">
+      <Project>{48768CD4-DD34-46D2-AD83-DEF342A741DF}</Project>
+      <Name>Ngdm.App.Extensions</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Ngdm.App.Tools\Ngdm.App.Tools.csproj">
+      <Project>{da9b59b7-6bff-4b33-8f0e-bae318ae8097}</Project>
+      <Name>Ngdm.App.Tools</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Ngdm.App.ViewModels\Ngdm.App.ViewModels.csproj">
+      <Project>{b3b89722-ce1d-42a5-a2f2-0e961f36ee90}</Project>
+      <Name>Ngdm.App.ViewModels</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Ngdm.RefData.Entities\Ngdm.RefData.Entities.csproj">
+      <Project>{c1281510-830c-4306-ab23-8d2c10245906}</Project>
+      <Name>Ngdm.RefData.Entities</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Ngdm.RefData.ViewModels\Ngdm.RefData.ViewModels.csproj">
+      <Project>{76b196d1-472d-4865-9a29-17eb817ce90a}</Project>
+      <Name>Ngdm.RefData.ViewModels</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

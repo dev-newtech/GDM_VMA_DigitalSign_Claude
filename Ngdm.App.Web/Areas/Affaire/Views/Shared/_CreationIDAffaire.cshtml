@@ -1,0 +1,32 @@
+﻿@model Ngdm.App.ViewModels.VMAffaire
+@using Kendo.Mvc.UI;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+
+
+@(Html.Kendo().Window()
+    .Name("windowCreationIDAffaire")
+    .Title("Création d'un n° d'affaire")
+    .Content(@<text>
+                  <div class="form-horizontal">
+                      @(Html.NeoMvcControls().NeoFieldBox("Année ", m => m.ANNEE, col_md: 12, label_col_md: 4, box_col_md: 6, width: 20, unity: "%"))
+                      @(Html.NeoMvcControls().NeoFieldBox("Mois  ", m => m.MOIS, col_md: 12, label_col_md: 4, box_col_md: 6, width: 15, unity: "%"))
+                      @(Html.NeoMvcControls().NeoFieldBox("Numéro", m => m.NUMERO, col_md: 12, label_col_md: 4, box_col_md: 6, width: 30, unity: "%"))
+                      <div class="col-md-12">
+                          <div class="col-md-5">
+                              @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.plus, col_md: 12, width: 70, unity: "%"))
+                          </div>
+                          <div class="col-md-5">
+                              @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.plus, col_md: 12, width: 70, unity: "%"))
+                          </div>
+                      </div>
+                  </div>
+</text>)
+    .Draggable()
+    .Scrollable(false)
+    .Width(500)
+     
+        .Resizable()
+    .Visible(false)
+    .Height(250)
+    .Actions(actions => actions.Close()))

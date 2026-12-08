@@ -1,0 +1,87 @@
+﻿@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Extensions.Utils;
+
+@model Ngdm.App.ViewModels.VMDossier_Archive
+
+<div class="container-fluid">
+    <div class="" id="DossierArchiveAffList">
+        @(Html.NeoMvcControls().NeoGrid<VMDossier_Archive, decimal>
+            (sortWith: a => a.TALE_ARCH_ID, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
+            idName: "DOSS_ID",
+            gridHeight: 406, pageSize: 12,
+            listMode: ((EnumListMode)ViewBag.ListMode),
+            gridSortable: true,
+             gridFiltrable: true,
+            actions: ((NavigationContext)ViewBag.NavCtx).BtnActions)
+            .Columns(columns =>
+            {
+            /*"^ID|<ID GDA|^HS|<Index|<Type|^Aff Gdm|<Titre Oeuvre|^Cat.|^Act.|
+             * <Contractant|<Rangé/Archivé|<Armoire/Boite|<Carton"
+            */
+            columns.Bound(p => p.DOSS_ID).Title("ID").Width(70).Hidden()
+                .ClientTemplate(NeoGridUtils.ClientTemplate_ID("DOSS_ID"));
+            columns.Bound(p => p.TALE_ARCH_ID).Sortable(true).Title("ID GDA").Width(50)
+            .Filterable(filter =>
+            {
+                filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+            .Messages(messages => messages.Info("ID GDA :").Filter("Appliquer").Clear("Annuler"));
+            });
+
+            
+            columns.Bound(p => p.DOSS_AFFA_ID).Sortable(true).Title("ID Affaire").Width(60)
+            .Filterable(filter =>
+            {
+                filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+            .Messages(messages => messages.Info("ID Affaire :").Filter("Appliquer").Clear("Annuler"));
+            });
+
+
+            columns.Bound(p => p.doss_Hors_Seq).Title("HS").Width(50).Filterable(false);
+            /*<Index|<Type|
+
+    ^Aff Gdm|<Titre Oeuvre|^Cat.|^Act.|<Contractant|<Rangé/Archivé|<Armoire/Boite|<Carton"*/
+            columns.Bound(p => p.DOSS_RANG).Title("Index").Width(40).Filterable(false)
+                            .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("DOSS_RANG"));
+
+            columns.Bound(p => p.DOSS_TYPE).Title("Type").Width(50).Filterable(false);
+            columns.Bound(p => p.DOSS_AFFA_GDM).Title("Aff Gdm").Width(40).Filterable(false)
+           .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("DOSS_AFFA_GDM"));
+            columns.Bound(p => p.DOSS_TITR_OEUV).Title("Titre Oeuvre").Width(140)
+              .Filterable(filter =>
+              {
+                  filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+              .Messages(messages => messages.Info("Titre Oeuvre :").Filter("Appliquer").Clear("Annuler"));
+              });
+            columns.Bound(p => p.CATE_OEUV_CODE).Title("Cat.").Width(40).Filterable(false);
+
+            columns.Bound(p => p.ACTI_CODE).Title("Act.").Width(40).Filterable(false);
+            columns.Bound(p => p.DOSS_CONT_LIBE).Title("Contractant").Width(100)
+            .Filterable(filter =>
+            {
+                filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+            .Messages(messages => messages.Info("Contractant ").Filter("Appliquer").Clear("Annuler"));
+            });
+            columns.Bound(p => p.rangement).Title("Rangé/Archivé").Width(50).Filterable(false);
+            columns.Bound(p => p.rang_Armo_Boit).Title("Armoire/Boite").Width(80).Filterable(false);
+            // columns.Bound(p => p.CART_CODE).Title("Carton").Width(70).Filterable(false);
+        }).Events(e => e.Change("SelectDossierArchive"))
+        )
+
+
+    </div>
+    <div class="collapse" id="DossierArchiveAffDetail">
+        @{
+            Html.RenderPartial("DossierArchiveAff");
+        }
+    </div>
+
+    <div class="col-md-12 collapse" id="DocumentArchiveAffaireList">
+        @{
+            Html.RenderAction("List", "DocumentArchive", new { listMode = EnumListMode.ListDocumentAffaire });
+        }
+    </div>
+</div>

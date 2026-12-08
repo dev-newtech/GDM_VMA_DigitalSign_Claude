@@ -1,0 +1,117 @@
+﻿<div class="k-content" id="agentStatistiqueId">
+    <h4 class="badge-danger text-center" style="color:white" data-bind="invisible:isSameAgent">
+        La ligne sélectionnée ne correspond pas a votre profil, Veuillez sélectionner votre profil d'agent
+    </h4>
+    <div class="panel panel-default"  data-bind="visible:isSameAgent">
+        <div class="panel-heading">
+            <h4 class="panel-title">Option</h4>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+
+                        <label class="control-label col-md-5">Années de récapitulation</label>
+                        <div class="col-md-4">
+                            <input data-role="numerictextbox"
+                                   data-format="#"
+                                   data-bind="value:Annee_Recup"
+                                   style="width:100%;"
+                                   min="1999" max="9999"
+                                   required data-required-msg="Veuillez saisir une année de récapitulation" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">Option</h4>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-group">
+
+                                <div class="col-md-12 radio-inline">
+                                    <div class="form-group">
+                                        <label class="text-right col-md-4">Facturations</label>
+                                        <div class="col-md-1 text-center">
+                                            <input name="FactuEncaiss" id="FACT" class="k-radio" type="radio" value="FACTURATIONS"
+                                                   data-bind="checked: FactuEncaiss" />
+                                            <label class="k-radio-label" for="FACT"></label>
+                                        </div>
+
+                                        <label class="text-right col-md-4">Encaissements</label>
+                                        <div class="col-md-1 text-center">
+                                            <input name="FactuEncaiss" id="ENCAISS" class="k-radio" type="radio" value="ENCAISS"
+                                                   data-bind="checked: FactuEncaiss" />
+                                            <label class="k-radio-label" for="ENCAISS"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">Etats</h4>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <div class="col-md-7">
+                                    <label class="pull-right">Etat récapitulatif mois par mois</label>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="ETAT" id="ETAT_MOIS" class="k-radio" value="ETAT_MOIS" data-bind="checked: Etat" />
+                                    <label class="k-radio-label" for="ETAT_MOIS"></label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-7">
+                                    <label class="pull-right">Etat du palmarès par talent</label>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="ETAT" id="ETAT_PALMERE" class="k-radio" value="ETAT_PALMERE" data-bind="checked: Etat" />
+                                    <label class="k-radio-label" for="ETAT_PALMERE"></label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-7">
+                                    <label class="pull-right">Etat des impayés</label>
+                                </div>
+                                <div class="col-md-1">
+                                    <input type="radio" name="ETAT" id="ETAT_IMPAYES" class="k-radio" value="ETAT_IMPAYES" data-bind="checked: Etat" />
+                                    <label class="k-radio-label" for="ETAT_IMPAYES"></label>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="form-group">
+
+                        <label class="control-label col-md-5">Votre clef d'accés</label>
+                        <div class="col-md-4">
+                            <input name="ANCIEN_Clef" type="text" class="k-textbox" disabled
+                                   style="width:100%" data-bind="value: ANCIEN_Clef " />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="k-window-buttongroup k-window-button-layout-stretched"  data-bind="visible:isSameAgent" role="toolbar">
+        <button data-bind="events:{click: displayAgentStatistique}" class="k-button k-primary" tabindex="0">Valider</button>
+        <button data-bind="events:{click: annuler}" class="k-button k-default" tabindex="1">Annuler</button>
+    </div>
+</div>
+
+
+

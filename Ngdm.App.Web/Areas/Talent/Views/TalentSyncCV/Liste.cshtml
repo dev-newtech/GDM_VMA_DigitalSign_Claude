@@ -1,0 +1,53 @@
+﻿@using Ngdm.App.ViewModels;
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Extensions.Utils;
+@using Ngdm.App.Enums.Navigation;
+@using Ngdm.App.Enums.Core;
+@using Kendo.Mvc.UI;
+
+<div class="container">
+    <div class="row">
+        <h3>Liste des CVs Synchronisés</h3>
+        @(Html.NeoMvcControls().NeoGrid<VMTalent_CV_Synchro, decimal>(
+        gridFiltrable: true, gridSortable: true, gridPageable: true, gridHeight: 470
+       )
+        .Columns(columns =>
+        {
+            columns.Bound(p => p.SynchCvTaleId).Title("Id Talent").Width(35)
+ .ClientTemplate(NeoGridUtils.ClientTemplate_ID("SynchCvTaleId"))
+ .Filterable(filter =>
+ {
+     filter.Operators(op => op.ForString(str => str.Clear().StartsWith("Commence par")))
+     .Messages(messages => messages.Info("Id Talent :").Filter("Appliquer").Clear("Annuler"));
+ });
+
+            columns.Bound(c => c.Id).Hidden(true)
+            .ClientTemplate(NeoGridUtils.ClientTemplate_ID("Id"));
+
+            columns.Bound(p => p.SynchCvTaleFullName).Title("Nom Complet").Width(80)
+              .Filterable(filter =>
+              {
+                  filter.Operators(op => op.ForString(str => str.Clear().Contains("Contient")))
+                  .Messages(messages => messages.Info("Nom Talent :").Filter("Appliquer").Clear("Annuler"));
+              });
+            columns.Bound(p => p.SynchCvNbAffaires).Title("Total CV").Width(30).Filterable(false)
+             .ClientTemplate(NeoGridUtils.ClientTemplate_NUMBER("SynchCvNbAffaires"));
+
+            columns.Bound(p => p.SynchCvSuccess).Title("Success").Width(50).Filterable(false)
+            .ClientTemplate(NeoGridUtils.ClientTemplate_BOOL("SynchCvSuccess"));
+
+
+            columns.Bound(p => p.SynchCvDate).Title("Date synchro.").Width(50).Filterable(false)
+             .ClientTemplate(NeoGridUtils.ClientTemplate_DATE_TIME("SynchCvDate"));
+
+            columns.Bound(p => p.SynchCvMode).Title("Mode (Web | Batch)").Width(50).Filterable(false);
+            columns.Bound(p => p.SynchCvUser).Title("Opérateur").Width(40).Filterable(false)
+            .HtmlAttributes(new { @class = "text-center" });
+
+        })
+        .AutoBind(true)
+        )
+    </div>
+</div>
+
+

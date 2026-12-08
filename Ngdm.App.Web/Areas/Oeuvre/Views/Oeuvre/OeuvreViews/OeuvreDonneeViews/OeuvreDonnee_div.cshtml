@@ -1,0 +1,41 @@
+﻿@model Ngdm.App.ViewModels.VMOeuvre
+@using Ngdm.App.Extensions;
+@using Ngdm.App.Enums.Core;
+@using Ngdm.App.Core.RefData;
+@using Ngdm.App.ViewModels;
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-5">
+            @(Html.NeoMvcControls().NeoFieldBox("ID", m => m.OEUV_ID, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%", readOnly: true))
+            @(Html.NeoMvcControls().NeoCombo("Catégorie", RefDataUI.GetSelectList<VMCategorie_Oeuvre>(), m => m.CATE_OEUV_CODE, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%", readOnly: false))
+            @(Html.NeoMvcControls().NeoEditor("Titre", m => m.OEUV_TITR, col_md: 12, label_col_md: 4, box_col_md: 5, width: 120,
+            unity: "%", height: 50, dataBindAttr: "enabled:IsNewOeuvre"))
+            @(Html.NeoMvcControls().NeoEditor("Infos divers", m => m.OEUV_INFO_COMPL, col_md: 12, label_col_md: 4, box_col_md: 5, width: 100, unity: "%", height: 160))
+            @(Html.NeoMvcControls().NeoEditor("Commentaire", m => m.OEUV_COMM, col_md: 12, label_col_md: 4, box_col_md: 5, width: 400,height:80, unity: "%"))
+        </div>
+        @* ---------------------------------------------------- *@
+        <div class="col-md-6">
+            @{
+                Html.RenderAction("DataItemSelection", "Navigation", new
+                {
+                    Area = "",
+                    listMode = EnumListMode.Selector_OeuvreRegroupement,
+                    popupTitle = "Oeuvre : Sélection",
+                    popupWidth = "1150px",
+                    popupHeight = "600px",
+                    selectionDisabled = false,
+                    layout = EnumDataItemPickerLayout.TowRows,
+					onChangeHandler  = "fnOnchangeOeuvreReg"
+                });
+            }
+            @(Html.NeoMvcControls().NeoCheckBox("Oeuvre pilote", m => m.OEUV_PILO_BOOL, col_md: 12, label_col_md: 4, box_col_md: 5))
+            @(Html.NeoMvcControls().NeoNumericText("Année déb. WEB", m => m.OEUV_ANNE, col_md: 12, label_col_md: 4, box_col_md: 5, width: 40, unity: "%", numericFormat: "####", numericNDecimal: 0, numericMinValue: 1900, numericMaxValue: 2099))
+            @(Html.NeoMvcControls().NeoNumericText("Année fin. WEB", m => m.OEUV_ANNE_FIN, col_md: 12, label_col_md: 4, box_col_md: 5, width: 40, unity: "%", numericFormat: "####", numericNDecimal: 0, numericMinValue: 1900, numericMaxValue: 2099))
+            @(Html.NeoMvcControls().NeoEditor("Complément CV", m => m.OEUV_TEXT_LIBR, col_md: 12, label_col_md: 4, box_col_md: 5, width: 120,height:120, unity: "%"))
+        </div>
+    </div>
+    <div class="form-horizontal">
+        @Html.NeoMvcControls().NGDMCtrlSupp(m => m.OEUV_SUPP_BOOL, m => m.OEUV_SUPP_DATE, m => m.OEUV_OPER_CODE, m => m.OEUV_DATE_CREA, m => m.OEUV_DATE_MODI)
+    </div>
+</div>

@@ -1,0 +1,24 @@
+﻿@model Ngdm.App.ViewModels.VMSociete
+@using Ngdm.App.Extensions;
+
+<div class="container-fluid">
+    <div class="form-horizontal">
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoFieldBox("Début ex. en cours", m => m.SOCI_EXCO_COUR_DEBU, col_md: 12))
+            @(Html.NeoMvcControls().NeoFieldBox("Alerte chgt ex.", m => m.SOCI_DATE_ALER, col_md: 12, readOnly: true))
+            @(Html.NeoMvcControls().NeoFieldBox("Nom de serveur", m => m.SOCI_SRVR, col_md: 12))
+        </div>
+        <div class="col-md-3">
+            @(Html.NeoMvcControls().NeoFieldBox("Fin ex. en cours", m => m.SOCI_EXCO_COUR_FIN, col_md: 12, label_col_md: 4, box_col_md: 5))
+            @(Html.NeoMvcControls().NeoCheckBox("Ex. préc. clos", m => m.SOCI_EXCO_PREC_CLOS_BOOL, col_md: 12, label_col_md: 4, box_col_md: 5))
+            @(Html.NeoMvcControls().NeoFieldBox("Nom base", m => m.SOCI_BASE, col_md: 12, label_col_md: 4, box_col_md: 5))
+        </div>
+        <div class="col-md-4">
+            @(Html.NeoMvcControls().NeoFieldBox("Début ex. précédent", m => m.SOCI_EXCO_PREC_DEBU, col_md: 12))
+            @(Html.NeoMvcControls().NeoFieldBox("Sép. déc. export", m => m.SOCI_SEPA_DECI, width: 60, col_md: 12))
+            @(Html.NeoMvcControls().NeoFieldBox("Prog. import", m => m.SOCI_PROG_IMP, col_md: 12))
+
+            @(Html.TextBoxFor(m => m.SOCI_DATE_ALER, new { @class = "hidden" })) @* Important pour savoir si modif ou ajout  *@
+        </div>
+    </div>
+</div>

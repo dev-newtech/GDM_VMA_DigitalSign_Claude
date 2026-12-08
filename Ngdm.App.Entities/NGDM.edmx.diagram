@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c06a177e1c564dcf85c65d5b149851f2" Name="Diagram1" ZoomLevel="64" ShowGrid="false">
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Activite" Width="1.5" PointX="17.25" PointY="169.125" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Activite_Talent" Width="1.5" PointX="19.5" PointY="156.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Adresse" Width="1.5" PointX="10.75" PointY="10.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Affaire" Width="1.5" PointX="8.25" PointY="141.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Affectation" Width="1.5" PointX="16.5" PointY="134.5" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Agent" Width="1.5" PointX="6" PointY="107.125" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Armoire" Width="1.5" PointX="7.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Armoire_Mandat" Width="1.5" PointX="8.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Assistante" Width="1.5" PointX="3" PointY="194.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Boite" Width="1.5" PointX="0.75" PointY="5.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Boite_Mandat" Width="1.5" PointX="20" PointY="1" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Bordereau" Width="1.5" PointX="5.25" PointY="101.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Carton" Width="1.5" PointX="1.5" PointY="2" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Carton_Mandat" Width="1.5" PointX="17.75" PointY="1" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Categorie_Oeuvre" Width="1.5" PointX="17.25" PointY="112.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Categorie_Professionnelle" Width="1.5" PointX="6" PointY="153" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Chaine" Width="1.5" PointX="17.25" PointY="162" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Chapitre" Width="1.5" PointX="17.25" PointY="166.5" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Cheveux" Width="1.5" PointX="9" PointY="133.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Civilite" Width="1.5" PointX="3.75" PointY="129.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Classe" Width="1.5" PointX="13" PointY="2.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Classeur" Width="1.5" PointX="17.75" PointY="4.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Clause" Width="1.5" PointX="13.5" PointY="156" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Clause_Materiel" Width="1.5" PointX="10.5" PointY="216.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Cle_Adresse" Width="1.5" PointX="17.75" PointY="12.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Comptage" Width="1.5" PointX="19.5" PointY="163.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Compte_utilisable" Width="1.5" PointX="3" PointY="111.125" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Compteur" Width="1.5" PointX="11.25" PointY="172" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Contact_compta" Width="1.5" PointX="3" PointY="140.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Contact_juridique" Width="1.5" PointX="12.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Contact_presse" Width="1.5" PointX="3" PointY="161.125" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Contractant" Width="1.5" PointX="15" PointY="101.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Courses" Width="1.5" PointX="14.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Coursier" Width="1.5" PointX="17.75" PointY="15.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.DETAIL_GROUP_MAILING" Width="1.5" PointX="8.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Detail_modele" Width="1.5" PointX="17.5" PointY="8.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Detail_Planning" Width="1.5" PointX="21.75" PointY="150.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Distinction" Width="1.5" PointX="16.5" PointY="129.625" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Distributeur" Width="1.5" PointX="15" PointY="97.25" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Document_Archive" Width="1.5" PointX="6" PointY="1" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Document_Archive_Acte_Notorite" Width="1.5" PointX="16.75" PointY="18.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Document_Archive_Decompte" Width="1.5" PointX="5.25" PointY="9.625" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Document_Archive_Financement" Width="1.5" PointX="18.75" PointY="18.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Document_Archive_Mandat" Width="1.5" PointX="8.25" PointY="9.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Dossier_Archive" Width="1.5" PointX="3" PointY="8.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Dossier_Archive_Oeuvre" Width="1.5" PointX="3" PointY="17.625" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.dtproperties" Width="1.5" PointX="19.75" PointY="4.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Echeance" Width="1.5" PointX="13.5" PointY="124.5" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ecriture" Width="1.5" PointX="19.75" PointY="8.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Entreprise" Width="1.5" PointX="19.75" PointY="14.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Exception" Width="1.5" PointX="5.75" PointY="20.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Facture_Commission" Width="1.5" PointX="21.75" PointY="119.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Facture_Remuneration" Width="1.5" PointX="15.75" PointY="118.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Groupe_Mailing" Width="1.5" PointX="7.75" PointY="20.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Herite" Width="1.5" PointX="19.5" PointY="134.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Historique_Agent_Affaire" Width="1.5" PointX="3" PointY="92.625" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Historique_Bordereau" Width="1.5" PointX="3" PointY="153.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Historique_Contractant_Affaire" Width="1.5" PointX="3" PointY="202.5" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Historique_Producteur" Width="1.5" PointX="22.5" PointY="103.25" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Historique_Titre" Width="1.5" PointX="19.5" PointY="103" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Historique_Transfere" Width="1.5" PointX="9.75" PointY="20.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ident_Affaire" Width="1.5" PointX="3" PointY="97.25" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ident_Bordereau" Width="1.5" PointX="3" PointY="199.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ident_Facture" Width="1.5" PointX="3" PointY="167.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ident_Mvtf" Width="1.5" PointX="3" PointY="120.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ident_Oeuvre" Width="1.5" PointX="20.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ident_Talent" Width="1.5" PointX="3" PointY="127.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Idx_Adresse" Width="1.5" PointX="20.75" PointY="20.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Idx_Annuaire" Width="1.5" PointX="21.75" PointY="4.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Idx_Contractant" Width="1.5" PointX="21.75" PointY="7.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Incident" Width="1.5" PointX="21.75" PointY="10.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Journal" Width="1.5" PointX="9" PointY="122.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Langue" Width="1.5" PointX="17.25" PointY="187.625" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Localisation_fiscale" Width="1.5" PointX="12.75" PointY="107.5" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Mandat" Width="1.5" PointX="19.5" PointY="138.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Metier" Width="1.5" PointX="5.75" PointY="17" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Modele" Width="1.5" PointX="11.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Modele_Contrat" Width="1.5" PointX="17.25" PointY="178" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Modele_recap_revenu" Width="1.5" PointX="15.25" PointY="8.125" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Monnaie" Width="1.5" PointX="12.75" PointY="100.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Mot_Supp" Width="1.5" PointX="21.75" PointY="14.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Nationalite" Width="1.5" PointX="9" PointY="137" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Nature_Planning" Width="1.5" PointX="19.5" PointY="161.25" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Oeuvre" Width="1.5" PointX="17.25" PointY="98.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Operateur" Width="1.5" PointX="3" PointY="206.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.parametres_systeme" Width="1.5" PointX="22.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Parle" Width="1.5" PointX="19.5" PointY="152.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Pays" Width="1.5" PointX="22.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Periodicite_Appel" Width="1.5" PointX="9" PointY="173.25" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Planning" Width="1.5" PointX="13.5" PointY="148.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Pratique" Width="1.5" PointX="19.5" PointY="148.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Qualite_Payeur" Width="1.5" PointX="12.75" PointY="104.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Rang_echeance" Width="1.5" PointX="3" PointY="118" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Rang_Facture_Commission" Width="1.5" PointX="3" PointY="100" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Rang_Facture_talent" Width="1.5" PointX="3" PointY="89.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Remuneration_Metier" Width="1.5" PointX="8" PointY="17.125" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Repertoire" Width="1.5" PointX="3" PointY="157" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Representant_Societe" Width="1.5" PointX="22.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Rubrique" Width="1.5" PointX="15.25" PointY="3.125" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Rubriques_Modele" Width="1.5" PointX="23.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Secteur_Activite" Width="1.5" PointX="15" PointY="113" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Societe" Width="1.5" PointX="0.75" PointY="110.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Solde_compte_courant" Width="1.5" PointX="5.75" PointY="23.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Sous_Type_Compteur" Width="1.5" PointX="9" PointY="175.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Specialite" Width="1.5" PointX="15" PointY="170.125" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Specialite_Talent" Width="1.5" PointX="16.5" PointY="157.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Sport" Width="1.5" PointX="17.25" PointY="183.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Statut_Clause" Width="1.5" PointX="11.25" PointY="164.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Statut_Contrat" Width="1.5" PointX="14.25" PointY="174.125" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Statut_Talent" Width="1.5" PointX="9" PointY="166" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Talent_Archive" Width="1.5" PointX="0.75" PointY="10.5" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Texte_Categorie" Width="1.5" PointX="19.5" PointY="113.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.TVA" Width="1.5" PointX="9" PointY="112.25" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.TVA_AD_Compteur" Width="1.5" PointX="8.25" PointY="127.5" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.TVA_defaut" Width="1.5" PointX="9" PointY="118.25" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.TVA_Talent" Width="1.5" PointX="10.75" PointY="6.25" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.TVA_Talent_Compteur" Width="1.5" PointX="13.5" PointY="190" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_adresse" Width="1.5" PointX="23.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Compte" Width="1.5" PointX="0.75" PointY="108" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Compteur" Width="1.5" PointX="6.75" PointY="176.5" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Contrat" Width="1.5" PointX="3.75" PointY="2" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Contrat_Financement_Oeuvre" Width="1.5" PointX="23.75" PointY="10.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Date_Reference" Width="1.5" PointX="6" PointY="150.625" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Document_Decompte" Width="1.5" PointX="23.75" PointY="13.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Document_Financement_Oeuvre" Width="1.5" PointX="24.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Document_Mandat" Width="1.5" PointX="7.75" PointY="24.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Dossier" Width="1.5" PointX="16.75" PointY="24.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_journal" Width="1.5" PointX="6.75" PointY="131.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Mandat" Width="1.5" PointX="17.25" PointY="174.875" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Mvt" Width="1.5" PointX="9" PointY="105.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Mvt_fond" Width="1.5" PointX="9" PointY="109.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Planning" Width="1.5" PointX="11.25" PointY="162.25" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_remuneration" Width="1.5" PointX="13" PointY="6.125" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Yeux" Width="1.5" PointX="9" PointY="168.5" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.CHARGES_SOCIALES" Width="1.5" PointX="24.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Cumul_affaire_paye" Width="1.5" PointX="18.75" PointY="24.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Cumul_affaire_paye_temp" Width="1.5" PointX="20.75" PointY="24.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Cumul_affaire_payeur" Width="1.5" PointX="24.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Cumul_affaire_payeur_temp" Width="1.5" PointX="25.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Cumul_affaire_stat" Width="1.5" PointX="9.75" PointY="25.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Cumul_affaire_stat_temp" Width="1.5" PointX="11.75" PointY="25.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Histo_Lettre_Relance" Width="1.5" PointX="25.75" PointY="12.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ident_AyantDroit" Width="1.5" PointX="3" PointY="165.375" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ident_Talent_Archive" Width="1.5" PointX="26.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Idx_Oeuvre" Width="1.5" PointX="0.75" PointY="26.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Mutex_Compta" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Mutex_Ecriture" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Mutex_Ecriture_001" Width="1.5" PointX="14.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Mutex_Ecriture_002" Width="1.5" PointX="2.75" PointY="26.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Mutex_Ecriture_003" Width="1.5" PointX="26.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Mutex_Fact" Width="1.5" PointX="26.75" PointY="19.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Rang_Dossier" Width="1.5" PointX="26.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Scenario" Width="1.5" PointX="26.75" PointY="24.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Situation_Familiale" Width="3" PointX="27.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Solde_compte_courant_temp" Width="2.375" PointX="27.75" PointY="7.75" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_ACTIVITE_REFERENCE_ACTIVITE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Activite_Specialite" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AFFAIRE_REFERENCE_ACTIVITE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_PLANNING_RLSH_208_ACTIVITE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affaire_Agent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affaire_Agent1" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affaire_Agent2" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affaire_Agent3" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affaire_Agent4" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affaire_Agent5" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affaire_Agent6" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affaire_Agent7" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affaire_Categorie_Professionnelle" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AFFAIRE_REFERENCE_ASSISTAN" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AFFAIRE_REFERENCE_CATEGORI" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AFFAIRE_REFERENCE_CONTACT_" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AFFAIRE_REFERENCE_CONTACT_2" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AFFAIRE_REFERENCE_LANGUE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AFFAIRE_REFERENCE_MONNAIE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AFFAIRE_REFERENCE_OEUVRE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AFFAIRE_REFERENCE_SECTEUR_" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AFFAIRE_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affaire_Type_Date_Reference" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affectation_Affaire" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Clause_Affaire" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Clause_Materiel_Affaire" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Echeance_Affaire" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_PLANNING_RLSH_210_AFFAIRE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AGENT_REFERENCE_CIVILITE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AGENT_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Echeance_Agent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Echeance_Agent1" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Echeance_Agent2" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Echeance_Agent3" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_FACTURE__REFERENCE_AGENT" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_ASSISTAN_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Boite_Carton" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Dossier_Archive_Boite" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Dossier_Archive_Oeuvre_Boite" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Boite_Carton_Mandat" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Bordereau_Compte_utilisable" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_CATEGORI_REFERENCE_SECTEUR_" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Compteur_Categorie_Oeuvre" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_OEUVRE_REFERENCE_CATEGORI" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_PLANNING_RLSH_209_CATEGORI" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Texte_Categorie_Categorie_Oeuvre" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Comptage_Chaine" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_OEUVRE_REFERENCE_CHAINE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_PLANNING_RLSH_211_CHAINE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_CONTRACT_REFERENCE_CIVILITE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Detail_modele_Classe" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_RUBRIQUE_REFERENCE_CLASSE2" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Clause_Compteur" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Clause_Sous_Type_Compteur" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Clause_Statut_Clause" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Clause_Type_Compteur" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Comptage_Compteur" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_COMPTE_U_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_COMPTE_U_REFERENCE_TYPE_COM" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Compteur_Oeuvre" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Compteur_Periodicite_Appel" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Compteur_Sous_Type_Compteur" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Compteur_Type_Compteur" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_CONTACT__REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_ECHEANCE_REFERENCE_CONTACT_" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_FACTURE__REFERENCE_CONTACT_" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_CONTACT__REFERENCE_SOCIETE2" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_CONTRACT_REFERENCE_LOCALISA" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_CONTRACT_REFERENCE_NATIONAL" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_CONTRACT_REFERENCE_QUALITE_" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Contractant_Monnaie" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Echeance_Contractant" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_ECHEANCE_REFERENCE_CONTRACT" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Facture_Commission_Contractant" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Facture_Remuneration_Contractant" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Historique_Producteur_Contractant" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Oeuvre_Contractant" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Oeuvre_Contractant1" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Detail_modele_Modele_recap_revenu" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Detail_modele_Rubrique" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_DETAIL_P_RLSH_212_PLANNING" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_DETAIL_P_RLSH_216_NATURE_P" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Distinction_Oeuvre" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Distinction_Societe" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_OEUVRE_REFERENCE_DISTRIBU" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Document_Archive_Type_Contrat" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Document_Archive_Decompte_Talent_Archive" />
+        <AssociationConnector Association="Ngdm.App.Entities.PK_Document_Archive_Decompte_Dossier_Archive" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Document_Archive_Mandat_Dossier_Archive" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Document_Archive_Mandat_Talent_Archive" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Dossier_Archive_Talent_Archive" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_ECHEANCE_REFERENCE_LOCALISA" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_ECHEANCE_REFERENCE_OEUVRE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_ECHEANCE_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Facture_Commission_Echeance" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Facture_Remuneration_Echeance" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_FACTURE__REFERENCE_LOCALISA" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_FACTURE__REFERENCE_SOCIETE2" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Facture_Commission_TVA" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_FACTURE__REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_HISTORIQ_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_HIBO_RLSH_SOCI" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_HISTORIQ_REFERENCE_SOCIETE2" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_HISTORIQ_REFERENCE_OEUVRE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_HISTORIQ_REFERENCE_OEUVRE2" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_IDENT_AF_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Ident_Bordereau_Societe" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Ident_Facture_Societe" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Ident_Mvtf_RLSH_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_IDENT_TA_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_JOURNAL_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Journal_Type_journal" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_PARLE_REFERENCE_LANGUE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TVA_DEFA_REFERENCE_LOCALISA" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TVA_REFERENCE_LOCALISA" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Mandat_Modele_Contrat" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_MANDAT_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Mandat_Type_Mandat" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_REMUNERA_REFERENCE_METIER" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Modele_Contrat_Secteur_Activite" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Modele_recap_revenu_Type_remuneration" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_OPERATEU_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_PLANNING_RLSH_213_TYPE_PLA" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_PRATIQUE_REFERENCE_SPORT" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_RANG_ECH_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Rang_Facture_Commission__REFERENCE_STE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_RANG_FAC_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Rang_Facture_Talent__REFERENCE_STE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Repertoire_Societe" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_RUBRIQUE_REFERENCE_TYPE_REM2" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Ident_AyantDroit_Societe" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TVA_DEFA_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TVA_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Sous_Type_Compteur_Type_Compteur" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Specialite_Talent_Specialite" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TVA_defaut_TVA" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TYPE_REM_REFERENCE_TVA_TALE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Type_Mvt_Type_journal" />
+        <AssociationConnector Association="Ngdm.App.Entities.ACCESS_SOCIETE" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ident_Contractant" Width="1.5" PointX="3.375" PointY="28.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ident_Ecriture" Width="1.5" PointX="5.375" PointY="28.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Dossier_Archive_Financement" Width="1.5" PointX="3" PointY="31.75" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Dossier_Archive_Financement_Boite" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Texte_Lettre" Width="1.5" PointX="28.375" PointY="13.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Decompte" Width="1.5" PointX="21.75" PointY="154.625" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Decompte_Affaire" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Decompte_Clause" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Decompte_Comptage" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Decompte_Compteur" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Mutex" Width="1.5" PointX="14.625" PointY="28.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Tampon_Edition" Width="1.5" PointX="29.375" PointY="17.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Mvt_fond" Width="1.5" PointX="11.25" PointY="120.875" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affectation_Mvt_fond" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Mvt_fond_Compte_utilisable" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Mvt_fond_Contact_compta" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Mvt_fond_Journal" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Mvt_fond_Societe" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Mvt_fond_Type_Mvt_fond" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Contrat" Width="1.5" PointX="22.5" PointY="142" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Contrat_Affaire" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Contrat_Modele_Contrat" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Contrat_Modele_Contrat1" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Contrat_Modele_Contrat2" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Contrat_Modele_Contrat3" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Contrat_Secteur_Activite" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Contrat_Statut_Contrat" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Reference_CV" Width="1.5" PointX="22.5" PointY="131.75" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_REFERENCE_CV_Activite" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_REFERENCE_CV_Categorie_Oeuvre" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_REFERENCE_CV_Chaine" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_REFERENCE_CV_Chapitre" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_REFERENCE_CV_Oeuvre" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_REFERENCE_CV_Secteur_Activite" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_REFERENCE_CV_Societe" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Reference_CV_Tri_CategOeuv" Width="1.5" PointX="29.375" PointY="0.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Reference_CV_Tri_Chapitre" Width="1.5" PointX="17.375" PointY="29.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Reference_CV_Tri_Secteur" Width="1.5" PointX="30.375" PointY="13.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Talent" Width="1.5" PointX="11.25" PointY="139.25" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Activite_Talent_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Affaire_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TALENT_REFERENCE_AGENT" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TALENT_REFERENCE_ASSISTAN" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TALENT_REFERENCE_CHEVEUX" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TALENT_REFERENCE_CIVILITE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TALENT_REFERENCE_CONTACT_" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TALENT_REFERENCE_CONTACT_2" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Distinction_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Echeance_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Herite_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Mandat_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TALENT_REFERENCE_NATIONAL" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Parle_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Planning_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Pratique_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_REFERENCE_CV_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TALENT_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Specialite_Talent_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Talent_Statut_Talent" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TALENT_REFERENCE_YEUX" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TVA_Talent_Compteur_Talent" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Talent_CV_Synchro" Width="1.5" PointX="19.375" PointY="30.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Ayant_droit" Width="1.5" PointX="18.25" PointY="119.75" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AYANT_DR_REFERENCE_CIVILITE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AYANT_DR_REFERENCE_NATIONAL" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_AYANT_DR_REFERENCE_SOCIETE" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Echeance_Ayant_droit" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Facture_Remuneration_Ayant_droit" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Herite_Ayant_droit" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TVA_AD_Compteur_Ayant_droit" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Reference_CV_Tri_Secteur_Chapitre" Width="1.5" PointX="21.375" PointY="30.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.Type_Talent_Document" Width="1.5" PointX="23.375" PointY="30.75" />
+        <EntityTypeShape EntityType="Ngdm.App.Entities.TalentDocument" Width="1.5" PointX="25.625" PointY="94.125" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK__TalentDocument__34C9A528" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_Talent_Document_Type" />
+        <AssociationConnector Association="Ngdm.App.Entities.FK_TalentDocument_Affaire" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

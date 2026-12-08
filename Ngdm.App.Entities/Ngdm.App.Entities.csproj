@@ -1,0 +1,697 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6651EC7B-CF9B-4E95-B822-AC0A01303676}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Ngdm.App.Entities</RootNamespace>
+    <AssemblyName>Ngdm.App.Entities</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Recette|AnyCPU'">
+    <OutputPath>bin\Recette\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Prod|AnyCPU'">
+    <OutputPath>bin\Prod\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Recette|x64'">
+    <OutputPath>bin\x64\Recette\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Prod|x64'">
+    <OutputPath>bin\x64\Prod\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Activite.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Activite_Talent.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Adresse.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Affaire.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Affectation.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Agent.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Armoire.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Armoire_Mandat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Assistante.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ayant_droit.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Base\EntityBase.cs" />
+    <Compile Include="Boite.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Boite_Mandat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Bordereau.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Carton.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Carton_Mandat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Categorie_Oeuvre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Categorie_Professionnelle.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Chaine.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Chapitre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CHARGES_SOCIALES.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Cheveux.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Civilite.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Class1.cs" />
+    <Compile Include="Classe.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Classeur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Clause.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Clause_Materiel.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Cle_Adresse.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Comptage.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Compteur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Compte_utilisable.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contact_compta.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contact_juridique.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contact_presse.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contractant.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Contrat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Courses.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Coursier.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Cumul_affaire_paye.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Cumul_affaire_payeur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Cumul_affaire_payeur_temp.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Cumul_affaire_paye_temp.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Cumul_affaire_stat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Cumul_affaire_stat_temp.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Decompte.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DETAIL_GROUP_MAILING.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Detail_modele.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Detail_Planning.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Distinction.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Distributeur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Document_Archive.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Document_Archive_Acte_Notorite.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Document_Archive_Decompte.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Document_Archive_Financement.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Document_Archive_Mandat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Dossier_Archive.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Dossier_Archive_Financement.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Dossier_Archive_Oeuvre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="dtproperties.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Echeance.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ecriture.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entreprise.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Exception.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Extend\CrossSociete.cs" />
+    <Compile Include="Facture_Commission.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Facture_Remuneration.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Groupe_Mailing.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Herite.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Historique_Agent_Affaire.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Historique_Bordereau.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Historique_Contractant_Affaire.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Historique_Producteur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Historique_Titre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Historique_Transfere.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Histo_Lettre_Relance.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ident_Affaire.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ident_AyantDroit.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ident_Bordereau.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ident_Contractant.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ident_Ecriture.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ident_Facture.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ident_Mvtf.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ident_Oeuvre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ident_Talent.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Ident_Talent_Archive.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Idx_Adresse.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Idx_Annuaire.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Idx_Contractant.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Idx_Oeuvre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Incident.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Interfaces\IEntity.cs" />
+    <Compile Include="Journal.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Langue.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Localisation_fiscale.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Mandat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Metier.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modele.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modele_Contrat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Modele_recap_revenu.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Monnaie.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Mot_Supp.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Mutex.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Mutex_Compta.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Mutex_Ecriture.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Mutex_Ecriture_001.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Mutex_Ecriture_002.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Mutex_Ecriture_003.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Mutex_Fact.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Mvt_fond.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Nationalite.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Nature_Planning.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NGDM.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NGDM.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NGDM.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NGDM.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>NGDM.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Oeuvre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Operateur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="parametres_systeme.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Parle.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Pays.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Periodicite_Appel.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Planning.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Pratique.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PS_GET_ALL_Result.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Qualite_Payeur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Rang_Dossier.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Rang_echeance.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Rang_Facture_Commission.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Rang_Facture_talent.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Reference_CV.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Reference_CV_Tri_CategOeuv.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Reference_CV_Tri_Chapitre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Reference_CV_Tri_Secteur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Reference_CV_Tri_Secteur_Chapitre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Remuneration_Metier.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Repertoire.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Representant_Societe.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Rubrique.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Rubriques_Modele.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Scenario.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Secteur_Activite.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Situation_Familiale.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Societe.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Solde_compte_courant.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Solde_compte_courant_temp.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sous_Type_Compteur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Specialite.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Specialite_Talent.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Sport.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Statut_Clause.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Statut_Contrat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Statut_Talent.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Talent.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TalentDocument.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Talent_Archive.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Talent_CV_Synchro.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Tampon_Edition.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Texte_Categorie.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Texte_Lettre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TVA.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TVA_AD_Compteur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TVA_defaut.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TVA_Talent.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TVA_Talent_Compteur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_adresse.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Compte.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Compteur.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Contrat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Contrat_Financement_Oeuvre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Date_Reference.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Document_Decompte.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Document_Financement_Oeuvre.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Document_Mandat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Dossier.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_journal.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Mandat.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Mvt.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Mvt_fond.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Planning.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_remuneration.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Type_Talent_Document.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Yeux.cs">
+      <DependentUpon>NGDM.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="NGDM.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>NGDM.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="ClassDiagram1.cd" />
+    <None Include="NGDM.edmx.diagram">
+      <DependentUpon>NGDM.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="NGDM.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>NGDM.edmx</DependentUpon>
+      <LastGenOutput>NGDM.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="NGDM.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>NGDM.edmx</DependentUpon>
+      <LastGenOutput>NGDM.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

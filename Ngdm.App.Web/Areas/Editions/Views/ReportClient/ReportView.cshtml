@@ -1,0 +1,38 @@
+﻿@using Ngdm.App.Core.Shared;
+@model Ngdm.App.ViewModels.Reports.IReportKendoConfig
+@{
+    Layout = "~/Areas/Editions/Views/Shared/_ReportLayout.cshtml";
+    ViewBag.Title = Model.reportKendoTitle;
+}
+@section styles
+{
+    <link href="~/Content/kendo/2017.1.118/kendo.common.min.css" rel="stylesheet" />
+    <!-- Kendo Common bootstrap Theme dependency -->
+    <link href="@Url.Content("~/Content/kendo/2017.1.118/kendo." + UIContext.UserThemeKendo+ ".min.css")" rel="stylesheet" type="text/css" />
+    <style>
+        #reportViewerCtrl {
+            position: absolute;
+            left: 5px;
+            right: 5px;
+            top: 5px;
+            bottom: 5px;
+            overflow: hidden;
+        }
+    </style>
+}
+@section scripts
+{
+    <script src="http://code.jquery.com/jquery-1.9.1.min.js"></script>
+    <script src="~/Areas/Editions/ReportViewer/js/telerikReportViewer.kendo-11.1.17.503.min.js"></script>
+    <script src="~/Areas/Editions/ReportViewer/js/telerikReportViewer-11.1.17.503.js"></script>
+    @(Html.TelerikReporting().DeferredScripts())
+}
+
+@(Html.TelerikReporting().ReportViewer()
+        .Id("reportViewerCtrl")
+        .ViewMode(ViewMode.PrintPreview)
+        .ServiceUrl("/api/reportserver/")
+        .ReportSource(Model.reportKendoFileName, Model.reportKendoParameters)
+        .Deferred()
+)
+

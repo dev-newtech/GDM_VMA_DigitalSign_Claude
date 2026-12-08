@@ -1,0 +1,894 @@
+﻿<div class="container-fluid">
+    <div class="panel panel-primary" id="affectationTalentView">
+        <div class="panel-heading">
+            <div class="collapse navbar-collapse">
+                <div class="nav navbar-nav">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <h4 data-bind="text:formTitleTalent1"></h4>
+                        </div>
+                        <div class="form-group">
+                            <h4 data-bind="text:formTitleTalent2"></h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav navbar-btn pull-right">
+                    <button btn-action-droit="10" style="width: 110px" type="button" data-role="button"
+                            class="k-button"
+                            data-bind="events: { click: beforeSaveTalent }, enabled: isEditable">
+                        <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                    </button>
+                    <button btn-action-droit="10" style="width:95px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: cancel }, enabled: isEditable">
+                        <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                    </button>
+                    <button btn-action-droit="10" style="width: 90px" type="button" data-role="button"
+                            class="k-button" data-bind="events: { click: fermerTal }">
+                        <i class="fa fa fa-window-close">&nbsp;&nbsp;</i> Fermer
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label col-md-6">Facture</label>
+                            </div>
+                            <div class="col-md-5">
+                                <input class="k-textbox" disabled data-bind="value: FACT_NUME"
+                                       style="width:100%" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label col-md-6">Mont.Brut</label>
+                            </div>
+                            <!--.lblMontFacture = ConvertEnMontant(MontFacture)
+                                MontFact = .Fields("MONT") => ECHE_COMM_MONT
+                                .lblSoldeBrutEcheance = ConvertEnMontant(SoldeFacture)
+                                ECHE_COMM_SOLD
+                                -->
+                            <!--ENCA_BRUT"  ECHE_COMM_MONT--> 
+                            <div class="col-md-5">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                       disabled
+                                       data-bind="value: ECHE_TALE_SOLD" 
+                                       style="width:100%;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label col-md-6">Brut.Payé</label>
+                            </div>
+                            <div class="col-md-5">
+                                <!-- lblPaye = txtMontBrutDeBase _
+                                + (-1) * ConvertEnMontant(txtSigneAjustement & txtAjustTot)-->
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                       disabled
+                                       data-bind="value: brutPaye"
+                                       style="width:100%;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <!--If txtSens.Text = STI_CREDIT Then
+                                lblSolde = (ConvertEnMontant((lblSoldeBrutEcheance) _
+                                - ConvertEnMontant(txtSigne & lblPaye)))
+                                Else
+                                lblSolde = (ConvertEnMontant((lblSoldeBrutEcheance) + ConvertEnMontant(txtSigne & lblPaye)))
+                                End If-->
+                                <label class="control-label col-md-6">Solde.brut</label>
+                            </div>
+                            <!--ECHE_COMM_SOLD-->
+                            <div class="col-md-5">
+                                <input data-role="numerictextbox"
+                                       data-format="n2"
+                                       disabled
+                                       data-bind="value: soldeBrut"
+                                       style="width:100%;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <div class="col-md-2">
+                                <label class="control-label col-md-6">Echéance</label>
+                            </div>
+
+                            <div class="col-md-5">
+                                <input class="k-textbox" disabled data-bind="value: ECHE_TALE_MONT"
+                                       style="width:100%" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-7">
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Rubrique</label>
+                                </div>
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-type="AJT" data-rub-Libe-Sens="0"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueAjustementDataSource,
+                                            value: ENCA_RUBR_AJT_CODE ,events:{change:fnChangeRubCode},enabled:isEditable"
+                                            style="width:80%"></select>
+                                </div>
+
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Libellé rubrique</label>
+                                </div>
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[0]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[0]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Montant</label>
+                                </div>
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_AJT_MONT,enabled: Rubr_Mont[0]"
+                                           style="width:70%;">
+                                    <input class="k-textbox" disabled data-bind="value: signeClasseAjust"
+                                           style="width:20%" />
+                                </div>
+
+
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Ajustement</label>
+                                </div>
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           disabled
+                                           data-bind="value: AjustTot"
+                                           style="width:100%;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: brutLibe"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: brutLibeSigne"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           disabled
+                                           data-bind="value: MontBrutDeBase"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-bru-id="1" data-rub-type="BRU" data-rub-Libe-Sens="1"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueBrutDataSource,
+                                            value: ENCA_RUBR_BRU1_CODE
+                                            ,events:{change:fnChangeRubCode},enabled:isEditable"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[1]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[1]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_BRU1_MONT,enabled: Rubr_Mont[1]"
+                                           style="width:70%;">
+                                </div>
+
+
+                            </div>
+                            <div class="col-md-3">
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Brut</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-bru-id="2" data-rub-type="BRU" data-rub-Libe-Sens="2"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueBrutDataSource,
+                                             value: ENCA_RUBR_BRU2_CODE ,events:{change:fnChangeRubCode},enabled:isEditable"
+                                            style="width:80%"></select>
+                                </div>
+
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[2]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[2]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_BRU2_MONT,enabled: Rubr_Mont[2]"
+                                           style="width:70%;">
+                                    <input class="k-textbox"
+                                           disabled
+                                           data-bind="value: signeClasseBru"
+                                           style="width:20%" />
+                                </div>
+
+
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           disabled
+                                           data-bind="value: MontBrutTot"
+                                           style="width:100%;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-rub-ret-id="1" data-rub-type="RET" data-rub-Libe-Sens="3" data-role="dropdownlist" data-option-label="..."
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueRetenueDataSource,
+                                             value: ENCA_RUBR_RET1_CODE ,events:{change:fnChangeRubCode},enabled:isEditable"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value:  Rubr_Libe[3]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value:  Rubr_Sens[3]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_RET1_MONT,enabled: Rubr_Mont[3]"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-ret-id="2" data-rub-type="RET" data-rub-Libe-Sens="4"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueRetenueDataSource,
+                                            value: ENCA_RUBR_RET2_CODE,enabled:isEditable
+                                            ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[4]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[4]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_RET2_MONT,enabled: Rubr_Mont[4]"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-ret-id="3" data-rub-type="RET" data-rub-Libe-Sens="5"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueRetenueDataSource,
+                                             value: ENCA_RUBR_RET3_CODE,enabled:isEditable
+                                             ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[5]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[5]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_RET3_MONT,enabled: Rubr_Mont[5]"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <button id="btnCumul" data-bind="click: Cumul,visible:isVisibleCumul,enabled:isEditable" class="k-button k-default" tabindex="0" style="width:100%"></button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-ret-id="4" data-rub-type="RET" data-rub-Libe-Sens="6"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueRetenueDataSource,
+                                            value: ENCA_RUBR_RET4_CODE,enabled:isEditable
+                                            ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[6]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[6]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_RET4_MONT,enabled: Rubr_Mont[6]"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Retenues</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-ret-id="5" data-rub-type="RET" data-rub-Libe-Sens="7"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueRetenueDataSource,
+                                             value: ENCA_RUBR_RET5_CODE,enabled:isEditable
+                                            ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[7]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[7]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_RET5_MONT,enabled: Rubr_Mont[7]"
+                                           style="width:70%;">
+                                    <input class="k-textbox" disabled data-bind="value: signeClasseRET"
+                                           style="width:20%" />
+                                </div>
+
+
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           disabled
+                                           data-bind="value: MontRetTotAvecRCN"
+                                           style="width:100%;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-imp-id="1" data-rub-type="IMP" data-rub-Libe-Sens="8"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueImposableDataSource,
+                                             value: ENCA_RUBR_IMP1_CODE,enabled:isEditable
+                                            ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[8]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[8]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_IMP1_MONT,enabled: Rubr_Mont[8]"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Imposable</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-imp-id="2" data-rub-type="IMP" data-rub-Libe-Sens="9"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueImposableDataSource,
+                                             value: ENCA_RUBR_IMP2_CODE,enabled:isEditable
+                                              ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[9]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[9]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_IMP2_MONT,enabled: Rubr_Mont[9]"
+                                           style="width:70%;">
+                                    <input class="k-textbox" disabled data-bind="value: signeClasseIMP"
+                                           style="width:20%" />
+                                </div>
+
+
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           disabled
+                                           data-bind="value: MontImpoTotAffiche"
+                                           style="width:100%;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-div-id="1" data-rub-type="DIV" data-rub-Libe-Sens="10"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueNetDataSource,
+                                            value: ENCA_RUBR_DIV1_CODE,enabled:isEditable
+                                            ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[10]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[10]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-rub-div-id="1" data-rub-type="DIV"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_DIV1_MONT,enabled: Rubr_Mont[10],events:{change:changeMontantDiv}"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-div-id="2" data-rub-type="DIV" data-rub-Libe-Sens="11"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueNetDataSource,
+                                            value: ENCA_RUBR_DIV2_CODE,enabled:isEditable
+                                             ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[11]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[11]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-rub-div-id="2" data-rub-type="DIV"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_DIV2_MONT,enabled: Rubr_Mont[11],events:{change:changeMontantDiv}"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-div-id="3" data-rub-type="DIV" data-rub-Libe-Sens="12"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueNetDataSource,
+                                             value: ENCA_RUBR_DIV3_CODE,enabled:isEditable
+                                             ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[12]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[12]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                            data-rub-div-id="3" data-rub-type="DIV" 
+                                           data-format="n2"
+                                           data-bind="value: ENCA_DIV3_MONT,enabled: Rubr_Mont[12],events:{change:changeMontantDiv}"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-div-id="4" data-rub-type="DIV" data-rub-Libe-Sens="13"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueNetDataSource,
+                                            value: ENCA_RUBR_DIV4_CODE,enabled:isEditable
+                                              ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[13]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[13]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-rub-div-id="4" data-rub-type="DIV"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_DIV4_MONT,enabled: Rubr_Mont[13],events:{change:changeMontantDiv}"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-div-id="5" data-rub-type="DIV" data-rub-Libe-Sens="14"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueNetDataSource,
+                                            value: ENCA_RUBR_DIV5_CODE,enabled:isEditable
+                                          ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[14]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[14]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-rub-div-id="5" data-rub-type="DIV"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_DIV5_MONT,enabled: Rubr_Mont[14],events:{change:changeMontantDiv}"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-div-id="6" data-rub-type="DIV" data-rub-Libe-Sens="15"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueNetDataSource,
+                                            value: ENCA_RUBR_DIV6_CODE,enabled:isEditable
+                                            ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[15]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[15]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-rub-div-id="6" data-rub-type="DIV"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_DIV6_MONT,enabled: Rubr_Mont[15],events:{change:changeMontantDiv}"
+                                           style="width:70%;">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label col-md-6">Total des divers</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-1">
+                                <div class="form-group">
+                                    <select data-role="dropdownlist" data-option-label="..."
+                                            data-rub-div-id="7" data-rub-type="DIV" data-rub-Libe-Sens="16"
+                                            data-value-primitive="true"
+                                            data-value-field="RUBR_CODE" data-text-field="RUBR_CODE"
+                                            data-bind="source: recupListeRubriqueNetDataSource,
+                                             value: ENCA_RUBR_DIV7_CODE,enabled:isEditable
+                                            ,events:{change:fnChangeRubCode}"
+                                            style="width:80%"></select>
+                                </div>
+
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Libe[16]"
+                                           style="width:70%" />
+                                    <input class="k-textbox" disabled data-bind="value: Rubr_Sens[16]"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                            data-rub-div-id="7" data-rub-type="DIV"
+                                           data-format="n2"
+                                           data-bind="value: ENCA_DIV7_MONT,enabled: Rubr_Mont[16],events:{change:changeMontantDiv}"
+                                           style="width:70%;">
+                                    <input class="k-textbox" disabled data-bind="value: signeClasseNET"
+                                           style="width:20%" />
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <input data-role="numerictextbox"
+                                           data-format="n2"
+                                           disabled
+                                           data-bind="value: MontDiversTot"
+                                           style="width:100%;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="panel panel-default">
+                            <div class="panel-body">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Contractant</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox" data-bind="value: CONT_NOM,enabled:isEditable"
+                                                   style="width:120%" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Tiers payeur</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox" data-bind="value: PAYEUR_NOM,enabled:isEditable"
+                                                   style="width:120%" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Talent</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox" data-bind="value: TALENT_FULL_NAME,enabled:isEditable"
+                                                   style="width:120%" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Ayant droit</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox" data-bind="value: AYANT_FULL_NAME,enabled:isEditable"
+                                                   style="width:120%" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Type Rému.</label>
+                                        <div class="col-md-6">
+                                            <input class="k-textbox" data-bind="value: TYPE_REMU_LIBE,enabled:isEditable"
+                                                   style="width:120%" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Modéle</label>
+                                        <div class="col-md-6">
+                                            <select id="drpDownAffectationModele" data-role="dropdownlist"
+                                                    data-value-primitive="true"
+                                                    data-value-field="MODL_CODE" data-text-field="MODL_LIBE"
+                                                    data-bind="source: recupListeModeleParTypeRemuDataSource, value: ENCA_MODL_CODE,
+                                                    enabled:isEditable,events:{change:fnChangeModele}" style="width:118%"></select>
+
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-9">
+                                            <label for="Texte">Commentaire</label>
+                                            <textarea name="Texte" rows="2" class="k-textbox"
+                                                      data-bind="value: ENCA_LIBE,enabled:isEditable"
+                                                      maxlength="100" style="width:115%" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Montant Mvt</label>
+                            <div class="col-md-6">
+                                <input data-role="numerictextbox"
+                                       disabled
+                                       data-format="n2"
+                                       data-bind="value: MVTF_MONT"
+                                       style="width:120%;">
+
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Sens</label>
+                            <div class="col-md-6">
+                                <input class="k-textbox"
+                                       disabled
+                                       data-bind="value: ENCA_SENS"
+                                       style="width:30%" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Signe</label>
+                            <div class="col-md-6">
+                                <input class="k-textbox"
+                                       disabled
+                                       data-bind="value: ENCA_SIGN"
+                                       style="width:30%" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Net</label>
+                            <div class="col-md-6">
+                                <input name="ENCA_NET" data-role="numerictextbox"
+                                       required data-required-msg="Le Montant net du Mvt Fond est obligatoire"
+                                       data-format="n2"
+                                       data-bind="value: ENCA_NET,enabled:isEditable"
+                                       style="width:120%;">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Reste Mvt</label>
+                            <div class="col-md-6">
+                                <input data-role="numerictextbox"
+                                       disabled
+                                       data-format="n2"
+                                       data-bind="value: ResteMvt"
+                                       style="width:120%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

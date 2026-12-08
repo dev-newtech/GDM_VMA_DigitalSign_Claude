@@ -1,0 +1,22 @@
+# Fichiers générés par Visual Studio et par la compilation : ils ne doivent pas être suivis par Git.
+
+# Dossier local de Visual Studio (index, cache IntelliSense, disposition des fenêtres)
+.vs/
+
+# Sorties de compilation de chaque projet
+[Bb]in/
+[Oo]bj/
+
+# Préférences personnelles de Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Fichiers temporaires
+*.tmp
+*.cache
+~$*
+
+# Remarque : les dossiers packages/ et lib/ restent suivis volontairement
+# (bibliothèques NuGet, Kendo UI et Telerik nécessaires à la compilation).

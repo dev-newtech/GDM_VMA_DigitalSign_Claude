@@ -1,0 +1,121 @@
+﻿<div class="panel panel-primary" id="modeleContratView">
+    <div class="panel-heading">
+        <div class="collapse navbar-collapse">
+            <div class="nav navbar-nav">
+                <h4 data-bind="text:formTitle"></h4>
+            </div>
+            <div class="nav navbar-btn pull-right">
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button"
+                        data-bind="enabled: isEditable,events: { click: save }">
+                    <i class="fa fa-floppy-o">&nbsp;&nbsp;</i> Enregistrer
+                </button>
+                <button btn-action-droit="10" style="width: 120px" type="button" data-role="button"
+                        class="k-button" data-bind="enabled: isEditable,events: { click: cancel }">
+                    <i class="fa fa fa-ban">&nbsp;&nbsp;</i> Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="control-label col-md-4 neoRequiredFieldLabel">Métier</label>
+                    <div class="col-md-5">
+                        <select name="METI_CODE" data-role="dropdownlist"
+                                data-value-primitive="true"
+                                required data-required-msg="Le métier est obligatoire"
+                                data-value-field="METI_CODE" data-text-field="METI_LIBE"
+                                data-bind="source: metierListDataSource, value: METI_CODE,enabled: IsNewModeleContrat"
+                                style="width:100%"></select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-4 neoRequiredFieldLabel">Sect. activité</label>
+                    <div class="col-md-5">
+                        <select name="SEAC_CODE" data-role="dropdownlist"
+                                data-value-primitive="true"
+                                required data-required-msg="Le Secteur d'activité est obligatoire"
+                                data-value-field="SEAC_CODE" data-text-field="SEAC_LIBE"
+                                data-bind="source: secteurActiviteListDataSource, value: SEAC_CODE,enabled: IsNewModeleContrat"
+                                style="width:100%"></select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label class="control-label col-md-9">Supprimé</label>
+                    <div class="col-md-1 text-right control-label">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="suppcheckMOCO" name="suppcheckMOCO"
+                               data-bind="enabled: isEditable,checked: MOCO_SUPP_BOOL"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="suppcheckMOCO"></label>
+                        <input name="suppcheckMOCO" type="hidden" value="false">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-md-9">Modèle de mandat</label>
+                    <div class="col-md-1 text-right control-label">
+                        <input class="k-checkbox"
+                               data-val="true"
+                               id="suppcheckMAND" name="suppcheckMAND"
+                               data-bind="enabled: isEditable,checked: MOCO_MAND_BOOL"
+                               type="checkbox" value="true">
+                        <label class="k-checkbox-label" for="suppcheckMAND"></label>
+                        <input name="suppcheckMAND" type="hidden" value="false">
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="col-md-10">
+                <div class="form-group">
+                    <label class="text-right col-md-2">Nom du modèle</label>
+                    <div class="col-md-6">
+                        <input type="text" name="MOCO_NOM" class="k-textbox neoRequiredFieldLabel"
+                               required data-required-msg="Le nom du modèle est obligatoire"
+                               data-bind="value: MOCO_NOM, enabled: isEditable"
+                               style="width:75%" maxlength="150" autocomplete="off"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label col-md-2">A partir de : </label>
+                    <div class="col-md-8">
+                        <input class="k-textbox" data-bind="value:MODELE_FICH_LOCAL" disabled
+                               style="width:100%" />
+                    </div>
+                    <div class="col-md-1">
+                        <input name="fileUploadModeleContrat" data-bind="enabled:isEditable" id="fileUploadModeleContrat" type="file" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="col-md-12">
+                <div class="col-md-3">
+                    <label class="control-label col-md-5">Opér.</label>
+                    <input class="k-textbox input-disabled" data-bind="value: MOCO_OPER_CODE"
+                           style="width:25%" disabled autocomplete="off"/>
+                </div>
+                <div class="col-md-4">
+                    <label class="control-label col-md-3">Créa</label>
+                    <input data-role="datepicker" data-bind="value: MOCO_DATE_CREA" disabled />
+                </div>
+                <div class="col-md-4">
+                    <label class="control-label col-md-3">Modif</label>
+                    <input data-role="datepicker" data-bind="value: MOCO_DATE_MODI" disabled />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

@@ -10,6 +10,7 @@ using Ngdm.App.ViewModels.Core;
 using Ngdm.App.ViewModels.Queries;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -745,5 +746,144 @@ namespace Ngdm.App.Business.Adresses
             return szChaineComp;
         }
 
+            // ------------------------------------------------------------------------------------------
+        // E-mail saisi ou modifié dans la fenêtre « Nouvelle demande de signature »
+        // ------------------------------------------------------------------------------------------
+
+        /// <summary>Taille de ADRE_MAIL dans la table Adresse.</summary>
+        public const int ADRE_MAIL_MAX = 50;
+
+        /// <summary>
+        /// Enregistre dans la GDM l'e-mail saisi ou modifié pour un signataire.
+        /// Talent, contractant, ayant droit : dans l'adresse de correspondance (COR) ; si plusieurs
+        /// adresses COR ont un e-mail, toutes sont mises à jour (DigitalSign lit l'une d'elles) ;
+        /// sans e-mail, la première adresse COR est complétée, ou créée si elle n'existe pas.
+        /// Agent : dans AGEN_MAIL, seulement si la colonne existe.
+        /// </summary>
+        /// <returns>null si l'e-mail est enregistré, sinon la raison pour laquelle il ne l'est pas.</returns>
+        public string EnregistrerMailSignataire(string type, decimal id, string email, string societe)
+        {
+            email = (email ?? "").Trim();
+            if (email.Length == 0)
+                return null;
+
+            using (EFDbContext context = new EFDbContext())
+            {
+                if (type == "agent")
+                    return AjouterMailAgent(context, id, email);
+
+                string colonne, table, colId, nom, prenom, repe;
+                bool filtreSociete;
+                switch (type)
+                {
+                    case "talent":
+                        colonne = "TALE_ID"; table = "Talent"; colId = "TALE_ID";
+                        nom = "TALE_PSEU_NOM"; prenom = "TALE_PSEU_PREN";
+                        repe = "(SELECT SOCI_REPE_TALE FROM Societe WHERE SOCI_CODE = @soci)";
+                        filtreSociete = true;
+                        break;
+                    case "contractant":
+                        // Comme GetAdresse : pas de filtre par société pour le contractant
+                        colonne = "CONT_ID"; table = "Contractant"; colId = "CONT_ID";
+                        nom = "CONT_NOM"; prenom = "CONT_PREN";
+                        repe = "'" + CST_Common.STI_REPERT_CONTRACTANT + "'";
+                        filtreSociete = false;
+                        break;
+                    case "ayant-droit":
+                        // DigitalSign lit l'e-mail de l'ayant droit dans le répertoire AYA
+                        colonne = "AYAN_ID"; table = "Ayant_droit"; colId = "AYAN_ID";
+                        nom = "AYAN_NOM"; prenom = "AYAN_PREN";
+                        repe = "'AYA'";
+                        filtreSociete = true;
+                        break;
+                    default:
+                        return "type de signataire inconnu";
+                }
+                if (email.Length > ADRE_MAIL_MAX)
+                    return $"l'e-mail dépasse {ADRE_MAIL_MAX} caractères";
+
+                string filtreAdresse = $" {colonne} = @id AND TYPE_ADRE_CODE = '{CST_Common.STI_ADRESSE_CORRESP}'"
+                    + (filtreSociete ? " AND SOCI_CODE = @soci" : "")
+                    + (type == "ayant-droit" ? " AND REPE_CODE = 'AYA'" : "");
+
+                using (var transaction = context.Database.BeginTransaction())
+                {
+                    // Adresses COR qui ont déjà un e-mail (celles que lit DigitalSign) : on le remplace
+                    int remplaces = context.Database.ExecuteSqlCommand(
+                        "UPDATE Adresse SET ADRE_MAIL = @mail, ADRE_MODI = GETDATE(), ADRE_OPER_CODE = @oper"
+                        + $" WHERE {colonne} = @id AND TYPE_ADRE_CODE = '{CST_Common.STI_ADRESSE_CORRESP}'"
+                        + (type == "ayant-droit" ? " AND REPE_CODE = 'AYA'" : "")
+                        + " AND NULLIF(LTRIM(RTRIM(ADRE_MAIL)), '') IS NOT NULL",
+                        new SqlParameter("@mail", email), new SqlParameter("@oper", (object)CurrentUser?.UserLogin ?? DBNull.Value),
+                        new SqlParameter("@id", id));
+                    if (remplaces > 0)
+                    {
+                        transaction.Commit();
+                        return null;
+                    }
+
+                    decimal? adreId = context.Database.SqlQuery<decimal?>(
+                        $"SELECT TOP 1 ADRE_ID FROM Adresse WHERE {filtreAdresse} ORDER BY ADRE_ID",
+                        new SqlParameter("@id", id), new SqlParameter("@soci", societe ?? "")).FirstOrDefault();
+
+                    if (adreId != null)
+                    {
+                        context.Database.ExecuteSqlCommand(
+                            "UPDATE Adresse SET ADRE_MAIL = @mail, ADRE_MODI = GETDATE(), ADRE_OPER_CODE = @oper"
+                            + " WHERE ADRE_ID = @adre",
+                            new SqlParameter("@mail", email), new SqlParameter("@oper", (object)CurrentUser?.UserLogin ?? DBNull.Value),
+                            new SqlParameter("@adre", adreId.Value));
+                    }
+                    else
+                    {
+                        // Pas d'adresse de correspondance : on la crée avec le nom de la personne et l'e-mail
+                        // INSERT puis SCOPE_IDENTITY (OUTPUT est refusé si la table a des déclencheurs)
+                        decimal? nouvelId = context.Database.SqlQuery<decimal?>(
+                            "INSERT INTO Adresse (SOCI_CODE, TYPE_ADRE_CODE, " + colonne + ", REPE_CODE, ADRE_NOM, ADRE_PREN, ADRE_MAIL, ADRE_CREA, ADRE_MODI, ADRE_OPER_CODE)"
+                            + $" SELECT @soci, '{CST_Common.STI_ADRESSE_CORRESP}', T.{colId}, {repe}, LEFT(T.{nom}, 50), LEFT(T.{prenom}, 30), @mail, GETDATE(), GETDATE(), @oper"
+                            + $" FROM {table} T WHERE T.{colId} = @id" + (filtreSociete ? " AND T.SOCI_CODE = @soci" : "") + ";"
+                            + " SELECT CAST(SCOPE_IDENTITY() AS decimal(18, 0));",
+                            new SqlParameter("@id", id), new SqlParameter("@soci", societe ?? ""), new SqlParameter("@mail", email),
+                            new SqlParameter("@oper", (object)CurrentUser?.UserLogin ?? DBNull.Value)).FirstOrDefault();
+                        if (nouvelId == null)
+                        {
+                            transaction.Rollback();
+                            return "personne introuvable dans la GDM";
+                        }
+                        AdresseCreee cree = context.Database.SqlQuery<AdresseCreee>(
+                            "SELECT ADRE_ID AS Id, ADRE_NOM AS Nom, ADRE_PREN AS Prenom FROM Adresse WHERE ADRE_ID = @adre",
+                            new SqlParameter("@adre", nouvelId.Value)).First();
+                        // Index de l'annuaire, comme pour une adresse saisie dans la fiche
+                        AjoutIndex(context, $"{cree.Nom} {cree.Prenom}".Trim(), cree.Id);
+                        EnregEntreprise(context, cree.Id, societe);
+                    }
+                    transaction.Commit();
+                }
+                return null;
+            }
+        }
+
+        public class AdresseCreee
+        {
+            public decimal Id { get; set; }
+            public string Nom { get; set; }
+            public string Prenom { get; set; }
+        }
+
+        private string AjouterMailAgent(EFDbContext context, decimal id, string email)
+        {
+            // La colonne AGEN_MAIL n'existe pas dans toutes les bases GDM
+            int? taille = context.Database.SqlQuery<int?>("SELECT CAST(COL_LENGTH('Agent', 'AGEN_MAIL') AS int)").FirstOrDefault();
+            if (taille == null)
+                return "la GDM n'a pas de champ e-mail pour les agents";
+            if (taille > 0 && email.Length > taille)
+                return $"l'e-mail dépasse {taille} caractères";
+            context.Database.ExecuteSqlCommand(
+                "UPDATE Agent SET AGEN_MAIL = @mail, AGEN_DATE_MODI = GETDATE(), AGEN_OPER_CODE = @oper"
+                + " WHERE AGEN_ID = @id",
+                new SqlParameter("@mail", email), new SqlParameter("@oper", (object)CurrentUser?.UserLogin ?? DBNull.Value),
+                new SqlParameter("@id", id));
+            return null;
+        }
     }
 }

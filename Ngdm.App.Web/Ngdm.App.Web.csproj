@@ -197,6 +197,7 @@
     <Compile Include="Areas\Affaire\Controllers\AffaireClausesMatController.cs" />
     <Compile Include="Areas\Affaire\Controllers\AffaireContractantsController.cs" />
     <Compile Include="Areas\Affaire\Controllers\AffaireContratsController.cs" />
+    <Compile Include="Areas\Affaire\Controllers\AffaireSignatureController.cs" />
     <Compile Include="Areas\Affaire\Controllers\AffaireController.cs" />
     <Compile Include="Areas\Affaire\Controllers\AffaireEcheancesController.cs" />
     <Compile Include="Areas\Affaire\Controllers\AffaireEncaCommController.cs" />
@@ -1282,6 +1283,7 @@
     <Content Include="Areas\Talent\Views\Talent\TalentViews\TalentAF.cshtml" />
     <Content Include="Areas\Parametrage\Views\Operateur\Liste.cshtml" />
     <Content Include="Scripts\Areas\Affaire\ContratMain.js" />
+    <Content Include="Scripts\Areas\Affaire\DemandeSignatureGdm.js" />
     <Content Include="Scripts\Areas\Affaire\AffaireMain.js" />
     <Content Include="Scripts\Areas\Agent\AgentMain.js" />
     <Content Include="Scripts\Areas\Agent\AgentResumes.js" />

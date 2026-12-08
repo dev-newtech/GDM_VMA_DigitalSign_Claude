@@ -81,6 +81,14 @@ namespace Ngdm.App.Core.MvcItems
                     Actions.Add(new NeoMvcAction("AffaireContrats_Mail", CST_Droits.STI_DROIT_CONS_MEMODEAL, CST_Droits.STI_DROIT_CONS_REF));
 
                     break;
+                case "AffaireSignature":
+                    // Fenêtre « Nouvelle demande de signature » d'un contrat (relais vers DigitalSign)
+                    Actions.Add(new NeoMvcAction("Prefill", CST_Droits.STI_DROIT_CONS_MEMODEAL, CST_Droits.STI_DROIT_CONS_REF));
+                    Actions.Add(new NeoMvcAction("Search", CST_Droits.STI_DROIT_CONS_MEMODEAL, CST_Droits.STI_DROIT_CONS_REF));
+                    Actions.Add(new NeoMvcAction("Apercu", CST_Droits.STI_DROIT_CONS_MEMODEAL, CST_Droits.STI_DROIT_CONS_REF));
+                    // Envoyer crée la demande et envoie le lien au 1er signataire : droit de mise à jour
+                    Actions.Add(new NeoMvcAction("Envoyer", CST_Droits.STI_DROIT_MAJ_MEMODEAL));
+                    break;
                 case "AffaireClausesMat":
                     Actions.Add(new NeoMvcAction("List", CST_Droits.STI_DROIT_CONS_MEMODEAL));
                     Actions.Add(new NeoMvcAction("AffaireClausesMAT_Read", CST_Droits.STI_DROIT_CONS_MEMODEAL));

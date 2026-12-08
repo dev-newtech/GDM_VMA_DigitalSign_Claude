@@ -49,6 +49,7 @@ namespace Ngdm.App.Core.MvcItems
                     configController(areaName, "AffaireEncaComm");
                     configController(areaName, "AffaireEncaTalent");
                     configController(areaName, "AffaireContrats");
+                    configController(areaName, "AffaireSignature");
                     configController(areaName, "AffaireClausesMat");
                     configController(areaName, "AffaireClauses");
                     configController(areaName, "AffaireTest");

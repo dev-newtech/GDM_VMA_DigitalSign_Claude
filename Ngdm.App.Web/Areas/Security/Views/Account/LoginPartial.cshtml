@@ -26,6 +26,7 @@
 
         <div style="float: left; margin-right: 40px; ">
         </div>
+        @{ Html.RenderPartial("~/Views/Shared/_AlerteBonus.cshtml"); }
         <div id="divHService" style="float: right; vertical-align: central;">
             @Html.ActionLink("A propos de GDM Web", "About", "Home", routeValues: new { area = "" }, htmlAttributes: new { title = "Description du service GDM Web" })
             &nbsp;&nbsp;|&nbsp;&nbsp;

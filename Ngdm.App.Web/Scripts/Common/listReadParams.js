@@ -1243,6 +1243,10 @@ function JsParamsListRead_Clause_ListClause() {
         CritereSousType: viewModelContextSearch.ListClause.CritereSousType,
         SocieteCode: viewModelContextSearch.ListClause.SocieteCode,
     }
+    // Ouverture depuis la cloche « Alertes Bonus entrées » : liste filtrée sur la clause de l'alerte
+    if (typeof fnAlerteBonusCritereListeClause === "function") {
+        critereItem = fnAlerteBonusCritereListeClause(critereItem);
+    }
     let param = {
         critere: critereItem
     }

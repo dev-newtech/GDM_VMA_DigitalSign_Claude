@@ -217,6 +217,7 @@
     <Compile Include="Areas\Clause\ClauseAreaRegistration.cs" />
     <Compile Include="Areas\Clause\Controllers\ClauseAffaireController.cs" />
     <Compile Include="Areas\Clause\Controllers\ClauseController.cs" />
+    <Compile Include="Areas\Clause\Controllers\AlerteBonusController.cs" />
     <Compile Include="Areas\Clause\Controllers\DecompteController.cs" />
     <Compile Include="Areas\Compta\ComptaAreaRegistration.cs" />
     <Compile Include="Areas\Compta\Controllers\BatchFactController.cs" />
@@ -1009,6 +1010,7 @@
     <Content Include="Content\kendo\2017.1.118\Uniform\sprite_2x.png" />
     <Content Include="Content\kendo\2017.1.118\Uniform\sprite_kpi.png" />
     <Content Include="Content\kendo\2017.1.118\Uniform\sprite_kpi_2x.png" />
+    <Content Include="Content\AlerteBonus.css" />
     <Content Include="Content\Layout.css" />
     <Content Include="Content\Login.css" />
     <Content Include="Content\responsive.css" />
@@ -1350,6 +1352,7 @@
     <Content Include="Scripts\Common\previewItem.js" />
     <Content Include="Scripts\Common\reportDialog.js" />
     <Content Include="Scripts\Common\samples.js" />
+    <Content Include="Scripts\Common\alerteBonus.js" />
     <Content Include="Scripts\Common\security.js" />
     <Content Include="Scripts\cultures\kendo.culture.fr-FR.min.js" />
     <Content Include="Scripts\cultures\kendo.culture.fr-FR.min.js.map" />
@@ -1708,6 +1711,7 @@
     <Content Include="Views\Shared\EditorTemplates\Number.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\Time.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\InputYear.cshtml" />
+    <Content Include="Views\Shared\_AlerteBonus.cshtml" />
     <Content Include="Views\Shared\_JsonUrls.cshtml" />
     <Content Include="Views\Shared\Common\_DossierArchive.cshtml" />
     <Content Include="Views\Shared\Popoup_Warning_Preview_Doc.cshtml" />

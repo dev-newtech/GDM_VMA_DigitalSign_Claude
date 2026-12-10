@@ -133,6 +133,7 @@ namespace Ngdm.App.Core.MvcItems
                     configController(areaName, "Clause");
                     configController(areaName, "ClauseAffaire");
                     configController(areaName, "Decompte");
+                    configController(areaName, "AlerteBonus");
                     break;
                 case "Compta":
                     configController(areaName, "FactureTalent");

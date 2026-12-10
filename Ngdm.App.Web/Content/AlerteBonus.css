@@ -7,7 +7,7 @@
 .ab-cloche:hover, .ab-cloche[aria-expanded="true"] { background: rgba(255, 255, 255, 0.18); }
 .ab-cloche .fa-bell { font-size: 16px; }
 .ab-badge {
-    position: absolute; top: -5px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px;
+    position: absolute; top: -1px; right: -8px; min-width: 17px; height: 17px; padding: 0 4px;
     border-radius: 9px; background: #d9480f; color: #ffffff; font-size: 10px; font-weight: 700; line-height: 17px; text-align: center;
 }
 

@@ -1,0 +1,62 @@
+﻿/* Cloche « Alertes Bonus entrées » du bandeau GDM (vue ~/Views/Shared/_AlerteBonus.cshtml) */
+.ab-zone { float: left; margin: -2px 0 0 14px; position: relative; }
+.ab-cloche {
+    position: relative; width: 30px; height: 24px; margin-top: 1px; padding: 0;
+    border: 0; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; line-height: 24px;
+}
+.ab-cloche:hover, .ab-cloche[aria-expanded="true"] { background: rgba(255, 255, 255, 0.18); }
+.ab-cloche .fa-bell { font-size: 16px; }
+.ab-badge {
+    position: absolute; top: -1px; right: -8px; min-width: 17px; height: 17px; padding: 0 4px;
+    border-radius: 9px; background: #d9480f; color: #ffffff; font-size: 10px; font-weight: 700; line-height: 17px; text-align: center;
+}
+
+.ab-panneau {
+    position: fixed; z-index: 9000; width: 500px; max-width: calc(100vw - 24px); max-height: calc(100vh - 80px);
+    display: flex; flex-direction: column; overflow: hidden;
+    background: #ffffff; color: #1f2937; border: 1px solid #b9c4d2; border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(15, 35, 65, 0.25); font-size: 13px; text-align: left;
+}
+.ab-panneau.hidden, .ab-toast.hidden, .ab-zone.hidden, .ab-badge.hidden { display: none; }
+.ab-panneau-entete { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #1f5fae; color: #ffffff; }
+.ab-panneau-titre { font-size: 15px; font-weight: 700; flex: 1; }
+.ab-panneau-date { font-size: 11px; opacity: 0.85; }
+.ab-lien { border: 0; background: transparent; color: #ffffff; font-size: 12px; cursor: pointer; padding: 4px 6px; text-decoration: underline; }
+
+.ab-filtres { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #e3e8ef; }
+.ab-chip { border: 1px solid transparent; border-radius: 14px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.ab-chip-all { background: #eef2f7; color: #1f2937; }
+.ab-chip-pal { background: #fde8dc; color: #9a3412; }
+.ab-chip-pro { background: #e0ecfb; color: #1e4f8c; }
+.ab-chip-cpt { background: #f1f3f6; color: #374151; }
+.ab-chip-actif { border-color: #1f2937; }
+
+.ab-liste { overflow-y: auto; }
+.ab-vide { padding: 24px; text-align: center; color: #4b5563; }
+.ab-alerte { display: flex; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #e3e8ef; }
+.ab-alerte.ab-pal { background: #fff8f3; }
+.ab-icone { width: 34px; height: 34px; border-radius: 17px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.ab-pal .ab-icone { background: #d9480f; color: #ffffff; }
+.ab-pro .ab-icone { background: #e0ecfb; color: #1e4f8c; }
+.ab-cpt .ab-icone { background: #eef0f3; color: #374151; }
+.ab-corps { flex: 1; min-width: 0; }
+.ab-entete { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.ab-pal .ab-entete { color: #9a3412; }
+.ab-pro .ab-entete { color: #1e4f8c; }
+.ab-cpt .ab-entete { color: #374151; }
+.ab-affaire { font-weight: 400; text-transform: none; color: #4b5563; }
+.ab-titre { font-size: 14px; font-weight: 700; margin-top: 2px; }
+.ab-detail { color: #374151; margin-top: 2px; }
+.ab-montant { margin-top: 2px; }
+.ab-pal .ab-montant b { color: #9a3412; }
+.ab-progression { height: 7px; background: #e3e8ef; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+.ab-progression div { height: 100%; background: #1f5fae; }
+.ab-actions { margin-top: 8px; }
+.ab-bouton { font-size: 12px; }
+
+.ab-toast {
+    position: fixed; right: 24px; bottom: 48px; z-index: 9000; width: 340px; max-width: calc(100vw - 48px);
+    display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 6px;
+    background: #1b3a63; color: #ffffff; box-shadow: 0 10px 24px rgba(15, 35, 65, 0.3); font-size: 13px; line-height: 1.45;
+}
+.ab-toast .fa { color: #ffb27a; font-size: 16px; margin-top: 2px; }

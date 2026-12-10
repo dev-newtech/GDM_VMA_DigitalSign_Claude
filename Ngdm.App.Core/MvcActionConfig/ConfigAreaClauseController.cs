@@ -29,6 +29,11 @@ namespace Ngdm.App.Core.MvcItems
                     Actions.Add(new NeoMvcAction("ClauseAffaire_Destroy", CST_Droits.STI_DROIT_MAJ_COMPT));
                     break;
 
+                case "AlerteBonus":
+                    /* Read : cloche « Alertes Bonus entrées » du bandeau */
+                    Actions.Add(new NeoMvcAction("AlerteBonus_Liste", CST_Droits.STI_DROIT_CONS_POURCENTAGE));
+                    break;
+
                 case "Decompte":
                     /* Read */
                     Actions.Add(new NeoMvcAction("List", CST_Droits.STI_DROIT_CONS_POURCENTAGE));

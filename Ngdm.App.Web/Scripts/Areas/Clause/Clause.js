@@ -60,6 +60,10 @@ function fnSetClauseGrid(e) {
                 break;
         }
 
+        // Ouverture depuis la cloche « Alertes Bonus entrées » : sélectionner la clause et ouvrir son détail
+        if (gridName == "GridClause" && typeof fnAlerteBonusApresChargementClauses === "function") {
+            fnAlerteBonusApresChargementClauses(grid);
+        }
     }
 }
 

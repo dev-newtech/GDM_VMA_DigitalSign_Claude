@@ -15,8 +15,10 @@ namespace Ngdm.App.Business.Clauses
     /// Les alertes sont calculées à la volée, sans table dédiée : une alerte disparaît
     /// d'elle-même dès que le décompte correspondant est fait (montant déjà appelé)
     /// ou que le compteur est rattaché à la clause.
-    /// Le montant dû suit exactement la règle du décompte
-    /// (ServiceDecompte.CalculRemunerationBruteTalent / CalculDetailLigne).
+    /// Montant dû : un bonus à montant fixe est dû quand le cumul atteint SON seuil
+    /// (CLAU_SEUi / CLAU_MONi) ; une valeur à l'entrée suit la règle du décompte
+    /// (ServiceDecompte.CalculDetailLigne). Le déjà appelé vient de la clause
+    /// (CLAU_DECO_REMU_APPE + CLAU_DECO_REMU_TALE).
     /// </summary>
     public class ServiceAlerteBonus : ServiceBase
     {
@@ -151,14 +153,30 @@ namespace Ngdm.App.Business.Clauses
 
             decimal remunerationTotale = 0;
             int dernierPalier = 0;
+            decimal? seuilDernierPalier = null;
             for (int i = 0; i < 8; i++)
             {
                 decimal? seuilPrecedent = i == 0 ? (decimal?)0 : seuils[i - 1];
-                decimal ligne = CalculDetailLigne(seuils[i], montants[i], valeurs[i], nbEntrees, seuilPrecedent);
+                decimal ligne;
+                decimal? seuilDeclencheur;
+                if (montants[i].GetValueOrDefault() > 0)
+                {
+                    seuilDeclencheur = SeuilBonusFixe(seuils[i], seuilPrecedent);
+                    bool atteint = seuilDeclencheur != null
+                                   && (seuils[i] == -1 ? nbEntrees > seuilDeclencheur : nbEntrees >= seuilDeclencheur);
+                    ligne = atteint ? montants[i].Value : 0;
+                }
+                else
+                {
+                    seuilDeclencheur = seuilPrecedent;
+                    ligne = CalculDetailLigne(seuils[i], montants[i], valeurs[i], nbEntrees, seuilPrecedent);
+                }
+
                 if (ligne != 0)
                 {
                     remunerationTotale += ligne;
                     dernierPalier = i + 1;
+                    seuilDernierPalier = seuilDeclencheur;
                 }
             }
 
@@ -169,13 +187,13 @@ namespace Ngdm.App.Business.Clauses
 
             VMAlerteBonus alerte = NouvelleAlerte(source, VMAlerteBonus.TYPE_PALIER_FRANCHI);
             alerte.Palier = dernierPalier;
-            alerte.Seuil = dernierPalier == 1 ? (decimal?)0 : seuils[dernierPalier - 2];
+            alerte.Seuil = seuilDernierPalier;
             alerte.Montant = resteAAppeler;
             return alerte;
         }
 
         /// <summary>
-        /// Bientôt atteint : la prochaine tranche à montant fixe (bonus) démarre à un seuil
+        /// Bientôt atteint : le prochain bonus à montant fixe non encore atteint a un seuil
         /// dont le cumul du compteur atteint déjà POURCENTAGE_BIENTOT_ATTEINT %.
         /// </summary>
         private static VMAlerteBonus CalculBientotAtteint(VMAlerteBonusSource source)
@@ -184,17 +202,19 @@ namespace Ngdm.App.Business.Clauses
             decimal?[] seuils = source.Seuils();
             decimal?[] montants = source.Montants();
 
-            // La tranche i+1 (index i) est due dès que le cumul dépasse le seuil de la tranche i (index i-1)
-            for (int i = 1; i < 8; i++)
+            for (int i = 0; i < 8; i++)
             {
-                decimal? seuilDeclencheur = seuils[i - 1];
-                if (seuils[i] == null || seuilDeclencheur == null || seuilDeclencheur <= 0)
-                    break;
-                if (nbEntrees > seuilDeclencheur)
-                    continue; // tranche déjà entamée
                 if (montants[i].GetValueOrDefault() <= 0)
-                    return null; // prochaine tranche sans montant fixe : pas un bonus
+                    continue;
+                decimal? seuilPrecedent = i == 0 ? (decimal?)0 : seuils[i - 1];
+                decimal? seuilDeclencheur = SeuilBonusFixe(seuils[i], seuilPrecedent);
+                if (seuilDeclencheur == null || seuilDeclencheur <= 0)
+                    continue;
+                bool atteint = seuils[i] == -1 ? nbEntrees > seuilDeclencheur : nbEntrees >= seuilDeclencheur;
+                if (atteint)
+                    continue;
 
+                // Premier bonus fixe non atteint
                 decimal pourcentage = Math.Floor(nbEntrees * 100m / seuilDeclencheur.Value);
                 if (pourcentage < POURCENTAGE_BIENTOT_ATTEINT)
                     return null;
@@ -207,6 +227,20 @@ namespace Ngdm.App.Business.Clauses
                 return alerte;
             }
             return null;
+        }
+
+        /// <summary>
+        /// Seuil d'entrées qui déclenche un bonus à montant fixe :
+        /// son propre seuil (ex. 45 000 € à 1 000 000 entrées), ou, pour une dernière
+        /// tranche « -1 » (et plus), le seuil de la tranche précédente.
+        /// </summary>
+        private static decimal? SeuilBonusFixe(decimal? seuil, decimal? seuilPrecedent)
+        {
+            if (seuil == null)
+                return null;
+            if (seuil == -1)
+                return seuilPrecedent;
+            return seuil;
         }
 
         /// <summary>

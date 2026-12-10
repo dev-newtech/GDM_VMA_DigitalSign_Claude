@@ -182,7 +182,7 @@ function fnAlerteBonusHtmlAlerte(a) {
             typeCss = "ab-pal";
             typeLibelle = "Palier franchi";
             icone = "fa-line-chart";
-            detail = 'Palier ' + a.Palier + (a.Seuil > 0 ? ' : au-delà de <b>' + fnAlerteBonusNombre(a.Seuil) + '</b> entrées' : '')
+            detail = 'Palier ' + a.Palier + (a.Seuil > 0 ? ' : seuil de <b>' + fnAlerteBonusNombre(a.Seuil) + '</b> entrées' : '')
                 + ' · cumul <b>' + fnAlerteBonusNombre(a.CumulEntrees) + '</b>' + compteur;
             montant = '<div class="ab-montant">Reste à appeler : <b>' + fnAlerteBonusMontant(a.Montant) + '</b></div>';
             action = "Voir la clause";

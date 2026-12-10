@@ -1,5 +1,10 @@
-﻿@* Cloche « Alertes Bonus entrées » du bandeau GDM (script : ~/Scripts/Common/alerteBonus.js) *@
-<div id="alerteBonusZone" class="ab-zone hidden">
+﻿@model Ngdm.App.ViewModels.Core.VMUserProfile
+@using Ngdm.App.Enums.Constants;
+@* Cloche « Alertes Bonus entrées » du bandeau GDM (script : ~/Scripts/Common/alerteBonus.js)
+   Affichée aux utilisateurs ayant le droit consultation % (9) et aux hyperviseurs *@
+@if (Model != null && (Model.IsHyperviseur || (Model.DroitDomaines != null && Model.DroitDomaines.Contains(CST_Droits.STI_DROIT_CONS_POURCENTAGE))))
+{
+<div id="alerteBonusZone" class="ab-zone">
     <button type="button" id="alerteBonusCloche" class="ab-cloche" aria-haspopup="true" aria-expanded="false"
             aria-controls="alerteBonusPanneau" aria-label="Alertes Bonus entrées" title="Alertes Bonus entrées">
         <i class="fa fa-bell" aria-hidden="true"></i>
@@ -25,3 +30,4 @@
     <i class="fa fa-line-chart" aria-hidden="true"></i>
     <div class="ab-toast-texte"></div>
 </div>
+}

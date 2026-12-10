@@ -1,5 +1,5 @@
 ﻿/* Cloche « Alertes Bonus entrées » du bandeau GDM (vue ~/Views/Shared/_AlerteBonus.cshtml) */
-.ab-zone { float: right; margin: 0 12px 0 0; position: relative; }
+.ab-zone { float: left; margin: -2px 0 0 14px; position: relative; }
 .ab-cloche {
     position: relative; width: 30px; height: 24px; margin-top: 1px; padding: 0;
     border: 0; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; line-height: 24px;

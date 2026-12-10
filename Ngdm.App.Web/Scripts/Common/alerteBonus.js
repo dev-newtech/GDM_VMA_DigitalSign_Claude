@@ -13,20 +13,14 @@ var alerteBonusFiltre = "ALL";
 var ALERTE_BONUS_INTERVALLE_MS = 10 * 60 * 1000;
 
 $(function () {
+    // La cloche n'est rendue par le serveur que pour les utilisateurs autorisés (droit 9 ou hyperviseur)
     if ($("#alerteBonusCloche").length == 0)
         return;
-    // Pas de cloche dans les fenêtres ouvertes en iframe (?targetArea=...)
-    if (window.location.href.indexOf("targetArea=") >= 0 || window.self !== window.top) {
+    // Pas de cloche dans les fenêtres GDM ouvertes en popup (?targetArea=...)
+    if (window.location.href.indexOf("targetArea=") >= 0) {
         $("#alerteBonusZone").remove();
         return;
     }
-    if (typeof hasDroit === "function" && typeof CST_Droits !== "undefined"
-        && hasDroit(CST_Droits.STI_DROIT_CONS_POURCENTAGE) == false) {
-        $("#alerteBonusZone").remove();
-        return;
-    }
-
-    $("#alerteBonusZone").removeClass("hidden");
     // Le panneau et le toast sont rattachés au body pour passer au-dessus du contenu (z-index du bandeau)
     $("#alerteBonusPanneau").appendTo("body");
     $("#alerteBonusToast").appendTo("body");
@@ -61,9 +55,14 @@ function fnAlerteBonusCharger() {
         type: "GET",
         cache: false,
         global: false, // pas de spinner / pas d'erreur bloquante pour un rafraîchissement de fond
+        error: function (xhr) {
+            console.warn("Alertes Bonus entrées : erreur " + xhr.status + " sur " + urlAlerteBonusListe);
+        },
         success: function (response) {
-            if (response == null || response.success != true || response.data == null)
+            if (response == null || response.success != true || response.data == null) {
+                console.warn("Alertes Bonus entrées : réponse inattendue", response);
                 return;
+            }
             let precedent = alerteBonusDernierResultat;
             alerteBonusDernierResultat = response.data;
             fnAlerteBonusAfficherBadge();

@@ -1337,6 +1337,7 @@
     <Content Include="Scripts\Areas\Planning\Planning.js" />
     <Content Include="Scripts\Areas\Talent\TalentSpecialites.js" />
     <Content Include="Scripts\Common\common.js" />
+    <Content Include="Scripts\Common\copierChamp.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
     <Content Include="Areas\Talent\Views\Shared\_SelectSocieteRecep.cshtml" />

@@ -180,6 +180,12 @@
 
         // bind panel datail to viewModel
         kendo.bind($("div#affaireDetails"), viewModelAffaire);
+
+        // Icône "copier" dans les champs de l'onglet Identifiant et du pied de page
+        // (pas sur les listes déroulantes ni sur MG Talent estimé)
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#affaireDetails #divAffaireID, form#frmAffaireFiche > div.container-fluid", ["AFFA_PREV_GLOB"]);
+        }
     },
     // Binding MVVM de l'écran Talent Details
     bindViewModel_Talent: function (dataItem) {

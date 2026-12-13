@@ -815,6 +815,28 @@ function onCloseGEDPopup(urlData) {
 
 }
 
+// Fermeture automatique de la fenêtre « Gestion des Archives » après un scan uploadé :
+// la page de scan de la GED (MScan.js, autre site) envoie un message ; sa fermeture déclenche
+// onCloseGEDPopup -> GetNBCGedResult, qui met à jour « Numérisé ».
+function estMessageDeLaGed(origin) {
+    try {
+        return typeof urlGedPrefix === "string" && urlGedPrefix.length > 0 &&
+            new URL(urlGedPrefix, window.location.href).origin === origin;
+    } catch (e) {
+        return false;
+    }
+}
+
+window.addEventListener("message", function (event) {
+    let data = event.data;
+    if (!data || data.source !== "NBC_GED" || data.type !== "SCAN_UPLOADED") return;
+    if (!estMessageDeLaGed(event.origin)) return;
+    let gedPopup = $("div#fraGDAContainer").data("kendoWindow");
+    if (gedPopup) {
+        gedPopup.close();
+    }
+});
+
 function onOpenGEDPopup(urlPopup,  width, height, dataToPost, divDialogSelector) {
 
     // dimensionne la frame comme la fenêtre

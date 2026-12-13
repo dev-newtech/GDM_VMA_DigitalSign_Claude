@@ -134,6 +134,9 @@
                                 <nav id="loginPartial">
                                     <ul id="secondary-header-nav-menu" class="simple-menu meta">
                                         @{
+                                            // Cloche « Alertes Bonus entrées » : uniquement dans ce layout (CSS/JS chargés ici),
+                                            // pas dans les autres layouts qui réutilisent LoginPartial (GDA, METRO)
+                                            Context.Items["AlerteBonusActive"] = true;
                                             Html.RenderAction("LoginPartial", "Account", new { Area = "Security" });
                                         }
                                     </ul>

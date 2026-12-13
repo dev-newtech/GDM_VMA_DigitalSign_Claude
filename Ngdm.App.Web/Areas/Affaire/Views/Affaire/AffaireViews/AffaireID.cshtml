@@ -10,19 +10,24 @@
     <div class="form-horizontal">
         <div class="col-md-4">
 
-            <div class="col-md-8">
-                @(Html.NeoMvcControls().NeoFieldBox("Identifiant(affaire)", m => m.AFFA_ID, col_md: 12, label_col_md: 6, box_col_md: 4, width: 100, unity: "%", readOnly: true,
-                    dataBindAttr: "value:idAffaire"))
-            </div>
-            <div class="col-md-1">
-                @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.RepriseIdentifiantAffaire, col_md: 12, width: 60, unity: "%",
-                        dataBindAttr: "enabled:isCmdRepriseEnabled, events:{click:generateAffaireId}"))
+            @* Alignement : libellés en col-md-4, codes en col-md-3, champs longs en col-md-7 *@
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="col-md-4 control-label" for="AFFA_ID">Identifiant(affaire)</label>
+                    <div class="col-md-3">
+                        <input class="k-textbox" id="AFFA_ID" name="AFFA_ID" disabled data-bind="value:idAffaire" style="width:100%" autocomplete="off">
+                    </div>
+                    <div class="col-md-1">
+                        @(Html.NeoMvcControls().NeoButton(btnAction: NeoButtonActions.RepriseIdentifiantAffaire, col_md: 12, width: 60, unity: "%",
+                                dataBindAttr: "enabled:isCmdRepriseEnabled, events:{click:generateAffaireId}"))
+                    </div>
+                </div>
             </div>
 
             <div class="col-md-12" id="SelectorContainerId">
                 <div class="form-group">
                     <label class="col-md-4 control-label">Talent</label>
-                    <div class="col-md-5">
+                    <div class="col-md-3">
                         <input class="k-textbox input-disabled" disabled data-bind="value:TALE_ID" style="width:100%" autocomplete="off">
                     </div>
                     <div class="col-md-1">
@@ -33,19 +38,19 @@
                             ...
                         </button>
                     </div>
-                    <div class="col-md-5 col-md-offset-4">
+                    <div class="col-md-7 col-md-offset-4">
                         <textarea class="k-textbox input-disabled" disabled data-bind="value:AFFA_TALE_NOM" style="width:100%" autocomplete="off"/>
                     </div>
                 </div>
             </div>
-            <div class="col-md-12">
-                @(Html.NeoMvcControls().NeoCombo("Activité", RefDataUI.GetSelectList<VMActivite>(), m => m.ACTI_CODE, col_md: 12, label_col_md: 4, box_col_md: 5,
+            <div>
+                @(Html.NeoMvcControls().NeoCombo("Activité", RefDataUI.GetSelectList<VMActivite>(), m => m.ACTI_CODE, col_md: 12, label_col_md: 4, box_col_md: 7,
                 width: 100, unity: "%", hasActionChange: false, dataBindAttr: "events:{change:setMetiCode},enabled:isEnableActiviteAndCatOeuv"))
                 @(Html.NeoMvcControls().NeoFieldBox(" ", m => m.METI_CODE_ACTI_WEB, col_md: 12, label_col_md: 4, box_col_md: 7, width: 100, unity: "%", readOnly: true))
                 @*@(Html.NeoMvcControls().NeoFieldBox("Code Métier", m => m.METI_CODE, col_md: 12, label_col_md: 4, box_col_md: 3, width: 100, unity: "%", readOnly: true))*@
 
 
-                @(Html.NeoMvcControls().NeoCombo("Categorie d'oeuvre", RefDataUI.GetSelectList<VMCategorie_Oeuvre>(), m => m.CATE_OEUV_CODE, col_md: 12, label_col_md: 4, box_col_md: 5,
+                @(Html.NeoMvcControls().NeoCombo("Categorie d'oeuvre", RefDataUI.GetSelectList<VMCategorie_Oeuvre>(), m => m.CATE_OEUV_CODE, col_md: 12, label_col_md: 4, box_col_md: 7,
             width: 100, unity: "%", dataBindAttr: "events:{change:categoryOeuvreChanged},enabled:isEnableActiviteAndCatOeuv"))
                 @(Html.NeoMvcControls().NeoFieldBox(" ", m => m.SEAC_CODE_CATE_OEUV_CODE, col_md: 12, label_col_md: 4, box_col_md: 7, width: 100, unity: "%", readOnly: true))
 
@@ -78,7 +83,7 @@
                             </button>
                             <a href="javascript:navigationContext.showAreaOpenWindow('contractant', '')" class="k-button k-primary" tabindex="1" style="width:40px">+</a>
                         </div>
-                        <div class="col-md-5 col-md-offset-4">
+                        <div class="col-md-7 col-md-offset-4">
                             <input class="k-textbox input-disabled" disabled data-bind="value:AFFA_CONT_COUR_NOM" style="width:100%" autocomplete="off"/>
                         </div>
                     </div>
@@ -101,7 +106,7 @@
                         <a href="javascript:navigationContext.showAreaOpenWindow('oeuvre', viewModelAffaire.CATE_OEUV_CODE)" class="k-button k-primary" tabindex="1" style="width:40px">+</a>
 
                     </div>
-                    <div class="col-md-5 col-md-offset-4">
+                    <div class="col-md-7 col-md-offset-4">
                         <textarea class="k-textbox" disabled data-bind="value:AFFA_LIBE, enabled:isLibelleEnabled" style="width:100%" autocomplete="off"/>
                     </div>
                 </div>
@@ -110,10 +115,10 @@
         <div class="col-md-4">
 
 
-            @(Html.NeoMvcControls().NeoNumericText("MG Talent estimé", m => m.AFFA_PREV_GLOB, col_md: 11, label_col_md: 4, box_col_md: 3, width: 100, unity: "%", numericNDecimal: 2, numericMinValue: 0, numericMaxValue: 999999999, labelAfter: "Eur"))
-            <div class="col-md-11">
+            @(Html.NeoMvcControls().NeoNumericText("MG Talent estimé", m => m.AFFA_PREV_GLOB, col_md: 8, label_col_md: 6, box_col_md: 4, width: 100, unity: "%", numericNDecimal: 2, numericMinValue: 0, numericMaxValue: 999999999, labelAfter: "Eur"))
+            <div class="col-md-8">
                 <div class="form-group">
-                    <label class="control-label col-md-4">MG indexé</label>
+                    <label class="control-label col-md-6">MG indexé</label>
                     <div class="col-md-1 text-right control-label">
                         <input class="k-checkbox"
                                data-val="true"
@@ -136,7 +141,7 @@
 
                 @(Html.NeoMvcControls().NeoFieldBox("Rôle tenu principal", m => m.AFFA_ROLE_TENU, col_md: 12, label_col_md: 4, box_col_md: 7, width: 100, unity: "%"))
                 @(Html.NeoMvcControls().NeoCombo("Langue du rôle", RefDataUI.GetSelectList<VMLangue>(), m => m.LANG_CODE, col_md: 12, label_col_md: 4, box_col_md: 7, width: 100, unity: "%"))
-                @(Html.NeoMvcControls().NeoEditor("Commentaire", m => m.AFFA_COMM, col_md: 12, label_col_md: 4, box_col_md: 7, width: 97, unity: "%", height: 50))
+                @(Html.NeoMvcControls().NeoEditor("Commentaire", m => m.AFFA_COMM, col_md: 12, label_col_md: 4, box_col_md: 7, width: 100, unity: "%", height: 50))
                 @(Html.NeoMvcControls().NeoCombo("Comptable habituel", RefDataUI.GetSelectList<VMContact_compta>(), m => m.COMP_CODE, col_md: 12, label_col_md: 4, box_col_md: 7, unity: "%", width: 100))
 
                 @(Html.NeoMvcControls().NeoCombo("Assistant(e)", RefDataUI.GetSelectList<VMAssistante>(), m => m.ASSI_CODE, col_md: 12, label_col_md: 4, box_col_md: 7, unity: "%", width: 100))

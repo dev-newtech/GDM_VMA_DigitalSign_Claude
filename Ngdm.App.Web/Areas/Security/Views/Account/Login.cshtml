@@ -47,7 +47,13 @@
                 }
                 <form>
                     @Html.Kendo().TextBoxFor(m => m.UserLogin).HtmlAttributes(new { @maxlength = "3", TabIndex = 1, placeholder = "Code opérateur" })
-                    @Html.Kendo().TextBoxFor(m => m.UserPassword).HtmlAttributes(new { @maxlength = "20", TabIndex = 2, type = "password", placeholder = "Mot de passe" })
+                    <div class="mdp-container">
+                        @Html.Kendo().TextBoxFor(m => m.UserPassword).HtmlAttributes(new { @maxlength = "20", TabIndex = 2, type = "password", placeholder = "Mot de passe" })
+                        <button type="button" id="btnAfficherMdp" class="mdp-oeil" tabindex="-1" title="Afficher le mot de passe" aria-label="Afficher le mot de passe">
+                            <svg class="mdp-oeil-ouvert" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                            <svg class="mdp-oeil-barre" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" /><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" /><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                        </button>
+                    </div>
                     @Html.Kendo().DropDownListFor(model => model.UserSocieteLoginCode).SelectedIndex(2).BindTo(RefDataUI.GetSelectList<VMSociete>()).HtmlAttributes(new { TabIndex = 3, style = "width:100%" })
                     @Html.HiddenFor(m => m.CurrentApplication)
                     <input type="button" id="btnLogin" class="login loginmodal-submit" value="Login" @myStyle>
@@ -65,4 +71,32 @@
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/Scripts/Areas/Security.js")
 
+    <style>
+        .login-container .mdp-container { position: relative; }
+        .login-container .mdp-container input.k-textbox { padding-right: 40px; }
+        .login-container .mdp-oeil {
+            position: absolute; top: 0; right: 0; width: 40px; height: 44px;
+            border: none; background: transparent; color: #777; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; padding: 0;
+        }
+        .login-container .mdp-oeil:hover { color: #333; }
+        .login-container .mdp-oeil:focus { outline: none; }
+    </style>
+    <script>
+        // Bouton "oeil" : affiche / masque le mot de passe saisi
+        $(function () {
+            $("#btnAfficherMdp").on("click", function () {
+                var champ = $("#UserPassword");
+                var afficher = champ.attr("type") === "password";
+                champ.attr("type", afficher ? "text" : "password");
+                $(this).find(".mdp-oeil-ouvert").toggle(!afficher);
+                $(this).find(".mdp-oeil-barre").toggle(afficher);
+                var libelle = afficher ? "Masquer le mot de passe" : "Afficher le mot de passe";
+                $(this).attr({ title: libelle, "aria-label": libelle });
+                var longueur = champ.val().length;
+                champ.focus();
+                champ[0].setSelectionRange(longueur, longueur);
+            });
+        });
+    </script>
 }

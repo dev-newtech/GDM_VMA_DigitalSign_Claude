@@ -176,6 +176,11 @@
 
         // bind panel datail to viewModel
         kendo.bind($("div#mandatView"), viewModelMandat);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#mandatView");
+        }
         this.bindOpenDatePicker("mandatView", dataItem);
     },
     // Binding MVVM de l'écran Affaire Details
@@ -248,6 +253,11 @@
         viewModelDocumentArchiveFinance = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#DocumentArchiveFinanceView"), viewModelDocumentArchiveFinance);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#DocumentArchiveFinanceView");
+        }
     },
     // Binding MVVM de l'écran Compteur Details
     bindViewModel_CompteurDetail: function (dataItem) {
@@ -262,6 +272,11 @@
         viewModelCompteurDetail = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#compteurDetailView"), viewModelCompteurDetail);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#compteurDetailView");
+        }
     },
     // Binding MVVM de l'écran comptage
     bindViewModel_Comptage: function (dataItem) {
@@ -275,6 +290,11 @@
         viewModelComptage = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#comptageView"), viewModelComptage);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#comptageView");
+        }
         // Event dtPicker
         this.bindOpenDatePicker("comptageView", dataItem);
     },
@@ -292,6 +312,11 @@
 
         // bind panel datail to viewModel
         kendo.bind($("div#echeanceView"), viewModelEcheance); //
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#echeanceView");
+        }
     },
     // Binding MVVM de l'écran Clause Details
     bindViewModel_Clause: function (dataItem) {
@@ -307,6 +332,11 @@
 
         // bind panel datail to viewModel
         kendo.bind($("div#clauseView"), viewModelClause); //
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#clauseView");
+        }
     },
     // Binding MVVM de l'écran comptage
     bindViewModel_Decompte: function (dataItem) {
@@ -321,6 +351,11 @@
         viewModelDecompte = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#decompteView"), viewModelDecompte);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#decompteView");
+        }
     },
     // Binding MVVM de l'écran Facture Talent Details
     bindViewModel_FactureTalent: function (dataItem) {
@@ -339,6 +374,11 @@
 
         // bind panel datail to viewModel
         kendo.bind($("div#factureTalentView"), viewModelFactureTalent); //
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#factureTalentView");
+        }
     },
     // Binding MVVM de l'écran Facture Commission Details
     bindViewModel_FactureCommission: function (dataItem) {
@@ -354,6 +394,11 @@
 
         // bind panel datail to viewModel
         kendo.bind($("div#factureCommissionView"), viewModelFactureCommission); //
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#factureCommissionView");
+        }
     },
     bindViewModel_MvtFond: function (dataItem) {
         // Extraire les vrais booleans
@@ -365,6 +410,11 @@
 
         // bind panel datail to viewModel
         kendo.bind($("div#MvtFondView"), viewModelMvtFond); //
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#MvtFondView");
+        }
     },
     // Binding MVVM de l'écran Batch Comptabilité
     bindViewModel_BatchCompta: function (dataItem) {
@@ -378,6 +428,11 @@
 
         // bind panel datail to viewModel
         kendo.bind($("div#panelEcrituresComptables"), viewModelEcrituresComptables);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#panelEcrituresComptables");
+        }
     },
     bindViewModel_AffectationMultiple: function (dataItem) {
 
@@ -385,6 +440,11 @@
         viewModelAffectationMultiple = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#AffectationMultipleDetail"), viewModelAffectationMultiple);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#AffectationMultipleDetail");
+        }
         viewModelAffectationMultiple.databind();
     },
     bindViewModel_GDABoite: function (dataItem) {
@@ -399,6 +459,11 @@
         viewModelBoite = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#BoiteView"), viewModelBoite);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#BoiteView");
+        }
     },
     bindViewModel_GDTalentArchive: function (dataItem) {
         // Area et écran appelant
@@ -412,6 +477,11 @@
         viewModelTalentArchive = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#TalentArchiveView"), viewModelTalentArchive);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#TalentArchiveView");
+        }
     },
     bindViewModel_DossierArchive: function (dataItem) {
         // Area et écran appelant
@@ -425,6 +495,11 @@
         viewModelDossierArchive = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#DossierArchiveAffView"), viewModelDossierArchive);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#DossierArchiveAffView");
+        }
     },
     bindViewModel_DossierArchiveDec: function (dataItem) {
         // Extraire les vrais booleans
@@ -435,6 +510,11 @@
         viewModelDossierArchiveDecompte = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#DossierArchiveDecView"), viewModelDossierArchiveDecompte);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#DossierArchiveDecView");
+        }
     },
     bindViewModel_DocumentArchive: function (dataItem) {
         // Area et écran appelant
@@ -448,6 +528,11 @@
         viewModelDocumentArchive = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#DocumentArchiveAffView"), viewModelDocumentArchive);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#DocumentArchiveAffView");
+        }
     },
     bindViewModel_DocumentArchiveDecompte: function (dataItem) {
         // Extraire les vrais booleans
@@ -458,6 +543,11 @@
         viewModelDocumentArchiveDecompte = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#DocumentArchiveDecView"), viewModelDocumentArchiveDecompte);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#DocumentArchiveDecView");
+        }
     },
 
     bindViewModel_DossierArchiveMandat: function (dataItem) {
@@ -472,6 +562,11 @@
         viewModelDossierArchiveMandat = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#DossierArchiveMandatView"), viewModelDossierArchiveMandat);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#DossierArchiveMandatView");
+        }
     },
     bindViewModel_DocumentArchiveMandat: function (dataItem) {
         // Area et écran appelant
@@ -485,6 +580,11 @@
         viewModelDocumentArchiveMandat = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#DocumentArchiveMandatView"), viewModelDocumentArchiveMandat);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#DocumentArchiveMandatView");
+        }
     },
     bindViewModel_RemiseDeCheques: function (dataItem) {
         // Area et écran appelant
@@ -497,6 +597,11 @@
         viewModelRemiseDeCheques = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#BorderauView"), viewModelRemiseDeCheques);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#BorderauView");
+        }
     },
     bindViewModel_BordereauDetail: function (dataItem) {
         // Area et écran appelant
@@ -509,6 +614,11 @@
         viewModelBordereauDetail = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#BordereauDetailView"), viewModelBordereauDetail);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#BordereauDetailView");
+        }
     },
     bindViewModel_AffaireContrats: function (dataItem) {
         // Area et écran appelant
@@ -521,6 +631,11 @@
         viewModelAffaireContrats = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#ContratDetailView"), viewModelAffaireContrats);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#ContratDetailView");
+        }
     },
     bindViewModel_ModeleContrat: function (dataItem) {
         // Extraire les vrais booleans
@@ -531,6 +646,11 @@
         viewModelModeleContrat = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#modeleContratView"), viewModelModeleContrat);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#modeleContratView");
+        }
         viewModelModeleContrat.databind();
     },
     bindViewModel_ModeleRecapRevenuList: function () {
@@ -553,6 +673,11 @@
         viewModelRecapRevenu = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#ModeleRecapRevenuDetail"), viewModelRecapRevenu);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#ModeleRecapRevenuDetail");
+        }
         //viewModelRecapRevenuList.databind();
     },
     bindViewModel_ModeleRecapRevenuRubrique: function (dataItem) {
@@ -564,6 +689,11 @@
         viewModelRecapRevenuRubrique = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#RecapModeleRevenuRubrique"), viewModelRecapRevenuRubrique);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#RecapModeleRevenuRubrique");
+        }
     },
     bindViewModel_CFCriteria: function () {
         // extend la calsse viewModel prédéfinie avec les propriéts récupéré depuis
@@ -599,6 +729,11 @@
         viewModelTalentDocument = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#talentDocumentView"), viewModelTalentDocument);
+
+        // Icône "copier" dans les champs texte
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#talentDocumentView");
+        }
         viewModelTalentDocument.dataBind();
     },
 }

@@ -47,6 +47,26 @@ namespace Ngdm.App.Business.Oeuvres
         }
         public List<VMOeuvre> Liste(ISearchCritere critere, DataSourceRequest dsRequest = null)
         {
+            return (List<VMOeuvre>)ListeGrille(critere, dsRequest, false).Data;
+        }
+
+        // Colonnes du SELECT de ListeGrille utilisables pour le tri et les filtres de la grille faits par SQL Server
+        private static readonly HashSet<string> ColonnesGrille = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "OEUV_ID", "CATE_OEUV_CODE", "OEUV_TYPE", "OEUV_TITR", "OEUV_DATE_SORT", "OEUV_PROD_INIT", "OEUV_PROD_DROI",
+            "OEUV_PROD_INIT_NOM", "OEUV_PROD_DROI_NOM", "OEUV_DATE_CREA", "OEUV_DATE_MODI", "OEUV_OPER_CODE", "OEUV_AUTE",
+            "OEUV_REAL", "CHAI_CODE", "DIST_CODE", "OEUV_PILO", "OEUV_REGR", "OEUV_REGR_TITRE", "OEUV_ANNE", "OEUV_COAU",
+            "OEUV_ADAP", "OEUV_EDIT"
+        };
+
+        /// <summary>
+        /// Liste des oeuvres pour la grille : seule la page affichée est lue (tri, filtres de colonne et pagination
+        /// faits par SQL Server, voir RequeteGrilleSql.LirePage). Le filtre de colonne sur le titre reste traité par FiltreOeuvre.
+        /// Si la grille demande un tri ou un filtre non traduisible en SQL, en recherche de doublons, ou si paginer est false :
+        /// liste complète, triée/filtrée en mémoire par Kendo (ancien fonctionnement).
+        /// </summary>
+        public DataSourceResult ListeGrille(ISearchCritere critere, DataSourceRequest dsRequest, bool paginer = true)
+        {
             using (EFDbContext _context = new EFDbContext())
             {
                 List<VMOeuvre> listViewModel = new List<VMOeuvre>();
@@ -177,9 +197,19 @@ namespace Ngdm.App.Business.Oeuvres
                         break;
                 }
                 string sqlDb = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()}";
+
+                // Recherche de doublons : la requête contient un UNION et un ORDER BY, elle ne peut pas servir de sous-requête
+                if (paginer && critere.ListMode != EnumListMode.Selector_ListOeuvreDoublons)
+                {
+                    DataSourceResult page = RequeteGrilleSql.LirePage<VMOeuvre>(_context.Database, sqlDb, dsRequest, ColonnesGrille,
+                        "Q.[OEUV_TITR] ASC", "OEUV_ID", "ASC");
+                    if (page != null)
+                        return page;
+                }
+
                 listViewModel = _context.Database.SqlQuery<VMOeuvre>(sqlDb).ToList();
 
-                return listViewModel;
+                return RequeteGrilleSql.ResultatComplet(listViewModel, paginer ? dsRequest : null);
             }
         }
 

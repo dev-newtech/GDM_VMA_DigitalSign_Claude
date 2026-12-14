@@ -64,13 +64,17 @@
         Html.RenderAction("SearchCriteria", "Clause", new { listMode = ViewBag.ListMode });
     }
 
+    @* Liste principale : AutoBind(false), la première lecture est lancée par pageSizeSelonEcran une fois le nombre
+       de lignes calculé selon la hauteur de l'écran (évite une double lecture à l'ouverture) *@
     @(Html.NeoMvcControls().NeoGrid<VMClause, string>(sortWith: a => a.CATE_OEUV_CODE,
         readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction
         , actions: ((NavigationContext)ViewBag.NavCtx).BtnActions
         , listMode: ((EnumListMode)ViewBag.ListMode)
         , pageSize: pageSizeSelonEcranActif ? 15 : 13
         , gridSortable: true
-        , serverOperations: ((EnumListMode)ViewBag.ListMode) != EnumListMode.ListClause // peu de donnée donc si clause tal, contr, compt donc intéressant côté perf (pas de soucis pour limite Json)
+        // Tri, filtres et pagination faits par le serveur dans tous les modes : la liste principale (ListClause) ne charge
+        // plus toutes les clauses, SQL Server ne renvoie que la page affichée (ServiceClauses.ListeGrille)
+        , serverOperations: true
         , gridFiltrable: true,
         gridHeight: 470)
                           .Columns(columns =>
@@ -212,7 +216,8 @@
                  // Used in browsers that don't support saving files
                  // from JavaScript. Mais il faut le garder
                  .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
-                    ))
+                    )
+                    .AutoBind(!pageSizeSelonEcranActif))
 </div>
 <div class="col-md-12" id="txtNoData" style="background-color:red;color: white;text-align:center; font-weight:bold;display:none">
     Clause non trouvée

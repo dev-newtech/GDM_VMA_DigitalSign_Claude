@@ -37,8 +37,8 @@ namespace Ngdm.App.Web.Areas.Mandat.Controllers
         }
         public ActionResult Mandat_Read([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
         {
-            List<VMMandat> list = _serviceMandat.Liste(critere);
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
+            // Page lue par SQL Server quand la grille le permet, sinon liste complète traitée par Kendo (voir ListeGrille)
+            DataSourceResult result = _serviceMandat.ListeGrille(critere, dsRequest);
             //return Json(result, JsonRequestBehavior.AllowGet);
             return GetJsonResult(result);
         }

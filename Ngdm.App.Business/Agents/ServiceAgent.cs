@@ -1,5 +1,7 @@
 ﻿using Ngdm.App.Business.Adresses;
 using Ngdm.App.Business.Base;
+using DataSourceRequest = Kendo.Mvc.UI.DataSourceRequest;
+using DataSourceResult = Kendo.Mvc.UI.DataSourceResult;
 using Ngdm.App.Business.Identifications;
 using Ngdm.App.Business.Mandats;
 using Ngdm.App.Business.Parametrage;
@@ -49,12 +51,31 @@ namespace Ngdm.App.Business.Agents
         /// <returns>List of Agent</returns>
         public List<VMAgent> Liste(ISearchCritere critere)
         {
+            return (List<VMAgent>)ListeGrille(critere, null).Data;
+        }
+
+        // Colonnes du SELECT de ListeGrille utilisables pour le tri et les filtres de la grille faits par SQL Server
+        // (AGEN_COMM exclue : colonne text, non triable par SQL Server ; AGEN_MAIL ajoutée si elle existe)
+        private static readonly string[] ColonnesGrille =
+        {
+            "AGEN_ID", "AGEN_CODE", "AGEN_TYPE", "CIVI_CODE", "AGEN_NOM", "AGEN_PREN", "ASSI_CODE", "AGEN_SUPP", "Supp",
+            "SOCI_CODE", "AGEN_OPER_CODE", "AGEN_DATE_CREA", "AGEN_DATE_MODI", "AGEN_CLEF", "AGEN_SUPP_EFFE", "AGEN_STAT", "ASSI_COD2"
+        };
+
+        /// <summary>
+        /// Liste des agents pour la grille : seule la page affichée est lue (tri, filtres de colonne et pagination
+        /// faits par SQL Server, voir RequeteGrilleSql.LirePage). Si la grille demande un tri ou un filtre non traduisible
+        /// en SQL, ou si dsRequest est null : liste complète, triée/filtrée en mémoire par Kendo (ancien fonctionnement).
+        /// </summary>
+        public DataSourceResult ListeGrille(ISearchCritere critere, DataSourceRequest dsRequest)
+        {
             using (EFDbContext _context = new EFDbContext())
             {
                 StringBuilder strSQLSelect = new StringBuilder();
                 StringBuilder strSQLFrom = new StringBuilder();
                 StringBuilder strSQLWhere = new StringBuilder(" WHERE 1=1 ");
                 List<VMAgent> lstViewModel = new List<VMAgent>();
+                HashSet<string> colonnesGrille = new HashSet<string>(ColonnesGrille, StringComparer.Ordinal);
 
                 strSQLSelect.AppendLine(" SELECT AGEN_ID, AGEN_CODE, AGEN_TYPE, CIVI_CODE, ");
                 strSQLSelect.AppendLine(" AGEN_NOM, AGEN_PREN, ASSI_CODE, ");
@@ -62,7 +83,10 @@ namespace Ngdm.App.Business.Agents
                 strSQLSelect.AppendLine(" AGEN_OPER_CODE, AGEN_DATE_CREA ,AGEN_DATE_MODI, ");
                 strSQLSelect.AppendLine(" AGEN_CLEF,AGEN_SUPP_EFFE, AGEN_STAT, AGEN_COMM,ASSI_COD2 ");
                 if (TailleColonneMail(_context) != null)
+                {
                     strSQLSelect.AppendLine(" , AGEN_MAIL ");
+                    colonnesGrille.Add("AGEN_MAIL");
+                }
                 strSQLFrom.AppendLine(" FROM Agent ");
                 strSQLWhere.AppendLine($" and SOCI_CODE ='{SocieteCode}'");
 
@@ -94,8 +118,13 @@ namespace Ngdm.App.Business.Agents
                     }
                 }
                 string sqlDb = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()}";
+                DataSourceResult page = RequeteGrilleSql.LirePage<VMAgent>(_context.Database, sqlDb, dsRequest, colonnesGrille,
+                    "Q.[AGEN_CODE] ASC", "AGEN_ID", "ASC");
+                if (page != null)
+                    return page;
+
                 lstViewModel = _context.Database.SqlQuery<VMAgent>(sqlDb).ToList();
-                return lstViewModel;
+                return RequeteGrilleSql.ResultatComplet(lstViewModel, dsRequest);
             }
         }
 

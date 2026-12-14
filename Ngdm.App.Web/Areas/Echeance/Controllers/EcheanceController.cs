@@ -54,9 +54,8 @@ namespace Ngdm.App.Web.Areas.Echeance.Controllers
                 critere.SortField = dsRequest.Sorts[0].Member;
                 critere.SortDirection = dsRequest.Sorts[0].SortDirection.ToString();
             }
-            List<VMEcheance> list = _serviceEcheance.Liste(critere);
-
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
+            // Page lue par SQL Server quand la grille le permet, sinon liste complète traitée par Kendo (voir ListeGrille)
+            DataSourceResult result = _serviceEcheance.ListeGrille(critere, dsRequest);
             // return Json(result, JsonRequestBehavior.AllowGet);
             return GetJsonResult(result);
         }

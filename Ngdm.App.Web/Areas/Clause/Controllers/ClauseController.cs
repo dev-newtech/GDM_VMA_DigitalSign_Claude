@@ -51,8 +51,8 @@ namespace Ngdm.App.Web.Areas.Clause.Controllers
         public ActionResult Clause_Read([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
 
         {
-            List<VMClause> list = _serviceClause.Liste(critere);
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
+            // Page lue par SQL Server quand la grille le permet, sinon liste complète traitée par Kendo (voir ListeGrille)
+            DataSourceResult result = _serviceClause.ListeGrille(critere, dsRequest);
             //MCA 23/01/2018
             //{"Erreur lors de la sérialisation ou de la 
             // désérialisation à l'aide de JSON JavaScriptSerializer.

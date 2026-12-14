@@ -1,6 +1,8 @@
 ﻿using Ngdm.App.Business.Affaires;
 using Ngdm.App.Business.AutresObjets;
 using Ngdm.App.Business.Base;
+using DataSourceRequest = Kendo.Mvc.UI.DataSourceRequest;
+using DataSourceResult = Kendo.Mvc.UI.DataSourceResult;
 using Ngdm.App.Business.Compteurs;
 using Ngdm.App.Business.Contractants;
 using Ngdm.App.Business.Services;
@@ -40,6 +42,44 @@ namespace Ngdm.App.Business.Echeances
         }
         public List<VMEcheance> Liste(ISearchCritere critere)
         {
+            return (List<VMEcheance>)ListeGrille(critere, null).Data;
+        }
+
+        // Colonnes du SELECT de ListeGrille utilisables pour le tri, les filtres et les sommes de la grille faits par SQL Server
+        // (ECHE_FACO_COMM et ECHE_FARE_COMM exclues : colonnes text, non triables par SQL Server)
+        private static readonly HashSet<string> ColonnesGrille = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "ECHE_ID", "AFFA_ID", "TALE_PSEU_NOM", "CONTRACTANT_NOM", "PAYEUR_NOM", "ECHE_DATE", "ECHE_RANG",
+            "ECHE_LIBE", "ECHE_TYPE", "ECHE_TALE_MONT", "ECHE_TALE_SOLD", "ECHE_FACO_STAT", "ECHE_COMM_MONT",
+            "ECHE_COMM_SOLD", "AFFA_LIBE", "TYPE_REMU_CODE", "ECHE_MONT_STAT", "ECHE_DATE_STAT", "ECHE_FARE_STAT",
+            "ECHE_FARE_DATE_EDIT", "ECHE_FARE_NUME", "ECHE_FARE_DATE_EXIG", "ECHE_FARE_DATE_RAPP", "ECHE_TALE_CUMU",
+            "ECHE_FACO_NUME", "ECHE_FACO_COMP", "ECHE_FACO_DATE_RAPP", "ECHE_COMM_CUMU", "CONT_ID", "TALE_ID",
+            "TALENT_FULL_NAME", "ECHE_TIER_PAYE", "AYANT_FULL_NAME", "ECHE_TIER_PAYR", "OEUV_ID", "ECHE_DATE_MODI",
+            "ECHE_DATE_CREA", "ECHE_OPER_CODE", "ECHE_FACO_DATE_EDIT", "ECHE_FACO_DATE_EXIG", "ECHE_COMM_TAUX_TVA",
+            "ECHE_TALE_TAUX_TVA", "ECHE_COMM_RELA", "ECHE_TALE_RELA", "ECHE_ANNU", "COMP_CODE", "ECHE_AGEX_CODE",
+            "ECHE_AGIN_COD1", "ECHE_AGIN_COD2", "ECHE_AGIN_COD3", "ECHE_COMM_LOCA_FISC", "ECHE_COMM_MONT_TVA",
+            "ECHE_COMM_TTC", "ECHE_ETAT", "ECHE_FACO_COMP_CODE", "ECHE_FACO_COMP_TVA_COLL", "ECHE_FACO_COMP_TVA_PAYE",
+            "ECHE_FACO_COMP_VENT", "ECHE_FACO_DATE", "ECHE_FACO_DATE_COMP", "ECHE_FACO_DATE_REGL", "ECHE_FACO_JNAL",
+            "ECHE_FACO_LIBE", "ECHE_FACO_NOMB_RAPP", "ECHE_FACO_NUME_PIEC", "ECHE_FACO_RANG", "ECHE_FACO_MODE_COMP",
+            "ECHE_FACO_MODE_REGL", "ECHE_FACO_REF", "ECHE_FACO_TIER_PAYR", "ECHE_FACO_TYPE", "ECHE_FARE_COMP_CODE",
+            "ECHE_FARE_COTI_MALA_MAJO", "ECHE_FARE_CSG_DEDU", "ECHE_FARE_CSG_NON_DEDU", "ECHE_FARE_LOCA_FISC",
+            "ECHE_FARE_MODE_REGL", "ECHE_FARE_MONN", "ECHE_FARE_MONT_BRUT_HT", "ECHE_FARE_MONT_TTC",
+            "ECHE_FARE_MONT_TVA", "ECHE_FARE_NOMB_RAPP", "ECHE_FARE_PLLT_SOCI_CONT_ADDI", "ECHE_FARE_RANG",
+            "ECHE_FARE_RDS_NON_DEDU", "ECHE_FARE_REFE", "ECHE_FARE_RETE_SOUR", "ECHE_FARE_TAUX_TVA",
+            "ECHE_FARE_TIER_PAYR", "ECHE_MODE_COMM", "ECHE_MONT", "ECHE_SPLIT_TAUX", "ECHE_TALE_ASSU_TVA",
+            "ECHE_TALE_OPT_TVA", "ECHE_TALE_TYPE_FACT", "ECHE_TALE_TYPE_TVA", "LOCA_FISC_CODE", "TTVA_CODE",
+            "TVA_CODE", "TALE_DCD", "TALE_RESI_FRAN", "AYAN_RESI_FRAN", "TALE_FRAIS_REEL_ACCE", "TALE_FRAIS_REEL_REFU",
+            "METI_CODE"
+        };
+
+        /// <summary>
+        /// Liste des échéances pour la grille : seule la page affichée est lue (tri, filtres de colonne, pagination et sommes
+        /// du pied de grille faits par SQL Server, voir RequeteGrilleSql.LirePage). Si la grille groupe les lignes, demande
+        /// un tri ou un filtre non traduisible en SQL, ou si dsRequest est null : liste complète, triée/filtrée/totalisée
+        /// en mémoire par Kendo (ancien fonctionnement).
+        /// </summary>
+        public DataSourceResult ListeGrille(ISearchCritere critere, DataSourceRequest dsRequest)
+        {
             using (EFDbContext _context = new EFDbContext())
             {
                 List<VMEcheance> listViewModel = new List<VMEcheance>();
@@ -62,7 +102,7 @@ namespace Ngdm.App.Business.Echeances
                 strSQLSelect.AppendLine(" ECHE_FACO_DATE_RAPP, ECHE_COMM_CUMU, ");
                 strSQLSelect.AppendLine(" ECHEANCE.CONT_ID, ECHEANCE.TALE_ID, ");
                 strSQLSelect.AppendLine(" TALENT.TALE_PSEU_NOM + ' ' + TALENT.TALE_PSEU_PREN AS TALENT_FULL_NAME, ");
-                strSQLSelect.AppendLine(" ECHE_TIER_PAYE, AYAN_NOM + ' ' + AYAN_PREN AS AYANT_FULL_NAME, ECHE_TIER_PAYR,PAYEUR.CONT_NOM AS PAYEUR_NOM, AFFAIRE.OEUV_ID,");
+                strSQLSelect.AppendLine(" ECHE_TIER_PAYE, AYAN_NOM + ' ' + AYAN_PREN AS AYANT_FULL_NAME, ECHE_TIER_PAYR, AFFAIRE.OEUV_ID,");
                 strSQLSelect.AppendLine(" ECHE_DATE_MODI, ECHE_DATE_CREA, ECHE_OPER_CODE, ");
                 strSQLSelect.AppendLine(" ECHE_FACO_DATE_EDIT,ECHE_FACO_DATE_EXIG,");
                 strSQLSelect.AppendLine(" ECHE_COMM_TAUX_TVA,ECHE_TALE_TAUX_TVA,");
@@ -235,6 +275,14 @@ namespace Ngdm.App.Business.Echeances
                 //    strSQLWhere.AppendLine($" AND ISNULL(ECHE_TALE_SOLD, 0) != 0  ");
                 //}
 
+                // Requête utilisée comme sous-requête par LirePage : ses noms de colonnes doivent être uniques
+                // (PAYEUR_NOM était en double : Entity Framework lisait déjà la 1re, nom + prénom du payeur)
+                string sqlListe = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()}";
+                DataSourceResult page = RequeteGrilleSql.LirePage<VMEcheance>(_context.Database, sqlListe, dsRequest, ColonnesGrille,
+                    "Q.[AFFA_ID] ASC, Q.[ECHE_RANG] ASC", "ECHE_ID", "ASC");
+                if (page != null)
+                    return page;
+
                 if (string.IsNullOrEmpty(critere.SortField))
                 {
                     //strSQLSort.AppendLine($" ORDER BY ECHEANCE.AFFA_ID, ECHEANCE.ECHE_RANG desc");
@@ -273,10 +321,10 @@ namespace Ngdm.App.Business.Echeances
 
 
 
-                string sqlDb = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()} {strSQLSort.ToString()}";
+                string sqlDb = $"{sqlListe} {strSQLSort.ToString()}";
                 listViewModel = _context.Database.SqlQuery<VMEcheance>(sqlDb).ToList();
 
-                return listViewModel;
+                return RequeteGrilleSql.ResultatComplet(listViewModel, dsRequest);
 
             }
 

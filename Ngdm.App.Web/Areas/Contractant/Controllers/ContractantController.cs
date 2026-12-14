@@ -52,8 +52,8 @@ namespace Ngdm.App.Web.Areas.Contractant.Controllers
 
         public ActionResult Contractant_Read([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
         {
-            var list = _serviceContractant.Liste(critere);
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
+            // Page lue par SQL Server quand la grille le permet, sinon liste complète traitée par Kendo (voir ListeGrille)
+            DataSourceResult result = _serviceContractant.ListeGrille(critere, dsRequest);
             // return Json(result, JsonRequestBehavior.AllowGet);
             return GetJsonResult(result);
         }
@@ -66,8 +66,8 @@ namespace Ngdm.App.Web.Areas.Contractant.Controllers
         /// <returns></returns>
         public ActionResult ContractantPopup_Read([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
         {
-            var list = _serviceContractant.Liste(critere);
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
+            // Page lue par SQL Server quand la grille le permet, sinon liste complète traitée par Kendo (voir ListeGrille)
+            DataSourceResult result = _serviceContractant.ListeGrille(critere, dsRequest);
             return Json(result, JsonRequestBehavior.AllowGet);
         }
 

@@ -1,6 +1,8 @@
 ﻿using Ngdm.App.Business.Affaires;
 using Ngdm.App.Business.AutresObjets;
 using Ngdm.App.Business.Base;
+using DataSourceRequest = Kendo.Mvc.UI.DataSourceRequest;
+using DataSourceResult = Kendo.Mvc.UI.DataSourceResult;
 using Ngdm.App.Business.Compteurs;
 using Ngdm.App.Business.Oeuvres;
 using Ngdm.App.Business.TabRef;
@@ -39,6 +41,30 @@ namespace Ngdm.App.Business.Clauses
 
         }
         public List<VMClause> Liste(ISearchCritere critere)
+        {
+            return (List<VMClause>)ListeGrille(critere, null).Data;
+        }
+
+        // Colonnes du SELECT de ListeGrille utilisables pour le tri et les filtres de la grille faits par SQL Server
+        // (CLAU_TEXT exclue : colonne text, non triable par SQL Server)
+        private static readonly HashSet<string> ColonnesGrille = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "CATE_OEUV_CODE", "OEUV_TITR", "TYCT_CODE", "STCO_CODE", "CUMUL", "OEUV_DATE_SORTIE", "AFFA_TALE_NOM", "METI_CODE",
+            "ACTI_CODE", "AFFA_ID", "CLAU_ID", "AFFA_CLAU_PCTG", "AFFA_VALI", "OEUV_ID", "CPTR_CUMU_ENTR", "CLAU_DECO_NOMB",
+            "CptPassages", "CPTR_CUMU_BENE", "CLAU_DECO_BENE", "CPTR_CUMU_COUT", "CPTR_ID", "CLAU_DESI", "TYPE_REMU_CODE",
+            "CLAU_DATE_EFFE", "STCL_CODE", "CLAU_SEU1", "CLAU_SEU2", "CLAU_SEU3", "CLAU_SEU4", "CLAU_SEU5", "CLAU_SEU6",
+            "CLAU_SEU7", "CLAU_SEU8", "CLAU_MON1", "CLAU_MON2", "CLAU_MON3", "CLAU_MON4", "CLAU_MON5", "CLAU_MON6", "CLAU_MON7",
+            "CLAU_MON8", "CLAU_VUN1", "CLAU_VUN2", "CLAU_VUN3", "CLAU_VUN4", "CLAU_VUN5", "CLAU_VUN6", "CLAU_VUN7", "CLAU_VUN8",
+            "CLAU_DATE_TERM", "CLAU_COMM_TERM", "CLAU_REGL_AUTO", "CLAU_DATE_CREA", "CLAU_OPER_CODE", "CLAU_DATE_MODI",
+            "AFFA_COMM_TAUX", "SOCI_CODE", "TALE_ID", "CLAUSE_STATUT"
+        };
+
+        /// <summary>
+        /// Liste des clauses pour la grille : seule la page affichée est lue (tri, filtres de colonne et pagination
+        /// faits par SQL Server, voir RequeteGrilleSql.LirePage). Si la grille demande un tri ou un filtre non traduisible
+        /// en SQL, ou si dsRequest est null : liste complète, triée/filtrée en mémoire par Kendo (ancien fonctionnement).
+        /// </summary>
+        public DataSourceResult ListeGrille(ISearchCritere critere, DataSourceRequest dsRequest)
         {
             #region vb6CodListeClauseAffaire
             /*
@@ -193,7 +219,8 @@ namespace Ngdm.App.Business.Clauses
                 strSQLSelect.AppendLine(" Compteur.CPTR_CUMU_ENTR, CLAU_DECO_NOMB ,");
                 strSQLSelect.AppendLine(" (CPTR_CUMU_MONT_HERT + CPTR_CUMU_MONT_NHER) as CptPassages  ,");
                 strSQLSelect.AppendLine(" CPTR_CUMU_BENE , CLAU_DECO_BENE, CPTR_CUMU_COUT ,");
-                strSQLSelect.AppendLine(" Clause.CPTR_ID, CPTR_CUMU_COUT, CLAU_DESI, CLAU_TEXT,  ");
+                // CPTR_CUMU_COUT et CLAU_TEXT retirées ici : déjà lues plus haut (doublons, interdits dans la sous-requête de LirePage)
+                strSQLSelect.AppendLine(" Clause.CPTR_ID, CLAU_DESI,  ");
 
                 strSQLSelect.AppendLine(" Clause.TYPE_REMU_CODE, Clause.CLAU_DATE_EFFE, Clause.STCL_CODE,");
                 strSQLSelect.AppendLine(" CLAU_SEU1,CLAU_SEU2,CLAU_SEU3,CLAU_SEU4,CLAU_SEU5,CLAU_SEU6,CLAU_SEU7,CLAU_SEU8,");
@@ -280,10 +307,16 @@ namespace Ngdm.App.Business.Clauses
                         break;
                 }
 
-                string sqlDb = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()} {strSQLSort.ToString()}";
+                string sqlListe = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()}";
+                DataSourceResult page = RequeteGrilleSql.LirePage<VMClause>(_context.Database, sqlListe, dsRequest, ColonnesGrille,
+                    "Q.[CATE_OEUV_CODE] ASC", "CLAU_ID", "ASC");
+                if (page != null)
+                    return page;
+
+                string sqlDb = $"{sqlListe} {strSQLSort.ToString()}";
                 listViewModel = _context.Database.SqlQuery<VMClause>(sqlDb).ToList();
 
-                return listViewModel;
+                return RequeteGrilleSql.ResultatComplet(listViewModel, dsRequest);
             }
         }
 

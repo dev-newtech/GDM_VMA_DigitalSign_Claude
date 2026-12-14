@@ -1,12 +1,16 @@
 ﻿using Kendo.Mvc;
+using Kendo.Mvc.Extensions;
+using Kendo.Mvc.Infrastructure;
 using Kendo.Mvc.UI;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.Entity;
 using System.Data.SqlClient;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 
 namespace Ngdm.App.Business.Base
@@ -24,7 +28,7 @@ namespace Ngdm.App.Business.Base
         private readonly string _triParDefaut;
         private readonly string _colonneId;
         private readonly string _sensId;
-        private readonly List<KeyValuePair<string, string>> _valeurs = new List<KeyValuePair<string, string>>();
+        private readonly List<KeyValuePair<string, object>> _valeurs = new List<KeyValuePair<string, object>>();
 
         /// <summary>Clause WHERE sur la sous-requête Q (vide si aucun filtre)</summary>
         public string Where { get; private set; }
@@ -88,15 +92,15 @@ namespace Ngdm.App.Business.Base
         }
 
         /// <summary>
-        /// Nouveaux paramètres SQL à chaque appel (un SqlParameter ne peut servir qu'à une seule requête)
-        /// </summary>
-        /// <summary>
         /// Paramètres des filtres (nouvelles instances à chaque appel : un SqlParameter ne peut servir qu'à une commande).
-        /// Taille fixe NVARCHAR(200) : sinon ADO.NET déclare la longueur du texte saisi et SQL Server compile un plan par longueur.
+        /// Types et tailles fixes, NVARCHAR(200) ou DECIMAL(38, 10) : sinon ADO.NET déclare la longueur du texte saisi
+        /// et SQL Server compile un plan par longueur.
         /// </summary>
         public object[] CreerParametres()
         {
-            return _valeurs.Select(v => (object)new SqlParameter(v.Key, SqlDbType.NVarChar, 200) { Value = v.Value }).ToArray();
+            return _valeurs.Select(v => v.Value is decimal
+                ? (object)new SqlParameter(v.Key, SqlDbType.Decimal) { Precision = 38, Scale = 10, Value = v.Value }
+                : new SqlParameter(v.Key, SqlDbType.NVarChar, 200) { Value = v.Value }).ToArray();
         }
 
         /// <summary>
@@ -108,6 +112,110 @@ namespace Ngdm.App.Business.Base
             parametres.Add(new SqlParameter("@pDecalage", SqlDbType.Int) { Value = decalage });
             parametres.Add(new SqlParameter("@pTaillePage", SqlDbType.Int) { Value = taillePage });
             return parametres.ToArray();
+        }
+
+        /// <summary>
+        /// Lit une page de grille par SQL Server : sqlListe (requête de la liste, sans ORDER BY) devient la sous-requête Q,
+        /// puis COUNT(*) (et les sommes demandées par la grille) et la page seule (OFFSET / FETCH).
+        /// Renvoie null si la grille n'est pas paginée côté serveur (dsRequest absent, PageSize 0 : serverOperations false),
+        /// si elle groupe les lignes, ou si un tri, un filtre ou un agrégat n'est pas traduisible :
+        /// l'appelant garde alors l'ancien fonctionnement (liste complète puis ToDataSourceResult).
+        /// </summary>
+        /// <param name="colonnes">colonnes du SELECT de sqlListe autorisées pour le tri, les filtres et les sommes</param>
+        public static DataSourceResult LirePage<T>(Database db, string sqlListe, DataSourceRequest dsRequest,
+            HashSet<string> colonnes, string triParDefaut, string colonneId, string sensId)
+        {
+            if (dsRequest == null || dsRequest.PageSize <= 0 || (dsRequest.Groups != null && dsRequest.Groups.Count > 0))
+                return null;
+
+            // Agrégats du pied de grille : seules les sommes de colonnes autorisées sont traduites
+            List<AggregateFunction> sommes = new List<AggregateFunction>();
+            if (dsRequest.Aggregates != null)
+            {
+                foreach (AggregateDescriptor descripteur in dsRequest.Aggregates)
+                {
+                    foreach (AggregateFunction fonction in descripteur.Aggregates)
+                    {
+                        if (string.IsNullOrEmpty(fonction.SourceField))
+                            fonction.SourceField = descripteur.Member;
+                        if (!(fonction is SumFunction) || !colonnes.Contains(fonction.SourceField ?? ""))
+                            return null;
+                        sommes.Add(fonction);
+                    }
+                }
+            }
+
+            RequeteGrilleSimple requete = new RequeteGrilleSimple(colonnes, triParDefaut, colonneId, sensId);
+            if (!requete.Initialiser(dsRequest))
+                return null;
+
+            string sqlSousRequete = $" FROM ( {sqlListe} ) AS Q {requete.Where} ";
+            DataSourceResult resultat = new DataSourceResult();
+            if (sommes.Count == 0)
+            {
+                resultat.Total = db.SqlQuery<int>($"SELECT COUNT(*) {sqlSousRequete}", requete.CreerParametres()).Single();
+            }
+            else
+            {
+                // Une seule lecture pour le total et les sommes : une ligne (Numero, Valeur) par résultat
+                StringBuilder calculs = new StringBuilder("COUNT(*) AS A0");
+                StringBuilder valeurs = new StringBuilder("(0, CAST(T.A0 AS DECIMAL(38, 6)))");
+                for (int i = 0; i < sommes.Count; i++)
+                {
+                    calculs.Append($", SUM(CAST(Q.[{sommes[i].SourceField}] AS DECIMAL(38, 6))) AS A{i + 1}");
+                    valeurs.Append($", ({i + 1}, T.A{i + 1})");
+                }
+                Dictionary<int, decimal?> lus = db.SqlQuery<ValeurAgregat>(
+                    $"SELECT V.Numero, V.Valeur FROM (SELECT {calculs} {sqlSousRequete}) AS T CROSS APPLY (VALUES {valeurs}) AS V (Numero, Valeur)",
+                    requete.CreerParametres()).ToDictionary(v => v.Numero, v => v.Valeur);
+
+                resultat.Total = (int)(lus[0] ?? 0);
+                List<AggregateResult> agregats = new List<AggregateResult>();
+                for (int i = 0; i < sommes.Count; i++)
+                {
+                    // Même type que la propriété du modèle (comme la somme calculée par Kendo), 0 s'il n'y a aucune valeur
+                    agregats.Add(new AggregateResult(ConvertirSomme(typeof(T), sommes[i].SourceField, lus[i + 1] ?? 0m), resultat.Total, sommes[i]));
+                }
+                resultat.AggregateResults = agregats;
+            }
+
+            int taillePage = dsRequest.PageSize;
+            int numeroPage = Math.Max(1, dsRequest.Page);
+            resultat.Data = db.SqlQuery<T>(
+                $"SELECT Q.* {sqlSousRequete} ORDER BY {requete.OrderBy} OFFSET @pDecalage ROWS FETCH NEXT @pTaillePage ROWS ONLY",
+                requete.CreerParametres((numeroPage - 1) * taillePage, taillePage)).ToList();
+            return resultat;
+        }
+
+        /// <summary>
+        /// Ancien fonctionnement : liste complète, puis tri, filtres, pagination et sommes faits en mémoire par Kendo
+        /// (dsRequest null : liste complète sans traitement)
+        /// </summary>
+        public static DataSourceResult ResultatComplet<T>(List<T> liste, DataSourceRequest dsRequest)
+        {
+            return dsRequest == null ? new DataSourceResult { Data = liste, Total = liste.Count } : liste.ToDataSourceResult(dsRequest);
+        }
+
+        private static object ConvertirSomme(Type modele, string colonne, decimal somme)
+        {
+            somme = somme / 1.000000000000000000000000000000000m; // retire les zéros ajoutés par DECIMAL(38, 6)
+            PropertyInfo propriete = modele.GetProperty(colonne);
+            Type type = propriete == null ? typeof(decimal) : (Nullable.GetUnderlyingType(propriete.PropertyType) ?? propriete.PropertyType);
+            return type == typeof(decimal) ? somme : Convert.ChangeType(somme, type, CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>Ligne lue par LirePage pour le total et les sommes (public : instanciée par Entity Framework)</summary>
+        public sealed class ValeurAgregat
+        {
+            public int Numero { get; set; }
+            public decimal? Valeur { get; set; }
+        }
+
+        /// <summary>Requête de grille décrite par ses seuls paramètres (utilisée par LirePage)</summary>
+        private sealed class RequeteGrilleSimple : RequeteGrilleSql
+        {
+            public RequeteGrilleSimple(HashSet<string> colonnes, string triParDefaut, string colonneId, string sensId)
+                : base(colonnes, triParDefaut, colonneId, sensId) { }
         }
 
         private bool TraduireFiltre(IFilterDescriptor filtre, out string condition)
@@ -137,24 +245,56 @@ namespace Ngdm.App.Business.Base
             if (simple == null || !_colonnes.Contains(simple.Member ?? "") || simple.Value == null)
                 return false;
 
+            string nom = "@pFiltre" + _valeurs.Count;
             string valeur = Convert.ToString(simple.Value, CultureInfo.InvariantCulture);
-            string motif;
             switch (simple.Operator)
             {
                 case FilterOperator.StartsWith:
-                    motif = EchapperLike(valeur) + "%";
-                    break;
+                    _valeurs.Add(new KeyValuePair<string, object>(nom, EchapperLike(valeur) + "%"));
+                    condition = $"CONVERT(NVARCHAR(200), Q.[{simple.Member}]) LIKE {nom}";
+                    return true;
                 case FilterOperator.Contains:
-                    motif = "%" + EchapperLike(valeur) + "%";
-                    break;
+                    _valeurs.Add(new KeyValuePair<string, object>(nom, "%" + EchapperLike(valeur) + "%"));
+                    condition = $"CONVERT(NVARCHAR(200), Q.[{simple.Member}]) LIKE {nom}";
+                    return true;
+                case FilterOperator.IsEqualTo:
+                    if (simple.Value is string)
+                    {
+                        _valeurs.Add(new KeyValuePair<string, object>(nom, valeur));
+                        condition = $"CONVERT(NVARCHAR(200), Q.[{simple.Member}]) = {nom}";
+                        return true;
+                    }
+                    // Nombre (recherche rapide sur un identifiant, filtre « égal à ») : comparaison numérique, comme Kendo.
+                    // Kendo n'envoie un nombre que pour une propriété numérique, donc une colonne numérique.
+                    // Autres types (date, booléen) : non traduits, ancien fonctionnement.
+                    decimal nombre;
+                    if (!EnDecimal(simple.Value, out nombre))
+                        return false;
+                    _valeurs.Add(new KeyValuePair<string, object>(nom, nombre));
+                    condition = $"Q.[{simple.Member}] = {nom}";
+                    return true;
                 default:
                     return false;
             }
+        }
 
-            string nom = "@pFiltre" + _valeurs.Count;
-            _valeurs.Add(new KeyValuePair<string, string>(nom, motif));
-            condition = $"CONVERT(NVARCHAR(200), Q.[{simple.Member}]) LIKE {nom}";
-            return true;
+        private static bool EnDecimal(object valeur, out decimal nombre)
+        {
+            nombre = 0;
+            if (valeur is double || valeur is float)
+            {
+                double d = Convert.ToDouble(valeur, CultureInfo.InvariantCulture);
+                if (double.IsNaN(d) || double.IsInfinity(d) || Math.Abs(d) >= 1e27)
+                    return false;
+                nombre = Convert.ToDecimal(d, CultureInfo.InvariantCulture);
+                return true;
+            }
+            if (valeur is decimal || valeur is int || valeur is long || valeur is short)
+            {
+                nombre = Convert.ToDecimal(valeur, CultureInfo.InvariantCulture);
+                return true;
+            }
+            return false;
         }
 
         private static string EchapperLike(string valeur)

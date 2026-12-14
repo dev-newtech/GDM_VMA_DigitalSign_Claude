@@ -72,7 +72,7 @@
     @(Html.NeoMvcControls().NeoGrid<VMAffaire, decimal>(sortWith:null, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
     actions: ((NavigationContext)ViewBag.NavCtx).BtnActions
     , listMode: ((EnumListMode)ViewBag.ListMode)
-    , pageSize: pageSizeSelonEcranActif ? 15 : 1000
+    , pageSize: pageSizeSelonEcranActif ? 15 : 50
     , gridHeight: 470
      , gridSortable: true, gridFiltrable: true)
                       .Columns(columns =>

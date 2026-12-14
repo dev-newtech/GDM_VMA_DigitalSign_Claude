@@ -700,9 +700,13 @@ function pageSizeSelonEcran(idConteneur) {
         return null;
     }
 
-    function ajuster() {
+    // augmenter = false (premier affichage) : ne relit la page que si les lignes lues ne tiennent pas.
+    // S'il reste de la place pour d'autres lignes, on garde la page telle quelle (une seule lecture à l'ouverture) ;
+    // le nombre exact est mémorisé et servira dès l'ouverture suivante.
+    function ajuster(augmenter) {
         var nombre = lignesQuiTiennent();
         if (nombre !== null) { memoriser(nombre); }
+        if (nombre !== null && augmenter === false && nombre > grille.dataSource.pageSize()) { return; }
         if (nombre !== null && nombre !== grille.dataSource.pageSize()) {
             grille.dataSource.pageSize(nombre); // relit la page courante avec la nouvelle taille
         }
@@ -740,6 +744,10 @@ function pageSizeSelonEcran(idConteneur) {
         }
         ligneTemoin.appendTo(grille.tbody);
         try { nombre = lignesQuiTiennent(); } finally { ligneTemoin.remove(); }
+        // Estimation prudente (10 % de lignes en moins, au moins une) : les vraies lignes sont souvent un peu plus
+        // hautes que la ligne témoin ; sans cette marge, la grille relirait la page avec moins de lignes juste après
+        // l'affichage. Les lignes en trop sont seulement de la place vide, et l'ouverture suivante utilise le nombre exact.
+        if (nombre !== null) { nombre = Math.max(MIN_LIGNES, Math.min(nombre - 1, Math.floor(nombre * 0.9))); }
 
         if (nombre !== null && nombre !== grille.dataSource.pageSize()) {
             grille.dataSource.pageSize(nombre); // lance la première lecture avec la bonne taille
@@ -750,7 +758,7 @@ function pageSizeSelonEcran(idConteneur) {
 
     // Recalcul dès que des lignes réelles sont affichées (hauteur exacte d'une ligne) : ne relit la page
     // que si le nombre calculé diffère de celui de la ligne témoin.
-    grille.one("dataBound", function () { setTimeout(ajuster, 0); });
+    grille.one("dataBound", function () { setTimeout(function () { ajuster(false); }, 0); });
     if (grille.options.autoBind === false && grille.dataSource.data().length === 0) {
         // Attendre la mise en page définitive (polices d'icônes des boutons et du pager, widgets des critères) :
         // mesurée trop tôt, la place disponible est surestimée et la grille relit la page une seconde fois.

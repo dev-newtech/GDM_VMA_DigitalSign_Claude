@@ -1361,13 +1361,15 @@ End Function
                     dsRequest.RemoveFilter(filter);
                 }
 
-                strSQLSelect.AppendLine("SELECT Talent.*, TALE_ARCH_ID");
+                // Plus de jointure sur TALENT_ARCHIVE : TALE_ARCH_ID n'est pas une colonne de l'entité Talent (jamais lu ici)
+                // et un talent ayant plusieurs archives apparaissait plusieurs fois dans la liste.
+                strSQLSelect.AppendLine("SELECT Talent.*");
                 //  strSQLSelect.AppendLine("SELECT Talent.TALE_ID, Talent.CIVI_CODE, Talent.TALE_PSEU_NOM,");
                 //  strSQLSelect.AppendLine("Talent.TALE_PSEU_PREN,Talent.AGEN_CODE,TALE_AGEN_AUT1,TALE_AGEN_AUT2,ASSI_CODE ,PRES_CODE ,");
                 //  strSQLSelect.AppendLine("COMP_CODE,Talent.STAT_TALE_CODE,Talent.TALE_RESI_FRAN,Talent.SITU_FAMI_CODE,");
                 // strSQLSelect.AppendLine("CONVERT(char(10),Talent.TALE_DATE_CREA,103), Talent.TALE_NOM,Talent.TALE_PREN,Talent.TALE_NOM_MARI,TALE_TRAN_WEB,TALE_REGR_OEUV,TALE_SUPR_CHAP,TALE_ARCH_ID,Talent.SOCI_CODE ");
 
-                strSQLFrom.AppendLine(" FROM Talent LEFT JOIN TALENT_ARCHIVE ON Talent.TALE_ID = TALENT_ARCHIVE.TALE_ID");
+                strSQLFrom.AppendLine(" FROM Talent");
 
                 strSQLWhere.AppendLine(critere.ToSqlClause<VMTalent>());
                 //strSQL += " WHERE 1 =1 ";

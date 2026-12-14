@@ -23,6 +23,8 @@ var demandeSignatureGdm = (function () {
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const MSG_OPEN = "artged:nouvelle-demande-signature";
     const MSG_CREATED = "artged:demande-signature-creee";
+    // Bouton « Envoyer » désactivé : passer à true pour réactiver l'envoi de la demande
+    const ENVOI_ACTIF = false;
 
     const CSS = [
         "#divDemandeSignatureGdm .dsg{font-size:13px;display:flex;flex-direction:column;gap:10px;}",
@@ -284,12 +286,13 @@ var demandeSignatureGdm = (function () {
         }
         html.push("<div class='dsg-footer'><button type='button' class='k-button dsg-back'><i class='fa fa-arrow-left'></i> Précédent</button>"
             + "<span><button type='button' class='k-button dsg-cancel'>Annuler</button> "
-            + "<button type='button' class='k-button k-primary dsg-send'>Envoyer <i class='fa fa-paper-plane'></i></button></span></div>");
+            + "<button type='button' class='k-button k-primary dsg-send" + (ENVOI_ACTIF ? "" : " k-state-disabled") + "'"
+            + (ENVOI_ACTIF ? "" : " disabled title='Envoi désactivé'") + ">Envoyer <i class='fa fa-paper-plane'></i></button></span></div>");
     }
 
     function initPage() {
         $win.find(".dsg-back").on("click", function () { goTo(1); });
-        $win.find(".dsg-send").on("click", send);
+        if (ENVOI_ACTIF) $win.find(".dsg-send").on("click", send);
         if (!state.totalPages) return;
         let list = $win.find(".dsg-page").kendoDropDownList({
             change: function () { showPage(parseInt(this.value(), 10)); }
@@ -541,6 +544,7 @@ var demandeSignatureGdm = (function () {
     }
 
     function send() {
+        if (!ENVOI_ACTIF) return;
         let error = validate();
         if (error) {
             generateWithModal(error, "error");

@@ -114,7 +114,8 @@ namespace Ngdm.App.Business.Echeances
                 strSQLSelect.AppendLine(" ECHE_FACO_COMP_VENT,ECHE_FACO_DATE,ECHE_FACO_DATE_COMP,");
                 strSQLSelect.AppendLine(" ECHE_FACO_DATE_REGL,ECHE_FACO_JNAL,ECHE_FACO_LIBE,");
                 strSQLSelect.AppendLine(" ECHE_FACO_NOMB_RAPP,ECHE_FACO_NUME_PIEC,ECHE_FACO_RANG,");
-                strSQLSelect.AppendLine(" ECHE_FACO_MODE_COMP,ECHE_FACO_MODE_REGL,ECHE_FACO_MONN");
+                // Virgule manquante après ECHE_FACO_MONN : la monnaie était lue dans ECHE_FACO_REF et ECHE_FACO_MONN restait vide
+                strSQLSelect.AppendLine(" ECHE_FACO_MODE_COMP,ECHE_FACO_MODE_REGL,ECHE_FACO_MONN,");
                 strSQLSelect.AppendLine(" ECHE_FACO_REF,ECHE_FACO_TIER_PAYR,ECHE_FACO_TYPE,");
                 strSQLSelect.AppendLine(" ECHE_FARE_COMM,ECHE_FARE_COMP_CODE,ECHE_FARE_COTI_MALA_MAJO,");
                 strSQLSelect.AppendLine(" ECHE_FARE_CSG_DEDU,ECHE_FARE_CSG_NON_DEDU,ECHE_FARE_LOCA_FISC,");

@@ -682,8 +682,27 @@ function pageSizeSelonEcran(idConteneur) {
         return Math.max(MIN_LIGNES, Math.min(MAX_LIGNES, Math.floor(disponible / hauteurLigne)));
     }
 
+    // Dernier nombre de lignes réellement calculé pour cette liste et cette taille de fenêtre (navigateur local) :
+    // réutilisé pour la première lecture de l'ouverture suivante, plus fiable qu'une mesure avant chargement.
+    var cleMemoire = "pageSizeSelonEcran_" + idConteneur;
+    function memoriser(nombre) {
+        try {
+            window.localStorage.setItem(cleMemoire, JSON.stringify({ h: window.innerHeight, l: window.innerWidth, n: nombre }));
+        } catch (e) { /* stockage indisponible : sans conséquence */ }
+    }
+    function nombreMemorise() {
+        try {
+            var m = JSON.parse(window.localStorage.getItem(cleMemoire) || "null");
+            if (m && m.h === window.innerHeight && m.l === window.innerWidth && m.n >= MIN_LIGNES && m.n <= MAX_LIGNES) {
+                return m.n;
+            }
+        } catch (e) { /* stockage indisponible ou valeur illisible */ }
+        return null;
+    }
+
     function ajuster() {
         var nombre = lignesQuiTiennent();
+        if (nombre !== null) { memoriser(nombre); }
         if (nombre !== null && nombre !== grille.dataSource.pageSize()) {
             grille.dataSource.pageSize(nombre); // relit la page courante avec la nouvelle taille
         }
@@ -692,7 +711,11 @@ function pageSizeSelonEcran(idConteneur) {
     // Grille sans chargement automatique (autoBind: false) : calculer le nombre de lignes AVANT la première
     // lecture, avec une ligne témoin, pour n'appeler le serveur qu'une seule fois à l'ouverture de la liste.
     function premiereLecture() {
-        var nombre = null;
+        var nombre = nombreMemorise();
+        if (nombre !== null) {
+            if (nombre !== grille.dataSource.pageSize()) { grille.dataSource.pageSize(nombre); } else { grille.dataSource.read(); }
+            return;
+        }
         var ligneTemoin = null;
         try {
             // Ligne témoin construite avec le vrai modèle de ligne de la grille (badges, montants…) et un élément vide

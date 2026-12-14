@@ -121,19 +121,13 @@ namespace Ngdm.App.Business.Affaires
 
 
                 if (critere.ListMode != EnumListMode.ListAffaireAgent)
-                {  // champs dossier archive - begin
-                    strSQLSelect.AppendLine(" , Dossier_Archive_Aff.DOSS_ARCH_STAT, Dossier_Archive_Aff.DOSS_RANG_STAT, ");
-                    // champs  dossier archive - end
-
-
-                    strSQLSelect.AppendLine(" Categorie_Oeuvre.CATE_OEUV_WEB, Categorie_Oeuvre.CATE_OEUV_GEST, Categorie_Oeuvre.CATE_OEUV_TYPE ");
+                {
+                    // L'ancienne jointure sur Dossier_Archive (DOSS_ARCH_STAT, DOSS_RANG_STAT) a été retirée :
+                    // ces champs n'étaient affichés nulle part, la jointure parcourait toute la table des archives
+                    // et dupliquait les affaires ayant plusieurs dossiers d'archive.
+                    strSQLSelect.AppendLine(" , Categorie_Oeuvre.CATE_OEUV_WEB, Categorie_Oeuvre.CATE_OEUV_GEST, Categorie_Oeuvre.CATE_OEUV_TYPE ");
 
                     strSQLFrom.AppendLine(" LEFT JOIN Categorie_Oeuvre on Categorie_Oeuvre.CATE_OEUV_CODE = Affaire.CATE_OEUV_CODE ");
-                    strSQLFrom.AppendLine(" LEFT JOIN (SELECT DISTINCT SOCI_CODE, DOSS_TYPE, DOSS_AFFA_ID,Dossier_Archive.DOSS_ARCH_STAT, Dossier_Archive.DOSS_RANG_STAT FROM Dossier_Archive )AS Dossier_Archive_Aff on Dossier_Archive_Aff.DOSS_AFFA_ID = Affaire.AFFA_ID  ");
-                    strSQLFrom.AppendLine(" AND Dossier_Archive_Aff.DOSS_TYPE  = 'AFF' ");
-                    //ticket 159
-                    strSQLFrom.AppendLine("   and Dossier_Archive_Aff.SOCI_CODE = Affaire.SOCI_CODE ");
-
                 }
 
                 if (string.IsNullOrEmpty(critere.CritereFacturation) == false ||

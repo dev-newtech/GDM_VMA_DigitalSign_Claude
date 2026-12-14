@@ -47,7 +47,11 @@ namespace Ngdm.App.Web.Areas.Affaire.Controllers
             //return GetJsonResult(result);
 
             //YTR
-            if (dsRequest.Filters.Count > 0 && dsRequest.Filters[0] != null || (dsRequest.Sorts.Count > 0 && dsRequest.Sorts[0] != null))
+            // Tri et filtres de colonne traduisibles en SQL (cas normal) : pagination par SQL Server.
+            // Sinon : ancien fonctionnement, chargement complet puis tri/filtre en mémoire.
+            AffaireRequeteSql requeteSql;
+            bool paginationSql = dsRequest.PageSize > 0 && AffaireRequeteSql.TryCreer(dsRequest, out requeteSql);
+            if (!paginationSql)
             {
                 List<VMAffaire> list = _serviceAffaire.Liste(critere, dsRequest);
                 DataSourceResult result = list.ToDataSourceResult(dsRequest);

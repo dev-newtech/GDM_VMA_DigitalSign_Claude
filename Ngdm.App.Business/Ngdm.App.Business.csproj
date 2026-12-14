@@ -129,6 +129,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Adresses\ServiceAdresse.cs" />
+    <Compile Include="Affaires\AffaireRequeteSql.cs" />
     <Compile Include="Affaires\ServiceAffaire.cs" />
     <Compile Include="Affaires\ServiceClauseMat.cs" />
     <Compile Include="Archive\ServiceArchiveDossier.cs" />

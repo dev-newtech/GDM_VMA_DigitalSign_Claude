@@ -110,7 +110,8 @@ namespace Ngdm.App.Business.Affaires
                 strSQLSelect.AppendLine(" ASSI_CODE, AFFAIRE.COMP_CODE, ");
                 strSQLSelect.AppendLine(" PRES_CODE, AFFA_OPER_CODE, AFFA_DATE_MODI, AFFA_ROLE_TENU, ");
                 strSQLSelect.AppendLine(" AFFA_CTRT_INTE, Affaire.SOCI_CODE, AFFA_VALI, AFFA_DATE_CREA, ");
-                strSQLSelect.AppendLine(" AFFA_COMM_MODE, AFFA_COMM_TAUX, AFFAIRE.TALE_ID, AFFA_DATE_FIN_DROI, ");
+                // AFFA_COMM_MODE est déjà dans le SELECT plus haut : un doublon empêche l'utilisation en sous-requête
+                strSQLSelect.AppendLine(" AFFA_COMM_TAUX, AFFAIRE.TALE_ID, AFFA_DATE_FIN_DROI, ");
                 // champs oeuvre - begin
                 strSQLSelect.AppendLine(" Oeuvre.OEUV_REAL, Oeuvre.OEUV_AUTE, Oeuvre.CHAI_CODE, Oeuvre.OEUV_ADAP ,Oeuvre.OEUV_COAU, ");
                 strSQLSelect.AppendLine(" Oeuvre.OEUV_DATE_SORT, Oeuvre.OEUV_ANNE, Oeuvre.OEUV_TEXT_LIBR, Oeuvre.OEUV_REGR ");
@@ -220,8 +221,20 @@ namespace Ngdm.App.Business.Affaires
                 string sqlDb = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()} {strSQLOrderBY.ToString()}";
                 if (critere.CriterePage != null && critere.CriterePageSize != null)
                 {
-                    critere.CritereTotalPage = _context.Database.SqlQuery<VMAffaire>(sqlDb).Count();
-                    listViewModel = _context.Database.SqlQuery<VMAffaire>(sqlDb).Skip(((critere.CriterePage.GetIntValue()) - 1) * (critere.CriterePageSize.GetIntValue())).Take(critere.CriterePageSize.GetIntValue()).ToList();
+                    // Pagination, tri et filtres de colonne faits par SQL Server :
+                    // seules les lignes de la page demandée sont lues (avant : toute la table, deux fois)
+                    AffaireRequeteSql requete;
+                    if (!AffaireRequeteSql.TryCreer(dsRequest, out requete))
+                        throw new InvalidOperationException("Tri ou filtre de la liste des affaires non traduisible en SQL");
+
+                    int taillePage = Math.Max(1, critere.CriterePageSize.Value);
+                    int numeroPage = Math.Max(1, critere.CriterePage.Value);
+                    string sqlSousRequete = $" FROM ( {strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()} ) AS Q {requete.Where} ";
+
+                    critere.CritereTotalPage = _context.Database.SqlQuery<int>($"SELECT COUNT(*) {sqlSousRequete}", requete.CreerParametres()).Single();
+                    listViewModel = _context.Database.SqlQuery<VMAffaire>(
+                        $"SELECT Q.* {sqlSousRequete} ORDER BY {requete.OrderBy} OFFSET {(numeroPage - 1) * taillePage} ROWS FETCH NEXT {taillePage} ROWS ONLY",
+                        requete.CreerParametres()).ToList();
                 }
                 else
                 {

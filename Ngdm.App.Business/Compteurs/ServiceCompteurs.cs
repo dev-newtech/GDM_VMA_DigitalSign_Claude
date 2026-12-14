@@ -1,4 +1,6 @@
 ﻿using Ngdm.App.Business.Base;
+using DataSourceRequest = Kendo.Mvc.UI.DataSourceRequest;
+using DataSourceResult = Kendo.Mvc.UI.DataSourceResult;
 using Ngdm.App.Business.Services;
 using Ngdm.App.Business.TabRef;
 using Ngdm.App.Business.Talents;
@@ -36,9 +38,30 @@ namespace Ngdm.App.Business.Compteurs
 
         public List<VMCompteur> Liste(ISearchCritere critere)
         {
+            return (List<VMCompteur>)ListeGrille(critere, null).Data;
+        }
+
+        // Colonnes du SELECT de ListeGrille utilisables pour le tri et les filtres de la grille faits par SQL Server
+        // (les colonnes ajoutées selon le mode de liste sont ajoutées dans ListeGrille)
+        private static readonly string[] ColonnesGrille =
+        {
+            "CPTR_ID", "TYCT_CODE", "STCO_CODE", "CPTR_DESI", "CPTR_CUMU_ENTR", "CPTR_CUMU_HERT", "CPTR_CUMU_MONT_HERT",
+            "CPTR_CUMU_NHER", "CPTR_CUMU_MONT_NHER", "CPTR_CUMU_BENE", "CPTR_DATE_SORT", "CPTR_APPE_COUT", "CPTR_ACTI",
+            "CPTR_APPE_COMP", "CPTR_APPE_DATE", "PERI_LIBE", "DATE_APPEL_PROCHAINE", "STCO_LIBE", "CPTR_OPER_CODE",
+            "CPTR_DATE_CREA", "CPTR_DATE_MODI", "CATE_OEUV_CODE"
+        };
+
+        /// <summary>
+        /// Liste des compteurs pour la grille : seule la page affichée est lue (tri, filtres de colonne et pagination
+        /// faits par SQL Server, voir RequeteGrilleSql.LirePage). Si la grille demande un tri ou un filtre non traduisible
+        /// en SQL, ou si dsRequest est null : liste complète, triée/filtrée en mémoire par Kendo (ancien fonctionnement).
+        /// </summary>
+        public DataSourceResult ListeGrille(ISearchCritere critere, DataSourceRequest dsRequest)
+        {
             using (EFDbContext _context = new EFDbContext())
             {
                 List<VMCompteur> listViewModel = new List<VMCompteur>();
+                HashSet<string> colonnesGrille = new HashSet<string>(ColonnesGrille, StringComparer.Ordinal);
 
                 StringBuilder strSQLSelect = new StringBuilder();
                 StringBuilder strSQLFrom = new StringBuilder();
@@ -153,7 +176,10 @@ namespace Ngdm.App.Business.Compteurs
                         #endregion
 
                         strSQLSelect.AppendLine(" , COMPTEUR.CPTR_DATE_DERN_CMPT,  COMPTEUR.CPTR_TITR, OEUV.OEUV_ID , CONT.CONT_NOM ");
-                        strSQLSelect.AppendLine(" , COMPTEUR.CPTR_DATE_DERN_NHER, COMPTEUR.CPTR_DATE_DERN_HERT, OEUV.CATE_OEUV_CODE  ");
+                        // OEUV.CATE_OEUV_CODE retirée : CATE_OEUV_CODE est déjà lue (COMPTEUR.CATE_OEUV_CODE, la valeur que lisait
+                        // Entity Framework) et un nom en double est interdit dans la sous-requête de LirePage
+                        strSQLSelect.AppendLine(" , COMPTEUR.CPTR_DATE_DERN_NHER, COMPTEUR.CPTR_DATE_DERN_HERT  ");
+                        colonnesGrille.UnionWith(new[] { "CPTR_DATE_DERN_CMPT", "CPTR_TITR", "OEUV_ID", "CONT_NOM", "CPTR_DATE_DERN_NHER", "CPTR_DATE_DERN_HERT" });
 
                         strSQLFrom.AppendLine(" LEFT JOIN OEUVRE OEUV ON OEUV.OEUV_ID = COMPTEUR.OEUV_ID ");
                         strSQLFrom.AppendLine(" LEFT JOIN CONTRACTANT CONT ON CONT.CONT_ID = OEUV.OEUV_PROD_DROI ");
@@ -223,9 +249,10 @@ namespace Ngdm.App.Business.Compteurs
                         strSQLSelect.AppendLine(" , ISNULL(COMPTEUR_CLAUSE.NbCptrClause, 0) AS CPTR_NBR_CLAUSES ");
 
                         strSQLSelect.AppendLine(" , COMPTEUR.PERI_CODE ");
-                        strSQLSelect.AppendLine(" , COMPTEUR.OEUV_ID, COMPTEUR.CATE_OEUV_CODE ");
+                        strSQLSelect.AppendLine(" , COMPTEUR.OEUV_ID ");  // COMPTEUR.CATE_OEUV_CODE déjà lue (doublon retiré)
                         strSQLSelect.AppendLine(" , COMPTEUR.CPTR_DATE_DERN_CMPT, COMPTEUR.CPTR_CUMU_RESU ");
                         strSQLSelect.AppendLine(" , COMPTEUR.CPTR_TITR, CAOE.CATE_OEUV_LIBE ");
+                        colonnesGrille.UnionWith(new[] { "CPTR_NBR_CLAUSES", "PERI_CODE", "OEUV_ID", "CPTR_DATE_DERN_CMPT", "CPTR_CUMU_RESU", "CPTR_TITR", "CATE_OEUV_LIBE" });
 
                         // SST - Jointure pour déterminer si  le compteur est attaché ou non à des clauses
                         // polus tard dans le MVVM permet de gérer la règle de getion VB6  : 
@@ -247,11 +274,17 @@ namespace Ngdm.App.Business.Compteurs
                         }
                         break;
                 }
+                string sqlListe = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()}";
+                DataSourceResult page = RequeteGrilleSql.LirePage<VMCompteur>(_context.Database, sqlListe, dsRequest, colonnesGrille,
+                    "Q.[CPTR_DATE_SORT] DESC", "CPTR_ID", "DESC");
+                if (page != null)
+                    return page;
+
                 strSQLOrder.AppendLine(" CPTR_DATE_SORT desc ");
-                string sqlDb = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()} {strSQLOrder.ToString()}";
+                string sqlDb = $"{sqlListe} {strSQLOrder.ToString()}";
                 listViewModel = _context.Database.SqlQuery<VMCompteur>(sqlDb).ToList();
 
-                return listViewModel;
+                return RequeteGrilleSql.ResultatComplet(listViewModel, dsRequest);
             }
         }
 

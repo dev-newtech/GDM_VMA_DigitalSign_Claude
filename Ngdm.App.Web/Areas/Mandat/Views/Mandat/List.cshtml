@@ -114,6 +114,8 @@
     }
 </script>
 <div class="col-md-12 @(design ? "ml-design" : "")" id="mandatList">
+    @* Liste principale : AutoBind(false), la première lecture est lancée par pageSizeSelonEcran une fois le nombre
+       de lignes calculé selon la hauteur de l'écran (évite une double lecture à l'ouverture) *@
     @(Html.NeoMvcControls().NeoGrid<VMMandat, decimal>(sortWith: a => a.MAND_ID
 , readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
     actions: ((NavigationContext)ViewBag.NavCtx).BtnActions,
@@ -196,6 +198,7 @@
                     // from JavaScript. Mais il faut le garder
                     .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
                     )
+                    .AutoBind(!pageSizeSelonEcranActif)
     )
 </div>
 <div class="col-md-12 collapse" id="mandatDetail">

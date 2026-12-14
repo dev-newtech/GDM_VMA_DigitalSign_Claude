@@ -54,8 +54,8 @@ namespace Ngdm.App.Web.Areas.Oeuvre.Controllers
         }
         public ActionResult Oeuvre_Read([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
         {
-            List<VMOeuvre> list = _serviceOeuvre.Liste(critere, dsRequest);
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
+            // Page lue par SQL Server quand la grille le permet, sinon liste complète traitée par Kendo (voir ListeGrille)
+            DataSourceResult result = _serviceOeuvre.ListeGrille(critere, dsRequest);
             //return Json(result, JsonRequestBehavior.AllowGet);
             return GetJsonResult(result);
         }
@@ -68,8 +68,8 @@ namespace Ngdm.App.Web.Areas.Oeuvre.Controllers
         /// <returns></returns>
         public ActionResult OeuvrePopup_Read([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
         {
-            List<VMOeuvre> list = _serviceOeuvre.Liste(critere, dsRequest);
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
+            // Page lue par SQL Server quand la grille le permet, sinon liste complète traitée par Kendo (voir ListeGrille)
+            DataSourceResult result = _serviceOeuvre.ListeGrille(critere, dsRequest);
             return Json(result, JsonRequestBehavior.AllowGet);
         }
 

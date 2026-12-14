@@ -1,5 +1,7 @@
 ﻿using Ngdm.App.Business.Adresses;
 using Ngdm.App.Business.Base;
+using DataSourceRequest = Kendo.Mvc.UI.DataSourceRequest;
+using DataSourceResult = Kendo.Mvc.UI.DataSourceResult;
 using Ngdm.App.Business.Identifications;
 using Ngdm.App.Business.Mandats;
 using Ngdm.App.Business.Oeuvres;
@@ -45,6 +47,23 @@ namespace Ngdm.App.Business.Contractants
         /// </summary>
         /// <returns>List of Contractant</returns>
         public List<VMContractant> Liste(ISearchCritere critere)
+        {
+            return (List<VMContractant>)ListeGrille(critere, null).Data;
+        }
+
+        // Colonnes du SELECT de ListeGrille utilisables pour le tri et les filtres de la grille faits par SQL Server
+        private static readonly HashSet<string> ColonnesGrille = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "CONT_ID", "CONT_TYPE", "CIVI_CODE", "CONT_NOM", "CONT_PREN", "CONT_REPR_LEGA", "CONT_SIRE", "CONT_FISC",
+            "QUAL_PAYE_CODE", "CONT_SUPP", "CONT_COMP_VMA", "CONT_COMP_ARTM", "CONT_DATE_CREA", "CONT_DATE_MODI", "CONT_OPER_CODE"
+        };
+
+        /// <summary>
+        /// Liste des contractants pour la grille : seule la page affichée est lue (tri, filtres de colonne et pagination
+        /// faits par SQL Server, voir RequeteGrilleSql.LirePage). Si la grille demande un tri ou un filtre non traduisible
+        /// en SQL, ou si dsRequest est null : liste complète, triée/filtrée en mémoire par Kendo (ancien fonctionnement).
+        /// </summary>
+        public DataSourceResult ListeGrille(ISearchCritere critere, DataSourceRequest dsRequest)
         {
             using (EFDbContext _context = new EFDbContext())
             {
@@ -98,12 +117,18 @@ namespace Ngdm.App.Business.Contractants
                     }
                 }
 
+                string sqlListe = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()}";
+                DataSourceResult page = RequeteGrilleSql.LirePage<VMContractant>(_context.Database, sqlListe, dsRequest, ColonnesGrille,
+                    "Q.[CONT_NOM] ASC", "CONT_ID", "ASC");
+                if (page != null)
+                    return page;
+
                 strSQLSort.AppendLine(" ORDER BY CONT_NOM ");
 
-                string sqlDb = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()} {strSQLSort.ToString()}";
+                string sqlDb = $"{sqlListe} {strSQLSort.ToString()}";
 
                 List<VMContractant> lstViewModel = _context.Database.SqlQuery<VMContractant>(sqlDb).ToList();
-                return lstViewModel;
+                return RequeteGrilleSql.ResultatComplet(lstViewModel, dsRequest);
 
             }
         }

@@ -46,8 +46,8 @@ namespace Ngdm.App.Web.Areas.Compteur.Controllers
 
         public ActionResult CompteurDetail_Read([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
         {
-            List<VMCompteur> list = _serviceCompteurs.Liste(critere);
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
+            // Page lue par SQL Server quand la grille le permet, sinon liste complète traitée par Kendo (voir ListeGrille)
+            DataSourceResult result = _serviceCompteurs.ListeGrille(critere, dsRequest);
             return GetJsonResult(result);
         }
 

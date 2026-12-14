@@ -54,8 +54,8 @@ namespace Ngdm.App.Web.Areas.Compteur.Controllers
         }
         public ActionResult Compteur_Read([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
         {
-            List<VMCompteur> list = _serviceCompteurs.Liste(critere);
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
+            // Page lue par SQL Server quand la grille le permet, sinon liste complète traitée par Kendo (voir ListeGrille)
+            DataSourceResult result = _serviceCompteurs.ListeGrille(critere, dsRequest);
             // SST : 05/12/2017 : Correction problm HTTP 500 sur export Excel
             // Ne pas utiliser  : 
             // return Json(result, JsonRequestBehavior.AllowGet);

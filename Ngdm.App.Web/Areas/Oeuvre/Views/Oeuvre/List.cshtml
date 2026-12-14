@@ -89,6 +89,8 @@
         Html.RenderAction("SearchCriteria", "Oeuvre", new { listMode = ViewBag.ListMode });
     }
 
+    @* Liste principale : AutoBind(false), la première lecture est lancée par pageSizeSelonEcran une fois le nombre
+       de lignes calculé selon la hauteur de l'écran (évite une double lecture à l'ouverture) *@
     @(Html.NeoMvcControls().NeoGrid<VMOeuvre, string>(sortWith: a => a.OEUV_TITR, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
     actions: ((NavigationContext)ViewBag.NavCtx).BtnActions,
     pageSize: 15
@@ -185,6 +187,7 @@
                  // from JavaScript. Mais il faut le garder
                  .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
                     )
+                    .AutoBind(!pageSizeSelonEcranActif)
     )
     </div>
 <div class="col-md-12" id="txtNoData" style="background-color:red;color: white;text-align:center; font-weight:bold;display:none">

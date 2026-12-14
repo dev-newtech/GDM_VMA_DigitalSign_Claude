@@ -42,8 +42,8 @@ namespace Ngdm.App.Web.Areas.Agent.Controllers
 
         public ActionResult Agent_Read([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
         {
-            var list = _serviceAgent.Liste(critere);
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
+            // Page lue par SQL Server quand la grille le permet, sinon liste complète traitée par Kendo (voir ListeGrille)
+            DataSourceResult result = _serviceAgent.ListeGrille(critere, dsRequest);
             //return Json(result, JsonRequestBehavior.AllowGet);
             return GetJsonResult(result);
         }

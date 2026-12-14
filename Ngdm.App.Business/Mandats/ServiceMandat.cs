@@ -1,5 +1,8 @@
 ﻿using Ngdm.App.Business.Base;
 using Ngdm.App.Entities;
+using Ngdm.App.Business.Base;
+using DataSourceRequest = Kendo.Mvc.UI.DataSourceRequest;
+using DataSourceResult = Kendo.Mvc.UI.DataSourceResult;
 using Ngdm.App.Enums.Constants;
 using Ngdm.App.Mapping;
 using Ngdm.App.Mapping.AreaConfig;
@@ -44,6 +47,26 @@ namespace Ngdm.App.Business.Mandats
 
         public List<VMMandat> Liste(ISearchCritere critere)
         {
+            return (List<VMMandat>)ListeGrille(critere, null).Data;
+        }
+
+        // Colonnes du SELECT de ListeGrille utilisables pour le tri et les filtres de la grille faits par SQL Server
+        private static readonly HashSet<string> ColonnesGrille = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "TALE_ID", "TALE_PSEU_NOM", "TALE_PSEU_PREN", "Agent", "METI_CODE", "TYMA_CODE", "TALE_REPR", "MAND_DATE_DEBU",
+            "MAND_DURE_INIT", "MAND_SOCI_ORIG", "MAND_RELA_SIGN", "MAND_TACI_RECO", "MAND_DURE_TACI", "MAND_PREA_1",
+            "MAND_NOM_FICH", "MAND_DATE_RESI", "MAND_DATE_FIN", "MAND_PREA_2", "ACTI_CODE", "MAND_COMP_SOCI", "MAND_ID",
+            "MAND_COMM", "MAND_DATE_DOCU", "TALE_DATE_CREA", "MAND_DATE_CREA", "MAND_DATE_MODI", "MAND_OPER_CODE",
+            "SOCI_CODE", "MAND_DATE_SCAN", "MAND_ARCH", "MOCO_NOM"
+        };
+
+        /// <summary>
+        /// Liste des mandats pour la grille : seule la page affichée est lue (tri, filtres de colonne et pagination
+        /// faits par SQL Server). Si la grille demande un tri ou un filtre non traduisible en SQL, ou si dsRequest est null :
+        /// liste complète, triée/filtrée en mémoire par Kendo (ancien fonctionnement).
+        /// </summary>
+        public DataSourceResult ListeGrille(ISearchCritere critere, DataSourceRequest dsRequest)
+        {
             using (EFDbContext _context = new EFDbContext())
             {
                 List<VMMandat> listViewModel = new List<VMMandat>();
@@ -73,10 +96,16 @@ namespace Ngdm.App.Business.Mandats
                 strSQLOrderBy.AppendLine(" ORDER BY  TALE_PSEU_NOM,TALE_PSEU_PREN,Mandat.METI_CODE,Mandat.MAND_ID DESC");
 
 
-                string sqlDb = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()}  {strSQLOrderBy.ToString()}";
+                string sqlListe = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()}";
+                DataSourceResult page = RequeteGrilleSql.LirePage<VMMandat>(_context.Database, sqlListe, dsRequest, ColonnesGrille,
+                    "Q.[TALE_PSEU_NOM] ASC, Q.[TALE_PSEU_PREN] ASC, Q.[METI_CODE] ASC", "MAND_ID", "DESC");
+                if (page != null)
+                    return page;
+
+                string sqlDb = $"{sqlListe}  {strSQLOrderBy.ToString()}";
                 listViewModel = _context.Database.SqlQuery<VMMandat>(sqlDb).ToList();
 
-                return listViewModel;
+                return RequeteGrilleSql.ResultatComplet(listViewModel, dsRequest);
             }
         }
 

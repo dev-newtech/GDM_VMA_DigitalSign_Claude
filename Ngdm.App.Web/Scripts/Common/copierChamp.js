@@ -3,6 +3,7 @@
 // - Champs texte, zones de texte et numériques : icône copier à droite
 //   (à gauche des flèches pour les numériques).
 // - Listes déroulantes, dates, cases à cocher et champs exclus : pas d'icône.
+// - L'icône n'apparaît qu'au survol du champ (ou quand il a le focus).
 // - Peut être rappelée sans risque : un champ déjà équipé est ignoré.
 
 var COPIER_ICONE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
@@ -132,7 +133,12 @@ function injecterStyleCopier() {
         ".copier-widget > .btn-copier{right:calc(1.9em + 2px)}" +
         ".copier-zone-texte > .btn-copier{top:3px;margin-top:0}" +
         ".btn-copier:hover{background:#e3edf8;color:#2a63a8}" +
-        ".btn-copier.copie-ok{color:#2e7d32}";
+        ".btn-copier.copie-ok{color:#2e7d32}" +
+        // Icône visible seulement au survol du champ (ou quand le champ a le focus)
+        ".copier-zone > .btn-copier,.copier-widget > .btn-copier{opacity:0;visibility:hidden;transition:opacity .15s}" +
+        ".copier-zone:hover > .btn-copier,.copier-widget:hover > .btn-copier," +
+        ".copier-zone:focus-within > .btn-copier,.copier-widget:focus-within > .btn-copier," +
+        ".btn-copier.copie-ok{opacity:1;visibility:visible}";
     let style = document.createElement("style");
     style.id = "style-copier-champ";
     style.appendChild(document.createTextNode(css));

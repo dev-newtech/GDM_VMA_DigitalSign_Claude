@@ -28,7 +28,10 @@ function ajouterBoutonsCopier(zone, exclusions) {
             return;
         }
         // Listes déroulantes, dates, numériques, grilles et autres widgets Kendo : pas de copie
-        if (role !== "" || champ.closest(".k-widget").length > 0 || this.style.display === "none") {
+        // (le conteneur d'onglets Kendo est aussi un .k-widget : on cible donc les widgets de saisie)
+        if (role !== "" || this.style.display === "none" ||
+            champ.closest(".k-dropdown, .k-combobox, .k-multiselect, .k-autocomplete, .k-datepicker, .k-datetimepicker, .k-timepicker, " +
+                ".k-numerictextbox, .k-maskedtextbox, .k-colorpicker, .k-upload, .k-editor, .k-grid, .k-treelist, .k-listview").length > 0) {
             return;
         }
         // Champ déjà équipé

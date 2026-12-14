@@ -1,8 +1,8 @@
 ﻿// Bouton "copier" affiché à droite dans les champs de saisie d'une zone.
 // Usage : ajouterBoutonsCopier("#maZone", ["ID_CHAMP_A_EXCLURE"]);
-// - Champs texte, zones de texte, dates et numériques : icône copier à droite
-//   (à gauche du calendrier / des flèches pour les dates et numériques).
-// - Listes déroulantes, cases à cocher et champs exclus : pas d'icône.
+// - Champs texte, zones de texte et numériques : icône copier à droite
+//   (à gauche des flèches pour les numériques).
+// - Listes déroulantes, dates, cases à cocher et champs exclus : pas d'icône.
 // - Peut être rappelée sans risque : un champ déjà équipé est ignoré.
 
 var COPIER_ICONE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
@@ -31,14 +31,15 @@ function ajouterBoutonsCopier(zone, exclusions) {
         if (champ.closest(".k-dropdown, .k-combobox, .k-multiselect, .k-autocomplete").length > 0) {
             return;
         }
+        // Dates : pas de copie
+        if (role === "datepicker" || role === "datetimepicker" || role === "timepicker" || champ.closest(".k-datepicker, .k-datetimepicker, .k-timepicker").length > 0) {
+            return;
+        }
 
         let conteneur = null;
         let lireValeur = null;
 
-        if (role === "datepicker" || role === "datetimepicker" || role === "timepicker") {
-            conteneur = champ.closest(".k-picker-wrap");
-            lireValeur = function () { return champ.val(); };
-        } else if (role === "numerictextbox") {
+        if (role === "numerictextbox") {
             conteneur = champ.closest(".k-numeric-wrap");
             // Valeur telle qu'affichée (ex : "10,00")
             lireValeur = function () {
@@ -69,8 +70,8 @@ function ajouterBoutonsCopier(zone, exclusions) {
             return;
         }
 
-        // Pour les dates et numériques, l'icône se place à gauche du bouton Kendo
-        // (calendrier / flèches, large de 1.9em) : la largeur est gérée en CSS
+        // Pour les numériques, l'icône se place à gauche des flèches Kendo
+        // (larges de 1.9em) : la largeur est gérée en CSS
         if (role !== "") {
             conteneur.addClass("copier-widget");
         }
@@ -125,7 +126,7 @@ function injecterStyleCopier() {
     let css =
         ".copier-zone{position:relative;display:inline-block;vertical-align:top;max-width:100%}" +
         ".copier-zone > .copier-champ{padding-right:30px !important;box-sizing:border-box}" +
-        ".copier-widget.k-picker-wrap,.copier-widget.k-numeric-wrap{position:relative;padding-right:calc(1.9em + 28px) !important}" +
+        ".copier-widget.k-numeric-wrap{position:relative;padding-right:calc(1.9em + 28px) !important}" +
         ".btn-copier{position:absolute;right:3px;top:50%;margin-top:-12px;width:24px;height:24px;padding:0;border:0;border-radius:3px;" +
         "background:transparent;color:#555;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;line-height:1;font-size:inherit}" +
         ".copier-widget > .btn-copier{right:calc(1.9em + 2px)}" +

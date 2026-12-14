@@ -1,8 +1,7 @@
 ﻿// Bouton "copier" affiché à droite dans les champs de saisie d'une zone.
 // Usage : ajouterBoutonsCopier("#maZone", ["ID_CHAMP_A_EXCLURE"]);
-// - Champs texte, zones de texte et numériques : icône copier à droite
-//   (à gauche des flèches pour les numériques).
-// - Listes déroulantes, dates, cases à cocher et champs exclus : pas d'icône.
+// - Champs texte et zones de texte : icône copier à droite.
+// - Listes déroulantes, dates, numériques, cases à cocher, grilles et champs exclus : pas d'icône.
 // - L'icône n'apparaît qu'au survol du champ (ou quand il a le focus).
 // - Peut être rappelée sans risque : un champ déjà équipé est ignoré.
 
@@ -28,54 +27,29 @@ function ajouterBoutonsCopier(zone, exclusions) {
         if (["hidden", "checkbox", "radio", "button", "submit", "password", "file"].indexOf(type) >= 0) {
             return;
         }
-        // Listes déroulantes : pas de copie
-        if (champ.closest(".k-dropdown, .k-combobox, .k-multiselect, .k-autocomplete").length > 0) {
+        // Listes déroulantes, dates, numériques, grilles et autres widgets Kendo : pas de copie
+        // (le conteneur d'onglets Kendo est aussi un .k-widget : on cible donc les widgets de saisie)
+        if (role !== "" || this.style.display === "none" ||
+            champ.closest(".k-dropdown, .k-combobox, .k-multiselect, .k-autocomplete, .k-datepicker, .k-datetimepicker, .k-timepicker, " +
+                ".k-numerictextbox, .k-maskedtextbox, .k-colorpicker, .k-upload, .k-editor, .k-grid, .k-treelist, .k-listview").length > 0) {
             return;
         }
-        // Dates : pas de copie
-        if (role === "datepicker" || role === "datetimepicker" || role === "timepicker" || champ.closest(".k-datepicker, .k-datetimepicker, .k-timepicker").length > 0) {
-            return;
-        }
-
-        let conteneur = null;
-        let lireValeur = null;
-
-        if (role === "numerictextbox") {
-            conteneur = champ.closest(".k-numeric-wrap");
-            // Valeur telle qu'affichée (ex : "10,00")
-            lireValeur = function () {
-                let affiche = conteneur.find("input.k-formatted-value");
-                return affiche.length > 0 ? affiche.val() : champ.val();
-            };
-        } else if (role !== "" || champ.hasClass("k-formatted-value") || this.style.display === "none") {
-            // Autre widget Kendo, ou partie interne d'un widget déjà traité
-            return;
-        } else {
-            // Champ texte simple : on l'entoure d'une zone positionnée
-            if (champ.parent().hasClass("copier-zone")) {
-                return;
-            }
-            let largeur = this.style.width || "100%";
-            champ.wrap('<span class="copier-zone"></span>');
-            conteneur = champ.parent();
-            conteneur.css("width", largeur);
-            champ.css("width", "100%");
-            champ.addClass("copier-champ");
-            if (this.tagName === "TEXTAREA") {
-                conteneur.addClass("copier-zone-texte");
-            }
-            lireValeur = function () { return champ.val(); };
-        }
-
-        if (conteneur === null || conteneur.length === 0 || conteneur.children(".btn-copier").length > 0) {
+        // Champ déjà équipé
+        if (champ.parent().hasClass("copier-zone")) {
             return;
         }
 
-        // Pour les numériques, l'icône se place à gauche des flèches Kendo
-        // (larges de 1.9em) : la largeur est gérée en CSS
-        if (role !== "") {
-            conteneur.addClass("copier-widget");
+        // Champ texte simple : on l'entoure d'une zone positionnée
+        let largeur = this.style.width || "100%";
+        champ.wrap('<span class="copier-zone"></span>');
+        let conteneur = champ.parent();
+        conteneur.css("width", largeur);
+        champ.css("width", "100%");
+        champ.addClass("copier-champ");
+        if (this.tagName === "TEXTAREA") {
+            conteneur.addClass("copier-zone-texte");
         }
+        let lireValeur = function () { return champ.val(); };
 
         let bouton = $('<button type="button" class="btn-copier" tabindex="-1" title="Copier" aria-label="Copier"></button>');
         bouton.html(COPIER_ICONE);
@@ -125,19 +99,16 @@ function injecterStyleCopier() {
         return;
     }
     let css =
-        ".copier-zone{position:relative;display:inline-block;vertical-align:top;max-width:100%}" +
+        ".copier-zone{position:relative;display:inline-block;vertical-align:top}" +
         ".copier-zone > .copier-champ{padding-right:30px !important;box-sizing:border-box}" +
-        ".copier-widget.k-numeric-wrap{position:relative;padding-right:calc(1.9em + 28px) !important}" +
         ".btn-copier{position:absolute;right:3px;top:50%;margin-top:-12px;width:24px;height:24px;padding:0;border:0;border-radius:3px;" +
         "background:transparent;color:#555;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;line-height:1;font-size:inherit}" +
-        ".copier-widget > .btn-copier{right:calc(1.9em + 2px)}" +
         ".copier-zone-texte > .btn-copier{top:3px;margin-top:0}" +
         ".btn-copier:hover{background:#e3edf8;color:#2a63a8}" +
         ".btn-copier.copie-ok{color:#2e7d32}" +
         // Icône visible seulement au survol du champ (ou quand le champ a le focus)
-        ".copier-zone > .btn-copier,.copier-widget > .btn-copier{opacity:0;visibility:hidden;transition:opacity .15s}" +
-        ".copier-zone:hover > .btn-copier,.copier-widget:hover > .btn-copier," +
-        ".copier-zone:focus-within > .btn-copier,.copier-widget:focus-within > .btn-copier," +
+        ".copier-zone > .btn-copier{opacity:0;visibility:hidden;transition:opacity .15s}" +
+        ".copier-zone:hover > .btn-copier,.copier-zone:focus-within > .btn-copier," +
         ".btn-copier.copie-ok{opacity:1;visibility:visible}";
     let style = document.createElement("style");
     style.id = "style-copier-champ";

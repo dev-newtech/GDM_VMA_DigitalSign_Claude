@@ -181,10 +181,9 @@
         // bind panel datail to viewModel
         kendo.bind($("div#affaireDetails"), viewModelAffaire);
 
-        // Icône "copier" dans les champs de l'onglet Identifiant et du pied de page
-        // (pas sur les listes déroulantes ni sur MG Talent estimé)
+        // Icône "copier" dans les champs texte de tous les onglets et du pied de page
         if (typeof ajouterBoutonsCopier === "function") {
-            ajouterBoutonsCopier("div#affaireDetails #divAffaireID, form#frmAffaireFiche > div.container-fluid", ["AFFA_PREV_GLOB", "AFFA_COMM_TAUX"]);
+            ajouterBoutonsCopier("div#affaireDetails #AffaireTabStrip, form#frmAffaireFiche > div.container-fluid");
         }
     },
     // Binding MVVM de l'écran Talent Details
@@ -201,6 +200,11 @@
         viewModelTalent = new viewModelClass(talentRawDataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#talentDetailView"), viewModelTalent);
+
+        // Icône "copier" dans les champs texte de tous les onglets
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#talentDetailView #talentTabStrip");
+        }
     },
     // Binding MVVM de l'écran Talent Details
     bindViewModel_Contractant: function (dataItem) {

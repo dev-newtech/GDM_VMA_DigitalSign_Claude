@@ -129,6 +129,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Adresses\ServiceAdresse.cs" />
+    <Compile Include="Affaires\AffaireRequeteSql.cs" />
     <Compile Include="Affaires\ServiceAffaire.cs" />
     <Compile Include="Affaires\ServiceClauseMat.cs" />
     <Compile Include="Archive\ServiceArchiveDossier.cs" />
@@ -157,6 +158,7 @@
     <Compile Include="Contrats\ServiceFusion.cs" />
     <Compile Include="Cv\ServiceReferenceCv.cs" />
     <Compile Include="DbAccess\NeoDbException.cs" />
+    <Compile Include="Base\RequeteGrilleSql.cs" />
     <Compile Include="Base\ServiceBase.cs" />
     <Compile Include="Contractants\ServiceContractant.cs" />
     <Compile Include="Distinctions\ServiceDistinctions.cs" />
@@ -196,6 +198,7 @@
     <Compile Include="TabRef\ServiceTabRef.cs" />
     <Compile Include="TalentDocuments\ServiceTalentDocument.cs" />
     <Compile Include="Talents\ServiceTalent.cs" />
+    <Compile Include="Talents\TalentRequeteSql.cs" />
     <Compile Include="Talents\ServiceTalentHerites.cs" />
     <Compile Include="Talents\ServiceTalentSpecialites.cs" />
     <Compile Include="Talents\ServiceTalentArchive.cs" />

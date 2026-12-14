@@ -94,6 +94,8 @@
     @{
         Html.RenderAction("SearchCriteria", "Talent", new { listMode = ViewBag.ListMode });
     }
+    @* Liste principale : AutoBind(false), la première lecture est lancée par pageSizeSelonEcran une fois le nombre
+       de lignes calculé selon la hauteur de l'écran (évite une double lecture à l'ouverture) *@
     @(Html.NeoMvcControls().NeoGrid<VMTalent, string>(sortWith: t => t.TALE_PSEU_NOM,
     readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
     actions: ((NavigationContext)ViewBag.NavCtx).BtnActions,
@@ -177,6 +179,7 @@
                     // from JavaScript. Mais il faut le garder
                     .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
                     )
+                    .AutoBind(!pageSizeSelonEcranActif)
     )
 
     @*Popup du choix de société receptrice*@

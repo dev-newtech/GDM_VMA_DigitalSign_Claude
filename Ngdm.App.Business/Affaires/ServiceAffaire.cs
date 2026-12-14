@@ -110,7 +110,8 @@ namespace Ngdm.App.Business.Affaires
                 strSQLSelect.AppendLine(" ASSI_CODE, AFFAIRE.COMP_CODE, ");
                 strSQLSelect.AppendLine(" PRES_CODE, AFFA_OPER_CODE, AFFA_DATE_MODI, AFFA_ROLE_TENU, ");
                 strSQLSelect.AppendLine(" AFFA_CTRT_INTE, Affaire.SOCI_CODE, AFFA_VALI, AFFA_DATE_CREA, ");
-                strSQLSelect.AppendLine(" AFFA_COMM_MODE, AFFA_COMM_TAUX, AFFAIRE.TALE_ID, AFFA_DATE_FIN_DROI, ");
+                // AFFA_COMM_MODE est déjà dans le SELECT plus haut : un doublon empêche l'utilisation en sous-requête
+                strSQLSelect.AppendLine(" AFFA_COMM_TAUX, AFFAIRE.TALE_ID, AFFA_DATE_FIN_DROI, ");
                 // champs oeuvre - begin
                 strSQLSelect.AppendLine(" Oeuvre.OEUV_REAL, Oeuvre.OEUV_AUTE, Oeuvre.CHAI_CODE, Oeuvre.OEUV_ADAP ,Oeuvre.OEUV_COAU, ");
                 strSQLSelect.AppendLine(" Oeuvre.OEUV_DATE_SORT, Oeuvre.OEUV_ANNE, Oeuvre.OEUV_TEXT_LIBR, Oeuvre.OEUV_REGR ");
@@ -120,19 +121,13 @@ namespace Ngdm.App.Business.Affaires
 
 
                 if (critere.ListMode != EnumListMode.ListAffaireAgent)
-                {  // champs dossier archive - begin
-                    strSQLSelect.AppendLine(" , Dossier_Archive_Aff.DOSS_ARCH_STAT, Dossier_Archive_Aff.DOSS_RANG_STAT, ");
-                    // champs  dossier archive - end
-
-
-                    strSQLSelect.AppendLine(" Categorie_Oeuvre.CATE_OEUV_WEB, Categorie_Oeuvre.CATE_OEUV_GEST, Categorie_Oeuvre.CATE_OEUV_TYPE ");
+                {
+                    // L'ancienne jointure sur Dossier_Archive (DOSS_ARCH_STAT, DOSS_RANG_STAT) a été retirée :
+                    // ces champs n'étaient affichés nulle part, la jointure parcourait toute la table des archives
+                    // et dupliquait les affaires ayant plusieurs dossiers d'archive.
+                    strSQLSelect.AppendLine(" , Categorie_Oeuvre.CATE_OEUV_WEB, Categorie_Oeuvre.CATE_OEUV_GEST, Categorie_Oeuvre.CATE_OEUV_TYPE ");
 
                     strSQLFrom.AppendLine(" LEFT JOIN Categorie_Oeuvre on Categorie_Oeuvre.CATE_OEUV_CODE = Affaire.CATE_OEUV_CODE ");
-                    strSQLFrom.AppendLine(" LEFT JOIN (SELECT DISTINCT SOCI_CODE, DOSS_TYPE, DOSS_AFFA_ID,Dossier_Archive.DOSS_ARCH_STAT, Dossier_Archive.DOSS_RANG_STAT FROM Dossier_Archive )AS Dossier_Archive_Aff on Dossier_Archive_Aff.DOSS_AFFA_ID = Affaire.AFFA_ID  ");
-                    strSQLFrom.AppendLine(" AND Dossier_Archive_Aff.DOSS_TYPE  = 'AFF' ");
-                    //ticket 159
-                    strSQLFrom.AppendLine("   and Dossier_Archive_Aff.SOCI_CODE = Affaire.SOCI_CODE ");
-
                 }
 
                 if (string.IsNullOrEmpty(critere.CritereFacturation) == false ||
@@ -220,8 +215,20 @@ namespace Ngdm.App.Business.Affaires
                 string sqlDb = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()} {strSQLOrderBY.ToString()}";
                 if (critere.CriterePage != null && critere.CriterePageSize != null)
                 {
-                    critere.CritereTotalPage = _context.Database.SqlQuery<VMAffaire>(sqlDb).Count();
-                    listViewModel = _context.Database.SqlQuery<VMAffaire>(sqlDb).Skip(((critere.CriterePage.GetIntValue()) - 1) * (critere.CriterePageSize.GetIntValue())).Take(critere.CriterePageSize.GetIntValue()).ToList();
+                    // Pagination, tri et filtres de colonne faits par SQL Server :
+                    // seules les lignes de la page demandée sont lues (avant : toute la table, deux fois)
+                    AffaireRequeteSql requete;
+                    if (!AffaireRequeteSql.TryCreer(dsRequest, out requete))
+                        throw new InvalidOperationException("Tri ou filtre de la liste des affaires non traduisible en SQL");
+
+                    int taillePage = Math.Max(1, critere.CriterePageSize.Value);
+                    int numeroPage = Math.Max(1, critere.CriterePage.Value);
+                    string sqlSousRequete = $" FROM ( {strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()} ) AS Q {requete.Where} ";
+
+                    critere.CritereTotalPage = _context.Database.SqlQuery<int>($"SELECT COUNT(*) {sqlSousRequete}", requete.CreerParametres()).Single();
+                    listViewModel = _context.Database.SqlQuery<VMAffaire>(
+                        $"SELECT Q.* {sqlSousRequete} ORDER BY {requete.OrderBy} OFFSET @pDecalage ROWS FETCH NEXT @pTaillePage ROWS ONLY",
+                        requete.CreerParametres((numeroPage - 1) * taillePage, taillePage)).ToList();
                 }
                 else
                 {

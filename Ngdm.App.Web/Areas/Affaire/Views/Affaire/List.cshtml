@@ -69,10 +69,12 @@
         Html.RenderAction("SearchCriteria", "Affaire", new { listMode = ViewBag.ListMode });
     }
 
+    @* Liste principale : AutoBind(false), la première lecture est lancée par pageSizeSelonEcran une fois le nombre
+       de lignes calculé selon la hauteur de l'écran (évite une double lecture à l'ouverture) *@
     @(Html.NeoMvcControls().NeoGrid<VMAffaire, decimal>(sortWith:null, readDataJsFunction: ((NavigationContext)ViewBag.NavCtx).JsParamsFunction,
     actions: ((NavigationContext)ViewBag.NavCtx).BtnActions
     , listMode: ((EnumListMode)ViewBag.ListMode)
-    , pageSize: pageSizeSelonEcranActif ? 15 : 1000
+    , pageSize: pageSizeSelonEcranActif ? 15 : 50
     , gridHeight: 470
      , gridSortable: true, gridFiltrable: true)
                       .Columns(columns =>
@@ -188,6 +190,7 @@
                  // from JavaScript. Mais il faut le garder
                  .ProxyURL(Url.Action("Excel_Export_Save", "Navigation", new { area = "" }))
                     ).Events(e => e.Change("SelectAffaire"))
+                    .AutoBind(!pageSizeSelonEcranActif)
     )
 </div>
 <div class="col-md-12" id="txtNoData" style="background-color:red;color: white;text-align:center; font-weight:bold;display:none">

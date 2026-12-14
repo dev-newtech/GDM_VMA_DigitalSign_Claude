@@ -729,7 +729,20 @@ function pageSizeSelonEcran(idConteneur) {
     // que si le nombre calculé diffère de celui de la ligne témoin.
     grille.one("dataBound", function () { setTimeout(ajuster, 0); });
     if (grille.options.autoBind === false && grille.dataSource.data().length === 0) {
-        premiereLecture();
+        // Attendre la mise en page définitive (polices d'icônes des boutons et du pager, widgets des critères) :
+        // mesurée trop tôt, la place disponible est surestimée et la grille relit la page une seconde fois.
+        var lectureLancee = false;
+        var lancerPremiereLecture = function () {
+            if (lectureLancee) { return; }
+            lectureLancee = true;
+            window.requestAnimationFrame ? window.requestAnimationFrame(premiereLecture) : premiereLecture();
+        };
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(lancerPremiereLecture, lancerPremiereLecture);
+            setTimeout(lancerPremiereLecture, 1000); // sécurité si une police ne se charge pas
+        } else {
+            setTimeout(lancerPremiereLecture, 0);
+        }
     } else if (grille.tbody.children("tr").length > 0) {
         ajuster();
     }

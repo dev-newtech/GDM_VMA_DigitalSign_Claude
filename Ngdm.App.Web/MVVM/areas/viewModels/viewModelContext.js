@@ -139,6 +139,11 @@
         viewModelAgent = new viewModelClass(dataItem);
         // bind panel datail to viewModel
         kendo.bind($("div#agentView"), viewModelAgent);
+
+        // Icône "copier" dans les champs texte de la fiche
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#agentView");
+        }
     },
 
     // Binding MVVM de l'écran Oeuvre Details
@@ -153,6 +158,11 @@
 
         // bind panel datail to viewModel
         kendo.bind($("div#oeuvreDetails"), viewModelOeuvre);
+
+        // Icône "copier" dans les champs texte de tous les onglets
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#oeuvreDetails");
+        }
     },
     // Binding MVVM de l'écran Oeuvre Details
     bindViewModel_Mandat: function (dataItem) {
@@ -203,7 +213,7 @@
 
         // Icône "copier" dans les champs texte de tous les onglets
         if (typeof ajouterBoutonsCopier === "function") {
-            ajouterBoutonsCopier("div#talentDetailView #talentTabStrip");
+            ajouterBoutonsCopier("div#talentDetailView");
         }
     },
     // Binding MVVM de l'écran Talent Details
@@ -222,6 +232,11 @@
         //kendo.bind($("div#contractantDetails"), viewModelContractant);        
         //YTR on bind sur la div de la vue detail et non de la vue List
         kendo.bind($("div#contractantDetailView"), viewModelContractant);
+
+        // Icône "copier" dans les champs texte de tous les onglets
+        if (typeof ajouterBoutonsCopier === "function") {
+            ajouterBoutonsCopier("div#contractantDetailView");
+        }
     },
     // Binding MVVM de l'éditor OeuvreArchive
     bindViewModel_OeuvreArchive: function (dataItem) {

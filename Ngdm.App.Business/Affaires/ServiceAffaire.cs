@@ -227,8 +227,8 @@ namespace Ngdm.App.Business.Affaires
 
                     critere.CritereTotalPage = _context.Database.SqlQuery<int>($"SELECT COUNT(*) {sqlSousRequete}", requete.CreerParametres()).Single();
                     listViewModel = _context.Database.SqlQuery<VMAffaire>(
-                        $"SELECT Q.* {sqlSousRequete} ORDER BY {requete.OrderBy} OFFSET {(numeroPage - 1) * taillePage} ROWS FETCH NEXT {taillePage} ROWS ONLY",
-                        requete.CreerParametres()).ToList();
+                        $"SELECT Q.* {sqlSousRequete} ORDER BY {requete.OrderBy} OFFSET @pDecalage ROWS FETCH NEXT @pTaillePage ROWS ONLY",
+                        requete.CreerParametres((numeroPage - 1) * taillePage, taillePage)).ToList();
                 }
                 else
                 {

@@ -3,6 +3,7 @@ using Kendo.Mvc.UI;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
 using System.Linq;
@@ -99,9 +100,24 @@ namespace Ngdm.App.Business.Affaires
         /// <summary>
         /// Nouveaux paramètres SQL à chaque appel (un SqlParameter ne peut servir qu'à une seule requête)
         /// </summary>
+        /// <summary>
+        /// Paramètres des filtres (nouvelles instances à chaque appel : un SqlParameter ne peut servir qu'à une commande).
+        /// Taille fixe NVARCHAR(200) : sinon ADO.NET déclare la longueur du texte saisi et SQL Server compile un plan par longueur.
+        /// </summary>
         public object[] CreerParametres()
         {
-            return _valeurs.Select(v => (object)new SqlParameter(v.Key, v.Value)).ToArray();
+            return _valeurs.Select(v => (object)new SqlParameter(v.Key, SqlDbType.NVarChar, 200) { Value = v.Value }).ToArray();
+        }
+
+        /// <summary>
+        /// Paramètres des filtres + pagination (@pDecalage, @pTaillePage) : un seul plan SQL réutilisé quelle que soit la page.
+        /// </summary>
+        public object[] CreerParametres(int decalage, int taillePage)
+        {
+            List<object> parametres = CreerParametres().ToList();
+            parametres.Add(new SqlParameter("@pDecalage", SqlDbType.Int) { Value = decalage });
+            parametres.Add(new SqlParameter("@pTaillePage", SqlDbType.Int) { Value = taillePage });
+            return parametres.ToArray();
         }
 
         private bool TraduireFiltre(IFilterDescriptor filtre, out string condition)

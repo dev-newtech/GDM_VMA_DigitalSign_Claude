@@ -689,9 +689,50 @@ function pageSizeSelonEcran(idConteneur) {
         }
     }
 
-    // Premier calcul dès que des lignes sont affichées (la hauteur d'une ligne est alors connue)
+    // Grille sans chargement automatique (autoBind: false) : calculer le nombre de lignes AVANT la première
+    // lecture, avec une ligne témoin, pour n'appeler le serveur qu'une seule fois à l'ouverture de la liste.
+    function premiereLecture() {
+        var nombre = null;
+        var ligneTemoin = null;
+        try {
+            // Ligne témoin construite avec le vrai modèle de ligne de la grille (badges, montants…) et un élément vide
+            var Modele = grille.dataSource.reader && grille.dataSource.reader.model;
+            var elementVide = Modele ? new Modele() : new kendo.data.ObservableObject({});
+            // Texte non vide dans les champs texte : un badge vide (.label:empty) serait masqué et la ligne trop basse
+            var champs = (Modele && Modele.fields) || {};
+            for (var nomChamp in champs) {
+                if (champs.hasOwnProperty(nomChamp) && champs[nomChamp].type === "string" && !elementVide[nomChamp]) {
+                    elementVide[nomChamp] = "X";
+                }
+            }
+            ligneTemoin = $(grille.rowTemplate(elementVide));
+        } catch (e) {
+            ligneTemoin = null;
+        }
+        if (!ligneTemoin || ligneTemoin.length === 0) {
+            var colonnes = Math.max(1, grille.thead ? grille.thead.find("th:visible").length : 1);
+            var cellules = "";
+            for (var i = 0; i < colonnes; i++) { cellules += "<td>&nbsp;</td>"; }
+            ligneTemoin = $("<tr class='k-master-row'>" + cellules + "</tr>");
+        }
+        ligneTemoin.appendTo(grille.tbody);
+        try { nombre = lignesQuiTiennent(); } finally { ligneTemoin.remove(); }
+
+        if (nombre !== null && nombre !== grille.dataSource.pageSize()) {
+            grille.dataSource.pageSize(nombre); // lance la première lecture avec la bonne taille
+        } else {
+            grille.dataSource.read();
+        }
+    }
+
+    // Recalcul dès que des lignes réelles sont affichées (hauteur exacte d'une ligne) : ne relit la page
+    // que si le nombre calculé diffère de celui de la ligne témoin.
     grille.one("dataBound", function () { setTimeout(ajuster, 0); });
-    if (grille.tbody.children("tr").length > 0) { ajuster(); }
+    if (grille.options.autoBind === false && grille.dataSource.data().length === 0) {
+        premiereLecture();
+    } else if (grille.tbody.children("tr").length > 0) {
+        ajuster();
+    }
 
     $(window).off(evenement).on(evenement, function () {
         if ($("#" + idConteneur).length === 0) { $(window).off(evenement); return; }

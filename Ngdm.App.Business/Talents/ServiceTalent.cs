@@ -1406,7 +1406,28 @@ End Function
                     }
                 }
                 string sqlDb = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()}";
-                List<Talent> lstModel = _context.Talent.SqlQuery(sqlDb).ToList();
+                List<Talent> lstModel;
+                if (critere.CriterePage != null && critere.CriterePageSize != null)
+                {
+                    // Pagination, tri et filtres de colonne faits par SQL Server :
+                    // seules les lignes de la page demandée sont lues et converties (avant : toute la table)
+                    TalentRequeteSql requete;
+                    if (!TalentRequeteSql.TryCreer(dsRequest, out requete))
+                        throw new InvalidOperationException("Tri ou filtre de la liste des talents non traduisible en SQL");
+
+                    int taillePage = Math.Max(1, critere.CriterePageSize.Value);
+                    int numeroPage = Math.Max(1, critere.CriterePage.Value);
+                    string sqlSousRequete = $" FROM ( {sqlDb} ) AS Q {requete.Where} ";
+
+                    critere.CritereTotalPage = _context.Database.SqlQuery<int>($"SELECT COUNT(*) {sqlSousRequete}", requete.CreerParametres()).Single();
+                    lstModel = _context.Talent.SqlQuery(
+                        $"SELECT Q.* {sqlSousRequete} ORDER BY {requete.OrderBy} OFFSET @pDecalage ROWS FETCH NEXT @pTaillePage ROWS ONLY",
+                        requete.CreerParametres((numeroPage - 1) * taillePage, taillePage)).ToList();
+                }
+                else
+                {
+                    lstModel = _context.Talent.SqlQuery(sqlDb).ToList();
+                }
                 List<VMTalent> lstViewModel = _mappingContextList.GetListViewModel<Talent, VMTalent>(lstModel);
                 return lstViewModel;
             }

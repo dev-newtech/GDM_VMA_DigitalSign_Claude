@@ -200,12 +200,26 @@ namespace Ngdm.App.Web.Areas.Talent.Controllers
         }
         public ActionResult Talent_Read([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
         {
-            var list = _serviceTalent.Liste(critere, dsRequest);
+            // Tri et filtres de colonne traduisibles en SQL (cas normal) : pagination par SQL Server.
+            // Sinon : ancien fonctionnement, chargement complet puis tri/filtre en mémoire.
+            TalentRequeteSql requeteSql;
+            bool paginationSql = dsRequest.PageSize > 0 && TalentRequeteSql.TryCreer(dsRequest, out requeteSql);
+            if (!paginationSql)
+            {
+                var list = _serviceTalent.Liste(critere, dsRequest);
+                DataSourceResult result = list.ToDataSourceResult(dsRequest);
+                // return Json(result, JsonRequestBehavior.AllowGet);
+                return GetJsonResult(result);
+            }
 
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
-
-            // return Json(result, JsonRequestBehavior.AllowGet);
-            return GetJsonResult(result);
+            critere.CriterePage = dsRequest.Page;
+            critere.CriterePageSize = dsRequest.PageSize;
+            List<VMTalent> page = _serviceTalent.Liste(critere, dsRequest);
+            return GetJsonResult(new DataSourceResult()
+            {
+                Data = page,                      // page demandée, déjà triée et filtrée par SQL Server
+                Total = critere.CritereTotalPage  // nombre total de talents correspondant aux critères et filtres
+            });
         }
         public ActionResult Talent_Read_DataSourceQuery([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
         {

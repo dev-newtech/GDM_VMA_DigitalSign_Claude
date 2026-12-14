@@ -956,7 +956,12 @@ End Function
                 }
                 else
                 {
-                    return (double)montant;
+                    // Montant fixe : dû seulement si le seuil du palier est atteint
+                    // (même règle que la cloche, ServiceAlerteBonus.SeuilBonusFixe).
+                    // Palier « -1 » (et plus) : dû dès que le seuil précédent est dépassé.
+                    if (seuil == -1 || nbEntrees >= seuil)
+                        return (double)montant;
+                    return 0;
                 }
             }
             else

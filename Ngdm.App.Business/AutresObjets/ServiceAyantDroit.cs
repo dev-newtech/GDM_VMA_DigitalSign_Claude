@@ -1,6 +1,8 @@
 ﻿using LinqKit;
 using Ngdm.App.Business.Adresses;
 using Ngdm.App.Business.Base;
+using DataSourceRequest = Kendo.Mvc.UI.DataSourceRequest;
+using DataSourceResult = Kendo.Mvc.UI.DataSourceResult;
 using Ngdm.App.Business.Identifications;
 using Ngdm.App.Business.Services;
 using Ngdm.App.Business.TabRef;
@@ -36,6 +38,28 @@ namespace Ngdm.App.Business.AutresObjets
 
         public List<VMAyant_droit> Liste(ISearchCritere critere)
         {
+            return (List<VMAyant_droit>)ListeGrille(critere, null).Data;
+        }
+
+        // Colonnes du SELECT de ListeGrille utilisables pour le tri et les filtres de la grille faits par SQL Server
+        // (AYAN_CONS exclue : colonne text, non triable par SQL Server)
+        private static readonly string[] ColonnesGrille =
+        {
+            "AYAN_ID", "CIVI_CODE", "AYAN_NOM", "AYAN_PREN", "AYAN_TVA", "TalentFullName", "AYAN_DATE_CREA", "AYAN_SUPP",
+            "AYAN_SUPP_EFFE", "AYAN_OPER_CODE", "AYAN_DATE_MODI", "CIVI_SEXE", "NATI_CODE", "AYAN_MOT_CLE", "AYAN_RESI_FISC_PAYS",
+            "AYAN_DATE_TVA", "AYAN_NUME_IDEN_TVA", "AYAN_NUM_SS", "AYAN_ADRE_SS", "AYAN_RESI_FRAN", "AYAN_BANC_NOM",
+            "AYAN_BANC_ADRE", "AYAN_BANC_CP", "AYAN_BANC_VILL", "AYAN_BANC_IBAN", "AYAN_BANC_RIB", "AYAN_MODE_REGL", "AYAN_BANC_BIC"
+        };
+
+        /// <summary>
+        /// Liste des ayants droit pour la grille : seule la page affichée est lue (tri, filtres de colonne et pagination
+        /// faits par SQL Server, voir RequeteGrilleSql.LirePage). Si la grille demande un tri ou un filtre non traduisible
+        /// en SQL, ou si dsRequest est null : liste complète, triée/filtrée en mémoire par Kendo (ancien fonctionnement).
+        /// Un ayant droit lié à plusieurs talents (Herite) apparaît sur plusieurs lignes, comme avant : CLE_GRILLE
+        /// (ayant droit + lien Herite) départage ces lignes pour que la pagination reste stable.
+        /// </summary>
+        public DataSourceResult ListeGrille(ISearchCritere critere, DataSourceRequest dsRequest)
+        {
             using (EFDbContext _context = new EFDbContext())
             {
                 List<VMAyant_droit> listViewModel = new List<VMAyant_droit>();
@@ -47,14 +71,18 @@ namespace Ngdm.App.Business.AutresObjets
                 strSQLSelect.AppendLine("SELECT Ayant_Droit.AYAN_ID, Ayant_Droit.CIVI_CODE, AYAN_NOM, ");
                 strSQLSelect.AppendLine(" AYAN_PREN, AYAN_TVA,tale_pseu_nom + ' ' + tale_pseu_pren as TalentFullName,");
                 strSQLSelect.AppendLine(" AYAN_DATE_CREA, AYAN_SUPP, AYAN_SUPP_EFFE, ");
-                strSQLSelect.AppendLine(" AYAN_OPER_CODE, AYAN_DATE_CREA, AYAN_DATE_MODI");
+                // AYAN_DATE_CREA et AYAN_TVA n'apparaissent qu'une fois (colonnes en double interdites dans une sous-requête ;
+                // sans effet, Entity Framework lisait déjà la première)
+                strSQLSelect.AppendLine(" AYAN_OPER_CODE, AYAN_DATE_MODI");
                 //Ajouté le 4.5.2017
                 strSQLSelect.AppendLine(" , Civilite.CIVI_SEXE");
-                strSQLSelect.AppendLine(" , Ayant_Droit.NATI_CODE, AYAN_CONS,AYAN_MOT_CLE,AYAN_RESI_FISC_PAYS,AYAN_TVA,AYAN_DATE_TVA");
+                strSQLSelect.AppendLine(" , Ayant_Droit.NATI_CODE, AYAN_CONS,AYAN_MOT_CLE,AYAN_RESI_FISC_PAYS,AYAN_DATE_TVA");
                 strSQLSelect.AppendLine(" , AYAN_NUME_IDEN_TVA, AYAN_NUM_SS, AYAN_ADRE_SS,AYAN_RESI_FRAN");
                 strSQLSelect.AppendLine(" , AYAN_BANC_NOM, AYAN_BANC_ADRE, AYAN_BANC_CP, AYAN_BANC_VILL");
                 //*   *****************                                                                                                                 
                 strSQLSelect.AppendLine(" , AYAN_BANC_IBAN, AYAN_BANC_RIB, AYAN_MODE_REGL ,AYAN_BANC_BIC ");
+                // Clé unique de la ligne, pour l'ordre de pagination seulement (non lue par le modèle)
+                strSQLSelect.AppendLine(" , CONVERT(VARCHAR(20), Ayant_Droit.AYAN_ID) + '-' + ISNULL(CONVERT(VARCHAR(20), Herite.HERI_ID), '0') AS CLE_GRILLE ");
 
                 strSQLFrom.AppendLine(" FROM Ayant_Droit ");
 
@@ -66,23 +94,33 @@ namespace Ngdm.App.Business.AutresObjets
                 strSQLWhere.AppendLine(critere.ToSqlClause<VMAyant_droit>());
 
                 string sqlDb = $"{strSQLSelect.ToString()} {strSQLFrom.ToString()} {strSQLWhere.ToString()}";
-                listViewModel = _context.Database.SqlQuery<VMAyant_droit>(sqlDb).ToList();
-
-                ServiceAdresse serviceAdresse = new ServiceAdresse(CurrentUser);
-                foreach (VMAyant_droit viewModel in listViewModel)
+                DataSourceResult page = RequeteGrilleSql.LirePage<VMAyant_droit>(_context.Database, sqlDb, dsRequest,
+                    new HashSet<string>(ColonnesGrille, StringComparer.Ordinal), "Q.[AYAN_NOM] ASC", "CLE_GRILLE", "ASC");
+                if (page != null)
                 {
-                    // Boolean - Read
-                    viewModel.AYAN_RESI_FRAN_BOOL = viewModel.AYAN_RESI_FRAN.IsTrue();
-                    viewModel.AYAN_TVA_BOOL = viewModel.AYAN_TVA.IsTrue();
-                    viewModel.AYAN_SUPP_BOOL = viewModel.AYAN_SUPP.IsTrue();
-                    viewModel.AYAN_CHQ_DIRE_BQ_BOOL = viewModel.AYAN_CHQ_DIRE_BQ.IsTrue();
-                    //viewModel.AYAN_DROI_HIST_TVA=
-                    viewModel.AYAN_DROIT_ADRE_CORR.ADRE_CONF_BOOL = viewModel.AYAN_DROIT_ADRE_CORR.ADRE_CONF.IsTrue();
-                    viewModel.AYAN_DROIT_ADRE_FISC.ADRE_CONF_BOOL = viewModel.AYAN_DROIT_ADRE_FISC.ADRE_CONF.IsTrue();
+                    CompleterLignes((List<VMAyant_droit>)page.Data);
+                    return page;
                 }
 
+                listViewModel = _context.Database.SqlQuery<VMAyant_droit>(sqlDb).ToList();
+                CompleterLignes(listViewModel);
+                return RequeteGrilleSql.ResultatComplet(listViewModel, dsRequest);
+            }
+        }
 
-                return listViewModel;
+        /// <summary>Booléens d'affichage calculés à partir des colonnes O/N lues (inchangé)</summary>
+        private static void CompleterLignes(List<VMAyant_droit> listViewModel)
+        {
+            foreach (VMAyant_droit viewModel in listViewModel)
+            {
+                // Boolean - Read
+                viewModel.AYAN_RESI_FRAN_BOOL = viewModel.AYAN_RESI_FRAN.IsTrue();
+                viewModel.AYAN_TVA_BOOL = viewModel.AYAN_TVA.IsTrue();
+                viewModel.AYAN_SUPP_BOOL = viewModel.AYAN_SUPP.IsTrue();
+                viewModel.AYAN_CHQ_DIRE_BQ_BOOL = viewModel.AYAN_CHQ_DIRE_BQ.IsTrue();
+                //viewModel.AYAN_DROI_HIST_TVA=
+                viewModel.AYAN_DROIT_ADRE_CORR.ADRE_CONF_BOOL = viewModel.AYAN_DROIT_ADRE_CORR.ADRE_CONF.IsTrue();
+                viewModel.AYAN_DROIT_ADRE_FISC.ADRE_CONF_BOOL = viewModel.AYAN_DROIT_ADRE_FISC.ADRE_CONF.IsTrue();
             }
         }
 

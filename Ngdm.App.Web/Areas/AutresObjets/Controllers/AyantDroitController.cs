@@ -43,8 +43,8 @@ namespace Ngdm.App.Web.Areas.AutresObjets.Controllers
 
         public ActionResult AyantDroit_Read([DataSourceRequest]DataSourceRequest dsRequest, VMSearchCritere critere)
         {
-            List<VMAyant_droit> list = _serviceAyantDroit.Liste(critere);
-            DataSourceResult result = list.ToDataSourceResult(dsRequest);
+            // Page lue par SQL Server quand la grille le permet, sinon liste complète traitée par Kendo (voir ListeGrille)
+            DataSourceResult result = _serviceAyantDroit.ListeGrille(critere, dsRequest);
             return Json(result, JsonRequestBehavior.AllowGet);
         }
 

@@ -391,7 +391,10 @@ function FnKendoGridDataBound(e) {
                 case "GridCompteUtilisable":
                 case "GridTalentCVParametrage_chapitre":
                 case "GridTalentDocuments":
-                    //case "GridAyantDroit":
+                // Listes des mandats et des ayants droit : 1re ligne sélectionnée comme les autres listes
+                // (la fenêtre de sélection d'un ayant droit, GridAyantDroitPopup, n'est pas concernée)
+                case "GridMandat":
+                case "GridAyantDroit":
                     //case "GridFactureTalent":  // Ne pas sélecdtionner la première ligne car on doit dans ce cas sélectionner la derbnière facture
                     //case "GridFactureCommission": // Ne pas sélectionenr la première ligne car dans ce cas on doit sélectionner la dernière facture
                     selectGridFirstRow(gridName);

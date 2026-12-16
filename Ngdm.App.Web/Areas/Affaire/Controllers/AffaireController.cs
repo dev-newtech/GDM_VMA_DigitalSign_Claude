@@ -1,6 +1,7 @@
 ﻿using Kendo.Mvc.Extensions;
 using Kendo.Mvc.UI;
 using Ngdm.App.Business.Affaires;
+using Ngdm.App.Business.Base;
 using Ngdm.App.Business.Plannings;
 using Ngdm.App.Business.TabRef;
 
@@ -54,7 +55,8 @@ namespace Ngdm.App.Web.Areas.Affaire.Controllers
             if (!paginationSql)
             {
                 List<VMAffaire> list = _serviceAffaire.Liste(critere, dsRequest);
-                DataSourceResult result = list.ToDataSourceResult(dsRequest);
+                // ResultatComplet : comme ToDataSourceResult, mais accepte « commence par » sur l'ID (recherche rapide)
+                DataSourceResult result = RequeteGrilleSql.ResultatComplet(list, dsRequest);
                 //return Json(result, JsonRequestBehavior.AllowGet);
                 return GetJsonResult(result);
             }

@@ -193,7 +193,108 @@ namespace Ngdm.App.Business.Base
         /// </summary>
         public static DataSourceResult ResultatComplet<T>(List<T> liste, DataSourceRequest dsRequest)
         {
-            return dsRequest == null ? new DataSourceResult { Data = liste, Total = liste.Count } : liste.ToDataSourceResult(dsRequest);
+            if (dsRequest == null)
+                return new DataSourceResult { Data = liste, Total = liste.Count };
+
+            // Kendo ne sait pas appliquer « commence par / contient / finit par / ne contient pas » à une colonne
+            // qui n'est pas du texte (ex. recherche rapide sur un ID) : « Provided expression should have string type ».
+            // Ces filtres sont appliqués ici sur le texte de la valeur (comme CONVERT(NVARCHAR) dans la version SQL),
+            // les autres restent faits par Kendo.
+            if (dsRequest.Filters == null || !dsRequest.Filters.Any(f => ContientFiltreTexteHorsTexte(typeof(T), f)))
+                return liste.ToDataSourceResult(dsRequest);
+
+            List<IFilterDescriptor> filtresKendo = new List<IFilterDescriptor>();
+            List<Func<T, bool>> predicats = new List<Func<T, bool>>();
+            foreach (IFilterDescriptor filtre in dsRequest.Filters)
+                SeparerFiltre(filtre, filtresKendo, predicats);
+
+            DataSourceRequest requeteKendo = new DataSourceRequest
+            {
+                Page = dsRequest.Page,
+                PageSize = dsRequest.PageSize,
+                Sorts = dsRequest.Sorts,
+                Groups = dsRequest.Groups,
+                Aggregates = dsRequest.Aggregates,
+                Filters = filtresKendo
+            };
+            return liste.Where(ligne => predicats.All(p => p(ligne))).ToList().ToDataSourceResult(requeteKendo);
+        }
+
+        private static bool EstOperateurTexte(FilterOperator operateur)
+        {
+            return operateur == FilterOperator.StartsWith || operateur == FilterOperator.Contains
+                || operateur == FilterOperator.EndsWith || operateur == FilterOperator.DoesNotContain;
+        }
+
+        /// <summary>Vrai si le filtre (ou un de ses sous-filtres) est un filtre texte sur une propriété qui n'est pas du texte</summary>
+        private static bool ContientFiltreTexteHorsTexte(Type modele, IFilterDescriptor filtre)
+        {
+            CompositeFilterDescriptor composite = filtre as CompositeFilterDescriptor;
+            if (composite != null)
+                return composite.FilterDescriptors.Any(f => ContientFiltreTexteHorsTexte(modele, f));
+            FilterDescriptor simple = filtre as FilterDescriptor;
+            if (simple == null || !EstOperateurTexte(simple.Operator))
+                return false;
+            PropertyInfo propriete = modele.GetProperty(simple.Member ?? "");
+            return propriete != null && propriete.PropertyType != typeof(string);
+        }
+
+        /// <summary>
+        /// Répartit un filtre : ce que Kendo sait faire reste dans filtresKendo, le reste devient un prédicat.
+        /// Un groupe « ET » est découpé ; un groupe « OU » qui contient un filtre texte sur un nombre devient un seul prédicat.
+        /// </summary>
+        private static void SeparerFiltre<T>(IFilterDescriptor filtre, List<IFilterDescriptor> filtresKendo, List<Func<T, bool>> predicats)
+        {
+            if (!ContientFiltreTexteHorsTexte(typeof(T), filtre))
+            {
+                filtresKendo.Add(filtre);
+                return;
+            }
+            CompositeFilterDescriptor composite = filtre as CompositeFilterDescriptor;
+            if (composite != null && composite.LogicalOperator == FilterCompositionLogicalOperator.And)
+            {
+                foreach (IFilterDescriptor enfant in composite.FilterDescriptors)
+                    SeparerFiltre(enfant, filtresKendo, predicats);
+                return;
+            }
+            predicats.Add(Predicat<T>(filtre));
+        }
+
+        private static Func<T, bool> Predicat<T>(IFilterDescriptor filtre)
+        {
+            if (!ContientFiltreTexteHorsTexte(typeof(T), filtre))
+            {
+                // Filtre ordinaire dans un groupe « OU » : évalué par Kendo, ligne par ligne
+                IFilterDescriptor[] filtres = { filtre };
+                return ligne => new[] { ligne }.AsQueryable().Where(filtres).Cast<T>().Any();
+            }
+            CompositeFilterDescriptor composite = filtre as CompositeFilterDescriptor;
+            if (composite != null)
+            {
+                List<Func<T, bool>> enfants = composite.FilterDescriptors.Select(Predicat<T>).ToList();
+                if (composite.LogicalOperator == FilterCompositionLogicalOperator.Or)
+                    return ligne => enfants.Any(p => p(ligne));
+                return ligne => enfants.All(p => p(ligne));
+            }
+
+            FilterDescriptor simple = (FilterDescriptor)filtre;
+            PropertyInfo propriete = typeof(T).GetProperty(simple.Member);
+            string cherche = Convert.ToString(simple.Value, CultureInfo.InvariantCulture) ?? "";
+            FilterOperator operateur = simple.Operator;
+            return ligne =>
+            {
+                object valeur = propriete.GetValue(ligne, null);
+                if (valeur == null)
+                    return false; // comme LIKE / NOT LIKE sur NULL en SQL
+                string texte = Convert.ToString(valeur, CultureInfo.InvariantCulture) ?? "";
+                switch (operateur)
+                {
+                    case FilterOperator.StartsWith: return texte.StartsWith(cherche, StringComparison.OrdinalIgnoreCase);
+                    case FilterOperator.EndsWith: return texte.EndsWith(cherche, StringComparison.OrdinalIgnoreCase);
+                    case FilterOperator.Contains: return texte.IndexOf(cherche, StringComparison.OrdinalIgnoreCase) >= 0;
+                    default: return texte.IndexOf(cherche, StringComparison.OrdinalIgnoreCase) < 0; // DoesNotContain
+                }
+            };
         }
 
         private static object ConvertirSomme(Type modele, string colonne, decimal somme)

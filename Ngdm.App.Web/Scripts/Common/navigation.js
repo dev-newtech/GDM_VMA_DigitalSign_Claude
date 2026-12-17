@@ -803,10 +803,19 @@
         $("div#" + divDialog).data("kendoWindow").close();
     }
 }
+// Popup de scan de la GED : vrai quand la page de scan (MScan.js) a signalé un upload réussi (message SCAN_UPLOADED).
+// Fermer la popup sans avoir scanné ne doit pas passer le document à « Numérisé = O ».
+var gedScanUploade = false;
+
 function onCloseGEDPopup(urlData) {
     $("div#divKendoWindow").fadeIn();
     switch (urlData.UseCase) {
         case "SCAN_DOCUMENT":
+            if (gedScanUploade) {
+                GetNBCGedResult(urlData);
+            }
+            gedScanUploade = false;
+            break;
         case "UPLOAD_DOCUMENT":
             GetNBCGedResult(urlData)
             break;
@@ -831,6 +840,7 @@ window.addEventListener("message", function (event) {
     let data = event.data;
     if (!data || data.source !== "NBC_GED" || data.type !== "SCAN_UPLOADED") return;
     if (!estMessageDeLaGed(event.origin)) return;
+    gedScanUploade = true;
     let gedPopup = $("div#fraGDAContainer").data("kendoWindow");
     if (gedPopup) {
         gedPopup.close();
@@ -838,6 +848,7 @@ window.addEventListener("message", function (event) {
 });
 
 function onOpenGEDPopup(urlPopup,  width, height, dataToPost, divDialogSelector) {
+    gedScanUploade = false;
 
     // dimensionne la frame comme la fenêtre
     $("iframe#fraGDA").width(width);

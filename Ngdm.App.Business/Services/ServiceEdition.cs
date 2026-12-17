@@ -6901,7 +6901,15 @@ $" CONVERT(DATE,FACT.FARE_DATE_EDIT,103) <= CONVERT(DATE,{dtFinEx.ToSqlValue()},
             {
                 case "FactureTalent":
                 case "Facture002":
-                    reportPdfFileName = Path.Combine(pdfRootPath, CurrentUser.UserLogin, $"{reportConfig.getSTIParam("NumeFact").TrimEnd('*')}.{fileExtension}");
+                    // Nom = numéro de facture (nom de la pièce jointe en cas d'envoi par mail).
+                    // Le fichier d'une impression précédente de la même facture peut être encore ouvert
+                    // (envoi au navigateur, mail, antivirus) : dans ce cas, nom horodaté pour ne pas échouer.
+                    string numeFact = reportConfig.getSTIParam("NumeFact").TrimEnd('*');
+                    reportPdfFileName = Path.Combine(pdfRootPath, CurrentUser.UserLogin, $"{numeFact}.{fileExtension}");
+                    if (!SupprimerFichierExistant(reportPdfFileName))
+                    {
+                        reportPdfFileName = Path.Combine(pdfRootPath, CurrentUser.UserLogin, $"{numeFact}_{DateTime.Now:yyyyMMddHHmmssfff}.{fileExtension}");
+                    }
                     break;
                 default:
                     reportPdfFileName = Path.Combine(pdfRootPath, CurrentUser.UserLogin, $"{DateTime.Now.ToFileNameFormat()}_{reportConfig.reportName}.{fileExtension}");
@@ -6911,6 +6919,26 @@ $" CONVERT(DATE,FACT.FARE_DATE_EDIT,103) <= CONVERT(DATE,{dtFinEx.ToSqlValue()},
             rdCurrent.ExportToDisk(exportType, reportPdfFileName);
             //rdCurrent.Close();
             return reportPdfFileName;
+        }
+
+        /// <summary>
+        /// Supprime le fichier s'il existe. Renvoie false s'il est verrouillé par un autre processus.
+        /// </summary>
+        private static bool SupprimerFichierExistant(string chemin)
+        {
+            try
+            {
+                if (File.Exists(chemin)) File.Delete(chemin);
+                return true;
+            }
+            catch (IOException)
+            {
+                return false;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return false;
+            }
         }
 
         public void SaveAndSendReportFile(ReportDocument rdCurrent, ReportConfig reportConfig, ExportFormatType exportType = ExportFormatType.PortableDocFormat)

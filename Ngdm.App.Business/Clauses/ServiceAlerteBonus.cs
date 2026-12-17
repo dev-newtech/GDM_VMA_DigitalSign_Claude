@@ -105,8 +105,8 @@ namespace Ngdm.App.Business.Clauses
             strSQL.AppendLine(" WHERE CLAUSE.SOCI_CODE = @SOCI_CODE ");
             strSQL.AppendLine("   AND CLAUSE.STCL_CODE = @STCL_CODE ");
             strSQL.AppendLine("   AND CLAUSE.TYCT_CODE = @TYCT_CODE ");
-            // Talents à l'effectif seulement (pas les talents partis, décédés, à l'essai ou en attente)
-            strSQL.AppendLine("   AND TALENT.STAT_TALE_CODE = @STAT_TALE_CODE ");
+            // Talents à l'effectif ou en attente seulement (pas les talents partis, décédés ou à l'essai)
+            strSQL.AppendLine("   AND TALENT.STAT_TALE_CODE IN (@STAT_TALE_EFF, @STAT_TALE_ATT) ");
 
             using (EFDbContext _context = new EFDbContext())
             {
@@ -114,7 +114,8 @@ namespace Ngdm.App.Business.Clauses
                     new SqlParameter("@SOCI_CODE", SocieteCode ?? string.Empty),
                     new SqlParameter("@STCL_CODE", BST_Clause.STI_CLAUSE_EN_COURS),
                     new SqlParameter("@TYCT_CODE", CST_Compteurs.STI_TYPE_COMPTEUR_ENTREES),
-                    new SqlParameter("@STAT_TALE_CODE", CST_Talents.STI_STATUT_TALENT_EFFECTIF)).ToList();
+                    new SqlParameter("@STAT_TALE_EFF", CST_Talents.STI_STATUT_TALENT_EFFECTIF),
+                    new SqlParameter("@STAT_TALE_ATT", CST_Talents.STI_STATUT_TALENT_EN_ATTENTE)).ToList();
             }
         }
 

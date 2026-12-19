@@ -669,6 +669,10 @@ function JsParamsListRead_Contractant_ListContractant() {
         ListMode: "ListContractant",
         CritereSelection: viewModelContextSearch.ListContractant.CritereSelection
     }
+    // Ouverture depuis un lien « Corriger » (contrôles avant facturation) : critère de l'écran ignoré
+    if (typeof fnRechercheGlobaleCritere === "function") {
+        critereItem = fnRechercheGlobaleCritere("ListContractant", critereItem);
+    }
     let param = {
         critere: critereItem
     }

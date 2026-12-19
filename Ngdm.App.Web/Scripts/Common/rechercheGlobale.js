@@ -21,7 +21,9 @@ var RECHERCHE_GLOBALE_ECRANS = {
     TAL: { menu: "Talents", conteneur: "#talentList", listMode: "ListTalent", champ: "TALE_ID", operateur: "startswith", libelle: "Talents" },
     AFF: { menu: "Affaires", conteneur: "#affaireList", listMode: "ListAffaire", champ: "AFFA_ID", operateur: "startswith", libelle: "Affaires" },
     OEU: { menu: "Oeuvres", conteneur: "#oeuvreList", listMode: "ListOeuvre", champ: "OEUV_ID", operateur: "startswith", libelle: "Œuvres" },
-    FAC: { menu: "Affaires", conteneur: "#affaireList", listMode: "ListAffaire", champ: "AFFA_ID", operateur: "startswith", libelle: "Affaires" }
+    FAC: { menu: "Affaires", conteneur: "#affaireList", listMode: "ListAffaire", champ: "AFFA_ID", operateur: "startswith", libelle: "Affaires" },
+    // Utilisé par les liens « Corriger » des contrôles avant facturation (confirmations.js)
+    CON: { menu: "Contractants", conteneur: "#contractantList", listMode: "ListContractant", champ: "CONT_ID", operateur: "startswith", libelle: "Contractants" }
 };
 
 var RECHERCHE_GLOBALE_GROUPES = [
@@ -200,8 +202,27 @@ function fnRechercheGlobaleAfficher() {
     rechercheGlobaleIndex = -1;
 
     if (res == null) {
-        $("#rgResultats").html('<div class="rg-vide">Tapez au moins 2 caractères : nom ou prénom d\'un talent, '
-            + 'n° ou désignation d\'affaire, titre d\'œuvre, n° de facture.</div>');
+        let aide = '<div class="rg-vide">Tapez au moins 2 caractères : nom ou prénom d\'un talent, '
+            + 'n° ou désignation d\'affaire, titre d\'œuvre, n° de facture.</div>';
+        // Champ vide : derniers éléments consultés (derniersOuverts.js)
+        let recents = terme.length == 0 && typeof fnDerniersOuvertsPourRecherche === "function" ? fnDerniersOuvertsPourRecherche() : [];
+        if (recents.length == 0) {
+            $("#rgResultats").html(aide);
+            return;
+        }
+        let societe = typeof currentUserProfile !== "undefined" && currentUserProfile ? currentUserProfile.UserSocieteLoginCode : null;
+        let htmlRecents = '<div class="rg-groupe" role="presentation"><i class="fa fa-history" aria-hidden="true"></i> Derniers ouverts'
+            + ' <button type="button" class="rg-lien rg-effacer-historique" onclick="event.stopPropagation(); fnDerniersOuvertsVider(); fnRechercheGlobaleAfficher(); $(\'#rgTexte\').trigger(\'focus\');">effacer</button></div>';
+        recents.forEach(function (item) {
+            let index = rechercheGlobaleItems.length;
+            rechercheGlobaleItems.push(item);
+            let groupe = RECHERCHE_GLOBALE_GROUPES.filter(function (g) { return g.type == item.Type; })[0] || RECHERCHE_GLOBALE_GROUPES[0];
+            htmlRecents += fnRechercheGlobaleHtmlItem(item, index, groupe, "", societe);
+        });
+        $("#rgResultats").html(htmlRecents + aide);
+        let premierRecent = rechercheGlobaleItems.findIndex(function (i) { return i.Ouvrable; });
+        if (premierRecent >= 0)
+            fnRechercheGlobaleSelectionner(premierRecent, false);
         return;
     }
 
@@ -323,7 +344,11 @@ function fnRechercheGlobaleLienMenu(libelle) {
 }
 
 function fnRechercheGlobaleOuvrirItem(index) {
-    let item = rechercheGlobaleItems[index];
+    fnRechercheGlobaleOuvrirElement(rechercheGlobaleItems[index]);
+}
+
+// item : { Type: TAL|AFF|OEU|FAC|CON, Id, AFFA_ID (factures), Ouvrable }
+function fnRechercheGlobaleOuvrirElement(item) {
     if (item == null || !item.Ouvrable)
         return;
     let ecran = RECHERCHE_GLOBALE_ECRANS[item.Type];
@@ -333,7 +358,10 @@ function fnRechercheGlobaleOuvrirItem(index) {
 
     let lien = fnRechercheGlobaleLienMenu(ecran.menu);
     if (lien.length == 0) {
-        $("#rgResultats").prepend('<div class="rg-vide rg-erreur">Vous n\'avez pas accès à l\'écran ' + ecran.libelle + '.</div>');
+        if ($("#rgFenetre").hasClass("hidden"))
+            generateWithModal("Vous n'avez pas accès à l'écran " + ecran.libelle + ".", "warning");
+        else
+            $("#rgResultats").prepend('<div class="rg-vide rg-erreur">Vous n\'avez pas accès à l\'écran ' + ecran.libelle + '.</div>');
         return;
     }
     fnRechercheGlobaleFermer();

@@ -216,6 +216,14 @@ function FnKendoGridDataBound(e) {
     if (typeof fnListeVideExpliquer === "function") {
         fnListeVideExpliquer(e.sender, gridName);
     }
+    // Derniers ouverts (Ctrl+K, champ vide) — Scripts/Common/derniersOuverts.js
+    if (typeof fnDerniersOuvertsSuivre === "function") {
+        fnDerniersOuvertsSuivre(e.sender, gridName);
+    }
+    // Filtres enregistrés (bouton « Mes filtres ») — Scripts/Common/filtresEnregistres.js
+    if (typeof fnFiltresEnregistresInstaller === "function") {
+        fnFiltresEnregistresInstaller(e.sender, gridName);
+    }
     // Traitement spécifique pour certaines grilles
     switch (gridName) {
         case "GridAffaire":

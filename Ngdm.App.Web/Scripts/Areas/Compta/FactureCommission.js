@@ -239,7 +239,30 @@ function fnModifierFactureCommission() {
     $("div#factureCommissionDetail").fadeIn();
 }
 
-function fnFactDemandeFacturationFactureCommission() {
+function fnFactDemandeFacturationFactureCommission(confirme) {
+    // Demande d'avoir : enregistrée immédiatement côté serveur
+    let libelleDemande = gridFactureCommissionCtx && gridFactureCommissionCtx.toolbar && gridFactureCommissionCtx.toolbar.ElemFactDemandeFacturation
+        ? $.trim(gridFactureCommissionCtx.toolbar.ElemFactDemandeFacturation.text()) : "";
+    if (confirme !== true && /avoir/i.test(libelleDemande)) {
+        // Même règle que le serveur (ControleCreate_FactureCommission) : inutile de demander confirmation si la demande sera refusée
+        let cumulEncaisse = gridFactureCommissionCtx.echeanceItem ? parseFloat(gridFactureCommissionCtx.echeanceItem.ECHE_COMM_CUMU) : 0;
+        if (cumulEncaisse && !isNaN(cumulEncaisse)) {
+            showDialogOk("<div class=\"gdm-confirm\"><div class=\"gdm-confirm-titre\"><i class=\"fa fa-ban\"></i> Avoir impossible</div>"
+                + "<div>Des règlements ont déjà été effectués sur la commission de cette échéance (" + kendo.htmlEncode(fnConfirmMontant(cumulEncaisse)) + ").</div>"
+                + "<div class=\"gdm-confirm-consequence\">Il faut d&#39;abord annuler ces règlements.</div></div>");
+            return;
+        }
+        fnConfirmerIrreversible({
+            titre: "Créer une demande d'avoir",
+            lignes: [
+                ["Échéance", gridFactureCommissionCtx.echeanceItem ? gridFactureCommissionCtx.echeanceItem.ECHE_ID : null],
+                ["Facture concernée", viewModelFactureCommission ? viewModelFactureCommission.FACO_NUME : null],
+                ["Montant TTC", viewModelFactureCommission ? fnConfirmMontant(viewModelFactureCommission.FACO_MONT_TTC) : null]
+            ],
+            consequence: "La demande d'avoir est enregistrée tout de suite et annulera la facture une fois imprimée."
+        }, function () { fnFactDemandeFacturationFactureCommission(true); });
+        return;
+    }
     //MCA http://nbconseil-helpdesk.com/cockpit/tickets/edit/358
     //let nbRows = $("#GridFactureCommission").data("kendoGrid").dataSource.total();
     //let item;
@@ -322,15 +345,20 @@ function fnFactImpressionFactureCommission(confirme) {
         return;
     // Première impression = attribution définitive du numéro de facture : confirmation
     if (confirme !== true && viewModelFactureCommission && !viewModelFactureCommission.FACO_NUME) {
-        fnConfirmerIrreversible({
-            titre: "Imprimer et numéroter la facture de commission",
-            lignes: [
-                ["Échéance", gridFactureCommissionCtx && gridFactureCommissionCtx.echeanceItem ? gridFactureCommissionCtx.echeanceItem.ECHE_ID : null],
-                ["Montant TTC", fnConfirmMontant(viewModelFactureCommission.FACO_MONT_TTC)]
-            ],
-            consequence: "Un numéro de facture définitif va être attribué. Il ne pourra plus être modifié ni supprimé : "
-                + "seule une demande d'avoir permettra ensuite de l'annuler."
-        }, function () { fnFactImpressionFactureCommission(true); });
+        // Vérifications (montant, adresse du payeur, TVA) affichées dans la confirmation
+        fnControlesFacture(typeof urlFactureCommissionControles !== "undefined" ? urlFactureCommissionControles : null,
+            idFactCOMM, function (controles) {
+            fnConfirmerIrreversible({
+                controles: controles,
+                titre: "Imprimer et numéroter la facture de commission",
+                lignes: [
+                    ["Échéance", gridFactureCommissionCtx && gridFactureCommissionCtx.echeanceItem ? gridFactureCommissionCtx.echeanceItem.ECHE_ID : null],
+                    ["Montant TTC", fnConfirmMontant(viewModelFactureCommission.FACO_MONT_TTC)]
+                ],
+                consequence: "Un numéro de facture définitif va être attribué. Il ne pourra plus être modifié ni supprimé : "
+                    + "seule une demande d'avoir permettra ensuite de l'annuler."
+            }, function () { fnFactImpressionFactureCommission(true); });
+        });
         return;
     }
     setElemProgress("factureCommissionList", true)

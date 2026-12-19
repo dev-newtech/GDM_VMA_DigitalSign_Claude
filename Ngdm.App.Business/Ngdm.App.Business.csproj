@@ -144,6 +144,7 @@
     <Compile Include="Comptabilite\ServiceBatchFact.cs" />
     <Compile Include="Comptabilite\ServiceBatchCompta.cs" />
     <Compile Include="Comptabilite\ServiceFactureCommission.cs" />
+    <Compile Include="Comptabilite\ServiceControleFacture.cs" />
     <Compile Include="Comptabilite\ServiceFactureTalent.cs" />
     <Compile Include="Clauses\ServiceAlerteBonus.cs" />
     <Compile Include="Echeances\ServiceAlerteEcheance.cs" />

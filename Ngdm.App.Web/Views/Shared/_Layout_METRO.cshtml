@@ -37,7 +37,7 @@
     <link href="@Url.Content("~/Content/themes/metro.css")" rel="stylesheet" type="text/css" />
 
 
-    <link href="@Url.Content("~/Content/Site.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/Site.css")?v=@System.IO.File.GetLastWriteTimeUtc(Server.MapPath("~/Content/Site.css")).Ticks" rel="stylesheet" type="text/css" />
     <link href="@Url.Content("~/Content/Layout.css")" rel="stylesheet" type="text/css" />
 
     <!--- Cette feuille css se trouve que dans Layout et pas Public car elle fournit le style des menus d'accès aux modules  -->

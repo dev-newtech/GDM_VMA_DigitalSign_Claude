@@ -71,3 +71,5 @@
     .rg-bouton-texte, .rg-bouton kbd, .rg-pied { display: none; }
     .rg-fond { padding-top: 16px; }
 }
+
+.rg-effacer-historique { float: right; font-weight: normal; font-size: 12px; }

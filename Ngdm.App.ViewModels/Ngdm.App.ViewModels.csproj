@@ -144,6 +144,7 @@
     <Compile Include="Core\VMBoiteArchive.cs" />
     <Compile Include="Core\VMAlerteBonus.cs" />
     <Compile Include="Core\VMAlerteEcheance.cs" />
+    <Compile Include="VMControleFacture.cs" />
     <Compile Include="Core\VMRechercheGlobale.cs" />
     <Compile Include="Core\VMCalculRemuTalent.cs" />
     <Compile Include="Core\VMCartonArchive.cs" />

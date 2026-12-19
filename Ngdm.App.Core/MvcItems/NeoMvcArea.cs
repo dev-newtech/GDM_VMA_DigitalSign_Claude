@@ -166,6 +166,7 @@ namespace Ngdm.App.Core.MvcItems
                     break;
                 case "Echeance":
                     configController(areaName, "Echeance");
+                    configController(areaName, "AlerteEcheance");
                     break;
                 case "Mandat":
                     configController(areaName, "Mandat");

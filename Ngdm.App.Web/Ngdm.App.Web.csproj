@@ -218,6 +218,7 @@
     <Compile Include="Areas\Clause\Controllers\ClauseAffaireController.cs" />
     <Compile Include="Areas\Clause\Controllers\ClauseController.cs" />
     <Compile Include="Areas\Clause\Controllers\AlerteBonusController.cs" />
+    <Compile Include="Areas\Echeance\Controllers\AlerteEcheanceController.cs" />
     <Compile Include="Areas\Clause\Controllers\DecompteController.cs" />
     <Compile Include="Areas\Compta\ComptaAreaRegistration.cs" />
     <Compile Include="Areas\Compta\Controllers\BatchFactController.cs" />

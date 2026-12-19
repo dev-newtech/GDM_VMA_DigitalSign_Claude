@@ -146,6 +146,7 @@
     <Compile Include="Comptabilite\ServiceFactureCommission.cs" />
     <Compile Include="Comptabilite\ServiceFactureTalent.cs" />
     <Compile Include="Clauses\ServiceAlerteBonus.cs" />
+    <Compile Include="Echeances\ServiceAlerteEcheance.cs" />
     <Compile Include="Clauses\ServiceDecompte.cs" />
     <Compile Include="Comptabilite\ServiceAffectation.cs" />
     <Compile Include="Comptabilite\ServiceRecapRevenu.cs" />

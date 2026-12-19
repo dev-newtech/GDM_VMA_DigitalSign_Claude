@@ -25,6 +25,10 @@ namespace Ngdm.App.Core.MvcItems
                     Actions.Add(new NeoMvcAction("Echeance_Destroy", CST_Droits.STI_DROIT_MAJ_REF));
                     Actions.Add(new NeoMvcAction("Echeance_Copy", CST_Droits.STI_DROIT_MAJ_REF));
                     break;
+                case "AlerteEcheance":
+                    /* Cloche du bandeau : alertes échéances à facturer */
+                    Actions.Add(new NeoMvcAction("AlerteEcheance_Liste", CST_Droits.STI_DROIT_CONS_COMPT));
+                    break;
             }
         }
     }

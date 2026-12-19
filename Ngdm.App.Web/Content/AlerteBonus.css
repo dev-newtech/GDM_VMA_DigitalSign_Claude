@@ -1,4 +1,4 @@
-﻿/* Cloche « Alertes Bonus entrées » du bandeau GDM (vue ~/Views/Shared/_AlerteBonus.cshtml) */
+﻿/* Cloche d'alertes du bandeau GDM (Bonus entrées, Échéances) (vue ~/Views/Shared/_AlerteBonus.cshtml) */
 .ab-zone { float: left; margin: -2px 0 0 14px; position: relative; }
 .ab-cloche {
     position: relative; width: 30px; height: 24px; margin-top: 1px; padding: 0;
@@ -60,3 +60,48 @@
     background: #1b3a63; color: #ffffff; box-shadow: 0 10px 24px rgba(15, 35, 65, 0.3); font-size: 13px; line-height: 1.45;
 }
 .ab-toast .fa { color: #ffb27a; font-size: 16px; margin-top: 2px; }
+
+/* Échéances en retard : badge rouge */
+.ab-badge.ab-badge-retard { background: #c92a2a; }
+
+/* Réglages (bouton engrenage) */
+.ab-engrenage { text-decoration: none; font-size: 15px; }
+.ab-reglages { padding: 10px 14px; background: #f5f7fa; border-bottom: 1px solid #e3e8ef; }
+.ab-reglages.hidden, .ab-onglets.hidden { display: none; }
+.ab-reglages-titre { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #4b5563; margin: 6px 0 4px; }
+.ab-reglages-titre:first-child { margin-top: 0; }
+.ab-reglage { display: block; font-weight: 400; margin: 0 0 3px; cursor: pointer; }
+.ab-reglage input { margin: 0 6px 0 0; vertical-align: -2px; }
+.ab-reglages-pied { margin-top: 8px; }
+.ab-lien-sombre { border: 0; background: transparent; color: #1f5fae; font-size: 12px; cursor: pointer; padding: 4px 6px; text-decoration: underline; }
+
+/* Onglets Bonus entrées / Échéances */
+.ab-onglets { display: flex; border-bottom: 1px solid #d5dce6; background: #f5f7fa; }
+.ab-onglet {
+    flex: 1; padding: 9px 10px; border: 0; border-bottom: 3px solid transparent; background: transparent;
+    color: #374151; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.ab-onglet:hover { background: #eaeff6; }
+.ab-onglet-actif { border-bottom-color: #1f5fae; color: #1f5fae; background: #ffffff; }
+.ab-onglet-nb { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 10px; background: #dfe6ef; color: #1f2937; font-size: 11px; line-height: 18px; }
+.ab-onglet-nb-retard { background: #c92a2a; color: #ffffff; }
+
+/* Échéances */
+.ab-filtres-info { width: 100%; font-size: 11px; color: #4b5563; }
+.ab-chip-ret { background: #fde2e2; color: #9b1c1c; }
+.ab-chip-auj { background: #fde8dc; color: #9a3412; }
+.ab-chip-sem { background: #e0ecfb; color: #1e4f8c; }
+.ab-chip-bie { background: #f1f3f6; color: #374151; }
+.ab-groupe { padding: 6px 14px; background: #f5f7fa; border-bottom: 1px solid #e3e8ef; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #374151; }
+.ab-groupe-ret { color: #9b1c1c; }
+.ab-ech-ret { background: #fff6f6; }
+.ab-ech-ret .ab-icone { background: #c92a2a; color: #ffffff; }
+.ab-ech-auj .ab-icone { background: #d9480f; color: #ffffff; }
+.ab-ech-sem .ab-icone { background: #e0ecfb; color: #1e4f8c; }
+.ab-ech-bie .ab-icone { background: #eef0f3; color: #374151; }
+.ab-ech-ret .ab-entete { color: #9b1c1c; }
+.ab-ech-auj .ab-entete { color: #9a3412; }
+.ab-ech-sem .ab-entete { color: #1e4f8c; }
+.ab-ech-bie .ab-entete { color: #374151; }
+.ab-etiquette { display: inline-block; padding: 0 6px; border-radius: 3px; background: #eef2f7; color: #1f2937; font-size: 11px; line-height: 17px; }
+.ab-actions .ab-lien-sombre { margin-left: 6px; }

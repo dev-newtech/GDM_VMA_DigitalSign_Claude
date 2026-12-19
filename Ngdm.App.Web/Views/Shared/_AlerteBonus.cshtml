@@ -1,27 +1,57 @@
 ﻿@model Ngdm.App.ViewModels.Core.VMUserProfile
 @using Ngdm.App.Enums.Constants;
-@* Cloche « Alertes Bonus entrées » du bandeau GDM (script : ~/Scripts/Common/alerteBonus.js)
-   Affichée aux utilisateurs ayant le droit consultation % (9) et aux hyperviseurs,
-   seulement dans le layout principal (_Layout.cshtml positionne Context.Items["AlerteBonusActive"]) *@
-@if (Context.Items["AlerteBonusActive"] is bool && (bool)Context.Items["AlerteBonusActive"]
-     && Model != null && (Model.IsHyperviseur || (Model.DroitDomaines != null && Model.DroitDomaines.Contains(CST_Droits.STI_DROIT_CONS_POURCENTAGE))))
+@* Cloche d'alertes du bandeau GDM (script : ~/Scripts/Common/alerteBonus.js), deux onglets :
+   - « Bonus entrées » : droit consultation % (9) ou hyperviseur ;
+   - « Échéances » (échéances à facturer en retard ou proches) : droit consultation comptable (7) ou hyperviseur.
+   Seulement dans le layout principal (_Layout.cshtml positionne Context.Items["AlerteBonusActive"]) *@
+@{
+    bool clocheActive = Context.Items["AlerteBonusActive"] is bool && (bool)Context.Items["AlerteBonusActive"] && Model != null;
+    bool droitBonus = clocheActive && (Model.IsHyperviseur || (Model.DroitDomaines != null && Model.DroitDomaines.Contains(CST_Droits.STI_DROIT_CONS_POURCENTAGE)));
+    bool droitEcheance = clocheActive && (Model.IsHyperviseur || (Model.DroitDomaines != null && Model.DroitDomaines.Contains(CST_Droits.STI_DROIT_CONS_COMPT)));
+}
+@if (droitBonus || droitEcheance)
 {
-<div id="alerteBonusZone" class="ab-zone">
+<div id="alerteBonusZone" class="ab-zone" data-bonus="@(droitBonus ? "1" : "0")" data-echeance="@(droitEcheance ? "1" : "0")">
     <button type="button" id="alerteBonusCloche" class="ab-cloche" aria-haspopup="true" aria-expanded="false"
-            aria-controls="alerteBonusPanneau" aria-label="Alertes Bonus entrées" title="Alertes Bonus entrées">
+            aria-controls="alerteBonusPanneau" aria-label="Alertes" title="Alertes">
         <i class="fa fa-bell" aria-hidden="true"></i>
         <span id="alerteBonusBadge" class="ab-badge hidden">0</span>
     </button>
 </div>
 
-<section id="alerteBonusPanneau" class="ab-panneau hidden" aria-label="Alertes Bonus entrées">
+<section id="alerteBonusPanneau" class="ab-panneau hidden" aria-label="Alertes">
     <div class="ab-panneau-entete">
-        <span class="ab-panneau-titre">Alertes Bonus entrées</span>
+        <span class="ab-panneau-titre">Alertes</span>
         <span id="alerteBonusDateCalcul" class="ab-panneau-date"></span>
         <button type="button" class="ab-lien" onclick="fnAlerteBonusCharger()" title="Recalculer les alertes">
             <i class="fa fa-refresh" aria-hidden="true"></i> Actualiser
         </button>
+        <button type="button" id="alerteClocheBoutonReglages" class="ab-lien ab-engrenage" onclick="fnAlerteClocheBasculerReglages()"
+                title="Réglages des alertes" aria-label="Réglages des alertes" aria-expanded="false" aria-controls="alerteClocheReglages">
+            <i class="fa fa-cog" aria-hidden="true"></i>
+        </button>
     </div>
+    <div id="alerteClocheReglages" class="ab-reglages hidden">
+        <div class="ab-reglages-titre">Alertes à afficher</div>
+        @if (droitBonus)
+        {
+            <label class="ab-reglage"><input type="checkbox" id="alerteReglageBonus" onchange="fnAlerteClocheReglageModifie()" /> Bonus entrées</label>
+        }
+        @if (droitEcheance)
+        {
+            <label class="ab-reglage"><input type="checkbox" id="alerteReglageEcheance" onchange="fnAlerteClocheReglageModifie()" /> Échéances à facturer</label>
+            <div class="ab-reglages-titre">Échéances : prévenir</div>
+            <label class="ab-reglage"><input type="radio" name="alerteReglageDelai" value="7" onchange="fnAlerteClocheReglageModifie()" /> 7 jours avant</label>
+            <label class="ab-reglage"><input type="radio" name="alerteReglageDelai" value="15" onchange="fnAlerteClocheReglageModifie()" /> 15 jours avant</label>
+            <label class="ab-reglage"><input type="radio" name="alerteReglageDelai" value="30" onchange="fnAlerteClocheReglageModifie()" /> 30 jours avant</label>
+        }
+        <div class="ab-reglages-titre">Notifications</div>
+        <label class="ab-reglage"><input type="checkbox" id="alerteReglageToast" onchange="fnAlerteClocheReglageModifie()" /> Afficher une notification en bas de l'écran</label>
+        <div class="ab-reglages-pied">
+            <button type="button" class="ab-lien-sombre" onclick="fnAlerteClocheReafficherMasquees()">Réafficher les alertes masquées</button>
+        </div>
+    </div>
+    <div id="alerteClocheOnglets" class="ab-onglets hidden" role="tablist"></div>
     <div id="alerteBonusFiltres" class="ab-filtres"></div>
     <div id="alerteBonusListe" class="ab-liste">
         <div class="ab-vide">Chargement…</div>
@@ -29,7 +59,7 @@
 </section>
 
 <div id="alerteBonusToast" class="ab-toast hidden" role="status">
-    <i class="fa fa-line-chart" aria-hidden="true"></i>
+    <i class="fa fa-bell" aria-hidden="true"></i>
     <div class="ab-toast-texte"></div>
 </div>
 }

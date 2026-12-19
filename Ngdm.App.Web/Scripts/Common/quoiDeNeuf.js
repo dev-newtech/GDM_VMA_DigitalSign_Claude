@@ -14,9 +14,6 @@ var QUOI_DE_NEUF_NOUVEAUTES = [
     { icone: "fa-window-restore", titre: "Fil d'Ariane et brouillons", texte: "Le titre des fenêtres montre le chemin parcouru pour revenir en arrière, et une saisie fermée sans enregistrer peut être restaurée.", fiche: "fenetres" },
     { icone: "fa-keyboard-o", titre: "Raccourcis clavier", texte: "Ctrl+S enregistre, Échap ferme la fenêtre, F1 ouvre l'aide de l'écran en cours.", fiche: "raccourcis" },
     { icone: "fa-exclamation-circle", titre: "Messages d'erreur plus clairs", texte: "Les erreurs expliquent ce qui se passe et donnent un n° d'incident à transmettre au support.", fiche: "erreurs" },
-    // QUOI_DE_NEUF_SCAN_DEBUT
-    { icone: "fa-print", titre: "Scan des documents avec NAPS2", texte: "Les documents de la GED se numérisent désormais avec NAPS2." },
-    // QUOI_DE_NEUF_SCAN_FIN
     { icone: "fa-life-ring", titre: "Aide intégrée", texte: "Le bouton Aide du bandeau ouvre les fiches pratiques de l'écran en cours (F1) et des visites guidées." }
 ];
 

@@ -401,3 +401,14 @@ tr.k-state-selected{
 .gdm-filtres-sep { border-top: 1px solid #eee; margin: 4px 0; }
 .gdm-filtres-vide { padding: 6px 12px; color: #888; }
 .gdm-filtres-ajout { color: #337ab7; }
+
+/* Fil d'Ariane des fenêtres */
+.gdm-ariane { font-size: 12px; font-weight: normal; margin-right: 4px; opacity: .9; position: relative; z-index: 1; }
+.k-window-titlebar .gdm-ariane ~ .k-window-title { position: static; display: inline; }
+.k-window-titlebar .gdm-ariane, .k-window-titlebar .gdm-ariane ~ .k-window-title { white-space: nowrap; }
+.k-window-titlebar .gdm-ariane ~ .k-window-title { overflow: hidden; text-overflow: ellipsis; }
+.gdm-ariane a.gdm-ariane-lien { color: inherit; text-decoration: underline; }
+.gdm-ariane a.gdm-ariane-lien:hover { opacity: .75; }
+.gdm-ariane-sep { margin: 0 5px; }
+.gdm-ariane-retour { border: 1px solid rgba(0,0,0,.2); background: rgba(255,255,255,.6); color: #333; border-radius: 3px; padding: 0 6px; margin-right: 6px; font-size: 14px; line-height: 16px; cursor: pointer; }
+.gdm-ariane-retour:hover { background: #fff; }

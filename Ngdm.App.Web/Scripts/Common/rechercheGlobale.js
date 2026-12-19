@@ -200,8 +200,27 @@ function fnRechercheGlobaleAfficher() {
     rechercheGlobaleIndex = -1;
 
     if (res == null) {
-        $("#rgResultats").html('<div class="rg-vide">Tapez au moins 2 caractères : nom ou prénom d\'un talent, '
-            + 'n° ou désignation d\'affaire, titre d\'œuvre, n° de facture.</div>');
+        let aide = '<div class="rg-vide">Tapez au moins 2 caractères : nom ou prénom d\'un talent, '
+            + 'n° ou désignation d\'affaire, titre d\'œuvre, n° de facture.</div>';
+        // Champ vide : derniers éléments consultés (derniersOuverts.js)
+        let recents = terme.length == 0 && typeof fnDerniersOuvertsPourRecherche === "function" ? fnDerniersOuvertsPourRecherche() : [];
+        if (recents.length == 0) {
+            $("#rgResultats").html(aide);
+            return;
+        }
+        let societe = typeof currentUserProfile !== "undefined" && currentUserProfile ? currentUserProfile.UserSocieteLoginCode : null;
+        let htmlRecents = '<div class="rg-groupe" role="presentation"><i class="fa fa-history" aria-hidden="true"></i> Derniers ouverts'
+            + ' <button type="button" class="rg-lien rg-effacer-historique" onclick="event.stopPropagation(); fnDerniersOuvertsVider(); fnRechercheGlobaleAfficher(); $(\'#rgTexte\').trigger(\'focus\');">effacer</button></div>';
+        recents.forEach(function (item) {
+            let index = rechercheGlobaleItems.length;
+            rechercheGlobaleItems.push(item);
+            let groupe = RECHERCHE_GLOBALE_GROUPES.filter(function (g) { return g.type == item.Type; })[0] || RECHERCHE_GLOBALE_GROUPES[0];
+            htmlRecents += fnRechercheGlobaleHtmlItem(item, index, groupe, "", societe);
+        });
+        $("#rgResultats").html(htmlRecents + aide);
+        let premierRecent = rechercheGlobaleItems.findIndex(function (i) { return i.Ouvrable; });
+        if (premierRecent >= 0)
+            fnRechercheGlobaleSelectionner(premierRecent, false);
         return;
     }
 

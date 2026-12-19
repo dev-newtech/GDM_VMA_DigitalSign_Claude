@@ -84,6 +84,12 @@ $(function () {
     let proto = kendo.ui.Window.fn;
     let ouvrir = proto.open, fermer = proto.close, titre = proto.title;
     proto.open = function () {
+        let fenetre = this;
+        // « close » est déclenché pour toutes les fermetures (bouton X compris)
+        if (!fenetre._gdmArianeBranche) {
+            fenetre._gdmArianeBranche = true;
+            fenetre.bind("close", function () { fnArianePlanifier(400); });
+        }
         let r = ouvrir.apply(this, arguments);
         fnArianePlanifier(50);
         return r;

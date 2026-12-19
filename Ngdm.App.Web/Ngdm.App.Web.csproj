@@ -1358,6 +1358,7 @@
     <Content Include="Scripts\Common\samples.js" />
     <Content Include="Scripts\Common\alerteBonus.js" />
     <Content Include="Scripts\Common\aideMetier.js" />
+    <Content Include="Scripts\Common\brouillon.js" />
     <Content Include="Scripts\Common\confirmations.js" />
     <Content Include="Scripts\Common\derniersOuverts.js" />
     <Content Include="Scripts\Common\filAriane.js" />

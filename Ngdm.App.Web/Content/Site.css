@@ -412,3 +412,7 @@ tr.k-state-selected{
 .gdm-ariane-sep { margin: 0 5px; }
 .gdm-ariane-retour { border: 1px solid rgba(0,0,0,.2); background: rgba(255,255,255,.6); color: #333; border-radius: 3px; padding: 0 6px; margin-right: 6px; font-size: 14px; line-height: 16px; cursor: pointer; }
 .gdm-ariane-retour:hover { background: #fff; }
+
+/* Brouillon automatique */
+.gdm-brouillon { background: #fcf8e3; border: 1px solid #f5e1a4; color: #6d5a1e; border-radius: 4px; padding: 6px 10px; margin: 0 0 8px; font-size: 13px; }
+.gdm-brouillon .k-button { margin-left: 6px; padding: 2px 10px; }

@@ -376,3 +376,7 @@ tr.k-state-selected{
 .gdm-confirm-details td { padding: 2px 12px 2px 0; vertical-align: top; }
 .gdm-confirm-consequence { background: #fcf8e3; border-left: 3px solid #f0ad4e; padding: 6px 10px; margin-bottom: 8px; }
 .gdm-confirm-question { font-weight: bold; }
+
+/* Bulles d'aide métier */
+.gdm-aide { margin-left: 5px; color: #5b9bd5; cursor: help; font-size: 13px; }
+.gdm-aide:hover, .gdm-aide:focus { color: #31708f; outline: none; }

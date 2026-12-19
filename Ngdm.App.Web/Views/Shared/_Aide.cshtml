@@ -1,0 +1,13 @@
+﻿@model Ngdm.App.ViewModels.Core.VMUserProfile
+@* Bouton « Aide » du bandeau (script : ~/Scripts/Common/centreAide.js, style : ~/Content/Aide.css).
+   Les entrées du menu (centre d'aide, visite guidée, quoi de neuf, raccourcis) sont ajoutées par les scripts.
+   Seulement dans le layout principal (_Layout.cshtml positionne Context.Items["AlerteBonusActive"]) *@
+@if (Context.Items["AlerteBonusActive"] is bool && (bool)Context.Items["AlerteBonusActive"] && Model != null)
+{
+<div id="aideZone" class="aide-zone">
+    <button type="button" id="aideBouton" class="aide-bouton" aria-haspopup="true" aria-expanded="false" aria-controls="aideMenu" title="Aide (F1)">
+        <i class="fa fa-question-circle" aria-hidden="true"></i><span class="aide-bouton-texte">Aide</span>
+    </button>
+    <ul id="aideMenu" class="aide-menu gdm-surcouche-aide hidden" role="menu" aria-label="Aide"></ul>
+</div>
+}

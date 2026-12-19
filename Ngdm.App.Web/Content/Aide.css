@@ -1,0 +1,56 @@
+﻿/* Aide : bouton du bandeau, centre d'aide, visite guidée, quoi de neuf (vue ~/Views/Shared/_Aide.cshtml) */
+.aide-zone { float: left; margin: -3px 0 0 10px; position: relative; }
+.aide-bouton {
+    display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px;
+    border: 0; border-radius: 4px; background: transparent; color: inherit; font-size: 12px; cursor: pointer; line-height: 24px;
+}
+.aide-bouton:hover, .aide-bouton[aria-expanded="true"] { background: rgba(255, 255, 255, 0.18); }
+.aide-bouton .fa { font-size: 15px; }
+.aide-menu {
+    position: absolute; top: 28px; left: 0; z-index: 9400; min-width: 250px; margin: 0; padding: 4px 0; list-style: none;
+    background: #ffffff; color: #1f2937; border: 1px solid #d5dce6; border-radius: 6px; box-shadow: 0 10px 28px rgba(15, 35, 65, 0.25);
+    font-size: 13px; text-align: left;
+}
+.aide-menu.hidden { display: none; }
+.aide-menu li { display: flex; align-items: center; gap: 9px; padding: 7px 14px; cursor: pointer; white-space: nowrap; }
+.aide-menu li:hover, .aide-menu li:focus { background: #eef4fb; outline: none; }
+.aide-menu li .fa { width: 16px; color: #1f5fae; text-align: center; }
+.aide-menu li kbd { margin-left: auto; padding: 0 4px; border: 1px solid #c7d0dc; border-radius: 3px; background: #f5f7fa; color: #4b5563; font-size: 10px; box-shadow: none; }
+
+/* Centre d'aide */
+.aide-fond { position: fixed; inset: 0; z-index: 9500; display: flex; align-items: flex-start; justify-content: center; padding: 7vh 16px 16px; background: rgba(15, 25, 40, 0.45); }
+.aide-fond.hidden { display: none; }
+.aide-fenetre {
+    width: 920px; max-width: 100%; height: 78vh; display: flex; flex-direction: column; overflow: hidden;
+    background: #ffffff; color: #1f2937; border-radius: 8px; box-shadow: 0 18px 48px rgba(15, 35, 65, 0.35); font-size: 13px; text-align: left;
+}
+.aide-entete { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid #e3e8ef; }
+.aide-entete h2 { flex: 1; margin: 0; font-size: 16px; font-weight: 600; color: #1f5fae; }
+.aide-entete button { border: 1px solid #c7d0dc; border-radius: 4px; background: #f5f7fa; color: #374151; font-size: 11px; padding: 2px 6px; cursor: pointer; }
+.aide-corps { flex: 1; display: flex; min-height: 0; }
+.aide-liste { width: 270px; flex-shrink: 0; display: flex; flex-direction: column; border-right: 1px solid #e3e8ef; background: #f8fafc; }
+.aide-liste input { margin: 10px; padding: 5px 8px; border: 1px solid #c7d0dc; border-radius: 4px; font-size: 13px; }
+.aide-liste ul { flex: 1; overflow-y: auto; margin: 0; padding: 0 0 8px; list-style: none; }
+.aide-liste li { padding: 6px 14px; cursor: pointer; line-height: 1.35; }
+.aide-liste li:hover { background: #eef4fb; }
+.aide-liste li.actif { background: #dbe8f7; color: #163f73; font-weight: 600; }
+.aide-liste li.aide-groupe { padding: 10px 14px 3px; cursor: default; color: #6b7280; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+.aide-liste li.aide-groupe:hover { background: transparent; }
+.aide-liste .aide-aucune { padding: 6px 14px; color: #6b7280; cursor: default; }
+.aide-fiche { flex: 1; overflow-y: auto; padding: 16px 22px; line-height: 1.55; }
+.aide-fiche h3 { margin: 0 0 10px; font-size: 17px; color: #163f73; }
+.aide-fiche h4 { margin: 16px 0 6px; font-size: 14px; color: #1f2937; }
+.aide-fiche ol, .aide-fiche ul { padding-left: 22px; }
+.aide-fiche li { margin-bottom: 4px; }
+.aide-fiche b.aide-btn { display: inline-block; padding: 0 6px; border: 1px solid #c7d0dc; border-radius: 3px; background: #f5f7fa; font-weight: 600; white-space: nowrap; }
+.aide-fiche kbd { padding: 0 4px; border: 1px solid #c7d0dc; border-radius: 3px; background: #f5f7fa; color: #374151; font-size: 11px; box-shadow: none; }
+.aide-fiche .aide-note { margin: 12px 0; padding: 8px 12px; border-left: 3px solid #f0ad4e; background: #fcf8e3; }
+.aide-fiche .aide-astuce { margin: 12px 0; padding: 8px 12px; border-left: 3px solid #1f5fae; background: #eef4fb; }
+.aide-fiche .aide-voir { margin-top: 18px; padding-top: 10px; border-top: 1px solid #e3e8ef; color: #4b5563; }
+.aide-fiche a[data-aide-fiche], .aide-fiche a[data-aide-action] { cursor: pointer; }
+.aide-ecran-contexte { margin: 0 0 12px; color: #6b7280; font-size: 12px; }
+
+@media (max-width: 700px) {
+    .aide-corps { flex-direction: column; }
+    .aide-liste { width: auto; max-height: 35%; border-right: 0; border-bottom: 1px solid #e3e8ef; }
+}

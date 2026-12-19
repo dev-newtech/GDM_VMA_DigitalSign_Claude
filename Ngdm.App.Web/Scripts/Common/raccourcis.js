@@ -32,7 +32,8 @@ function fnRaccourciDialogueOuvert() {
     return $(".k-dialog:visible").length > 0
         || ($("#rgFenetre").length > 0 && !$("#rgFenetre").hasClass("hidden"))
         || ($("#alerteBonusPanneau").length > 0 && !$("#alerteBonusPanneau").hasClass("hidden"))
-        || $("#raccourcisAide:visible").length > 0;
+        || $("#raccourcisAide:visible").length > 0
+        || $(".gdm-surcouche-aide:visible").length > 0;
 }
 
 function fnRaccourciBoutonEnregistrer(zone) {
@@ -98,6 +99,7 @@ function fnRaccourciAfficherAide() {
             + "<tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Rechercher un talent, une affaire, une œuvre, une facture</td></tr>"
             + "<tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Enregistrer la fiche ou la fenêtre ouverte</td></tr>"
             + "<tr><td><kbd>Échap</kbd></td><td>Fermer la fenêtre au premier plan</td></tr>"
+            + "<tr><td><kbd>F1</kbd></td><td>Ouvrir l&#39;aide de l&#39;écran en cours</td></tr>"
             + "<tr><td><kbd>?</kbd></td><td>Afficher cette aide</td></tr>"
             + "</table><div class=\"raccourcis-pied\">Appuyez sur Échap ou cliquez pour fermer.</div></div></div>");
         aide.on("click", function () { aide.hide(); });

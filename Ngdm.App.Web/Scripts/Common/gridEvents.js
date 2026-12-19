@@ -212,6 +212,10 @@ function FnKendoGridDataBound(e) {
         navigationContext.fnSetSimpleContentGridTitle(gridName, readUrl);
     }
     console.log("gridName", gridName);
+    // Liste vide : expliquer pourquoi (filtres, critères, société) — Scripts/Common/listeVide.js
+    if (typeof fnListeVideExpliquer === "function") {
+        fnListeVideExpliquer(e.sender, gridName);
+    }
     // Traitement spécifique pour certaines grilles
     switch (gridName) {
         case "GridAffaire":

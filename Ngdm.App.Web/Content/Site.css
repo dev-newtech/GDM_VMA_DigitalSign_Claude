@@ -351,3 +351,9 @@ tr.k-state-selected{
         color: #81D4FA;
         text-decoration: underline;
     }
+
+/* Messages d'erreur compréhensibles (n° d'incident + lien support) */
+.gdm-erreur-message { line-height: 1.45; }
+.gdm-erreur-incident { margin-top: 6px; font-size: 12px; opacity: .92; }
+.gdm-erreur-incident a.gdm-erreur-support { color: inherit; text-decoration: underline; font-weight: bold; white-space: nowrap; }
+.gdm-erreur-technique { margin: 8px 0 0; max-height: 160px; overflow: auto; font-size: 11px; white-space: pre-wrap; background: rgba(0,0,0,.06); color: inherit; border: 0; }

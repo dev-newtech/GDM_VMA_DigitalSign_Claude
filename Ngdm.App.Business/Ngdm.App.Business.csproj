@@ -160,6 +160,7 @@
     <Compile Include="Contrats\ServiceFusion.cs" />
     <Compile Include="Cv\ServiceReferenceCv.cs" />
     <Compile Include="DbAccess\NeoDbException.cs" />
+    <Compile Include="Erreurs\ErreurUtilisateur.cs" />
     <Compile Include="Base\RequeteGrilleSql.cs" />
     <Compile Include="Base\ServiceBase.cs" />
     <Compile Include="Contractants\ServiceContractant.cs" />

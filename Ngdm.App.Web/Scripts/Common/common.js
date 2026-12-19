@@ -152,51 +152,68 @@ function AjaxError(response, status, error) {
                 break;
         }
     }
-    // Erreur 401 Unhautorized, ....)
-    else if (status == "error" && response.status == 401) {
-        let message = "<strong>Accès refusé.\nVeuillez contacter l'administrateur.</strong>";
-        if (response.responseText) {
-            message += response.responseText;
-        }
-        showErrorMainContent(message);
-    }
-    // Erreur 500 ....)
-    else if (status == "error" && response.status == 500) {
-        let message = "";
-        if (response.responseJSON && response.responseJSON.error) {
-            message += response.responseJSON.error;
-        }
-        else if (response.statusText) {
-            message += response.statusText;
-        }
-        showErrorMainContent(message);
-    }
-    // Erreur de validation serveur  sur les opérations AJax serveur (grid non Popup comme talent)
-    // c'est à dire exception écriture base de donées ou toute autre exception côté serveur 
-    else if (status == "error" && response.responseJSON) {
-        let message = "<strong><u>Erreur d'application : <br /></u></strong>";
-        if (response.responseJSON.error) {
-            message += response.responseJSON.error;
-        }
-        showErrorMainContent(message);
-    }
-    // Autres erreurs générales
-    else if (status == "error" && response.responseText) {
-        let message = response.responseText;
-        // Si on a un xml http response text, l'afficher dans la div de contenu principale
-        // car la tooltip ets trops petite pour l'afficher
-        showErrorMainContent(message);
-
-    }
     else {
-        showErrorMainContent(error);
+        let message = MessageErreurAjax(response, status, error);
+        if (message !== null) {
+            showErrorMainContent(message);
+        }
     }
+}
+
+// Traduit une erreur Ajax en message compréhensible (HTML).
+// Renvoie null quand il n'y a rien à afficher (requête annulée volontairement).
+function MessageErreurAjax(xhr, status, error) {
+    xhr = xhr || {};
+    let json = xhr.responseJSON;
+    if (!json && xhr.responseText && /^\s*\{/.test(xhr.responseText)) {
+        try { json = JSON.parse(xhr.responseText); } catch (ex) { json = null; }
+    }
+    // Erreur déjà traduite par le serveur (message clair + n° d'incident)
+    if (json && json.error) {
+        return json.error;
+    }
+    if (status === "abort") {
+        return null;
+    }
+    if (status === "timeout") {
+        return "Le serveur a mis trop de temps à répondre. Réessayez dans quelques instants ; "
+            + "pour une recherche ou une édition, réduisez la période ou ajoutez des critères.";
+    }
+    if (status === "parsererror") {
+        return "La réponse du serveur est illisible. Rechargez la page (F5) ; votre session a peut-être expiré.";
+    }
+    switch (xhr.status) {
+        case 0:
+            return "La connexion avec le serveur a été perdue. Vérifiez votre réseau (Wi-Fi, VPN) puis réessayez.";
+        case 401: {
+            let detail = (xhr.responseText && xhr.responseText.length < 300 && xhr.responseText.indexOf("<") < 0)
+                ? "<br><small>" + $("<div>").text(xhr.responseText).html() + "</small>" : "";
+            return "<strong>Vous n'avez pas les droits nécessaires pour cette action.</strong><br>"
+                + "Demandez à votre administrateur de vous les accorder." + detail;
+        }
+        case 404:
+            return "L'élément ou la page demandé est introuvable : il a peut-être été supprimé ou déplacé. Rechargez l'écran.";
+        case 413:
+            return "Le fichier envoyé est trop volumineux.";
+        case 502:
+        case 503:
+        case 504:
+            return "Le serveur est momentanément indisponible (redémarrage ou maintenance). Réessayez dans quelques minutes.";
+    }
+    if (xhr.status >= 500 || /<html/i.test(xhr.responseText || "")) {
+        return "Une erreur inattendue s'est produite sur le serveur : l'opération n'a pas pu aboutir. "
+            + "Réessayez ; si le problème persiste, prévenez le support en précisant l'heure et l'écran.";
+    }
+    if (xhr.responseText) {
+        return xhr.responseText;
+    }
+    return error || "Une erreur inattendue s'est produite.";
 }
 
 function showErrorMainContent(message) {
     let htmlError = "<div class=\"row\">";
     htmlError += "  <div class=\"alert alert-danger\">";
-    htmlError += "     <strong>Erreur d'application : <br></strong>";
+    htmlError += "     <strong>Un problème est survenu : <br></strong>";
     htmlError += "     <span>" + message + "</span>";
     htmlError += "  </div>";
     htmlError += "</div>";
@@ -321,7 +338,9 @@ function generateWithModal(text, type) {
         layout: 'bottom',
         theme: 'defaultTheme',
         maxVisible: 1,
-        timeout: displayTime, //  Cinq secondes
+        // Erreur avec n° d'incident : on la laisse affichée pour permettre de noter le numéro
+        // ou de cliquer sur « Envoyer le détail au support »
+        timeout: (type === "error" && typeof text === "string" && text.indexOf("gdm-erreur") >= 0) ? false : displayTime,
     });
     //console.log('html: ' + n.options.id);
 }

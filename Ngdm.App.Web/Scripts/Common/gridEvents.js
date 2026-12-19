@@ -581,44 +581,18 @@ function OnKendoGridErrorHandler(e) {
         // Renvoie vers la page Login
         window.location.href = urlLogin;
     }
-        // Erreur 401 Unhautorized, ....)
-    else if (e.status == "error" && e.xhr && e.xhr.status == 401) {
-        let message = "<strong>Accès refusé.\nVeuillez contacter l'administrateur.</strong>";
-        if (e.xhr.responseText) {
-            message += e.xhr.responseText;
-        }
-        generateWithModal(message, 'error');
-    }
-        // Erreur 500 ....)
-    else if (e.status == "error" && e.xhr && e.xhr.status == 500) {
-        let message = "";
-        if (e.xhr.responseJSON && e.xhr.responseJSON.error) {
-            message += e.xhr.responseJSON.error;
-        }
-        else if (e.xhr.statusText) {
-            message += e.xhr.statusText;
-        }
-        generateWithModal(message, 'error');
-    }
-        // Erreur d'enregistrement (Erreur de base de données sur les opérations write de gridPopup)
-    else if (e.status == "error" && e.xhr && e.xhr.responseJSON) {
-        e.preventDefault();
-        let message = "<strong><u>Erreur d'application : <br /></u></strong>";
-        if (e.xhr.responseJSON.error) {
-            message += e.xhr.responseJSON.error;
-        }
-        generateWithModal(message, 'error');
-    }
-        // Autres erreurs
+        // Erreurs serveur / réseau : message compréhensible (+ n° d'incident si le serveur l'a fourni)
     else if (e.status == "error" && e.xhr) {
-        e.preventDefault();
-        let message = "";
-        if (e.xhr.responseText) {
-            message += e.xhr.responseText;
+        if (e.xhr.status != 401 && e.xhr.status != 500) {
+            e.preventDefault();
         }
-        // Si on a un xml http response text, l'afficher dans la div de contenu principale
-        // car la tooltip ets trops petite pour l'afficher
-        generateWithModal(message, 'error');
+        let message = MessageErreurAjax(e.xhr, e.status, e.errorThrown);
+        if (message !== null) {
+            generateWithModal(message, 'error');
+        }
+    }
+    else if (e.status == "timeout" && e.xhr) {
+        generateWithModal(MessageErreurAjax(e.xhr, e.status, e.errorThrown), 'error');
     }
     else if (e.status == "customerror" && e.errors) {
         // Erreur de validation serveur  sur les opérations write de gridPopup

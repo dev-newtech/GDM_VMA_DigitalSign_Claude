@@ -205,18 +205,46 @@ namespace Ngdm.App.Core.Mvc
                     }
                 }
                 // Pour le cas d'opération Save via des grid Poup
+                // (réponse 200 + { error } : les écrans existants affichent data.error)
                 else if (filterContext.HttpContext.Request.HttpMethod == "POST" && filterContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
                 {
                     filterContext.ExceptionHandled = true;
                     filterContext.Result = new JsonResult
                     {
                         JsonRequestBehavior = JsonRequestBehavior.AllowGet,
-                        Data = new
-                        {
-                            error = filterContext.Exception.GetDbExceptionMesage()
-                        }
+                        Data = NeoErreurReponse.Construire(filterContext.Exception, filterContext.HttpContext, UserLoginPourErreur())
                     };
                 }
+                // Lectures Ajax (grilles, chargement d'onglets…) : 500 + JSON lisible par AjaxError / OnKendoGridErrorHandler
+                else if (filterContext.HttpContext.Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                {
+                    filterContext.ExceptionHandled = true;
+                    filterContext.HttpContext.Response.Clear();
+                    filterContext.HttpContext.Response.StatusCode = 500;
+                    filterContext.HttpContext.Response.TrySkipIisCustomErrors = true;
+                    filterContext.Result = new JsonResult
+                    {
+                        JsonRequestBehavior = JsonRequestBehavior.AllowGet,
+                        Data = NeoErreurReponse.Construire(filterContext.Exception, filterContext.HttpContext, UserLoginPourErreur())
+                    };
+                }
+                // Page complète : la page Error.cshtml affiche le message clair et le n° d'incident
+                else
+                {
+                    NeoErreurReponse.Construire(filterContext.Exception, filterContext.HttpContext, UserLoginPourErreur());
+                }
+            }
+        }
+
+        private string UserLoginPourErreur()
+        {
+            try
+            {
+                return CurrentUser?.UserLogin;
+            }
+            catch
+            {
+                return null;
             }
         }
 

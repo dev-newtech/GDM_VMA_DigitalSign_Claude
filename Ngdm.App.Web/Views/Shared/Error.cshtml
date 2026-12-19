@@ -1,13 +1,45 @@
-﻿<!DOCTYPE html>
-<html>
+﻿@{
+    Layout = null;
+    string incident = Context.Items[Ngdm.App.Core.Mvc.NeoErreurReponse.CleIncident] as string;
+    string message = Context.Items[Ngdm.App.Core.Mvc.NeoErreurReponse.CleMessage] as string
+        ?? "Une erreur inattendue s'est produite : l'opération n'a pas pu aboutir.";
+    string lienSupport = Context.Items[Ngdm.App.Core.Mvc.NeoErreurReponse.CleLienSupport] as string;
+}
+<!DOCTYPE html>
+<html lang="fr">
 <head>
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Error</title>
+    <title>GDM - Erreur</title>
+    <link href="@Url.Content("~/Content/font-awesome/css/font-awesome.min.css")" rel="stylesheet" type="text/css" />
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f5f7; color: #333; margin: 0; }
+        .gdm-page-erreur { max-width: 560px; margin: 80px auto; background: #fff; border-radius: 6px;
+                           box-shadow: 0 2px 10px rgba(0,0,0,.12); padding: 28px 32px; border-top: 4px solid #c9302c; }
+        .gdm-page-erreur h1 { font-size: 20px; margin: 0 0 14px; color: #c9302c; }
+        .gdm-page-erreur p { line-height: 1.5; }
+        .gdm-page-erreur .incident { background: #f7f7f7; border-radius: 4px; padding: 8px 12px; font-size: 13px; }
+        .gdm-page-erreur .actions { margin-top: 20px; }
+        .gdm-page-erreur .actions a { display: inline-block; margin-right: 12px; padding: 7px 14px; border-radius: 4px;
+                                      text-decoration: none; border: 1px solid #ccc; color: #333; }
+        .gdm-page-erreur .actions a.principal { background: #337ab7; border-color: #2e6da4; color: #fff; }
+    </style>
 </head>
 <body>
-    <hgroup>
-        <h1>Error.</h1>
-        <h2>An error occurred while processing your request.</h2>
-    </hgroup>
+    <div class="gdm-page-erreur">
+        <h1><i class="fa fa-exclamation-triangle"></i> Un problème est survenu</h1>
+        <p>@message</p>
+        @if (!string.IsNullOrEmpty(incident))
+        {
+            <p class="incident">N° d'incident : <b>@incident</b><br />Communiquez ce numéro au support : il permet de retrouver le détail de l'erreur.</p>
+        }
+        <div class="actions">
+            <a class="principal" href="@Url.Content("~/")"><i class="fa fa-home"></i> Retour à l'accueil</a>
+            @if (!string.IsNullOrEmpty(lienSupport))
+            {
+                <a href="@lienSupport"><i class="fa fa-envelope-o"></i> Envoyer le détail au support</a>
+            }
+        </div>
+    </div>
 </body>
 </html>

@@ -143,6 +143,7 @@
     <Compile Include="Core\VMBatchEcritureCompta.cs" />
     <Compile Include="Core\VMBoiteArchive.cs" />
     <Compile Include="Core\VMAlerteBonus.cs" />
+    <Compile Include="Core\VMAlerteEcheance.cs" />
     <Compile Include="Core\VMCalculRemuTalent.cs" />
     <Compile Include="Core\VMCartonArchive.cs" />
     <Compile Include="Core\VMClauseCumul.cs" />

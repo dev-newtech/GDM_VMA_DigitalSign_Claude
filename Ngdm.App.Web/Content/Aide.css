@@ -54,3 +54,34 @@
     .aide-corps { flex-direction: column; }
     .aide-liste { width: auto; max-height: 35%; border-right: 0; border-bottom: 1px solid #e3e8ef; }
 }
+
+/* Visite guidée */
+.visite-fond { position: fixed; inset: 0; z-index: 9600; background: transparent; }
+.visite-fond.visite-fond-sombre { background: rgba(15, 25, 40, 0.5); }
+.visite-trou {
+    position: fixed; z-index: 9601; pointer-events: none; border-radius: 6px;
+    box-shadow: 0 0 0 3px #f0ad4e, 0 0 0 9999px rgba(15, 25, 40, 0.5); transition: all .25s ease;
+}
+.visite-bulle {
+    position: fixed; z-index: 9602; width: 340px; max-width: calc(100vw - 16px); padding: 14px 16px 12px;
+    background: #ffffff; color: #1f2937; border-radius: 8px; box-shadow: 0 14px 40px rgba(15, 35, 65, 0.35);
+    font-size: 13px; line-height: 1.5; text-align: left; outline: none; transition: top .25s ease, left .25s ease;
+}
+.visite-bulle.visite-bas::before, .visite-bulle.visite-haut::after {
+    content: ""; position: absolute; left: var(--visite-fleche, 30px); margin-left: -8px; border: 8px solid transparent;
+}
+.visite-bulle.visite-bas::before { top: -16px; border-bottom-color: #ffffff; }
+.visite-bulle.visite-haut::after { bottom: -16px; border-top-color: #ffffff; }
+.visite-titre { margin-bottom: 4px; font-size: 15px; font-weight: 600; color: #163f73; }
+.visite-pied { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.visite-compteur { margin-right: auto; color: #6b7280; font-size: 12px; }
+.visite-pied .k-button { font-size: 12px; }
+.visite-invitation {
+    position: fixed; right: 18px; bottom: 18px; z-index: 9300; display: flex; gap: 12px; width: 360px; max-width: calc(100vw - 32px);
+    padding: 12px 14px; background: #ffffff; color: #1f2937; border: 1px solid #d5dce6; border-left: 4px solid #1f5fae; border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(15, 35, 65, 0.22); font-size: 13px; text-align: left;
+}
+.visite-invitation > .fa { color: #1f5fae; font-size: 20px; margin-top: 2px; }
+.visite-invitation-boutons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.visite-invitation-boutons .k-button { font-size: 12px; }
+.visite-jamais { border: 0; background: none; padding: 0 4px; color: #6b7280; font-size: 11px; text-decoration: underline; cursor: pointer; }

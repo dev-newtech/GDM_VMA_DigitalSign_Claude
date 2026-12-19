@@ -322,15 +322,20 @@ function fnFactImpressionFactureCommission(confirme) {
         return;
     // Première impression = attribution définitive du numéro de facture : confirmation
     if (confirme !== true && viewModelFactureCommission && !viewModelFactureCommission.FACO_NUME) {
-        fnConfirmerIrreversible({
-            titre: "Imprimer et numéroter la facture de commission",
-            lignes: [
-                ["Échéance", gridFactureCommissionCtx && gridFactureCommissionCtx.echeanceItem ? gridFactureCommissionCtx.echeanceItem.ECHE_ID : null],
-                ["Montant TTC", fnConfirmMontant(viewModelFactureCommission.FACO_MONT_TTC)]
-            ],
-            consequence: "Un numéro de facture définitif va être attribué. Il ne pourra plus être modifié ni supprimé : "
-                + "seule une demande d'avoir permettra ensuite de l'annuler."
-        }, function () { fnFactImpressionFactureCommission(true); });
+        // Vérifications (montant, adresse du payeur, TVA) affichées dans la confirmation
+        fnControlesFacture(typeof urlFactureCommissionControles !== "undefined" ? urlFactureCommissionControles : null,
+            idFactCOMM, function (controles) {
+            fnConfirmerIrreversible({
+                controles: controles,
+                titre: "Imprimer et numéroter la facture de commission",
+                lignes: [
+                    ["Échéance", gridFactureCommissionCtx && gridFactureCommissionCtx.echeanceItem ? gridFactureCommissionCtx.echeanceItem.ECHE_ID : null],
+                    ["Montant TTC", fnConfirmMontant(viewModelFactureCommission.FACO_MONT_TTC)]
+                ],
+                consequence: "Un numéro de facture définitif va être attribué. Il ne pourra plus être modifié ni supprimé : "
+                    + "seule une demande d'avoir permettra ensuite de l'annuler."
+            }, function () { fnFactImpressionFactureCommission(true); });
+        });
         return;
     }
     setElemProgress("factureCommissionList", true)

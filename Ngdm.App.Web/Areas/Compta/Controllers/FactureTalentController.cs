@@ -196,6 +196,14 @@ End Sub
             return Json(vMChargeSocialeTaux, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>Vérifications affichées avant la 1re impression (numérotation) de la facture</summary>
+        [HttpGet]
+        public ActionResult FactureTalent_Controles(decimal id)
+        {
+            VMControleFactureResultat resultat = new Ngdm.App.Business.Comptabilite.ServiceControleFacture(CurrentUser).ControlerFactureTalent(id);
+            return Json(new { success = true, data = resultat }, JsonRequestBehavior.AllowGet);
+        }
+
         [AcceptVerbs(HttpVerbs.Post)]
         public ActionResult FactureTalent_PreImpremer(VMFacture_Remuneration viewModel)
         {

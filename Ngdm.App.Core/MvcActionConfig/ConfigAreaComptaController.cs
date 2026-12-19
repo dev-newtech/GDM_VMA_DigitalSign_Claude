@@ -23,6 +23,7 @@ namespace Ngdm.App.Core.MvcItems
                     Actions.Add(new NeoMvcAction("FactureTalent_Save", CST_Droits.STI_DROIT_MAJ_REF));
                     Actions.Add(new NeoMvcAction("FactureTalent_Destroy", CST_Droits.STI_DROIT_MAJ_REF));
                     Actions.Add(new NeoMvcAction("FactureTalent_PreImpremer", CST_Droits.STI_DROIT_MAJ_REF));
+                    Actions.Add(new NeoMvcAction("FactureTalent_Controles", CST_Droits.STI_DROIT_MAJ_REF));
                     Actions.Add(new NeoMvcAction("UneFactureParNumeFact", CST_Droits.STI_DROIT_MAJ_REF));
                     Actions.Add(new NeoMvcAction("Facture_SaveComment", CST_Droits.STI_DROIT_MAJ_COMPT));
                     
@@ -42,6 +43,7 @@ namespace Ngdm.App.Core.MvcItems
                     Actions.Add(new NeoMvcAction("FactureCommission_Save", CST_Droits.STI_DROIT_MAJ_REF));
                     Actions.Add(new NeoMvcAction("FactureCommission_Destroy", CST_Droits.STI_DROIT_MAJ_REF));
                     Actions.Add(new NeoMvcAction("FactureCommission_PreImpremer", CST_Droits.STI_DROIT_MAJ_REF));
+                    Actions.Add(new NeoMvcAction("FactureCommission_Controles", CST_Droits.STI_DROIT_MAJ_REF));
                     Actions.Add(new NeoMvcAction("Facture_SaveComment", CST_Droits.STI_DROIT_MAJ_COMPT));
                     break;
                 case "MvtFond":

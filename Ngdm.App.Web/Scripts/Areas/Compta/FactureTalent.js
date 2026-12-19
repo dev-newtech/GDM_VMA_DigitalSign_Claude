@@ -633,15 +633,20 @@ function fnFactImpressionFactureTalent(confirme) {
         return
     // Première impression = attribution définitive du numéro de facture : confirmation
     if (confirme !== true && !viewModelFactureTalent.FARE_NUME) {
-        fnConfirmerIrreversible({
-            titre: "Imprimer et numéroter la facture talent",
-            lignes: [
-                ["Échéance", viewModelEcheance ? viewModelEcheance.ECHE_ID : null],
-                ["Montant TTC", fnConfirmMontant(viewModelFactureTalent.FARE_MONT_TTC)]
-            ],
-            consequence: "Un numéro de facture définitif va être attribué. Il ne pourra plus être modifié ni supprimé : "
-                + "seule une demande d'avoir (ou d'annulation d'appel d'échéance) permettra ensuite de l'annuler."
-        }, function () { fnFactImpressionFactureTalent(true); });
+        // Vérifications (montant, adresse du payeur, RIB, TVA) affichées dans la confirmation
+        fnControlesFacture(typeof urlFactureTalentControles !== "undefined" ? urlFactureTalentControles : null,
+            viewModelFactureTalent.FARE_ID, function (controles) {
+            fnConfirmerIrreversible({
+                controles: controles,
+                titre: "Imprimer et numéroter la facture talent",
+                lignes: [
+                    ["Échéance", viewModelEcheance ? viewModelEcheance.ECHE_ID : null],
+                    ["Montant TTC", fnConfirmMontant(viewModelFactureTalent.FARE_MONT_TTC)]
+                ],
+                consequence: "Un numéro de facture définitif va être attribué. Il ne pourra plus être modifié ni supprimé : "
+                    + "seule une demande d'avoir (ou d'annulation d'appel d'échéance) permettra ensuite de l'annuler."
+            }, function () { fnFactImpressionFactureTalent(true); });
+        });
         return;
     }
     let currentSelectionId = viewModelFactureTalent.FARE_ID;

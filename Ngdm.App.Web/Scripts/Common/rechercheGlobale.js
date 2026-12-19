@@ -21,7 +21,9 @@ var RECHERCHE_GLOBALE_ECRANS = {
     TAL: { menu: "Talents", conteneur: "#talentList", listMode: "ListTalent", champ: "TALE_ID", operateur: "startswith", libelle: "Talents" },
     AFF: { menu: "Affaires", conteneur: "#affaireList", listMode: "ListAffaire", champ: "AFFA_ID", operateur: "startswith", libelle: "Affaires" },
     OEU: { menu: "Oeuvres", conteneur: "#oeuvreList", listMode: "ListOeuvre", champ: "OEUV_ID", operateur: "startswith", libelle: "Œuvres" },
-    FAC: { menu: "Affaires", conteneur: "#affaireList", listMode: "ListAffaire", champ: "AFFA_ID", operateur: "startswith", libelle: "Affaires" }
+    FAC: { menu: "Affaires", conteneur: "#affaireList", listMode: "ListAffaire", champ: "AFFA_ID", operateur: "startswith", libelle: "Affaires" },
+    // Utilisé par les liens « Corriger » des contrôles avant facturation (confirmations.js)
+    CON: { menu: "Contractants", conteneur: "#contractantList", listMode: "ListContractant", champ: "CONT_ID", operateur: "startswith", libelle: "Contractants" }
 };
 
 var RECHERCHE_GLOBALE_GROUPES = [
@@ -342,7 +344,11 @@ function fnRechercheGlobaleLienMenu(libelle) {
 }
 
 function fnRechercheGlobaleOuvrirItem(index) {
-    let item = rechercheGlobaleItems[index];
+    fnRechercheGlobaleOuvrirElement(rechercheGlobaleItems[index]);
+}
+
+// item : { Type: TAL|AFF|OEU|FAC|CON, Id, AFFA_ID (factures), Ouvrable }
+function fnRechercheGlobaleOuvrirElement(item) {
     if (item == null || !item.Ouvrable)
         return;
     let ecran = RECHERCHE_GLOBALE_ECRANS[item.Type];
@@ -352,7 +358,10 @@ function fnRechercheGlobaleOuvrirItem(index) {
 
     let lien = fnRechercheGlobaleLienMenu(ecran.menu);
     if (lien.length == 0) {
-        $("#rgResultats").prepend('<div class="rg-vide rg-erreur">Vous n\'avez pas accès à l\'écran ' + ecran.libelle + '.</div>');
+        if ($("#rgFenetre").hasClass("hidden"))
+            generateWithModal("Vous n'avez pas accès à l'écran " + ecran.libelle + ".", "warning");
+        else
+            $("#rgResultats").prepend('<div class="rg-vide rg-erreur">Vous n\'avez pas accès à l\'écran ' + ecran.libelle + '.</div>');
         return;
     }
     fnRechercheGlobaleFermer();

@@ -380,3 +380,12 @@ tr.k-state-selected{
 /* Bulles d'aide métier */
 .gdm-aide { margin-left: 5px; color: #5b9bd5; cursor: help; font-size: 13px; }
 .gdm-aide:hover, .gdm-aide:focus { color: #31708f; outline: none; }
+
+/* Raccourcis clavier */
+.raccourcis-aide { position: fixed; inset: 0; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.35); z-index: 9600; display: none; }
+.raccourcis-boite { background: #fff; max-width: 460px; margin: 12vh auto 0; border-radius: 6px; padding: 18px 22px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.raccourcis-titre { font-weight: bold; font-size: 15px; margin-bottom: 10px; }
+.raccourcis-boite td { padding: 4px 14px 4px 0; vertical-align: top; }
+.raccourcis-boite td:first-child { white-space: nowrap; }
+.raccourcis-boite kbd { background: #f4f4f4; color: #333; border: 1px solid #ccc; border-bottom-width: 2px; border-radius: 3px; padding: 1px 5px; font-size: 12px; box-shadow: none; }
+.raccourcis-pied { margin-top: 10px; font-size: 12px; color: #777; }

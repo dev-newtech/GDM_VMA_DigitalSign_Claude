@@ -351,3 +351,32 @@ tr.k-state-selected{
         color: #81D4FA;
         text-decoration: underline;
     }
+
+/* Messages d'erreur compréhensibles (n° d'incident + lien support) */
+.gdm-erreur-message { line-height: 1.45; }
+.gdm-erreur-incident { margin-top: 6px; font-size: 12px; opacity: .92; }
+.gdm-erreur-incident a.gdm-erreur-support { color: inherit; text-decoration: underline; font-weight: bold; white-space: nowrap; }
+.gdm-erreur-technique { margin: 8px 0 0; max-height: 160px; overflow: auto; font-size: 11px; white-space: pre-wrap; background: rgba(0,0,0,.06); color: inherit; border: 0; }
+
+/* Liste vide expliquée */
+.gdm-liste-vide { margin: 14px auto; max-width: 620px; padding: 12px 16px; border: 1px dashed #b8c4d0; border-radius: 6px; background: #f8fafc; color: #444; font-size: 13px; }
+.gdm-liste-vide-titre { font-weight: bold; font-size: 14px; margin-bottom: 6px; }
+.gdm-liste-vide-titre .fa { color: #31708f; }
+.gdm-liste-vide-sous-titre { margin-bottom: 2px; }
+.gdm-liste-vide ul { margin: 0 0 8px 18px; padding: 0; }
+.gdm-liste-vide li { margin: 2px 0; }
+.gdm-liste-vide-actions .btn { margin: 2px 6px 2px 0; }
+.gdm-liste-vide-astuce { margin-top: 6px; font-size: 12px; color: #777; }
+
+/* Confirmations avant action irréversible */
+.gdm-confirm { min-width: 320px; max-width: 520px; }
+.gdm-confirm-titre { font-weight: bold; font-size: 14px; margin-bottom: 8px; }
+.gdm-confirm-titre .fa { color: #d9534f; }
+.gdm-confirm-details { margin: 0 0 8px 0; border-collapse: collapse; }
+.gdm-confirm-details td { padding: 2px 12px 2px 0; vertical-align: top; }
+.gdm-confirm-consequence { background: #fcf8e3; border-left: 3px solid #f0ad4e; padding: 6px 10px; margin-bottom: 8px; }
+.gdm-confirm-question { font-weight: bold; }
+
+/* Bulles d'aide métier */
+.gdm-aide { margin-left: 5px; color: #5b9bd5; cursor: help; font-size: 13px; }
+.gdm-aide:hover, .gdm-aide:focus { color: #31708f; outline: none; }

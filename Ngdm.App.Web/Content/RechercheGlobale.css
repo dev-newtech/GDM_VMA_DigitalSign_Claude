@@ -1,0 +1,73 @@
+﻿/* Recherche globale du bandeau (vue ~/Views/Shared/_RechercheGlobale.cshtml, script ~/Scripts/Common/rechercheGlobale.js) */
+.rg-zone { float: left; margin: -3px 0 0 14px; }
+.rg-bouton {
+    display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px;
+    border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 4px; background: rgba(255, 255, 255, 0.12);
+    color: inherit; font-size: 12px; cursor: pointer; line-height: 22px;
+}
+.rg-bouton:hover, .rg-bouton:focus-visible { background: rgba(255, 255, 255, 0.24); }
+.rg-bouton kbd, .rg-pied kbd {
+    padding: 0 4px; border: 1px solid currentColor; border-radius: 3px; background: transparent;
+    color: inherit; font-size: 10px; font-family: inherit; box-shadow: none; opacity: 0.8;
+}
+
+.rg-fond {
+    position: fixed; inset: 0; z-index: 9500; display: flex; align-items: flex-start; justify-content: center;
+    padding: 10vh 16px 16px; background: rgba(15, 25, 40, 0.45);
+}
+.rg-fond.hidden { display: none; }
+.rg-fenetre {
+    width: 680px; max-width: 100%; max-height: 75vh; display: flex; flex-direction: column; overflow: hidden;
+    background: #ffffff; color: #1f2937; border-radius: 8px; box-shadow: 0 18px 48px rgba(15, 35, 65, 0.35);
+    font-size: 13px; text-align: left;
+}
+.rg-saisie { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid #e3e8ef; }
+.rg-saisie > .fa-search { color: #1f5fae; font-size: 17px; }
+.rg-saisie input {
+    flex: 1; min-width: 0; border: 0; outline: none; font-size: 16px; color: #1f2937; background: transparent;
+}
+.rg-saisie input::-webkit-search-cancel-button { cursor: pointer; }
+.rg-chargement { color: #1f5fae; }
+.rg-chargement.hidden { display: none; }
+.rg-fermer { border: 1px solid #c7d0dc; border-radius: 4px; background: #f5f7fa; color: #374151; font-size: 11px; padding: 2px 6px; cursor: pointer; }
+.rg-options {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 7px 14px;
+    background: #f5f7fa; border-bottom: 1px solid #e3e8ef; font-size: 12px; color: #374151;
+}
+.rg-options label { margin: 0; font-weight: 400; cursor: pointer; }
+.rg-options input { margin: 0 5px 0 0; vertical-align: -2px; }
+
+.rg-resultats { overflow-y: auto; padding-bottom: 4px; }
+.rg-vide { padding: 22px 18px; text-align: center; color: #4b5563; }
+.rg-erreur { color: #9b1c1c; }
+.rg-note { padding: 8px 14px; font-size: 12px; color: #4b5563; border-top: 1px solid #e3e8ef; }
+.rg-groupe {
+    padding: 8px 14px 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #4b5563; letter-spacing: 0.02em;
+}
+.rg-groupe-nb { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 9px; background: #e3e8ef; color: #1f2937; text-align: center; }
+.rg-item { display: flex; align-items: flex-start; gap: 10px; margin: 0 6px; padding: 7px 8px; border-radius: 5px; cursor: pointer; }
+.rg-item-actif { background: #e8f0fb; }
+.rg-item-ferme { cursor: default; }
+.rg-item-ferme .rg-item-titre { color: #4b5563; }
+.rg-item-icone { width: 18px; margin-top: 3px; color: #1f5fae; text-align: center; }
+.rg-item-corps { flex: 1; min-width: 0; }
+.rg-item-titre { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.rg-item-detail { color: #4b5563; font-size: 12px; overflow-wrap: anywhere; }
+.rg-item-note { margin-top: 3px; font-size: 12px; color: #7c4a03; }
+.rg-item mark { padding: 0; background: #fde68a; color: inherit; }
+.rg-item-action { align-self: center; font-size: 11px; color: #1f5fae; visibility: hidden; white-space: nowrap; }
+.rg-item-actif .rg-item-action { visibility: visible; }
+.rg-badge {
+    display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 3px; background: #e3f3e8; color: #1d5b32;
+    font-size: 11px; font-weight: 600; line-height: 17px; vertical-align: 1px;
+}
+.rg-badge-inactif { background: #eef0f3; color: #4b5563; }
+.rg-badge-societe { background: #fdebd3; color: #7c4a03; }
+.rg-lien { border: 0; padding: 0; background: transparent; color: #1f5fae; text-decoration: underline; cursor: pointer; font-size: inherit; }
+.rg-pied { display: flex; gap: 16px; padding: 7px 14px; border-top: 1px solid #e3e8ef; background: #f5f7fa; font-size: 11px; color: #4b5563; }
+.rg-pied kbd { margin-right: 2px; }
+
+@media (max-width: 600px) {
+    .rg-bouton-texte, .rg-bouton kbd, .rg-pied { display: none; }
+    .rg-fond { padding-top: 16px; }
+}

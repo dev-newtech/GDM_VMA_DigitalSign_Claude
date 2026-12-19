@@ -316,10 +316,23 @@ function fnFactRepriseFactureCommission() {
     });
 }
 
-function fnFactImpressionFactureCommission() {
+function fnFactImpressionFactureCommission(confirme) {
     let idFactCOMM = currentDataField("GridFactureCommission", "FACO_ID");
     if (idFactCOMM == null)
         return;
+    // Première impression = attribution définitive du numéro de facture : confirmation
+    if (confirme !== true && viewModelFactureCommission && !viewModelFactureCommission.FACO_NUME) {
+        fnConfirmerIrreversible({
+            titre: "Imprimer et numéroter la facture de commission",
+            lignes: [
+                ["Échéance", gridFactureCommissionCtx && gridFactureCommissionCtx.echeanceItem ? gridFactureCommissionCtx.echeanceItem.ECHE_ID : null],
+                ["Montant TTC", fnConfirmMontant(viewModelFactureCommission.FACO_MONT_TTC)]
+            ],
+            consequence: "Un numéro de facture définitif va être attribué. Il ne pourra plus être modifié ni supprimé : "
+                + "seule une demande d'avoir permettra ensuite de l'annuler."
+        }, function () { fnFactImpressionFactureCommission(true); });
+        return;
+    }
     setElemProgress("factureCommissionList", true)
     $.post({
         url: urlFactureCommissionPreImpremer,
@@ -384,8 +397,14 @@ function fnSupprimerFactureCommission() {
                 generateWithModal(rules, "error");
             }
             else {
-                let msgValidation = "Voulez vous vraiment supprimer cette facture ?</br>";
-                showDialogYesNo(msgValidation, fnSupprimerFactureCommission_CallBack)
+                fnConfirmerIrreversible({
+                    titre: "Supprimer la facture de commission",
+                    lignes: [
+                        ["N° de facture", viewModelFactureCommission.FACO_NUME || "(non numérotée)"],
+                        ["Montant TTC", fnConfirmMontant(viewModelFactureCommission.FACO_MONT_TTC)]
+                    ],
+                    consequence: "La facture sera supprimée définitivement."
+                }, function () { fnSupprimerFactureCommission_CallBack(true); });
             }
         }
     });

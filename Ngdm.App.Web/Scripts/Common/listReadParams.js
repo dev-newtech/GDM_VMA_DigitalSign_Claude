@@ -138,6 +138,10 @@ function JsParamsListRead_Oeuvre_ListOeuvre() {
         CritereDateStart: getJsonDate(viewModelContextSearch.ListOeuvre.CritereDateStart),
         CritereDateEnd: getJsonDate(viewModelContextSearch.ListOeuvre.CritereDateEnd)
     }
+    // Ouverture depuis la recherche globale du bandeau : critères de l'écran ignorés (catégorie, dates)
+    if (typeof fnRechercheGlobaleCritere === "function") {
+        critereItem = fnRechercheGlobaleCritere("ListOeuvre", critereItem);
+    }
 
     let param = {
         critere: critereItem
@@ -215,6 +219,10 @@ function JsParamsListRead_Talent_ListTalent() {
         CritereSelection: viewModelContextSearch.ListTalent.CritereSelection,
         CritereItemCode: viewModelContextSearch.ListTalent.CritereItemCode
     }
+    // Ouverture depuis la recherche globale du bandeau : critères de l'écran ignorés (tous statuts)
+    if (typeof fnRechercheGlobaleCritere === "function") {
+        critereItem = fnRechercheGlobaleCritere("ListTalent", critereItem);
+    }
 
     let param = {
         critere: critereItem
@@ -259,6 +267,10 @@ function JsParamsListRead_Affaire_ListAffaire() {
         critereItem.CritereFacturation = viewModelRechercheAffaire.numeroFactureComm;
         //num fact remunération
         critereItem.CritereSelection = viewModelRechercheAffaire.numeroFactureTalent;
+    }
+    // Ouverture depuis la recherche globale du bandeau : critères de l'écran ignorés (état, dates, n° de facture)
+    if (typeof fnRechercheGlobaleCritere === "function") {
+        critereItem = fnRechercheGlobaleCritere("ListAffaire", critereItem);
     }
     let param = {
         critere: critereItem

@@ -358,8 +358,15 @@ function fnAjouterEcheance(e) {
 function fnSupprimerEcheance() {
 
     if(!viewModelEcheance.ECHE_FACO_STAT && !viewModelEcheance.ECHE_FARE_STAT ){
-        let msgValidation = "Voulez vous vraiment supprimer cette échéance ?</br>";
-        showDialogYesNo(msgValidation, fnSupprimerEcheance_CallBack)
+        fnConfirmerIrreversible({
+            titre: "Supprimer l'échéance",
+            lignes: [
+                ["N° d'échéance", viewModelEcheance.ECHE_ID],
+                ["Date", fnConfirmDate(viewModelEcheance.ECHE_DATE)],
+                ["Montant", fnConfirmMontant(viewModelEcheance.ECHE_MONT)]
+            ],
+            consequence: "L'échéance sera supprimée définitivement."
+        }, function () { fnSupprimerEcheance_CallBack(true); });
     }
     else{
         let msgValidation = "Impossible de supprimer une échéance qui fait l'objet d'une facture.";

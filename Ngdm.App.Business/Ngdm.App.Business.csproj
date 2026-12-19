@@ -147,6 +147,7 @@
     <Compile Include="Comptabilite\ServiceFactureTalent.cs" />
     <Compile Include="Clauses\ServiceAlerteBonus.cs" />
     <Compile Include="Echeances\ServiceAlerteEcheance.cs" />
+    <Compile Include="Recherche\ServiceRechercheGlobale.cs" />
     <Compile Include="Clauses\ServiceDecompte.cs" />
     <Compile Include="Comptabilite\ServiceAffectation.cs" />
     <Compile Include="Comptabilite\ServiceRecapRevenu.cs" />
@@ -159,6 +160,7 @@
     <Compile Include="Contrats\ServiceFusion.cs" />
     <Compile Include="Cv\ServiceReferenceCv.cs" />
     <Compile Include="DbAccess\NeoDbException.cs" />
+    <Compile Include="Erreurs\ErreurUtilisateur.cs" />
     <Compile Include="Base\RequeteGrilleSql.cs" />
     <Compile Include="Base\ServiceBase.cs" />
     <Compile Include="Contractants\ServiceContractant.cs" />

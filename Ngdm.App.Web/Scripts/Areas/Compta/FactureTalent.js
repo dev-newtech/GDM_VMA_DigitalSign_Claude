@@ -505,7 +505,25 @@ Private Sub cmdModifier_Click()
 
 }
 
-function fnFactDemandeFacturationFactureTalent() {
+function fnFactDemandeFacturationFactureTalent(confirme) {
+    // Demande d'avoir / d'annulation d'appel d'échéance : enregistrée immédiatement côté serveur
+    let libelleDemande = gridFactureTalentCtx && gridFactureTalentCtx.toolbar && gridFactureTalentCtx.toolbar.ElemFactDemandeFacturation
+        ? $.trim(gridFactureTalentCtx.toolbar.ElemFactDemandeFacturation.text()) : "";
+    if (confirme !== true && /avoir|annul/i.test(libelleDemande)) {
+        let estAvoir = /avoir/i.test(libelleDemande);
+        fnConfirmerIrreversible({
+            titre: estAvoir ? "Créer une demande d'avoir" : "Créer une demande d'annulation d'appel d'échéance",
+            lignes: [
+                ["Échéance", gridFactureTalentCtx.echeanceItem ? gridFactureTalentCtx.echeanceItem.ECHE_ID : null],
+                ["Facture concernée", viewModelFactureTalent ? viewModelFactureTalent.FARE_NUME : null],
+                ["Montant TTC", viewModelFactureTalent ? fnConfirmMontant(viewModelFactureTalent.FARE_MONT_TTC) : null]
+            ],
+            consequence: estAvoir
+                ? "La demande d'avoir est enregistrée tout de suite et annulera la facture une fois imprimée."
+                : "La demande d'annulation est enregistrée tout de suite et annulera l'appel d'échéance une fois imprimée."
+        }, function () { fnFactDemandeFacturationFactureTalent(true); });
+        return;
+    }
     setElemProgress("factureTalentList", true);;
     $.post({
         url: urlFactureTalentCreate,
@@ -605,7 +623,7 @@ function fnFactRepriseFactureTalent() {
     });
 }
 
-function fnFactImpressionFactureTalent() {
+function fnFactImpressionFactureTalent(confirme) {
     // AFA 21/08/2017
     // parfois viewModelFactureTalent est null (si aucune ligne de la gride n'est selectionnée)
     // donc pour ne pas avoir une erreur dans la console 
@@ -613,6 +631,19 @@ function fnFactImpressionFactureTalent() {
 
     if (!viewModelFactureTalent)
         return
+    // Première impression = attribution définitive du numéro de facture : confirmation
+    if (confirme !== true && !viewModelFactureTalent.FARE_NUME) {
+        fnConfirmerIrreversible({
+            titre: "Imprimer et numéroter la facture talent",
+            lignes: [
+                ["Échéance", viewModelEcheance ? viewModelEcheance.ECHE_ID : null],
+                ["Montant TTC", fnConfirmMontant(viewModelFactureTalent.FARE_MONT_TTC)]
+            ],
+            consequence: "Un numéro de facture définitif va être attribué. Il ne pourra plus être modifié ni supprimé : "
+                + "seule une demande d'avoir (ou d'annulation d'appel d'échéance) permettra ensuite de l'annuler."
+        }, function () { fnFactImpressionFactureTalent(true); });
+        return;
+    }
     let currentSelectionId = viewModelFactureTalent.FARE_ID;
     setElemProgress("factureTalentDetail", true);
     $.post({
@@ -713,8 +744,14 @@ function fnSupprimerFactureTalent() {
             if (response.success == false) {
                 displaySaveErrors(response.errors);
             } else {
-                let msgValidation = "Voulez vous vraiment supprimer cette facture ?</br>";
-                showDialogYesNo(msgValidation, fnSupprimerFactureTalent_CallBack)
+                fnConfirmerIrreversible({
+                    titre: "Supprimer la facture talent",
+                    lignes: [
+                        ["N° de facture", viewModelFactureTalent.FARE_NUME || "(non numérotée)"],
+                        ["Montant TTC", fnConfirmMontant(viewModelFactureTalent.FARE_MONT_TTC)]
+                    ],
+                    consequence: "La facture sera supprimée définitivement."
+                }, function () { fnSupprimerFactureTalent_CallBack(true); });
             }
         }
     });

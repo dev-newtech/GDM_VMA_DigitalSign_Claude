@@ -38,6 +38,9 @@ namespace Ngdm.App.Web
             //.InstrumentationKey = WebConfigurationManager.AppSettings["appInsightKey"];
 
             log4net.Config.XmlConfigurator.Configure();
+            // Erreurs affichées avec un n° d'incident : trace complète dans le journal log4net
+            Ngdm.App.Business.Erreurs.ErreurUtilisateur.Journaliseur =
+                (entete, exception) => log4net.LogManager.GetLogger("AppGdmLogAppender").Error(entete, exception);
 
         }
         protected void Application_BeginRequest()

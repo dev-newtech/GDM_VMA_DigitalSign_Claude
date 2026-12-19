@@ -1,0 +1,37 @@
+﻿@model Ngdm.App.ViewModels.Core.VMUserProfile
+@* Recherche globale du bandeau (script : ~/Scripts/Common/rechercheGlobale.js, style : ~/Content/RechercheGlobale.css).
+   Talents, affaires, œuvres et factures de toutes les sociétés autorisées, quel que soit leur statut.
+   Seulement dans le layout principal (_Layout.cshtml positionne Context.Items["AlerteBonusActive"]) *@
+@if (Context.Items["AlerteBonusActive"] is bool && (bool)Context.Items["AlerteBonusActive"] && Model != null)
+{
+<div id="rgZone" class="rg-zone">
+    <button type="button" id="rgBouton" class="rg-bouton" aria-haspopup="dialog" aria-controls="rgFenetre"
+            title="Rechercher un talent, une affaire, une œuvre ou une facture (Ctrl+K)">
+        <i class="fa fa-search" aria-hidden="true"></i><span class="rg-bouton-texte">Rechercher</span><kbd>Ctrl K</kbd>
+    </button>
+</div>
+
+<div id="rgFenetre" class="rg-fond hidden" role="dialog" aria-modal="true" aria-labelledby="rgTitre">
+    <div class="rg-fenetre">
+        <h2 id="rgTitre" class="sr-only">Recherche globale</h2>
+        <div class="rg-saisie">
+            <i class="fa fa-search" aria-hidden="true"></i>
+            <input type="search" id="rgTexte" autocomplete="off" spellcheck="false"
+                   placeholder="Nom de talent, n° d'affaire, titre d'œuvre, n° de facture…"
+                   aria-label="Texte à rechercher" aria-controls="rgResultats" />
+            <span id="rgChargement" class="rg-chargement hidden" aria-hidden="true"><i class="fa fa-circle-o-notch fa-spin"></i></span>
+            <button type="button" class="rg-fermer" onclick="fnRechercheGlobaleFermer()" aria-label="Fermer la recherche">Échap</button>
+        </div>
+        <div class="rg-options">
+            <label><input type="checkbox" id="rgToutesSocietes" /> Chercher dans toutes mes sociétés</label>
+            <span class="rg-societe-courante">Société de connexion : <b>@Model.UserSocieteLoginLibelle</b></span>
+        </div>
+        <div id="rgResultats" class="rg-resultats" role="listbox" aria-label="Résultats de la recherche" aria-live="polite"></div>
+        <div class="rg-pied">
+            <span><kbd>↑</kbd><kbd>↓</kbd> choisir</span>
+            <span><kbd>Entrée</kbd> ouvrir</span>
+            <span><kbd>Échap</kbd> fermer</span>
+        </div>
+    </div>
+</div>
+}

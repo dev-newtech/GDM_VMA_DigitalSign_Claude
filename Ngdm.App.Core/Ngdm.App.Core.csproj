@@ -151,6 +151,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Ctrl\NeoController.cs" />
+    <Compile Include="Ctrl\NeoErreurReponse.cs" />
     <Compile Include="Ctrl\NeoTempDataData.cs" />
     <Compile Include="MvcActionConfig\ConfigAreaGestionArchivesController.cs" />
     <Compile Include="MvcActionConfig\ConfigAreaAffaireController.cs" />

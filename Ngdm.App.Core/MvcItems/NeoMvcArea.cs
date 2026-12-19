@@ -125,6 +125,7 @@ namespace Ngdm.App.Core.MvcItems
                     break;
                 case "Assistant":
                     configController(areaName, "Assistant");
+                    configController(areaName, "RechercheGlobale");
                     break;
                 case "AutresObjets":
                     configController(areaName, "AyantDroit");

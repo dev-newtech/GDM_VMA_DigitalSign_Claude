@@ -389,3 +389,15 @@ tr.k-state-selected{
 .raccourcis-boite td:first-child { white-space: nowrap; }
 .raccourcis-boite kbd { background: #f4f4f4; color: #333; border: 1px solid #ccc; border-bottom-width: 2px; border-radius: 3px; padding: 1px 5px; font-size: 12px; box-shadow: none; }
 .raccourcis-pied { margin-top: 10px; font-size: 12px; color: #777; }
+
+/* Filtres enregistrés */
+.gdm-filtres-bouton { margin-right: 6px; }
+.gdm-filtres-menu { position: absolute; z-index: 10050; width: 260px; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,.18); padding: 4px 0; font-size: 13px; }
+.gdm-filtres-item { position: relative; padding: 6px 30px 6px 12px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gdm-filtres-item:hover, .gdm-filtres-item:focus { background: #eef4fb; outline: none; }
+.gdm-filtres-item .fa-star { color: #f0ad4e; }
+.gdm-filtres-suppr { position: absolute; right: 6px; top: 3px; border: 0; background: none; color: #999; font-size: 16px; line-height: 1; padding: 2px 6px; }
+.gdm-filtres-suppr:hover { color: #c9302c; }
+.gdm-filtres-sep { border-top: 1px solid #eee; margin: 4px 0; }
+.gdm-filtres-vide { padding: 6px 12px; color: #888; }
+.gdm-filtres-ajout { color: #337ab7; }

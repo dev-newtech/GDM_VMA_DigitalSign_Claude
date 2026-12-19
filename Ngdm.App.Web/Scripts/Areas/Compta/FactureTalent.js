@@ -511,6 +511,15 @@ function fnFactDemandeFacturationFactureTalent(confirme) {
         ? $.trim(gridFactureTalentCtx.toolbar.ElemFactDemandeFacturation.text()) : "";
     if (confirme !== true && /avoir|annul/i.test(libelleDemande)) {
         let estAvoir = /avoir/i.test(libelleDemande);
+        // Même règle que le serveur (ControleCreate_FactureTalent) : inutile de demander confirmation si la demande sera refusée
+        let cumulRegle = gridFactureTalentCtx.echeanceItem ? parseFloat(gridFactureTalentCtx.echeanceItem.ECHE_TALE_CUMU) : 0;
+        if (cumulRegle && !isNaN(cumulRegle)) {
+            showDialogOk("<div class=\"gdm-confirm\"><div class=\"gdm-confirm-titre\"><i class=\"fa fa-ban\"></i> "
+                + (estAvoir ? "Avoir impossible" : "Annulation d&#39;appel d&#39;échéance impossible") + "</div>"
+                + "<div>Des règlements ont déjà été effectués sur cette échéance (" + kendo.htmlEncode(fnConfirmMontant(cumulRegle)) + ").</div>"
+                + "<div class=\"gdm-confirm-consequence\">Il faut d&#39;abord annuler ces règlements.</div></div>");
+            return;
+        }
         fnConfirmerIrreversible({
             titre: estAvoir ? "Créer une demande d'avoir" : "Créer une demande d'annulation d'appel d'échéance",
             lignes: [

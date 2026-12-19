@@ -37,10 +37,10 @@
     <link href="@Url.Content("~/Content/themes/" + UIContext.UserThemeAppUI + ".css")" rel="stylesheet" type="text/css" />
 
 
-    <link href="@Url.Content("~/Content/Site.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/Site.css")?v=@System.IO.File.GetLastWriteTimeUtc(Server.MapPath("~/Content/Site.css")).Ticks" rel="stylesheet" type="text/css" />
     <link href="@Url.Content("~/Content/Layout.css")" rel="stylesheet" type="text/css" />
-    <link href="@Url.Content("~/Content/AlerteBonus.css")" rel="stylesheet" type="text/css" />
-    <link href="@Url.Content("~/Content/RechercheGlobale.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/AlerteBonus.css")?v=@System.IO.File.GetLastWriteTimeUtc(Server.MapPath("~/Content/AlerteBonus.css")).Ticks" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/RechercheGlobale.css")?v=@System.IO.File.GetLastWriteTimeUtc(Server.MapPath("~/Content/RechercheGlobale.css")).Ticks" rel="stylesheet" type="text/css" />
 
     <!--- Cette feuille css se trouve que dans Layout et pas Public car elle fournit le style des menus d'accès aux modules  -->
     <!-- C'est le bootstrap préfixé par .bs qui s'applique qu'au div primary-bar (il a une classe .bs)  -->

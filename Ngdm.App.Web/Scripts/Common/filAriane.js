@@ -66,6 +66,8 @@ function fnArianeRafraichir() {
         let titre = w.find(".k-window-titlebar .k-window-title").first();
         if (titre.length) {
             titre.before(html);
+            // Style posé ici aussi : ne dépend pas d'une ancienne version de Site.css restée en cache
+            titre.css({ position: "static", display: "inline", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" });
         }
     });
 }

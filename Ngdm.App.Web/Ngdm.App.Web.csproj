@@ -1357,6 +1357,7 @@
     <Content Include="Scripts\Common\reportDialog.js" />
     <Content Include="Scripts\Common\samples.js" />
     <Content Include="Scripts\Common\alerteBonus.js" />
+    <Content Include="Scripts\Common\confirmations.js" />
     <Content Include="Scripts\Common\listeVide.js" />
     <Content Include="Scripts\Common\rechercheGlobale.js" />
     <Content Include="Scripts\Common\security.js" />

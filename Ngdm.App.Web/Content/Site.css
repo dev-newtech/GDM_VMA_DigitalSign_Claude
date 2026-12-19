@@ -367,3 +367,12 @@ tr.k-state-selected{
 .gdm-liste-vide li { margin: 2px 0; }
 .gdm-liste-vide-actions .btn { margin: 2px 6px 2px 0; }
 .gdm-liste-vide-astuce { margin-top: 6px; font-size: 12px; color: #777; }
+
+/* Confirmations avant action irréversible */
+.gdm-confirm { min-width: 320px; max-width: 520px; }
+.gdm-confirm-titre { font-weight: bold; font-size: 14px; margin-bottom: 8px; }
+.gdm-confirm-titre .fa { color: #d9534f; }
+.gdm-confirm-details { margin: 0 0 8px 0; border-collapse: collapse; }
+.gdm-confirm-details td { padding: 2px 12px 2px 0; vertical-align: top; }
+.gdm-confirm-consequence { background: #fcf8e3; border-left: 3px solid #f0ad4e; padding: 6px 10px; margin-bottom: 8px; }
+.gdm-confirm-question { font-weight: bold; }

@@ -385,11 +385,24 @@ function GetLstAffairePhysicOrMoral(metier, idTalent, idOeuvre) {
     })
     return result;
 }
-function fnEditionGlobaleEch() {
+function fnEditionGlobaleEch(confirme) {
 
     let curretIem = currentDataItem("GridAffaire");
     if (curretIem == null)
         return;
+    if (confirme !== true) {
+        fnConfirmerIrreversible({
+            titre: "Facturer toute l'affaire",
+            lignes: [
+                ["Affaire", curretIem.AFFA_ID + (curretIem.AFFA_LIBE ? " – " + curretIem.AFFA_LIBE : "")],
+                ["Échéances jusqu'au", kendo.toString(getDateLastDayForNextMonths(0), "dd/MM/yyyy")]
+            ],
+            consequence: "Les demandes de facture, les factures de commission, les factures talent et les appels "
+                + "d'échéance vont être créés et numérotés. Les numéros attribués sont définitifs : "
+                + "une erreur ne pourra être corrigée que par avoir."
+        }, function () { fnEditionGlobaleEch(true); });
+        return;
+    }
     ShowSpinner();
     $.post({
         url: urlCreationDesDemandesFact,

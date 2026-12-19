@@ -1359,6 +1359,7 @@
     <Content Include="Scripts\Common\samples.js" />
     <Content Include="Scripts\Common\alerteBonus.js" />
     <Content Include="Scripts\Common\centreAide.js" />
+    <Content Include="Scripts\Common\quoiDeNeuf.js" />
     <Content Include="Scripts\Common\visiteGuidee.js" />
     <Content Include="Scripts\Common\aideMetier.js" />
     <Content Include="Scripts\Common\brouillon.js" />
